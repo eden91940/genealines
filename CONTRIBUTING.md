@@ -1,5 +1,8 @@
 # Contributing
 
+Pull requests are welcome, small ones included: a view, a language, a source for your country in [SOURCES.md](SOURCES.md), a fix, a clearer sentence.
+For a large change, open an issue first so that we can agree on the direction.
+
 **Never post real family data**, in an issue, a pull request or a screenshot. Use the example trees: they are all invented.
 
 ## Tests

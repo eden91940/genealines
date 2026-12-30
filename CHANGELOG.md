@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 1.2.0 (2026-12-30)
+
+- `NOM` in `public/js/version-site.js`: your site's name, shown before its number on the help page.
+- `SOURCES.md`: public registers and archives by country, with a matching request in `PROMPTS.md` and a rule for agents.
+- README: the project presented as an open base with several views; contributions welcome.
+- Tests: language chosen on a first visit.
+
 ## 1.1.0 (2026-12-30)
 
 - A site's repository can hold only its data and settings: `node outils/genealines.mjs installer` brings the code back at the recorded version, during deployment too (README, "Without a copy of the code").

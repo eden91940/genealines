@@ -6,6 +6,14 @@ import { regulier } from '../public/js/traduire.js';
 import { clesInterface, dicoInterface } from './textes_interface.mjs';
 import { GRAMMAIRES } from '../public/js/parente-grammaires.js';
 import { lireNote } from '../public/js/certitude.js';
+import { langueVoulue } from '../public/js/langues.js';
+import { SECOURS } from '../public/js/reglages.js';
+
+// Première visite : la première langue du navigateur que le site connaît, sinon celle de reglages.js ; ?lang= passe avant
+for (const [navigateur, attendue, demandee = null] of [[['fr-CA', 'fr'], 'fr'], [['de-AT'], 'de'], [['es-ES', 'it', 'en'], 'it'], [['ja'], SECOURS], [[], SECOURS], [['fr'], 'de', 'de'], [['fr'], 'fr', 'xx']]) {
+  Object.defineProperty(globalThis, 'navigator', { value: { languages: navigateur }, configurable: true });
+  assert.equal(langueVoulue(demandee), attendue, `navigateur ${navigateur}, adresse ${demandee}`);
+}
 
 const cles = new Set(clesInterface());
 let erreurs = 0; const dire = (...x) => { erreurs++; console.log('ERREUR', ...x); };

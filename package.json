@@ -1,6 +1,6 @@
 {
   "name": "genealines",
-  "description": "A family tree website drawn like a metro map",
+  "description": "Open-source base for a family tree website: metro map, couples and map views, photos, stories and sources",
   "private": true,
   "license": "MIT",
   "type": "module",

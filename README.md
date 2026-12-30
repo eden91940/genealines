@@ -1,14 +1,16 @@
 # Genealines
 
-**Your family tree, drawn like a metro map.**
+**An open-source base for your own family tree website: several views of one family, with its photos, stories and sources.**
 
-A website for exploring a family tree: one line per family, one station per person.
-Plain HTML, CSS and JavaScript, **no build step and no packages to install**. One JSON file per tree.
-You can put it online for free, open to invited guests only.
+See your family as a **metro map**, one line per family and one station per person. Or as a classic **couples chart**, or on a **map** of the places where people lived.
+All the views share the same data, and every person's page leads to their relatives.
+
+It is a small, open base to use as it is, adapt or build on: plain HTML, CSS and JavaScript, **no build step and no packages to install**, one JSON file per tree.
+You can put it online for free, open to invited guests only. **[Ideas and pull requests are welcome](#contributing).**
 
 **[Try the live demo](https://genealines.pages.dev/)** · four invented families, no sign-up
 
-| Chart | Couples |
+| Chart: the metro map | Couples: the classic tree |
 |---|---|
 | [![A family drawn as metro lines, with one person's page open](screenshots/chart.webp)](https://genealines.pages.dev/valmont-keller/arbre.html?lang=en#plan/personne/valmont-lucien-1922) | [![Ancestors, spouses, brothers and sisters, generation by generation](screenshots/couples.webp)](https://genealines.pages.dev/valmont-keller/arbre.html?lang=en#couples/personne/valmont-camille) |
 | **Map** | **Home page** |
@@ -16,8 +18,11 @@ You can put it online for free, open to invited guests only.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/eden91940/genealines)
 
-- **Chart** of the lines of descent through time, **Couples** to see who married whom, **Map** of where people lived.
-- A page per person: stories, facts, family, sources, photos, and how they are related to *you* ("your great-grandfather").
+- **Chart**, the metro map: the lines of descent through time, crossing at each marriage.
+- **Couples**, the classic tree: ancestors, spouses, brothers and sisters, generation by generation.
+- **Map**: where people lived, and their moves from place to place.
+- **Occupations**: a view of the family's trades, *in preparation*.
+- **A page per person**: photos, stories, dated facts, sources, and how they are related to *you* ("your great-grandfather"). Parents, spouses and children are one click away.
 - **Slideshow** for the TV at family gatherings, guided tour, search by name, place or year.
 - **Private by default**: nobody opens a tree until the admin invites them. [How invitations work](#invitations-who-can-see-what)
 - **Several trees** on one site, linked by the people they share.
@@ -139,7 +144,9 @@ and a plain static host **cannot protect your data at all**. None of them works 
 ## 3. Add your own family
 
 **With an AI agent** (Claude Code, Codex, Cursor and others): open this folder in it and copy a request from **[PROMPTS.md](PROMPTS.md)**.
-The agent will find its rules in [AGENTS.md](AGENTS.md): invent nothing, cite sources, protect the living.
+The agent will find its rules in [AGENTS.md](AGENTS.md): invent nothing, check facts in public registers, cite sources, protect the living.
+
+**Where to search**: [SOURCES.md](SOURCES.md) lists public registers and archives by country, from FamilySearch and Geneanet to national and regional archives.
 
 **By hand**, for a tree called `smith-jones`:
 
@@ -164,7 +171,7 @@ node outils/genealines.mjs derniere   # install the latest ("derniere"), or give
 npm test
 ```
 
-Your trees, `serveur/arbres.js`, `public/js/reglages.js` (default language), `public/js/version-site.js` (your site's own number, shown on the help page), icons, `wrangler.jsonc` and documents are never changed.
+Your trees, `serveur/arbres.js`, `public/js/reglages.js` (default language), `public/js/version-site.js` (your site's own name and number, shown on the help page), icons, `wrangler.jsonc` and documents are never changed.
 Look at the changes with `git diff`, then commit. If you edited other code files, the command stops and lists them.
 What changed is in the [changelog](CHANGELOG.md). The help page of your site shows both versions, at the bottom.
 
@@ -214,7 +221,15 @@ After cloning your repository, run `node outils/genealines.mjs installer` once. 
 
 Documentation is in English. File names, field names, code comments and command-line messages are in French, where the project started.
 
-[Contributing](CONTRIBUTING.md) · [Reporting a security problem](SECURITY.md)
+## Contributing
+
+Genealines is a young project, and help of any size is welcome: a new view, a language, a source for your country, another host, a bug report, a clearer sentence.
+
+- **An idea or a bug?** [Open an issue](https://github.com/eden91940/genealines/issues).
+- **A change?** Send a pull request. For a large one, open an issue first so that we can agree on the direction.
+- [CONTRIBUTING.md](CONTRIBUTING.md) explains the code, the tests and how to add a language. Use the invented trees, **never real family data**.
+
+[Reporting a security problem](SECURITY.md)
 
 ## License
 

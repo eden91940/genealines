@@ -7,6 +7,7 @@ Answer in the user's language. File and field names are in French: keep them.
 | Read | For |
 |---|---|
 | `DATA.md` | The data format, **before touching any `famille-*.json`** |
+| `SOURCES.md` | Public registers and archives, by country, **before any research** |
 | `PHOTOS.md` | Photos |
 | `CONTRIBUTING.md` | Code and translations |
 | `README.md` | Running and deploying |
@@ -42,6 +43,10 @@ Ask a few questions at a time, starting with the direct line.
 
 **From the known to the unknown.** Marriage records first: they name the parents. Then birth or baptism, death, census, military records, notaries, newspapers.
 Indexes and other people's trees are leads, not proof.
+
+**Check in the public registers.** What the family says or an online tree shows is where the search starts, not where it ends. When asked to research or consolidate, and when you can browse the web,
+look up each fact in the sources listed in `SOURCES.md`: indexes first (FamilySearch, Geneanet), then the register itself, in national, regional or local archives.
+Link to the exact image in `acte`. If you could not open a source, say so: never imply that you checked it.
 
 **When is a fact established?** When it was read on the original record, or when two independent sources agree. Two online trees that copy each other count as one.
 A record proves only what it witnessed: a death record proves the death, but the birth date in it is hearsay.

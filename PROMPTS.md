@@ -35,27 +35,34 @@ Write in your own language. The agent takes its rules from [AGENTS.md](AGENTS.md
 > Run `verifier.py --completude [JONES]` and read RESEARCH.md if it exists. What are the five most useful records to look for, direct line first?
 > For each, say where it is probably kept, for which years, and what it could tell us. Do not repeat searches already noted as unsuccessful.
 
-## 6. Prepare questions for the family
+## 6. Check and complete a branch in the public registers
+
+> Read AGENTS.md, SOURCES.md and DATA.md, and RESEARCH.md if it exists. Take `[the JONES family]`, direct line first. Check what we have and fill the gaps in the public registers:
+> FamilySearch, Geneanet, then the national, regional and local archives of the places concerned. Read the record itself whenever it is online; an index or someone's tree is only a lead.
+> Give me the pages where I must log in or pass a CAPTCHA myself. Show me what you found, with a link to each image, before changing the tree.
+> Then note in RESEARCH.md what is established, what remains, and the searches that found nothing.
+
+## 7. Prepare questions for the family
 
 > Look through the tree for what only a living relative could know: nicknames, stories, places, who is in which photo.
 > Write `QUESTIONS.md`, sorted by person to ask, with short, friendly questions.
 
-## 7. Check the tree
+## 8. Check the tree
 
 > Act as a careful reviewer. Go through `[the JONES family]` and look for facts without a source, impossible dates, people who may be duplicates, and links that rest on a name alone.
 > Change nothing: give me a list, most serious first.
 
-## 8. Add photos
+## 9. Add photos
 
 > Read PHOTOS.md. My photos are in `prive/photos/[batch-1]`. Start the sorting page so that I can crop and name them, then place the ones I approved.
 > Do not add a photo that shows a living person unless I confirm that they agreed.
 
-## 9. Translate
+## 10. Translate
 
 > Read the "Translations" part of DATA.md. Translate the tree `[smith-jones]` into `[German]`. Keep names, dates and references as they are,
 > use the exact phrases for doubt, and use the usual local words for occupations. Then run the tests.
 
-## 10. Put it online
+## 11. Put it online
 
 > Read the README. Help me put the site online with Cloudflare, one step at a time. First check that my repository is private and that `npm test` passes.
 > I will log in and type the admin key myself. After deploying, check that my tree does **not** open without an invitation.

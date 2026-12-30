@@ -715,6 +715,6 @@
  "événements au même endroit": "Ereignisse am selben Ort",
  "E-mail": "E-Mail",
  "Site {0}": "Website {0}",
- "Site {0} du {1}": "Website {0} vom {1}",
+ "{0} du {1}": "{0} vom {1}",
  "Site du {0}": "Website vom {0}"
 }
