@@ -89,10 +89,25 @@ You can use the site this way forever, without putting anything online.
 
 ## 2. Put it online with Cloudflare
 
-You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and [Node](https://nodejs.org) 22.13 or later.
+You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
 
 > **Keep your family's data in a private repository.** Anyone can read a public one, including everything ever deleted from it.
 > A GitHub fork of a public repository is public too: make a **new private repository** and copy the files into it.
+
+### The quick way: one button
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/eden91940/genealines)
+
+Cloudflare copies this project into **your own** GitHub or GitLab account, creates the invitations database and puts the site online. In the form:
+
+- **Repository**: make it **private**. Your family's data will go there.
+- **`ADMIN_KEY`**: choose a key of at least 20 characters, and keep it in your password manager.
+
+Then open `/admin` on your site, enter the key, and [create invitations](#invitations-who-can-see-what). Each push to your copy updates the site.
+
+### By hand
+
+You need [Node](https://nodejs.org) 22.13 or later.
 
 1. Create the database that stores invitations:
    ```
