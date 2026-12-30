@@ -280,11 +280,11 @@ body.mode-map #ctl-chart,body:not(.mode-map) #everything{display:none}
 .vc-ctl .sep{width:1px;height:24px;background:var(--stroke);margin:0 3px}
 .vc-ctl svg{flex:none}
 .vc-ctl [hidden]{display:none}
-@media (max-width:1100px){.vc-ctl .txt:not(.me-txt,.startId-txt){display:none}}
+@media (max-width:1100px){.vc-ctl .txt:not(.me-txt,.startId-txt,.trades-txt){display:none}}
 /* The same bar on the chart; with a profile open, the labels give way to the mini-map */
 #ctl-chart{position:fixed;z-index:4;--band:0px;--accent:#1f6e7a}
 @media (min-width:761px) and (max-width:940px){body.sheet-open #mini{bottom:108px}}
-@media (max-width:1320px){body.sheet-open #ctl-chart .txt:not(.me-txt,.startId-txt){display:none}}
+@media (max-width:1320px){body.sheet-open #ctl-chart .txt:not(.me-txt,.startId-txt,.trades-txt){display:none}}
 /* Profile: button to change the centre of the tree */
 /* "Centre the tree on…": round icon left of the cross, same size, accent colour stroke */
 #sheet .centreOn-c{float:right;margin-right:6px;border:0;background:var(--backdrop);border-radius:999px;width:32px;height:32px;padding:0;display:grid;place-items:center;color:var(--accent,#1f6e7a);cursor:pointer;transition:background-color .15s,color .15s}

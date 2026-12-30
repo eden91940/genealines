@@ -20,6 +20,8 @@ import { arriveAt, createInterchange } from './interchange.js';
 import { openViewer, photosOf, unionPhotos, placeThumb } from './photos.js';
 import { wheelStep, renderPage } from './zoom.js';
 import { createTour } from './tour.js';
+import { upperFirst } from './trades.js';
+import { ALL, createTradesView } from './trades-view.js';
 const D = await loadTree();
 const CORR = createInterchange(D);
 document.title = D.meta?.title || document.title;
@@ -281,7 +283,6 @@ function shape(sex, r) {
   const d = r * 1.15; return `M0,${-d}L${d},0L0,${d}L${-d},0Z`;
 }
 const glyph = (sex, c, t = 14, full = false) => `<svg width="${t}" height="${t}" viewBox="-8 -8 16 16" style="vertical-align:-2px"><path d="${shape(sex, 6)}" style="fill:${full ? c : '#fff'};stroke:${c}" stroke-width="2.6"/></svg>`;
-const upperFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 const agree = (p, m, f, x) => p?.sex === 'F' ? f : p?.sex === 'M' ? m : x;
 const gLab = svg.append('g');
 const xMax = d3.max(st, s => s.x) + 140;
@@ -589,10 +590,11 @@ function frameTo(listEl, duration = 650, kMax = 4) {
 }
 
 // --- Family view (large tree -> small) ---
-let focusFam = null, focusSet = null;
+// focusTrade: focusSet holds the people of an occupation (js/trades-view.js)
+let focusFam = null, focusSet = null, focusTrade = false;
 // Highlights a branch on the chart (its stations, the allied families leading to it, its children) and dims the rest
 function highlightBranch(f) {
-  focusFam = f;
+  focusFam = f; focusTrade = false;
   const members = st.filter(s => s.f === f);
   const nearest = new Set(members.map(s => s.id));
   members.forEach(m => (function allies(id) { for (const x of parentsOf.get(id) || []) { const sx = S.get(x); if (!sx || nearest.has(x)) continue; if (LARGE.has(sx.f) && sx.f !== f) continue; nearest.add(x); allies(x); } })(m.id));
@@ -619,12 +621,18 @@ function highlightPerson(id) {
     u.partners.forEach(c => S.has(c) && nearest.add(c));
     const ks = (u.children || []).filter(e => S.has(e)); ks.forEach(e => nearest.add(e)); goDown(ks);
   }
-  focusFam = branchOf(id); focusSet = nearest;
+  focusFam = branchOf(id); focusSet = nearest; focusTrade = false;
   dim(nearest);
 }
 function clearBranch() {
-  focusFam = null; focusSet = null; dim(null);
+  focusFam = null; focusSet = null; focusTrade = false; dim(null);
 }
+// People of an occupation, wherever they are in the tree (null: nobody)
+function highlightTrade(ids) {
+  if (ids) { focusFam = null; focusSet = ids; focusTrade = true; dim(ids); } else clearBranch();
+  labels(d3.zoomTransform(svg.node()));
+}
+function frameTrade() { const xs = [...focusSet].map(id => S.get(id) || FR.get(id)).filter(Boolean); if (xs.length) frameTo(xs, 650, 1.4); }
 // Branch of a person: that of their station on the chart (or of the ancestor whose sibling they are), otherwise their surname
 const branchOf = id => (S.get(id) || FR.get(id))?.f || (chartHost(id) && S.get(chartHost(id)).f) || fam(P.get(id));
 // "Family" sheet (a line of the chart): fixed header (name, ancestors, period, birthplaces), tabs Story · Ancestors ·
@@ -699,7 +707,7 @@ let sheetId = null;
 // selBefore: the last selection closed, to recentre the chart on it
 let selBefore = null, currentSel = null, restoring = false, waitingNote = null, noteReplaces = false;
 // English addresses; the French ones from before 1.3.0 (#plan/personne/…, #carte) are still understood
-const SEL_TYPES = { p: 'person', f: 'family', u: 'marriage', l: 'place' }, SEL_CODE = { ...Object.fromEntries(Object.entries(SEL_TYPES).map(([k, v]) => [v, k])), personne: 'p', famille: 'f', mariage: 'u', lieu: 'l' };
+const SEL_TYPES = { p: 'person', f: 'family', u: 'marriage', l: 'place', o: 'occupation' }, SEL_CODE = { ...Object.fromEntries(Object.entries(SEL_TYPES).map(([k, v]) => [v, k])), personne: 'p', famille: 'f', mariage: 'u', lieu: 'l' };
 const VIEW_OF = { chart: 'chart', couples: 'couples', map: 'map', plan: 'chart', carte: 'map' };
 const currentState = () => ({ v: viewMode, s: currentSel, ...(viewMode === 'couples' ? stateC() : {}) });
 const address = e => '#' + [e.v, ...(e.s ? [SEL_TYPES[e.s.t], encodeURIComponent(e.s.id)] : [])].join('/');
@@ -722,7 +730,7 @@ function noteDown(swapIn = false) {
 function restoreView(e) {
   restoring = true; clearTimeout(waitingNote); waitingNote = null; noteReplaces = false; clearTimeout(deselectOthers);
   try {
-    const s = e.s, exists = s && (s.t === 'p' ? P.has(s.id) : s.t === 'u' ? UNIONS.has(s.id) : s.t === 'l' ? !!D.places[s.id] : st.some(x => x.f === s.id));
+    const s = e.s, exists = s && (s.t === 'p' ? P.has(s.id) : s.t === 'u' ? UNIONS.has(s.id) : s.t === 'l' ? !!D.places[s.id] : s.t === 'o' ? e.v !== 'couples' && TRADES.exists(s.id) : st.some(x => x.f === s.id));
     // Step of the Couples view: the tree takes back the centre it had (an address alone does not say it: default centre)
     const tree = e.v === 'couples' && P.has(e.c);
     if (!exists) { closeSheet(); closeFamily(); if (e.v !== viewMode) switchTo(e.v); if (tree) restoreViewC(e); else defaultView(); }
@@ -733,6 +741,7 @@ function restoreView(e) {
       if (s.t === 'p') { if (tree) openPerson(s.id, false); else if (viewMode === 'couples') openC(s.id); else openPerson(s.id); }
       else if (s.t === 'f') openFamily(s.id);
       else if (s.t === 'u') openUnion(s.id);
+      else if (s.t === 'o') TRADES.open(s.id);
       else openPlace(s.id);
     }
   } finally { restoring = false; refreshInfo(); }
@@ -745,20 +754,6 @@ const SOSA = new Map();
   while (file.length) { const [x, n] = file.shift(); if (SOSA.has(x)) continue; SOSA.set(x, n);
     const ps = parentsOf.get(x) || [], father = ps.find(y => P.get(y)?.sex === 'M'), mother = ps.find(y => P.get(y)?.sex === 'F');
     ps.forEach((y, i) => file.push([y, y === father ? 2 * n : y === mother ? 2 * n + 1 : 2 * n + i])); } }
-// Occupations (free text) → stages { text, yr }: ";" and "then" separate; a comma only after a year
-// ("Jockey (1931-1943), caretaker…"), otherwise it continues the occupation ("Farmer in Mils, farm beim Tischler").
-function occupations(prof) {
-  const out = String(prof || '').split(/\s*;\s*|,?\s+(?:puis|then|poi|dann)\s+|(?<=\([^()]*\d{4}[^()]*\))\s*,\s*|(?<=\b(?:en|in|nel|im Jahr) \d{4})\s*,\s*/)
-    .map(x => x.trim()).filter(Boolean).map((x, i) => {
-      let yr = ''; const by = x.match(/\s*\(([^)]*\d{4}[^)]*)\)/), en = x.match(/\s+(?:en|in|nel|im Jahr)\s+(\d{4})\b/);
-      if (by && /^[\d\s,–-]+$/.test(by[1])) { yr = by[1].replace(/\s*-\s*/g, '–'); x = x.replace(by[0], ''); }
-      else if (en) { yr = en[1]; x = x.replace(en[0], ''); }
-      const y = (yr.match(/\d{4}/) || [])[0];
-      return { text: /^(à|au|aux|chez|in|at|with|a|ad|al|alla|presso|bei|beim|im|zu|zur)\s/i.test(x) ? x : upperFirst(x), yr, y: y ? +y : null, i };
-    });
-  if (out.length > 1 && out.every(e => e.y)) out.sort((a, b) => a.y - b.y || a.i - b.i);
-  return out;
-}
 // Age at death: given by the record, otherwise computed (exact with two full dates, otherwise "about")
 function ageAtDeath(p, bornAt) {
   if (p.death?.age) return /\d$/.test(String(p.death.age)) ? tr('{0} years', p.death.age) : String(p.death.age);
@@ -842,8 +837,8 @@ function personProfile(p, evs, c) {
     : A?.level === 'estimated' ? rep(tr('Birth'), md('≈' + A.year), tr('estimated from: {0}', esc(A.reason)), 'estimated') : rep(tr('Birth'), '', '');
   const finE = evt(p.death) ? p.death : evt(p.burial) ? p.burial : null;
   const markerDeath = rep(finE === p.burial ? tr('Burial') : tr('Death#short'), md(yearQ(finE)), [esc(PLACE(finE?.place)), ageAtDeath(p, bornAt)].filter(Boolean).join(', '));
-  const ms = occupations(p.occupation);
-  const occupationsBlock = ms.length ? `<div class="f-occupations"><small>${ms.length > 1 ? tr('Occupations') : tr('Occupation')}</small><p>${ms.map((m, i) => `<span>${i ? ` <span class="fl" aria-hidden="true">→</span> <span class="player">${tr('then')} </span>` : ''}${esc(m.text)}${m.yr ? `\u00a0${md(esc(m.yr))}` : ''}</span>`).join('')}</p></div>` : '';
+  const ms = TRADES.stages(p);
+  const occupationsBlock = ms.length ? `<div class="f-occupations"><small>${ms.length > 1 ? tr('Occupations') : tr('Occupation')}</small><p>${ms.map((m, i) => `<span>${i ? ` <span class="fl" aria-hidden="true">→</span> <span class="player">${tr('then')} </span>` : ''}${m.html}${m.yr ? `\u00a0${md(esc(m.yr))}` : ''}</span>`).join('')}</p></div>` : '';
   const landmarks = livingOne ? `<p class="f-living">${tr('Living person: out of respect for privacy, neither date nor place is published.')}</p>`
     : p.living && !bornAt && !ms.length ? `<p class="f-living">${tr('Living person. Date and place of birth to be added.')}</p>`
     : `<div class="f-landmarks"><div class="f-rep2">${markerBirth}${p.living ? '' : markerDeath}</div>${occupationsBlock}</div>`;
@@ -938,11 +933,12 @@ function aimCouple(ga) {
 }
 function openPerson(id, zoomBy = true) {
   const p = P.get(id); if (!p) return;
+  if (currentSel?.t === 'o' && currentSel.id !== ALL) TRADES.comesFrom(id, currentSel.id);
   sheetId = id; currentSel = { t: 'p', id }; noteDown();
   // On the chart, selecting a folded brother or sister unfolds their siblings to show them
   if (viewMode === 'chart' && zoomBy) { const h = chartHost(id); if (h && !unfoldedIds.has(h)) { unfoldedIds.add(h); computeSiblings(); } }
   setTimeout(() => document.body.classList.add('sel-own'), 0);
-  if (S.has(id) || FR.has(id) || chartHost(id)) highlightPerson(id); else if (focusFam) clearBranch();
+  if (S.has(id) || FR.has(id) || chartHost(id)) highlightPerson(id); else if (focusFam || focusSet) clearBranch();
   const c = color(fam(p)), livingOne = isHidden(p);
   const evs = eventsOf(id);
   const onChart = S.has(id) || FR.has(id) || !!chartHost(id);
@@ -951,6 +947,7 @@ function openPerson(id, zoomBy = true) {
   openSheet(f.body, { headEl: f.headEl, foot: () => followHtml(id) + otherViews(available, writeHtml('p', id, name(p), KINSHIP.firstName(id))), kindOf: 'person' });
   sheet.querySelectorAll('a[data-id]').forEach(a => a.onclick = (e) => { e.preventDefault(); openPerson(a.dataset.id); });
   CORR.wire(sheet, p);
+  TRADES.wireProfile(id);
   wireUnionPhotos();
   sheet.querySelectorAll('[data-photo]').forEach(b => b.onclick = () => openViewer(photosOf(p), +b.dataset.photo, photoTexts(p)));
   const bf = document.getElementById('b-sibs'); if (bf) bf.onclick = () => { if (viewMode !== 'chart') switchTo('chart'); toggleSiblings(id); };
@@ -1077,7 +1074,7 @@ function wireHandle() {
   };
   h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
 }
-function closeSheet() { leaveLI(); if (viewMode === 'couples' && (sheetId || unionId)) afterPanelC?.(); if (currentSel && currentSel.t !== 'l') selBefore = currentSel; currentSel = null; noteDown(); sheet.classList.remove('big'); sheetId = null; unionId = null; document.body.classList.remove('sel-own'); sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sheet-open'); d3.selectAll('#chart .station .pt').attr('fill', d => d.id === PIVOT ? '#18212b' : '#fff'); labels(d3.zoomTransform(svg.node()));
+function closeSheet() { leaveLI(); if (viewMode === 'couples' && (sheetId || unionId)) afterPanelC?.(); if (currentSel && !'lo'.includes(currentSel.t)) selBefore = currentSel; currentSel = null; noteDown(); sheet.classList.remove('big'); sheetId = null; unionId = null; document.body.classList.remove('sel-own'); sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sheet-open'); d3.selectAll('#chart .station .pt').attr('fill', d => d.id === PIVOT ? '#18212b' : '#fff'); labels(d3.zoomTransform(svg.node()));
   // Closing means deselecting: no more highlighted branch, the header goes back to the overview, the map to the network
   clearTimeout(deselectOthers); if (focusFam || focusSet) clearBranch(); if (mapMode && map) renderMap();
   tour?.offer(); }
@@ -1123,8 +1120,11 @@ function search() {
   const places = Object.entries(D.places).map(([id, l]) => ({ id, name: l.name, nb: new Set((eventPlaces.get(id) || []).map(e => e.p.id)).size }));
   const placesOf = p => isHidden(p) ? [] : [{ name: PLACE(p.birth?.place) }, { name: PLACE(p.death?.place), dead: true }].filter(l => l.name);
   found = findAll(D.people, places, v, p => [p.firstName, isHidden(p) ? '' : p.middleNames, p.surname, p.nickname, fam(p)], placesOf, factsOf);
+  // Occupations: after the people named like that ("Baker"), without going down the list
+  const at = found.findIndex(x => !x.p || x.by || x.fact); found.splice(Math.min(3, at < 0 ? found.length : at), 0, ...TRADES.search(v).map(trade => ({ trade })));
   sel = 0; res.hidden = !found.length;
-  res.innerHTML = found.map(({ p, place, by, fact, here }, i) => {
+  res.innerHTML = found.map(({ p, place, by, fact, here, trade }, i) => {
+    if (trade) return `<li class="${i ? '' : 'sel'}">${TRADES.icon(14)}<b>${esc(trade.name)}</b><small>${tr('Occupation')}${SEP}${trN(trade.n, '{0} person', '{0} people', trade.n)}</small></li>`;
     if (place) { const region = D.places[place.id].region || countryName(D.places[place.id].country) || '';
       return `<li class="${i ? '' : 'sel'}">${PLACE_ICON}<b>${esc(place.name)}</b><small>${region ? esc(region) + SEP : ''}${place.nb}${trN(place.nb, '&nbsp;person', '&nbsp;people')}</small></li>`; }
     const link = by ? tr('{0} in {1}', by.dead ? agree(p, tr('died#m'), tr('died#f'), tr('died#x')) : agree(p, tr('born#m'), tr('born#f'), tr('born#x')), esc(by.name)) : '';
@@ -1133,7 +1133,7 @@ function search() {
   }).join('');
 }
 const SEP = '<span class="f-sep">·</span>', PLACE_ICON = `<svg class="ico-place" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-label="${tr('Place')}"><circle cx="8" cy="8" r="5.5"/></svg>`;
-function pick(t) { res.hidden = true; q.value = ''; q.blur(); closeFamily(); if (t.place) openPlace(t.place.id); else openPerson(t.p.id); }
+function pick(t) { res.hidden = true; q.value = ''; q.blur(); closeFamily(); if (t.trade) TRADES.open(t.trade.key); else if (t.place) openPlace(t.place.id); else openPerson(t.p.id); }
 q.addEventListener('input', search);
 q.addEventListener('keydown', e => {
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % Math.max(1, found.length); [...res.children].forEach((li, i) => li.classList.toggle('sel', i === sel)); }
@@ -1405,6 +1405,7 @@ function renderMap() {
   refreshMapOrigins();   // the timeline first: its height sets that of the map, and so the framing
   if (unionId) unionMap(unionId);
   else if (sheetId) journeyMap(sheetId);
+  else if (focusTrade) networkMap(focusSet, true);
   else if (focusFam) networkMap(focusSet);
   else if (reach === 'ancestors') networkMap(ancestorsOf(anchor, parentsOf), true);
   else networkMap(null);
@@ -1444,15 +1445,15 @@ function timelineWords() {
   return { anc: tr('Ancestors#title'), fam: tr('Family#title'), q: a ? tr('Where do the ancestors of the {0} families come from?', FAMILIES()) : tr('Where do the {0} families come from?', FAMILIES()) };
 }
 function mapTimeline() {
-  const phone = innerWidth <= 760, branch = !!focusSet;   // an open family: its ancestors only, without a choice
-  const asc = branch ? knownBirths([...focusSet].filter(id => anc.has(id))) : knownBirths(ancestorsOf(anchor, parentsOf));
+  const phone = innerWidth <= 760, branch = !!focusSet;   // an open family: its ancestors only, without a choice; an occupation: its people
+  const asc = branch ? knownBirths([...focusSet].filter(id => focusTrade || anc.has(id))) : knownBirths(ancestorsOf(anchor, parentsOf));
   // Person without a located ancestor (a partner, for example): only the family remains
   const noAnc = !branch && !asc.some(x => x.id !== anchor);
   if (noAnc) reach = 'family';
   const born = branch || reach === 'ancestors' ? asc : familyBorn;
   ORIG.map = born;
   if (!born.length) return '';
-  const country = restart(born, D.places), who = born === familyBorn ? n => trN(n, '{0} person', '{0} people', n) : n => trN(n, '{0} ancestor', '{0} ancestors', n);
+  const country = restart(born, D.places), who = born === familyBorn || focusTrade ? n => trN(n, '{0} person', '{0} people', n) : n => trN(n, '{0} ancestor', '{0} ancestors', n);
   const pc = n => { const x = Math.round(100 * n / born.length); return `${x || '&lt;\u202f1'}\u202f%`; }, nameP = p => p.codes.length > 1 ? tr('Other countries') : countryName(p.codes[0]);
   const flag = p => badge(p.codes.length > 1 ? '--' : p.codes[0]).replace(/ title="[^"]*"/, ''), backdrop = p => (p.codes.length === 1 && COUNTRIES[p.codes[0]]?.c) || '#6b747c';
   const nameR = ([c, r]) => r || countryName(c), titleR = (p, r) => r.others ? tr('{0} others#regions', r.others) : p.codes.length > 1 ? countryName(r.keys[0][0]) : nameR(r.keys[0]);
@@ -1646,6 +1647,7 @@ function applySelection(v, before) {
       const h = chartHost(sheetId); if (h && !unfoldedIds.has(h)) { unfoldedIds.add(h); computeSiblings(); }
       openPerson(sheetId);
     } else if (u) { const ga = u.partners.map(x => S.get(x)).filter(Boolean); if (ga.length) aimCouple(ga); }
+    else if (focusTrade) frameTrade();
     else if (before === 'couples' && focusCouples && focusCouples !== anchor && focusCouples !== root) openPerson(focusCouples);
     labels(d3.zoomTransform(svg.node()));
   } else if (v === 'map') {
@@ -1655,7 +1657,7 @@ function applySelection(v, before) {
   refreshViews();
 }
 function switchTo(v) {
-  if (LI.active && v !== 'map') closeSheet();
+  if ((LI.active && v !== 'map') || (v === 'couples' && currentSel?.t === 'o')) closeSheet();
   const before = viewMode; viewMode = v;
   if (v !== 'chart' && zoomTarget) { const c = zoomTarget; svg.interrupt(); svg.call(zoom.transform, c); }
   mapMode = v === 'map';
@@ -2557,6 +2559,7 @@ function ancestry(id) {
 }
 function headerInfo() {
   const s = currentSel, p = s?.t === 'p' ? P.get(s.id) : null;
+  if (s?.t === 'o' && s.id !== ALL) { const t = TRADES.find(s.id); return [t.name, trN(t.n, '{0} person', '{0} people', t.n)]; }
   if (s?.t === 'f') {
     const m = st.filter(x => x.f === s.id), ys = m.map(x => ({ y: year.get(x.id), on: readFrom(x.p) && !readFrom(x.p).q })).filter(x => x.y).sort((a, b) => a.y - b.y);
     const said = x => x.y + (x.on ? '' : ` ${tr('approx.')}`);
@@ -2585,7 +2588,7 @@ function headerInfo() {
 let waitingInfo = null;
 function refreshInfo() {
   clearTimeout(waitingInfo);
-  waitingInfo = setTimeout(() => { const z = document.getElementById('info'); if (!z) return; const [b, t] = headerInfo(), h = `<b>${esc(b)}</b>${t ? ` <span>${esc(t).replace(/, (?:since|depuis|dal|seit) .+$/, '<i>$&</i>')}</span>` : ''}`; if (z.innerHTML !== h) z.innerHTML = h; }, 0);
+  waitingInfo = setTimeout(() => { TRADES.refresh(); const z = document.getElementById('info'); if (!z) return; const [b, t] = headerInfo(), h = `<b>${esc(b)}</b>${t ? ` <span>${esc(t).replace(/, (?:since|depuis|dal|seit) .+$/, '<i>$&</i>')}</span>` : ''}`; if (z.innerHTML !== h) z.innerHTML = h; }, 0);
 }
 refreshInfo();
 // --- Bar of the chart ---
@@ -2621,6 +2624,7 @@ function centreChart(id) {
 }
 // Recentre: the open profile, otherwise the last one opened, otherwise the person chosen on the home page
 function recentreChart() {
+  if (focusTrade) return frameTrade();
   const c = currentSel && currentSel.t !== 'l' ? currentSel : selBefore;
   if (c?.t === 'p' && P.has(c.id)) return centreChart(c.id);
   if (c?.t === 'u') { const ga = (UNIONS.get(c.id)?.partners || []).map(x => S.get(x)).filter(Boolean); if (ga.length) return aimCouple(ga); }
@@ -2636,6 +2640,11 @@ ctlP.addEventListener('click', e => {
   else if (a === 'me') { closeSheet(); closeFamily(); focusCouples = anchor; selBefore = { t: 'p', id: anchor }; centreChart(anchor); }
 });
 refreshChartBar();
+// --- Occupations (js/trades-view.js) ---
+const TRADES = createTradesView({ D, P, YEARS, sheet, color, glyph, md, tabList, viewIcon, birthPlace, openSheet, openPerson, closeSheet, switchTo, marker: landmark1, viewNames: VIEW_NAMES, life: lifeOrLiving,
+  highlight: highlightTrade, frame: () => { if (viewMode === 'chart') frameTrade(); renderMap(); }, view: () => viewMode, anchor: () => anchor, ancestors: () => ancestorsOf(anchor, parentsOf),
+  onChart: id => S.has(id) || FR.has(id), reachWords: timelineWords, selection: () => currentSel?.t === 'o' && currentSel.id,
+  selected: key => { sheetId = null; currentSel = { t: 'o', id: key }; noteDown(); if (key === ALL) renderMap(); } });
 svg.call(zoom.transform, d3.zoomIdentity);
 // Starting frame: around the person chosen on the home page (their marker), otherwise the root
 placeMarker();

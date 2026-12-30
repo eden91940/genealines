@@ -17,13 +17,13 @@ body.home-open .guide,body.home-open .ringMark{display:none}
   .guide.invites{flex-direction:column;align-items:flex-start;gap:0;padding:9px 16px calc(5px + env(safe-area-inset-bottom));font-size:15px}
   .guide.tour{left:0;right:0;top:auto;bottom:0;width:auto;gap:6px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-radius:0;box-shadow:none;font-size:15px}.guide.tour h2{font-size:20px}.guide.tour p{margin-top:1px}.g-go{min-height:42px}
   /* During the tour, the screen keeps only what it is about */
-  body.guided :is(#ctl-chart,#mini,#everything,#goUp,#caption,#origins,.vc-ctl){display:none!important}
+  body.guided :is(#ctl-chart,#mini,#everything,#goUp,#trades-map,#caption,#origins,.vc-ctl){display:none!important}
   body.guided.guide-bottom #map{bottom:var(--guide)}
   body.guide-bottom #sheet:not(.big){height:min(50dvh,calc(100dvh - var(--top) - var(--guide) - 70px))}
   body.guide-bottom #sheet{max-height:calc(100dvh - var(--top) - var(--guide) - 8px)}
 }
 /* What is at the bottom of the screen moves up by the height of the banner */
-body.guide-bottom :is(#ctl-chart,#mini,#everything,#goUp,#origins){translate:0 calc(-1*var(--guide))}
+body.guide-bottom :is(#ctl-chart,#mini,#everything,#goUp,#trades-map,#origins){translate:0 calc(-1*var(--guide))}
 @media (min-width:761px){body.guide-bottom #caption{translate:0 calc(-1*var(--guide))}}
 body.guide-bottom #sheet,body.guide-bottom #couples{bottom:var(--guide)}
 body.guide-bottom:not(.guided) #map{bottom:calc(var(--timeline,0px) + var(--guide))}

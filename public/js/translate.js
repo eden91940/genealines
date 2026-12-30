@@ -32,4 +32,9 @@ export function regular(text, language) {
   return (m[1] ? m[1] + ', ' : '') + m[2] + years(m[3], language);
 }
 export const sourceLanguage = D => D.meta?.language || 'en';
-export const translateData = (D, dict, language) => language === sourceLanguage(D) ? D : walk(D, x => dict[x] ?? regular(x, language) ?? x);
+export function translateData(D, dict, language) {
+  if (language === sourceLanguage(D)) return D;
+  // The words of the record stay at hand: the occupations are counted from them (js/trades.js)
+  for (const p of D.people || []) if (p.occupation) p.occupationSource = p.occupation;
+  return walk(D, x => dict[x] ?? regular(x, language) ?? x);
+}

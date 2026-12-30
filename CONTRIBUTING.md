@@ -70,8 +70,10 @@ For Spanish (`es`), for example:
    Keep `{0}` and `{1}`. A `|` separates singular from plural. Anything after `#` in a key only explains the meaning; do not translate it.
 3. Family relationships ("your great-aunt's grandson") need their own grammar in `public/js/kinship-grammars.js`. English is used until it exists.
 4. Add the four phrases that express doubt to `public/js/certainty.js` (see [DATA.md](DATA.md#doubt)).
-5. Translate the example trees and their places: `node tools/translations.mjs --to-translate es valmont-keller`, and `places` in `server/trees.js`.
-6. Run `npm test`.
+5. Add the names of the occupations at the end of each line of `TRADES` in `public/js/trades-list.js`, and the language to `COLUMNS`. English is used until then.
+   If trees are written in that language, add its words to the patterns too.
+6. Translate the example trees and their places: `node tools/translations.mjs --to-translate es valmont-keller`, and `places` in `server/trees.js`.
+7. Run `npm test`.
 
 Languages written from right to left would also need layout work.
 

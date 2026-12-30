@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.1.0 (2026-12-30)
+
+- Occupations: a button on the chart and on the map lists the occupations of the tree, by number, by field, or handed down from parent to child. Choosing one lights up its people and leads to their profiles.
+- In a profile, each occupation shows how many people share it and leads to them. The search finds occupations too.
+- The same trade is counted once whatever the word or the language of the record (`public/js/trades-list.js`). A trade the site does not know is counted under its own words.
+- Nothing to change in your trees: the `occupation` field is read as it is.
+
 ## 2.0.0 (2026-12-30)
 
 The whole project is now in English: folders, files, code, comments, messages, tests, and the format of the trees. **Moving from version 1 takes a few steps by hand**: README, "From version 1 to 2".

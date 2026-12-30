@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/language.css">
 <link rel="stylesheet" href="css/contact.css">
 <link rel="stylesheet" href="css/interchange.css">
+<link rel="stylesheet" href="css/trades.css">
 <!-- All the modules of the page, requested together rather than in a cascade (checked by tools/test_security.mjs) -->
 <link rel="modulepreload" href="js/site.js">
 <link rel="modulepreload" href="js/language.js">
@@ -45,6 +46,9 @@
 <link rel="modulepreload" href="js/photos.js">
 <link rel="modulepreload" href="js/zoom.js">
 <link rel="modulepreload" href="js/tour.js">
+<link rel="modulepreload" href="js/trades.js">
+<link rel="modulepreload" href="js/trades-list.js">
+<link rel="modulepreload" href="js/trades-view.js">
 </head>
 <body>
 <!-- Arrival from another tree: the interchange screen stays in place while loading (js/interchange.js) -->
@@ -61,8 +65,8 @@
     <button data-v="map" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span>Map</span></button>
   </div>
   <div class="b-right">
-    <div class="searchBox"><input id="q" type="search" placeholder="Name, place or year…" autocomplete="off" aria-label="Search for a name, a place, a year"><ul id="res" hidden></ul></div>
-    <button type="button" id="magnifier" class="magnifier" aria-label="Search for a name, a place, a year" title="Search for a name, a place, a year"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></button>
+    <div class="searchBox"><input id="q" type="search" placeholder="Name, place, trade, year…" autocomplete="off" aria-label="Search for a name, a place, an occupation, a year"><ul id="res" hidden></ul></div>
+    <button type="button" id="magnifier" class="magnifier" aria-label="Search for a name, a place, an occupation, a year" title="Search for a name, a place, an occupation, a year"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></button>
     <button type="button" id="me" class="me"></button>
   </div>
 </header>
