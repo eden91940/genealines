@@ -193,6 +193,8 @@
           "image": "15"
         }
       },
+      "occupation": "Marine biologist",
+      "photoConsent": true,
       "stories": [
         {
           "title": "The bathtub aquarium",
@@ -239,7 +241,6 @@
           "note": "Survey of the seagrass meadows."
         }
       ],
-      "occupation": "Marine biologist",
       "details": {
         "Languages": "French, Italian, English",
         "Interests": "Diving, drawing seaweed, embroidery",
@@ -271,8 +272,7 @@
           "date": "2010",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "valmont-camille",
@@ -286,6 +286,8 @@
         "place": "lyon"
       },
       "otherTree": "valmont-keller",
+      "occupation": "Organ restorer",
+      "photoConsent": true,
       "stories": [
         {
           "title": "The forgotten pipe",
@@ -338,7 +340,6 @@
           "note": "Restores the organ in his ancestors' village."
         }
       ],
-      "occupation": "Organ restorer",
       "details": {
         "Languages": "French, German, a little Italian",
         "Interests": "Organs, mountain biking, Alsatian cooking",
@@ -378,8 +379,7 @@
           "date": "2010",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "santoro-paolo",
@@ -393,6 +393,46 @@
         "place": "nice"
       },
       "occupation": "Skipper",
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The race in the fountain",
+          "date": "1998",
+          "text": "At eight, Paolo organised a regatta of walnut shells in a fountain in Nice. He disqualified himself for blowing on his own boat.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Two seas on one boat",
+          "date": "2021",
+          "text": "Paolo named his boat after both his grandmother Rosa and the Breton rain. In Brest they call it \"Rosa\"; in Nice, when it is late, they call it \"Rain\".",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2010",
+          "place": "nice",
+          "note": "Earns his skipper's licence."
+        },
+        {
+          "type": "occupation",
+          "date": "2014",
+          "place": "nice",
+          "note": "First season in command of a racing yacht."
+        },
+        {
+          "type": "residence",
+          "date": "2018",
+          "place": "douarnenez",
+          "note": "Moves in above Maëlle's sail loft."
+        }
+      ],
+      "details": {
+        "Languages": "French, Italian, English",
+        "Interests": "Ocean racing, weather charts, focaccia",
+        "Distinguishing feature": "Looks at the sky before saying good morning"
+      },
       "photos": [
         {
           "file": "img/people/santoro-paolo-2.jpg",
@@ -400,8 +440,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "riou-maelle",
@@ -415,6 +454,8 @@
         "place": "quimper"
       },
       "otherTree": "riou-tanguy",
+      "occupation": "Sailmaker",
+      "photoConsent": true,
       "stories": [
         {
           "title": "The curtain sail",
@@ -461,7 +502,6 @@
           "note": "Delivers a sail to a skipper called Paolo."
         }
       ],
-      "occupation": "Sailmaker",
       "details": {
         "Languages": "French, Breton, English",
         "Interests": "Yacht racing, sewing, Breton dances"
@@ -488,8 +528,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "santoro-andre",
@@ -503,7 +542,20 @@
         "date": "1957-10-20",
         "place": "nice"
       },
+      "photoConsent": true,
       "stories": [
+        {
+          "title": "Piloting the bathtub",
+          "date": "1964",
+          "text": "At seven, André guided his father Carlo's slippers into the bathtub like cargo ships, with a whistle for each manoeuvre. Carlo saluted from the doorway.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The Bastia ferry",
+          "date": "1984",
+          "text": "André took the ferry to Bastia to see a cousin and sat beside Lucie, who was seasick. He explained the swell to her all night. She remembers nothing except his voice.",
+          "source": "Story made up for this example"
+        },
         {
           "title": "The liner and the duck",
           "date": "1989",
@@ -511,6 +563,31 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "other",
+          "date": "1976",
+          "place": "genes",
+          "note": "Merchant navy training."
+        },
+        {
+          "type": "occupation",
+          "date": "1986",
+          "place": "nice",
+          "note": "Harbour pilot."
+        },
+        {
+          "type": "other",
+          "date": "2019",
+          "place": "nice",
+          "note": "Retires; teaches knots to children."
+        }
+      ],
+      "details": {
+        "Languages": "French, Italian, some Ligurian",
+        "Interests": "Ducks, knots, chocolate",
+        "Distinguishing feature": "Whistles before opening a door"
+      },
       "photos": [
         {
           "file": "img/people/santoro-andre-1.jpg",
@@ -524,8 +601,7 @@
           "date": "2015",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "marchetti-lucie",
@@ -538,14 +614,45 @@
         "date": "1960-12-05",
         "place": "bastia"
       },
+      "stories": [
+        {
+          "title": "The ewe at school",
+          "date": "1970",
+          "text": "A ewe from her father Ange's flock followed Lucie to school. The teacher marked it present and gave it a good mark for silence.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The garden on the roof",
+          "date": "2003",
+          "text": "Lucie grew Corsican herbs on the roof of their building in Nice. When the wind blew from the south, the whole street smelled of the maquis.",
+          "source": "Story made up for this example"
+        }
+      ],
       "events": [
+        {
+          "type": "occupation",
+          "date": "1980",
+          "place": "bastia",
+          "note": "Works in her aunt Angèle's grocery."
+        },
         {
           "type": "residence",
           "date": "1985",
           "place": "nice",
           "note": "Settles there after her marriage."
+        },
+        {
+          "type": "other",
+          "date": "1998",
+          "place": "nice",
+          "note": "Opens a neighbourhood garden."
         }
-      ]
+      ],
+      "details": {
+        "Languages": "French, Corsican",
+        "Interests": "Herbs, polyphonic singing, walking",
+        "Distinguishing feature": "Always has thyme in her bag"
+      }
     },
     {
       "id": "santoro-carlo-1925",
@@ -570,20 +677,53 @@
           "image": "50"
         }
       },
-      "events": [
-        {
-          "type": "emigration",
-          "date": "1955",
-          "place": "nice",
-          "note": "Hired at the port of Nice."
-        }
-      ],
       "stories": [
         {
           "title": "The letter in the bottle",
           "date": "1948",
           "text": "Carlo used to tell how he threw a letter into the sea for fun, off the coast of Corsica. A year later, a reply was waiting for him with the Camogli postman.",
           "source": "Story made up for this example"
+        },
+        {
+          "title": "The ship that spoke Genoese",
+          "date": "1955",
+          "text": "On his first day at the port of Nice, Carlo spoke no French. A freighter from Genoa came in, he translated for everyone, and by noon he had a job.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1941",
+          "place": "camogli",
+          "note": "Ship's boy with his father Nino."
+        },
+        {
+          "type": "emigration",
+          "date": "1955",
+          "place": "nice",
+          "note": "Hired at the port of Nice."
+        },
+        {
+          "type": "naturalisation",
+          "date": "1963",
+          "place": "nice",
+          "note": "Becomes a French citizen."
+        }
+      ],
+      "details": {
+        "Height": "1.70 m",
+        "Eyes": "brown",
+        "Keepsake": "The reply to his letter, framed"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
         }
       ],
       "photos": [
@@ -620,10 +760,51 @@
       },
       "stories": [
         {
+          "title": "The initials on the handkerchief",
+          "date": "1953",
+          "text": "A sailor brought Rosa a handkerchief to embroider and could not decide on the initials. She chose his, Carlo's, and in the opposite corner stitched her own.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "The tablecloth of names",
           "date": "1958",
           "text": "Rosa embroidered every guest's first name on the same tablecloth. It still comes out at Christmas, and everyone looks for their own.",
           "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1946",
+          "place": "genes",
+          "note": "Apprentice in an embroidery workshop."
+        },
+        {
+          "type": "emigration",
+          "date": "1955",
+          "place": "nice",
+          "note": "Follows Carlo with two suitcases of thread."
+        },
+        {
+          "type": "other",
+          "date": "2010",
+          "place": "nice",
+          "note": "Has Camille embroider his name on the tablecloth."
+        }
+      ],
+      "details": {
+        "Height": "1.58 m",
+        "Eyes": "green",
+        "Keepsake": "The tablecloth of names"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
         }
       ],
       "photos": [
@@ -664,6 +845,47 @@
           "date": "1951",
           "text": "Ange took a radio up to the pasture to follow the cycling. The sheep got used to it and would not come down until the stage result was in.",
           "source": "Story made up for this example"
+        },
+        {
+          "title": "Cheese for a photograph",
+          "date": "1957",
+          "text": "Ange walked down to Calvi to sell his cheeses. Lila gave him the wrong change so that he would come back. He noticed at once and came back anyway.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1941",
+          "place": "bastia",
+          "note": "Minds the flock with his father Dominique."
+        },
+        {
+          "type": "occupation",
+          "date": "1965",
+          "place": "bastia",
+          "note": "Takes over the hundred and twenty-two ewes."
+        },
+        {
+          "type": "other",
+          "date": "1992",
+          "place": "bastia",
+          "note": "Last summer in the mountain pastures."
+        }
+      ],
+      "details": {
+        "Height": "1.68 m",
+        "Eyes": "grey",
+        "Keepsake": "The pasture radio"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
         }
       ]
     },
@@ -695,14 +917,47 @@
           "date": "1953",
           "text": "Lila posed in front of the Calvi lighthouse for a tourist. Ten years later she found herself on a postcard in a shop in Nice. She bought them all.",
           "source": "Story made up for this example"
+        },
+        {
+          "title": "The postcard album",
+          "date": "1972",
+          "text": "Lila sent one of her own lighthouse postcards to every newborn in the family. Lucie has kept hers: it says \"Welcome, the light is on\".",
+          "source": "Story made up for this example"
         }
       ],
       "events": [
+        {
+          "type": "occupation",
+          "date": "1952",
+          "place": "calvi",
+          "note": "Serves in a shop by the harbour."
+        },
         {
           "type": "residence",
           "date": "1958",
           "place": "bastia",
           "note": "Settles there after her marriage."
+        },
+        {
+          "type": "other",
+          "date": "1963",
+          "place": "nice",
+          "note": "Buys every postcard of herself."
+        }
+      ],
+      "details": {
+        "Height": "1.64 m",
+        "Eyes": "brown",
+        "Keepsake": "Nineteen lighthouse postcards"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
         }
       ],
       "photos": [
@@ -737,6 +992,48 @@
           "image": "24"
         }
       },
+      "stories": [
+        {
+          "title": "The cargo of lemons",
+          "date": "1931",
+          "text": "A storm split the crates and Nino came into Camogli with lemons rolling on deck. He gave them to the children on the quay, and the village drank lemonade for a week.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1910",
+          "place": "camogli",
+          "note": "Goes to sea with his father Luca."
+        },
+        {
+          "type": "military",
+          "date": "1916",
+          "place": "genes",
+          "note": "Serves in the navy."
+        },
+        {
+          "type": "occupation",
+          "date": "1925",
+          "place": "camogli",
+          "note": "Captain of a coastal schooner."
+        }
+      ],
+      "details": {
+        "Languages": "Ligurian, Italian",
+        "Keepsake": "His spyglass"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516007/0nmQY3r"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/santoro-nino-1896-2.jpg",
@@ -776,6 +1073,34 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1918",
+          "place": "camogli",
+          "note": "Sews sails and shirts at home."
+        },
+        {
+          "type": "residence",
+          "date": "1954",
+          "place": "genes",
+          "note": "Joins her daughter Norina."
+        }
+      ],
+      "details": {
+        "Languages": "Ligurian, Italian",
+        "Keepsake": "The code of the washing line"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516469/LqvAYvX"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/rossi-gina-1901-1.jpg",
@@ -808,6 +1133,42 @@
           "image": "57"
         }
       },
+      "stories": [
+        {
+          "title": "The loaf that lost its way",
+          "date": "1933",
+          "text": "Aldo left warm bread on the doorsteps of those who could not pay and called it \"a delivery mistake\". He made the same mistake every morning for years.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1912",
+          "place": "genes",
+          "note": "Apprentice in his father Giovanni's bakery."
+        },
+        {
+          "type": "occupation",
+          "date": "1931",
+          "place": "genes",
+          "note": "Takes over the oven."
+        }
+      ],
+      "details": {
+        "Distinguishing feature": "Always smelled of warm bread",
+        "Keepsake": "The focaccia recipe"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516007/0nmQY3r"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/bellini-aldo-1898-2.jpg",
@@ -839,6 +1200,42 @@
           "image": "86"
         }
       },
+      "stories": [
+        {
+          "title": "The printer's daughter",
+          "date": "1926",
+          "text": "Ada brought Aldo the bakery's new labels, printed by her father, with one letter upside down. He refused to have them redone and asked her to deliver the next batch too.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1920",
+          "place": "genes",
+          "note": "Works in her father Cesare's printing shop."
+        },
+        {
+          "type": "occupation",
+          "date": "1928",
+          "place": "genes",
+          "note": "Keeps the bakery till."
+        }
+      ],
+      "details": {
+        "Signature": "Letters like printed type",
+        "Keepsake": "One upside-down label"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516469/LqvAYvX"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/verdi-ada-1904-1.jpg",
@@ -871,6 +1268,16 @@
           "image": "4"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1866 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18287158/58yZ4lW"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/santoro-luca-1864-1.jpg",
@@ -902,6 +1309,16 @@
           "image": "87"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510559/0A7J3p7"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/neri-ines-1870-1.jpg",
@@ -954,6 +1371,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Legino, Savona (Liguria), 1838 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua213988/5V3nxx1"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510140/5gJGmmG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/santoro-giacomo-1831-1.jpg",
@@ -985,6 +1412,16 @@
           "image": "18"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Legino, Savona (Liguria), 1838 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua213988/5V3nxx1"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510140/5gJGmmG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/olivari-maddalena-1838-1.jpg",
@@ -1029,6 +1466,10 @@
         {
           "title": "Antenati, the Italian state archives portal (real record linked as an example, unrelated to this invented family)",
           "url": "https://antenati.cultura.gov.it/"
+        },
+        {
+          "title": "Census of Camogli, 1806 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua204072/LqjxD6D"
         }
       ]
     },
@@ -1055,6 +1496,16 @@
           "image": "82"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Legino, Savona (Liguria), 1838 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua213988/5V3nxx1"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510140/5gJGmmG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/neri-agostino-1840-1.jpg",
@@ -1095,6 +1546,16 @@
           "source": "Story made up for this example"
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Legino, Savona (Liguria), 1838 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua213988/5V3nxx1"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510140/5gJGmmG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/schiaffino-caterina-1847-1.jpg",
@@ -1127,6 +1588,16 @@
           "image": "73"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1866 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18287158/58yZ4lW"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/rossi-pietro-1868-1.jpg",
@@ -1158,6 +1629,16 @@
           "image": "24"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1872 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18367692/wbyQPR4"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/mortola-angela-1875-1.jpg",
@@ -1198,6 +1679,16 @@
           "source": "Story made up for this example"
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1866 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18287158/58yZ4lW"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/bellini-giovanni-1866-1.jpg",
@@ -1229,6 +1720,16 @@
           "image": "72"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1872 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18367692/wbyQPR4"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/parodi-teresa-1872-1.jpg",
@@ -1261,6 +1762,16 @@
           "image": "9"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Legino, Savona (Liguria), 1838 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua213988/5V3nxx1"
+        },
+        {
+          "title": "Death register, Genoa, 1898 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18355817/wQlrVKY"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/bellini-domenico-1835-1.jpg",
@@ -1293,6 +1804,16 @@
           "image": "13"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1871 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18287154/LNpx9Ej"
+        },
+        {
+          "title": "Marriage register, Lyon, 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/ft9mpvn1rslg/52d501c8-ae5c-40de-9f8c-efb31dd047aa"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/verdi-cesare-1871-1.jpg",
@@ -1325,6 +1846,16 @@
           "image": "77"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1879 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18387143/wX4J4PV"
+        },
+        {
+          "title": "Marriage register, Lyon, 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/ft9mpvn1rslg/52d501c8-ae5c-40de-9f8c-efb31dd047aa"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/canepa-luigia-1879-1.jpg",
@@ -1365,6 +1896,34 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1907",
+          "place": "bastia",
+          "note": "Shepherd with his father Antoine."
+        },
+        {
+          "type": "military",
+          "date": "1914",
+          "place": "bastia",
+          "note": "Called up; writes home about the ewes."
+        }
+      ],
+      "details": {
+        "Languages": "Corsican, French",
+        "Keepsake": "The list of the ewes' names"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516007/0nmQY3r"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/marchetti-dominique-1893-1.jpg",
@@ -1396,6 +1955,42 @@
           "image": "54"
         }
       },
+      "stories": [
+        {
+          "title": "The hundred and twenty-third name",
+          "date": "1922",
+          "text": "Dominique proposed by adding Annonciade's name at the end of his list of ewes. She made him write it again, at the top.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1922",
+          "place": "bastia",
+          "note": "Makes and sells the cheeses."
+        },
+        {
+          "type": "other",
+          "date": "1948",
+          "place": "bastia",
+          "note": "Lends her daughter Angèle the money for a grocery."
+        }
+      ],
+      "details": {
+        "Languages": "Corsican, French",
+        "Keepsake": "A chestnut-wood cheese mould"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516469/LqvAYvX"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/orsoni-annonciade-1899-1.jpg",
@@ -1428,6 +2023,16 @@
           "image": "47"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1866 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18287158/58yZ4lW"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/marchetti-antoine-1860-1.jpg",
@@ -1459,6 +2064,16 @@
           "image": "66"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1866 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18287158/58yZ4lW"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/poggi-lucie-1866-1.jpg",
@@ -1490,7 +2105,17 @@
           "source": "Fictional archives, Bastia, deaths 1894, no. 58",
           "image": "59"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Birth register, Legino, Savona (Liguria), 1838 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua213988/5V3nxx1"
+        },
+        {
+          "title": "Death register, Genoa, 1898 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18355817/wQlrVKY"
+        }
+      ]
     },
     {
       "id": "fontana-toussaint-1901",
@@ -1515,6 +2140,42 @@
           "image": "77"
         }
       },
+      "stories": [
+        {
+          "title": "The lobster in the church",
+          "date": "1938",
+          "text": "Toussaint came straight from his boat to Mass with a lobster in his coat pocket. It got out during the sermon, and the sermon was never so well followed.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1915",
+          "place": "calvi",
+          "note": "Fishes with his father Pascal."
+        },
+        {
+          "type": "occupation",
+          "date": "1932",
+          "place": "calvi",
+          "note": "Has his own boat, the \"Josèphe\"."
+        }
+      ],
+      "details": {
+        "Languages": "Corsican, French",
+        "Distinguishing feature": "Never learned to dance"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516469/LqvAYvX"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/fontana-toussaint-1901-2.jpg",
@@ -1555,6 +2216,34 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1924",
+          "place": "calvi",
+          "note": "Apprentice to a dressmaker."
+        },
+        {
+          "type": "occupation",
+          "date": "1946",
+          "place": "calvi",
+          "note": "Opens a workshop on the harbour."
+        }
+      ],
+      "details": {
+        "Languages": "Corsican, French",
+        "Keepsake": "Her thimble"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1908 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/968cf3s4bzk5/0320a4c7-3773-46a6-92e8-9c5657098e01"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/leca-josephe-1908-1.jpg",
@@ -1587,6 +2276,16 @@
           "image": "38"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510559/0A7J3p7"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/fontana-pascal-1870-2.jpg",
@@ -1618,6 +2317,16 @@
           "image": "22"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1876 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/6z5n9t4gh37r/c4067117-2461-4534-a6f4-a193f614b6a6"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/savelli-felicite-1876-1.jpg",
@@ -1650,6 +2359,16 @@
           "image": "19"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1879 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18387143/wX4J4PV"
+        },
+        {
+          "title": "Marriage register, Lyon, 1905 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/knm2hjbrqvtp/c6db85e1-084b-4520-a805-b3743cddf0e6"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/leca-noel-1877-1.jpg",
@@ -1680,7 +2399,17 @@
           "source": "Fictional archives, Calvi, deaths 1968, no. 117",
           "image": "28"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Birth register, Genoa, 1879 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18387143/wX4J4PV"
+        },
+        {
+          "title": "Marriage register, Lyon, 1905 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/knm2hjbrqvtp/c6db85e1-084b-4520-a805-b3743cddf0e6"
+        }
+      ]
     },
     {
       "id": "santoro-caterina-1894",
@@ -1705,6 +2434,16 @@
           "image": "46"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516007/0nmQY3r"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/santoro-caterina-1894-1.jpg",
@@ -1754,6 +2493,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Celle Ligure (Liguria), 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1516469/LqvAYvX"
+        },
+        {
+          "title": "Marriage register, Celle Ligure (Liguria), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua1510199/5dE16kG"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/santoro-battista-1899-1.jpg",
@@ -1794,6 +2543,16 @@
           "note": "Settles there after her marriage."
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/pw3h4608zb7r/79d7897d-6dd1-4ecb-a3b9-7060cf6c6922"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/santoro-norina-1923-1.jpg",
@@ -1826,6 +2585,12 @@
           "image": "59"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/pw3h4608zb7r/79d7897d-6dd1-4ecb-a3b9-7060cf6c6922"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/dapelo-enrico-1918-2.jpg",
@@ -1865,6 +2630,16 @@
           "text": "Tommaso was lost at sea one stormy evening. His mother Gina left his beret hanging by the door for the rest of her life.",
           "source": "Story made up for this example"
         }
+      ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
       ]
     },
     {
@@ -1879,6 +2654,7 @@
         "date": "1949",
         "place": "genes"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/dapelo-franca-1.jpg",
@@ -1886,8 +2662,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "ravera-sergio",
@@ -1900,6 +2675,7 @@
         "date": "1946",
         "place": "genes"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/ravera-sergio-1.jpg",
@@ -1913,8 +2689,7 @@
           "date": "2015",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "ravera-giulia",
@@ -1928,6 +2703,7 @@
         "date": "1978",
         "place": "genes"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/ravera-giulia-1.jpg",
@@ -1935,8 +2711,7 @@
           "date": "2017",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "ravera-matteo",
@@ -1950,6 +2725,7 @@
         "date": "1982",
         "place": "genes"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/ravera-matteo-2.jpg",
@@ -1957,8 +2733,7 @@
           "date": "2011",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "viola-sara",
@@ -1971,6 +2746,7 @@
         "date": "1984",
         "place": "genes"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/viola-sara-1.jpg",
@@ -1978,8 +2754,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "ravera-pietro",
@@ -2035,6 +2810,16 @@
           "text": "Silvio sold his focaccia at midnight through the bakehouse window. Marisa kept the takings in a biscuit tin.",
           "source": "Story made up for this example"
         }
+      ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
       ]
     },
     {
@@ -2060,6 +2845,12 @@
           "image": "31"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/ghio-marisa-1937-1.jpg",
@@ -2106,6 +2897,7 @@
         "date": "1992",
         "place": "genes"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/bellini-chiara-1.jpg",
@@ -2113,8 +2905,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "bellini-davide",
@@ -2128,6 +2919,7 @@
         "date": "1995",
         "place": "genes"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/bellini-davide-1.jpg",
@@ -2135,8 +2927,7 @@
           "date": "2017",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "santoro-nadia",
@@ -2175,6 +2966,7 @@
         "date": "1988",
         "place": "nice"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/blanchet-romain-1.jpg",
@@ -2182,8 +2974,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "blanchet-lea",
@@ -2197,6 +2988,7 @@
         "date": "1991",
         "place": "nice"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/blanchet-lea-1.jpg",
@@ -2204,8 +2996,7 @@
           "date": "2017",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "marchetti-francois",
@@ -2219,6 +3010,7 @@
         "date": "1963",
         "place": "bastia"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/marchetti-francois-1.jpg",
@@ -2226,8 +3018,7 @@
           "date": "2015",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "luciani-sandra",
@@ -2253,6 +3044,7 @@
         "date": "1990",
         "place": "bastia"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/marchetti-julien-1.jpg",
@@ -2260,8 +3052,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "marchetti-ghjulia",
@@ -2274,6 +3065,7 @@
         "date": "1994",
         "place": "bastia"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/marchetti-ghjulia-1.jpg",
@@ -2281,8 +3073,7 @@
           "date": "2017",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "marchetti-angele-1930",
@@ -2307,6 +3098,16 @@
           "image": "35"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/marchetti-angele-1930-1.jpg",
@@ -2351,6 +3152,12 @@
           "date": "1957",
           "text": "Paul read letters aloud to the older villagers whose sight had gone. He skipped the bad news and came back later to tell them, sitting down.",
           "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
         }
       ],
       "photos": [

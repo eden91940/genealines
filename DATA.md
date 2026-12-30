@@ -107,7 +107,7 @@ All names, places and records below are invented.
 | `photoConsent` | `true` once a living person, or a child's parents, agreed to their photos being shown |
 | `heir`, `house` | For a house, farm or shop handed down: `true` and its name |
 | `otherTree` | This person is also in another tree, **under the same `id`**. Set it on both sides |
-| `sources` | General sources: `[{ "title": "…", "url": "…" }]`. In the example trees, these links open real registers unrelated to the invented people |
+| `sources` | General sources: `[{ "title": "…", "url": "…" }]`. In the example trees, these links open real registers unrelated to the invented people, and say so (`CONTRIBUTING.md`, "Example trees") |
 | `photos` | Filled in by the tool, see [PHOTOS.md](PHOTOS.md) |
 
 **Events with their own field**: `birth`, `baptism`, `death`, `burial`.

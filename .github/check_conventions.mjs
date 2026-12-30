@@ -42,6 +42,24 @@ for (const f of files.filter(f => /^\.github\/workflows\/.+\.ya?ml$/.test(f))) {
   for (const [, action] of s.matchAll(/\buses:\s*(\S+)/g)) if (!/^\.\/|@[0-9a-f]{40}$/.test(action)) say(f, `${action}: give the full commit hash`);
 }
 
+// Example trees: links to real registers that say they are examples, for everyone who has died; the same profile when a person is in two trees
+const EXAMPLE = ' (real record linked as an example, unrelated to this invented family)', seen = new Map();
+for (const f of files.filter(f => /^public\/trees\/[^/]+\/family-[^/]+\.json$/.test(f))) {
+  const tree = JSON.parse(read(f));
+  if (!tree.meta?.fictional) continue;
+  const links = o => !o || typeof o !== 'object' ? [] : [...(typeof o.url === 'string' ? [o] : []), ...Object.values(o).flatMap(links)];
+  for (const l of links([tree.people, tree.unions])) {
+    if (!l.url.startsWith('https://')) say(f, `${l.url}: https links only`);
+    if (!(l.title || l.source || '').endsWith(EXAMPLE)) say(f, `${l.url}: the title must end with "${EXAMPLE.trim()}"`);
+  }
+  for (const p of tree.people) {
+    if (p.death && !links([p.sources, p.events]).length) say(f, `${p.id}: no link to a real register`);
+    const record = JSON.stringify([p.stories, p.events, p.details, p.notes, p.sources]), other = seen.get(p.id);
+    if (other && other.record !== record) say(f, `${p.id}: not the same stories, journey, details or sources as in ${other.f}`);
+    seen.set(p.id, { f, record });
+  }
+}
+
 for (const e of errors) console.log(`ERROR ${e}`);
 console.log(`=> ${files.length} files, ${errors.length} convention(s) broken.${errors.length ? ' See CONTRIBUTING.md.' : ''}`);
 process.exit(errors.length ? 1 : 0);

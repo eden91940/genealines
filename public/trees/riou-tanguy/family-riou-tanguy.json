@@ -105,6 +105,8 @@
           "image": "65"
         }
       },
+      "occupation": "Sailmaker",
+      "photoConsent": true,
       "stories": [
         {
           "title": "The curtain sail",
@@ -151,7 +153,6 @@
           "note": "Delivers a sail to a skipper called Paolo."
         }
       ],
-      "occupation": "Sailmaker",
       "details": {
         "Languages": "French, Breton, English",
         "Interests": "Yacht racing, sewing, Breton dances"
@@ -178,8 +179,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "santoro-paolo",
@@ -194,6 +194,46 @@
       },
       "otherTree": "santoro-bellini",
       "occupation": "Skipper",
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The race in the fountain",
+          "date": "1998",
+          "text": "At eight, Paolo organised a regatta of walnut shells in a fountain in Nice. He disqualified himself for blowing on his own boat.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Two seas on one boat",
+          "date": "2021",
+          "text": "Paolo named his boat after both his grandmother Rosa and the Breton rain. In Brest they call it \"Rosa\"; in Nice, when it is late, they call it \"Rain\".",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2010",
+          "place": "nice",
+          "note": "Earns his skipper's licence."
+        },
+        {
+          "type": "occupation",
+          "date": "2014",
+          "place": "nice",
+          "note": "First season in command of a racing yacht."
+        },
+        {
+          "type": "residence",
+          "date": "2018",
+          "place": "douarnenez",
+          "note": "Moves in above Maëlle's sail loft."
+        }
+      ],
+      "details": {
+        "Languages": "French, Italian, English",
+        "Interests": "Ocean racing, weather charts, focaccia",
+        "Distinguishing feature": "Looks at the sky before saying good morning"
+      },
       "photos": [
         {
           "file": "img/people/santoro-paolo-1.jpg",
@@ -201,8 +241,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "riou-ewen",
@@ -216,6 +255,46 @@
         "place": "quimper"
       },
       "occupation": "Cook",
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The captain of the curtains",
+          "date": "2002",
+          "text": "At eight, Ewen crossed the bay under the living-room curtains sewn by his sister. He had packed one pancake for the crossing and four for the return.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Annaïg's sardines",
+          "date": "2020",
+          "text": "Ewen spent a winter looking for the taste of his grandmother's sardines. The missing ingredient was written on the back of a cannery payslip: \"a little more patience\".",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2012",
+          "place": "brest",
+          "note": "Catering school."
+        },
+        {
+          "type": "occupation",
+          "date": "2015",
+          "place": "nantes",
+          "note": "Kitchen assistant, then second chef."
+        },
+        {
+          "type": "occupation",
+          "date": "2021",
+          "place": "quimper",
+          "note": "Opens a small restaurant with no printed menu."
+        }
+      ],
+      "details": {
+        "Languages": "French, English, some Breton",
+        "Interests": "Seaweed picking, surfing, old tins",
+        "Distinguishing feature": "Hums the cannery song while cooking"
+      },
       "photos": [
         {
           "file": "img/people/riou-ewen-1.jpg",
@@ -223,8 +302,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "riou-alain",
@@ -238,6 +316,46 @@
         "place": "douarnenez"
       },
       "occupation": "Fishing boat skipper",
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The lamps on the quay",
+          "date": "1975",
+          "text": "At fourteen, Alain went out with his father Corentin for the first time. On the way back he counted the lit windows aloud, as the men had done in 1956.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The spelling of the boat",
+          "date": "1987",
+          "text": "Alain had painted his boat's name with a spelling mistake. A schoolteacher on holiday, Nolwenn, corrected it in chalk. He repainted it and invited her aboard.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1979",
+          "place": "douarnenez",
+          "note": "Deckhand on his father's boat."
+        },
+        {
+          "type": "occupation",
+          "date": "1986",
+          "place": "douarnenez",
+          "note": "Takes the helm."
+        },
+        {
+          "type": "residence",
+          "date": "1990",
+          "place": "quimper",
+          "note": "The family settles inland, twenty minutes from the harbour."
+        }
+      ],
+      "details": {
+        "Languages": "French, Breton",
+        "Interests": "Sea shanties, model boats",
+        "Distinguishing feature": "Reads the tide without looking at the tables"
+      },
       "photos": [
         {
           "file": "img/people/riou-alain-1.jpg",
@@ -245,8 +363,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "kermarec-nolwenn",
@@ -259,7 +376,46 @@
         "date": "1963-10-13",
         "place": "brest"
       },
-      "occupation": "Schoolteacher"
+      "occupation": "Schoolteacher",
+      "stories": [
+        {
+          "title": "The door in the wall",
+          "date": "1968",
+          "text": "Nolwenn grew up in the house whose wall her father Goulven had opened to get a boat out. She thought every living room had a door for boats.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The low-tide class",
+          "date": "1996",
+          "text": "Nolwenn taught fractions on the beach, with a stick, at low tide. The pupils had until the sea came in to find the answer.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "1983",
+          "place": "nantes",
+          "note": "Teacher training."
+        },
+        {
+          "type": "occupation",
+          "date": "1986",
+          "place": "brest",
+          "note": "First class."
+        },
+        {
+          "type": "occupation",
+          "date": "1991",
+          "place": "quimper",
+          "note": "Teaches in a bilingual class, French and Breton."
+        }
+      ],
+      "details": {
+        "Languages": "French, Breton, English",
+        "Interests": "Bird-watching, theatre, crosswords",
+        "Distinguishing feature": "Always has chalk in her pocket"
+      }
     },
     {
       "id": "riou-corentin-1929",
@@ -286,6 +442,12 @@
       },
       "stories": [
         {
+          "title": "The harbour bicycle",
+          "date": "1943",
+          "text": "At thirteen, Corentin carried the harbour's messages on a bicycle without tyres. You could hear him coming from the church, so people had their replies ready.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "The night without a lighthouse",
           "date": "1956",
           "text": "A breakdown puts out the lighthouse while Corentin is heading back to port. The women along the quay light every lamp in their windows, and the boats steer by them.",
@@ -295,9 +457,36 @@
       "events": [
         {
           "type": "occupation",
+          "date": "1945",
+          "place": "douarnenez",
+          "note": "Ship's boy on his father Tudal's boat."
+        },
+        {
+          "type": "occupation",
           "date": "1955",
           "place": "douarnenez",
           "note": "Buys his first boat."
+        },
+        {
+          "type": "other",
+          "date": "1986",
+          "place": "douarnenez",
+          "note": "Hands the helm to his son Alain."
+        }
+      ],
+      "details": {
+        "Height": "1.72 m",
+        "Eyes": "grey-green",
+        "Keepsake": "His brass compass, on Maëlle's workbench"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711a2cd3/arko_default_6a6b4d70c2bc6/image/205594"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711bd0ed/arko_default_6a6b4d70c2bc6/image/205602"
         }
       ]
     },
@@ -330,14 +519,47 @@
           "date": "1954",
           "text": "At the cannery, Annaïg made up a verse a day to keep the pace. The foreman never realised that the song was about him.",
           "source": "Story made up for this example"
+        },
+        {
+          "title": "The headdress in the wind",
+          "date": "1957",
+          "text": "On her wedding day, the wind took Annaïg's lace headdress all the way down the street. Corentin caught it with a fishing net, and the photographer waited.",
+          "source": "Story made up for this example"
         }
       ],
       "events": [
+        {
+          "type": "occupation",
+          "date": "1951",
+          "place": "quimper",
+          "note": "First job, in a biscuit factory."
+        },
+        {
+          "type": "occupation",
+          "date": "1954",
+          "place": "douarnenez",
+          "note": "First season at the cannery."
+        },
         {
           "type": "emigration",
           "date": "1957",
           "place": "douarnenez",
           "note": "Leaves Quimper for the cannery."
+        }
+      ],
+      "details": {
+        "Height": "1.60 m",
+        "Eyes": "blue",
+        "Keepsake": "The cannery song, in forty-one verses"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711a2cd3/arko_default_6a6b4d70c2bc6/image/205594"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711bd0ed/arko_default_6a6b4d70c2bc6/image/205602"
         }
       ]
     },
@@ -366,10 +588,47 @@
       },
       "stories": [
         {
+          "title": "The dance on the slipway",
+          "date": "1959",
+          "text": "Goulven went to Nantes for a launch. The ship was late, so the shipyard held a dance on the slipway, and Jeanne asked him to hold her shoes.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "The boat in the living room",
           "date": "1962",
           "text": "Goulven spent a whole winter building a boat in his living room. In spring it would not fit through the door. He took out the window, then part of the wall.",
           "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1947",
+          "place": "brest",
+          "note": "Apprentice in a shipyard."
+        },
+        {
+          "type": "occupation",
+          "date": "1955",
+          "place": "brest",
+          "note": "Qualified ship's carpenter."
+        },
+        {
+          "type": "other",
+          "date": "1991",
+          "place": "brest",
+          "note": "Retires; restores old dinghies."
+        }
+      ],
+      "details": {
+        "Height": "1.79 m",
+        "Eyes": "brown",
+        "Keepsake": "Ewen's dinghy"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711a2cd3/arko_default_6a6b4d70c2bc6/image/205594"
         }
       ]
     },
@@ -394,7 +653,52 @@
           "source": "Fictional archives, Brest, deaths 2020, no. 131",
           "image": "42"
         }
-      }
+      },
+      "stories": [
+        {
+          "title": "The lace on the boat",
+          "date": "1962",
+          "text": "While Goulven built a boat in the living room, Jeanne dried her washing on the mast. She agreed to the hole in the wall on one condition: that it become a bay window.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The radio game",
+          "date": "1978",
+          "text": "Jeanne won a radio quiz by naming every river in France. The prize was a map of France.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1954",
+          "place": "nantes",
+          "note": "Shorthand typist at a shipyard."
+        },
+        {
+          "type": "residence",
+          "date": "1960",
+          "place": "brest",
+          "note": "Settles there after her marriage."
+        },
+        {
+          "type": "other",
+          "date": "1985",
+          "place": "brest",
+          "note": "Starts a reading group that still meets."
+        }
+      ],
+      "details": {
+        "Height": "1.63 m",
+        "Eyes": "hazel",
+        "Keepsake": "The map of France, on Nolwenn's classroom wall"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711a2cd3/arko_default_6a6b4d70c2bc6/image/205594"
+        }
+      ]
     },
     {
       "id": "riou-tudal-1899",
@@ -419,7 +723,21 @@
           "image": "72"
         }
       },
+      "stories": [
+        {
+          "title": "The fog and the harmonica",
+          "date": "1925",
+          "text": "In fog, Tudal played the harmonica at the bow so that the other boats could place him. When he stopped, everyone slowed down.",
+          "source": "Story made up for this example"
+        }
+      ],
       "events": [
+        {
+          "type": "occupation",
+          "date": "1912",
+          "place": "douarnenez",
+          "note": "Ship's boy at thirteen."
+        },
         {
           "type": "military",
           "date": "1918",
@@ -429,6 +747,26 @@
             "source": "Fictional archives, Brest, military register 1918, no. 91",
             "image": "2"
           }
+        },
+        {
+          "type": "occupation",
+          "date": "1930",
+          "place": "douarnenez",
+          "note": "Joint owner of a sardine boat."
+        }
+      ],
+      "details": {
+        "Languages": "Breton, French",
+        "Keepsake": "The harmonica"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6faf8da6b/arko_default_6a6b4d70c2bc6/image/136936"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711bd0ed/arko_default_6a6b4d70c2bc6/image/205602"
         }
       ],
       "photos": [
@@ -461,7 +799,43 @@
           "source": "Fictional archives, Douarnenez, deaths 1991, no. 85",
           "image": "86"
         }
-      }
+      },
+      "stories": [
+        {
+          "title": "The net of a hundred knots",
+          "date": "1927",
+          "text": "Soizic mended nets faster than anyone on the quay. Tudal ripped his on purpose three weeks running before he dared to speak to her.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1920",
+          "place": "douarnenez",
+          "note": "Mends nets on the quay."
+        },
+        {
+          "type": "other",
+          "date": "1956",
+          "place": "douarnenez",
+          "note": "Lights the first lamp on the night of the breakdown."
+        }
+      ],
+      "details": {
+        "Languages": "Breton, French",
+        "Keepsake": "Her netting needle, used by Maëlle"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1906 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b9e33506b0/arko_default_6a6b4d70c2bc6/image/195576"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711bd0ed/arko_default_6a6b4d70c2bc6/image/205602"
+        }
+      ]
     },
     {
       "id": "tanguy-herve-1902",
@@ -493,6 +867,34 @@
           "text": "Hervé dipped into the wrong pot and painted a cockerel blue from beak to tail. The plate could not be sold and has hung in the family kitchen ever since.",
           "source": "Story made up for this example"
         }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1916",
+          "place": "quimper",
+          "note": "Apprentice painter at the faience works."
+        },
+        {
+          "type": "occupation",
+          "date": "1945",
+          "place": "quimper",
+          "note": "Trains the young painters."
+        }
+      ],
+      "details": {
+        "Signature": "A small blue cockerel",
+        "Keepsake": "The blue cockerel plate"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1902 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6faf98455/arko_default_6a6b4d70c2bc6/image/136939"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711bd0ed/arko_default_6a6b4d70c2bc6/image/205602"
+        }
       ]
     },
     {
@@ -517,6 +919,42 @@
           "image": "55"
         }
       },
+      "stories": [
+        {
+          "title": "Twelve odd plates",
+          "date": "1930",
+          "text": "For their wedding, Hervé's workmates gave Maria twelve plates, each with a fault. She set the table with them all her life and told guests to look for the mistake.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1924",
+          "place": "quimper",
+          "note": "Embroiders headdresses at home."
+        },
+        {
+          "type": "residence",
+          "date": "1930",
+          "place": "quimper",
+          "note": "Moves close to the faience works."
+        }
+      ],
+      "details": {
+        "Languages": "Breton, French",
+        "Keepsake": "Eleven of the twelve plates"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1908 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b9e3356cab/arko_default_6a6b4d70c2bc6/image/195578"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6ba711bd0ed/arko_default_6a6b4d70c2bc6/image/205602"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/coadou-maria-1908-1.jpg",
@@ -557,10 +995,29 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1884",
+          "place": "douarnenez",
+          "note": "Ship's boy on a sardine boat."
+        }
+      ],
+      "details": {
+        "Languages": "Breton"
+      },
       "sources": [
         {
           "title": "Finistère departmental archives (real record linked as an example, unrelated to this invented family)",
           "url": "https://archives.finistere.fr/"
+        },
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fa463878/arko_default_6a6b4d70c2bc6/image/136907"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fbaa916d/arko_default_6a6b4d70c2bc6/image/136970"
         }
       ]
     },
@@ -586,6 +1043,35 @@
           "image": "2"
         }
       },
+      "stories": [
+        {
+          "title": "The clogs at the window",
+          "date": "1905",
+          "text": "Corentine left a pair of clogs on the windowsill whenever Youenn was at sea. When he came home he put them on, and the whole street knew supper could begin.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1895",
+          "place": "douarnenez",
+          "note": "Works at the sardine press."
+        }
+      ],
+      "details": {
+        "Languages": "Breton"
+      },
+      "sources": [
+        {
+          "title": "Birth register, La Turballe (Loire-Atlantique), 1875 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fa47219c/arko_default_6a6b4d70c2bc6/image/136912"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fbaa916d/arko_default_6a6b4d70c2bc6/image/136970"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/bescond-corentine-1875-1.jpg",

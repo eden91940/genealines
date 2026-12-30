@@ -9,7 +9,7 @@ Answer in the user's language. Code, comments, file names and field names are in
 | `DATA.md` | The data format, **before touching any `family-*.json`** |
 | `SOURCES.md` | Public registers and archives, by country, **before any research** |
 | `PHOTOS.md` | Photos |
-| `CONTRIBUTING.md` | Code and translations |
+| `CONTRIBUTING.md` | Code, translations, and the invented example trees |
 | `README.md` | Running and deploying |
 
 ```
@@ -17,7 +17,7 @@ python tools/serve.py                                              local site, h
 python tools/check.py <family-….json>               must end with "0 error(s)"
 python tools/check.py <family-….json> --completeness <NAME or id>   what is missing
 npm test                                                 all tests
-npm run conventions                                      English, file names, no packages, access control
+npm run conventions                                      English, file names, no packages, access control, example trees
 ```
 
 ## Building a family tree
@@ -25,7 +25,7 @@ npm run conventions                                      English, file names, no
 ### Rules that always apply
 
 1. **Invent nothing.** Every name, date, place and link comes from the user, a document or a source you actually read. If you do not know, leave the field out and say so.
-   Never fill a gap with something plausible.
+   Never fill a gap with something plausible. Only the example trees (`"fictional": true`) are made up: see "Working on the example trees".
 2. **Say where each fact comes from**, in its `record`, or in `note` when it is a memory: "According to Anna, March 2026."
 3. **Show doubt** with the exact phrases listed in `DATA.md`. Put "(?)" after a name that is hard to read.
 4. **Protect the living.** Anyone who may be alive gets `"living": true`. No postal address, phone number or email in the tree, except `meta.contact`, with the admin's agreement.
@@ -78,6 +78,19 @@ Keep `QUESTIONS.md` for what only a living relative can answer.
 - [ ] Every new fact has a source or a note.
 - [ ] Everyone who may be alive is marked `living`.
 - [ ] You told the user what is uncertain, what you left out, and what to look for next.
+
+## Working on the example trees
+
+The trees marked `"fictional": true` are the demo. **Read "Example trees" in `CONTRIBUTING.md` before changing one.** In short:
+
+- Invent the people, their stories and their records. Never reuse anything from the user's family or from a real person, even disguised.
+- Fill in all the example trees equally, not only the one you are looking at.
+- Everyone who has died links to a real digitised register that fits their place and years. You opened it, and its title ends with
+  `(real record linked as an example, unrelated to this invented family)`.
+- Copy nothing from these registers. Ask the user to get past a CAPTCHA, or choose another archive.
+- Translate every new text, then run `check.py`, `npm test` and `npm run conventions`.
+
+These links never go into a real tree: there, a link is the proof of a fact.
 
 ## Working on the code
 

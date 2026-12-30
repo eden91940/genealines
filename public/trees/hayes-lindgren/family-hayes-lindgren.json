@@ -173,6 +173,7 @@
           "image": "34"
         }
       },
+      "photoConsent": true,
       "stories": [
         {
           "title": "The cardboard city",
@@ -270,8 +271,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "ortega-daniel",
@@ -285,6 +285,46 @@
         "date": "1988-11-02",
         "place": "sanantonio"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "Grandmother's chilli",
+          "date": "1997",
+          "text": "Daniel learned to cook standing on a crate in his grandmother's kitchen in San Antonio. She never gave him a recipe, only a spoon and the word \"again\".",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Soup through the window",
+          "date": "2020",
+          "text": "In the spring of 2020 the dining room was closed. Daniel sold soup through the window, and Leo, aged one, waved to every customer from a high chair.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2007",
+          "place": "sanantonio",
+          "note": "Cookery school."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "place": "chicago",
+          "note": "Arrives with two knives and a suitcase."
+        },
+        {
+          "type": "occupation",
+          "date": "2015",
+          "place": "chicago",
+          "note": "Opens his own restaurant, twenty-two seats."
+        }
+      ],
+      "details": {
+        "Languages": "English, Spanish",
+        "Interests": "Vegetable garden, baseball, old cookbooks",
+        "Distinguishing feature": "Tastes everything twice"
+      },
       "photos": [
         {
           "file": "img/people/ortega-daniel-1.jpg",
@@ -292,8 +332,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "ortega-leo",
@@ -305,6 +344,17 @@
       "birth": {
         "date": "2019-02-21",
         "place": "chicago"
+      },
+      "stories": [
+        {
+          "title": "The conductor",
+          "date": "2025",
+          "text": "Leo punches a ticket for anyone who wants to cross the hallway. His great-uncle Calvin, a real train driver, travels at half fare.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "details": {
+        "Interests": "Trains, maps, pancakes"
       }
     },
     {
@@ -317,6 +367,17 @@
       "birth": {
         "date": "2022-08-09",
         "place": "chicago"
+      },
+      "stories": [
+        {
+          "title": "The blue lullaby",
+          "date": "2025",
+          "text": "Ruby will only fall asleep to one tune, played softly on the trumpet by her uncle Julian. He recorded it for the nights when he is on tour.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "details": {
+        "Interests": "Puddles, drums, her brother's trains"
       }
     },
     {
@@ -331,14 +392,46 @@
         "date": "1986-03-30",
         "place": "chicago"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "Great-uncle Harold's mute",
+          "date": "1999",
+          "text": "At thirteen, Julian received a dented trumpet mute from Harold Booker, who had played in New York. He has never had it straightened: the dent is part of the sound.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "A wedding in two languages",
+          "date": "2013",
+          "text": "Julian played his vows instead of saying them. Tessa, a translator, stood up and put them into words for the guests.",
+          "source": "Story made up for this example"
+        }
+      ],
       "events": [
+        {
+          "type": "other",
+          "date": "2004",
+          "place": "chicago",
+          "note": "Studies music."
+        },
         {
           "type": "residence",
           "date": "2010",
           "place": "neworleans",
           "note": "Two years playing in the clubs."
+        },
+        {
+          "type": "occupation",
+          "date": "2015",
+          "place": "chicago",
+          "note": "Leads his own quintet."
         }
       ],
+      "details": {
+        "Languages": "English, a little French",
+        "Interests": "Old records, chess, cooking for the band",
+        "Distinguishing feature": "Taps every rhythm on the table"
+      },
       "photos": [
         {
           "file": "img/people/hayes-julian-1.jpg",
@@ -346,8 +439,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "morgan-tessa",
@@ -361,6 +453,33 @@
         "date": "1987",
         "place": "minneapolis"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The wrong concert",
+          "date": "2011",
+          "text": "Tessa had a ticket for a string quartet and opened the wrong door. She stayed for the trumpet, and then for the trumpeter.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2009",
+          "place": "minneapolis",
+          "note": "Degree in languages."
+        },
+        {
+          "type": "residence",
+          "date": "2012",
+          "place": "chicago",
+          "note": "Moves in with Julian and three trumpets."
+        }
+      ],
+      "details": {
+        "Languages": "English, French, Portuguese",
+        "Interests": "Crosswords, canoeing"
+      },
       "photos": [
         {
           "file": "img/people/morgan-tessa-1.jpg",
@@ -368,8 +487,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "hayes-miles",
@@ -381,6 +499,17 @@
       "birth": {
         "date": "2016",
         "place": "chicago"
+      },
+      "stories": [
+        {
+          "title": "The silent trumpet",
+          "date": "2024",
+          "text": "At eight, Miles announced that he preferred the piano. His father bowed, closed the trumpet case and turned the pages for him.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "details": {
+        "Interests": "Piano, basketball, comics"
       }
     },
     {
@@ -395,6 +524,46 @@
         "date": "1994-10-12",
         "place": "chicago"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The hospital of dolls",
+          "date": "2003",
+          "text": "Grace bandaged every doll in the street, with charts and visiting hours. Her grandmother Dorothy, a nurse, came to inspect the ward and found nothing to correct.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Dorothy's watch",
+          "date": "2017",
+          "text": "On her first night shift, Grace pinned on the watch Dorothy had worn during the snowstorm of 1967. It runs three minutes slow, so she counts pulses with it, never the time.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2012",
+          "place": "chicago",
+          "note": "Starts nursing school, sixty-five years after her grandmother."
+        },
+        {
+          "type": "occupation",
+          "date": "2016",
+          "place": "chicago",
+          "note": "Joins the emergency department."
+        },
+        {
+          "type": "other",
+          "date": "2022",
+          "place": "memphis",
+          "note": "Finds the street where Dorothy was born."
+        }
+      ],
+      "details": {
+        "Languages": "English, Spanish",
+        "Interests": "Running, choir, crime novels",
+        "Distinguishing feature": "Can fall asleep anywhere in two minutes"
+      },
       "photos": [
         {
           "file": "img/people/hayes-grace-1.jpg",
@@ -402,8 +571,7 @@
           "date": "2017",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "hayes-marcus",
@@ -417,11 +585,18 @@
         "date": "1955-06-08",
         "place": "chicago"
       },
+      "photoConsent": true,
       "stories": [
         {
           "title": "The lucky cap",
           "date": "1973",
           "text": "Marcus wore his grandfather Isaiah's cap to the high school band audition. They told him to take it off. He played louder, and they let him keep it on.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The orchestra of saucepans",
+          "date": "1991",
+          "text": "The school's instruments were late, so Marcus started the year with saucepans, bottles and a door. When the violins arrived, three pupils asked to keep the door.",
           "source": "Story made up for this example"
         }
       ],
@@ -437,8 +612,19 @@
           "date": "1981",
           "place": "chicago",
           "note": "Appointed at his local high school."
+        },
+        {
+          "type": "other",
+          "date": "2017",
+          "place": "chicago",
+          "note": "Retires; conducts the neighbourhood band."
         }
       ],
+      "details": {
+        "Languages": "English",
+        "Interests": "Brass bands, fishing, his grandchildren",
+        "Distinguishing feature": "Still wears Isaiah's cap"
+      },
       "photos": [
         {
           "file": "img/people/hayes-marcus-1.jpg",
@@ -446,8 +632,7 @@
           "date": "1973",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "lindgren-karen",
@@ -461,22 +646,46 @@
         "date": "1958-01-27",
         "place": "minneapolis"
       },
+      "photoConsent": true,
       "stories": [
         {
           "title": "The overdue book",
           "date": "1982",
           "text": "Karen chased Marcus for a score that was seven months overdue. He invited her to the concert where he was playing it. The fine was never paid.",
           "source": "Story made up for this example"
+        },
+        {
+          "title": "The library on wheels",
+          "date": "1996",
+          "text": "Karen talked the city into lending her an old bus and filled it with children's books. She learned later that Ida Booker, her husband's grandmother, had done the same with the trunk of a car.",
+          "source": "Story made up for this example"
         }
       ],
       "events": [
+        {
+          "type": "other",
+          "date": "1976",
+          "place": "minneapolis",
+          "note": "Studies literature."
+        },
         {
           "type": "residence",
           "date": "1980",
           "place": "chicago",
           "note": "Joins the public library."
+        },
+        {
+          "type": "other",
+          "date": "2012",
+          "place": "vaxjo",
+          "note": "Visits the farm Nils left in 1909."
         }
       ],
+      "details": {
+        "Languages": "English, some Swedish",
+        "Interests": "Family history, knitting, cross-country skiing",
+        "Distinguishing feature": "Whispers even outdoors"
+      },
       "photos": [
         {
           "file": "img/people/lindgren-karen-1.jpg",
@@ -484,8 +693,7 @@
           "date": "1979",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "hayes-lorraine",
@@ -499,7 +707,14 @@
         "date": "1951-04-03",
         "place": "chicago"
       },
+      "photoConsent": true,
       "stories": [
+        {
+          "title": "The seat at the front",
+          "date": "1963",
+          "text": "In August 1963, aged twelve, Lorraine listened to the March on Washington on the family radio. She drew a classroom where everyone sat in the front row, and later hung it in her office.",
+          "source": "Story made up for this example"
+        },
         {
           "title": "The singing playground",
           "date": "1998",
@@ -507,6 +722,31 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1973",
+          "place": "chicago",
+          "note": "First class: thirty-four pupils."
+        },
+        {
+          "type": "occupation",
+          "date": "1994",
+          "place": "chicago",
+          "note": "Appointed principal."
+        },
+        {
+          "type": "other",
+          "date": "2013",
+          "place": "chicago",
+          "note": "Retires; three hundred former pupils come to sing."
+        }
+      ],
+      "details": {
+        "Languages": "English",
+        "Interests": "Gospel choir, roses, crosswords",
+        "Distinguishing feature": "Remembers every pupil's first name"
+      },
       "photos": [
         {
           "file": "img/people/hayes-lorraine-1.jpg",
@@ -514,8 +754,7 @@
           "date": "1973",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "foster-raymond",
@@ -529,6 +768,33 @@
         "date": "1949",
         "place": "detroit"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "Light in the hall",
+          "date": "1973",
+          "text": "The power failed at a school dance and Raymond, the electrician on call, repaired it in the dark. When the lights came back, Lorraine was holding his toolbox.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1970",
+          "place": "detroit",
+          "note": "Apprenticeship finished."
+        },
+        {
+          "type": "residence",
+          "date": "1972",
+          "place": "chicago",
+          "note": "Moves for a building site and stays."
+        }
+      ],
+      "details": {
+        "Interests": "Model railways, barbecue",
+        "Distinguishing feature": "Never goes out without a torch"
+      },
       "photos": [
         {
           "file": "img/people/foster-raymond-1.jpg",
@@ -536,8 +802,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "foster-andre",
@@ -551,6 +816,26 @@
         "date": "1976",
         "place": "chicago"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The case of the missing cake",
+          "date": "1988",
+          "text": "At twelve, Andre defended his sister Denise before the whole family, accused of eating a cake. He won, then found crumbs in her pocket.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "2002",
+          "place": "chicago",
+          "note": "Called to the bar."
+        }
+      ],
+      "details": {
+        "Interests": "Debating, cycling"
+      },
       "photos": [
         {
           "file": "img/people/foster-andre-1.jpg",
@@ -558,8 +843,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "banks-nicole",
@@ -573,6 +857,7 @@
         "date": "1978",
         "place": "chicago"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/banks-nicole-1.jpg",
@@ -580,8 +865,7 @@
           "date": "2015",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "foster-maya",
@@ -619,6 +903,26 @@
         "date": "1980",
         "place": "chicago"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "Dancing on the platform",
+          "date": "1986",
+          "text": "Denise danced on station platforms while the family waited for Uncle Calvin's train. One day a passenger left her a ticket for a dance show.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "2001",
+          "place": "newyork",
+          "note": "Three seasons with a dance company."
+        }
+      ],
+      "details": {
+        "Interests": "Dance, vintage clothes"
+      },
       "photos": [
         {
           "file": "img/people/foster-denise-1.jpg",
@@ -626,8 +930,7 @@
           "date": "2014",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "hayes-calvin",
@@ -666,6 +969,7 @@
         "date": "1990",
         "place": "chicago"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/hayes-jordan-1.jpg",
@@ -679,8 +983,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "hayes-kayla",
@@ -694,6 +997,7 @@
         "date": "1993",
         "place": "chicago"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/hayes-kayla-1.jpg",
@@ -701,8 +1005,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "lindgren-steven",
@@ -716,6 +1019,7 @@
         "date": "1951",
         "place": "minneapolis"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/lindgren-steven-1.jpg",
@@ -723,8 +1027,7 @@
           "date": "2019",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "petersen-judy",
@@ -751,6 +1054,7 @@
         "date": "1979",
         "place": "minneapolis"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/lindgren-eric-1.jpg",
@@ -758,8 +1062,7 @@
           "date": "2015",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "walsh-megan",
@@ -772,6 +1075,7 @@
         "date": "1981",
         "place": "minneapolis"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/walsh-megan-1.jpg",
@@ -779,8 +1083,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "lindgren-owen",
@@ -793,6 +1096,7 @@
         "date": "2012",
         "place": "minneapolis"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/lindgren-owen-1.jpg",
@@ -800,8 +1104,7 @@
           "date": "2017",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "lindgren-kristin",
@@ -815,6 +1118,7 @@
         "date": "1983",
         "place": "minneapolis"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/lindgren-kristin-1.jpg",
@@ -822,8 +1126,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "lindgren-maureen",
@@ -839,6 +1142,12 @@
       },
       "stories": [
         {
+          "title": "The camera from the shop",
+          "date": "1972",
+          "text": "A customer never came back for a camera left in Carl's repair shop. After a year and a day he gave it to Maureen, aged ten; the first picture shows his shoes.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "A hundred misty mornings",
           "date": "1999",
           "text": "Maureen photographed the same Seattle pier a hundred mornings in a row. In the hundredth picture, a stranger is holding out a coffee to her.",
@@ -847,12 +1156,29 @@
       ],
       "events": [
         {
+          "type": "occupation",
+          "date": "1984",
+          "place": "minneapolis",
+          "note": "Photographer for a local newspaper."
+        },
+        {
           "type": "residence",
           "date": "1990",
           "place": "seattle",
           "note": "Opens her studio near the harbour."
+        },
+        {
+          "type": "other",
+          "date": "2006",
+          "place": "cork",
+          "note": "Photographs the streets Nora left."
         }
-      ]
+      ],
+      "details": {
+        "Languages": "English, a little Irish",
+        "Interests": "Fog, ferries, strong coffee",
+        "Distinguishing feature": "Always walks on the shady side"
+      }
     },
     {
       "id": "hayes-walter-1926",
@@ -903,6 +1229,28 @@
           "date": "1946",
           "place": "chicago",
           "note": "Starts at the steel mill."
+        },
+        {
+          "type": "occupation",
+          "date": "1979",
+          "place": "chicago",
+          "note": "The mill closes; becomes a school caretaker."
+        }
+      ],
+      "details": {
+        "Height": "1.83 m",
+        "Eyes": "brown",
+        "Keepsake": "The bolt on Naomi's desk",
+        "Signature": "Signs in capital letters"
+      },
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus1156unit/page/n200/mode/1up"
+        },
+        {
+          "title": "United States census, Cook County, Illinois, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Cook&page=1&state=IL"
         }
       ],
       "photos": [
@@ -939,6 +1287,12 @@
       },
       "stories": [
         {
+          "title": "One suitcase, two hats",
+          "date": "1947",
+          "text": "Dorothy left Memphis at seventeen with one suitcase and two hats, worn one on top of the other. Her father Clarence, a sleeping-car porter, had made up her berth himself.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "The great snowstorm",
           "date": "1967",
           "text": "In January 1967, snow brought Chicago to a standstill. Dorothy walked two hours to the hospital and stayed there for three days. When she got home, the neighbours had cleared her whole sidewalk.",
@@ -951,6 +1305,33 @@
           "date": "1947",
           "place": "chicago",
           "note": "Starts nursing school."
+        },
+        {
+          "type": "occupation",
+          "date": "1950",
+          "place": "chicago",
+          "note": "Qualified nurse on the children's ward."
+        },
+        {
+          "type": "other",
+          "date": "1991",
+          "place": "chicago",
+          "note": "Retires after forty-one years."
+        }
+      ],
+      "details": {
+        "Height": "1.62 m",
+        "Eyes": "brown",
+        "Keepsake": "Her nurse's watch, worn by Grace"
+      },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus2276unit/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, Cook County, Illinois, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Cook&page=1&state=IL"
         }
       ],
       "photos": [
@@ -991,6 +1372,12 @@
           "date": "1938",
           "text": "At fourteen, Carl built a radio in a cigar box. The first voice he picked up came from Chicago. Eleven years later he married a switchboard operator there.",
           "source": "Story made up for this example"
+        },
+        {
+          "title": "The Moon in the shop window",
+          "date": "1969",
+          "text": "In July 1969, Carl put every television he was repairing in his shop window, all switched on. The whole street watched the Moon landing standing on the pavement.",
+          "source": "Story made up for this example"
         }
       ],
       "events": [
@@ -1009,6 +1396,27 @@
           "date": "1950",
           "place": "minneapolis",
           "note": "Opens a radio repair shop."
+        },
+        {
+          "type": "occupation",
+          "date": "1989",
+          "place": "minneapolis",
+          "note": "Hands over the shop; keeps the oldest radio."
+        }
+      ],
+      "details": {
+        "Height": "1.78 m",
+        "Eyes": "blue",
+        "Keepsake": "The cigar-box radio"
+      },
+      "sources": [
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/minnesotacensus00reel1104/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, Hennepin County, Minnesota, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Hennepin&page=1&state=MN"
         }
       ]
     },
@@ -1037,6 +1445,12 @@
       },
       "stories": [
         {
+          "title": "The number she never forgot",
+          "date": "1944",
+          "text": "At seventeen, Rosemary knew four hundred telephone numbers by heart. At ninety she could still recite the fire station's, where her brother John worked.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "The voice on the switchboard",
           "date": "1948",
           "text": "Rosemary put through a call to Minneapolis for a radio repairman. He rang back the next day, with no number to ask for. The conversation lasted fifty-two years.",
@@ -1045,10 +1459,37 @@
       ],
       "events": [
         {
+          "type": "occupation",
+          "date": "1944",
+          "place": "chicago",
+          "note": "Hired at the telephone exchange."
+        },
+        {
           "type": "residence",
           "date": "1950",
           "place": "minneapolis",
           "note": "Settles there after her marriage."
+        },
+        {
+          "type": "other",
+          "date": "2008",
+          "place": "minneapolis",
+          "note": "Takes in her granddaughter Naomi, a student."
+        }
+      ],
+      "details": {
+        "Height": "1.65 m",
+        "Eyes": "green",
+        "Keepsake": "Nora's jar of sea water"
+      },
+      "sources": [
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, Hennepin County, Minnesota, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Hennepin&page=1&state=MN"
         }
       ],
       "photos": [
@@ -1099,6 +1540,16 @@
           "note": "Leon works at the car plant."
         }
       ],
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus1156unit/page/n200/mode/1up"
+        },
+        {
+          "title": "United States census, Wayne County, Michigan, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Wayne&page=1&state=MI"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/hayes-ruth-1921-1.jpg",
@@ -1130,7 +1581,17 @@
           "source": "Fictional archives, Detroit, deaths 1983, no. 73",
           "image": "74"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1920 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/14thcensusofpopu1764unit/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, Wayne County, Michigan, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Wayne&page=1&state=MI"
+        }
+      ]
     },
     {
       "id": "parker-vernon-1944",
@@ -1154,7 +1615,13 @@
           "source": "Fictional archives, Detroit, deaths 2012, no. 37",
           "image": "38"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "United States census, Wayne County, Michigan, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Wayne&page=1&state=MI"
+        }
+      ]
     },
     {
       "id": "hayes-james-1923",
@@ -1198,6 +1665,12 @@
             "image": "41"
           }
         }
+      ],
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus1156unit/page/n200/mode/1up"
+        }
       ]
     },
     {
@@ -1238,6 +1711,16 @@
           "place": "newyork",
           "note": "Plays in a Harlem band."
         }
+      ],
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus2276unit/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, New York County, New York, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=New%20York&page=1&state=NY"
+        }
       ]
     },
     {
@@ -1262,7 +1745,17 @@
           "source": "Fictional archives, New York, deaths 2011, no. 141",
           "image": "52"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "United States census, New York County, New York, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/newyorkcensus00reel1568/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, New York County, New York, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=New%20York&page=1&state=NY"
+        }
+      ]
     },
     {
       "id": "booker-miriam",
@@ -1307,6 +1800,16 @@
           "text": "Edith arrived before dawn to light the stove in her one-room school. On blizzard days the pupils slept there, and she read them a whole novel.",
           "source": "Story made up for this example"
         }
+      ],
+      "sources": [
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1920 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/14thcensusofpopu841unit/page/n400/mode/1up"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Kandiyohi&page=1&state=MN"
+        }
       ]
     },
     {
@@ -1339,6 +1842,16 @@
           "text": "Arne bought his tractor jointly with a neighbour. Each painted his own side. It ploughed for forty years, red on one side and green on the other.",
           "source": "Story made up for this example"
         }
+      ],
+      "sources": [
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1920 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/14thcensusofpopu841unit/page/n400/mode/1up"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Kandiyohi&page=1&state=MN"
+        }
       ]
     },
     {
@@ -1363,7 +1876,17 @@
           "source": "Fictional archives, Willmar, deaths 2013, no. 17",
           "image": "18"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/minnesotacensus00reel1104/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Kandiyohi&page=1&state=MN"
+        }
+      ]
     },
     {
       "id": "lindgren-gary",
@@ -1402,6 +1925,7 @@
         "date": "1984",
         "place": "willmar"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/lindgren-cody-1.jpg",
@@ -1409,8 +1933,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "lindgren-heather",
@@ -1424,6 +1947,7 @@
         "date": "1987",
         "place": "willmar"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/lindgren-heather-1.jpg",
@@ -1431,8 +1955,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "brennan-john-1921",
@@ -1463,6 +1986,16 @@
           "date": "1958",
           "text": "John carried a cat out of a burning building, then went back for its basket. The cat was called Chief. It slept at the firehouse for sixteen years.",
           "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, Cook County, Illinois, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Cook&page=1&state=IL"
         }
       ],
       "photos": [
@@ -1513,6 +2046,16 @@
           "note": "Hired as a welder."
         }
       ],
+      "sources": [
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, Cook County, Illinois, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Cook&page=1&state=IL"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/nowak-helen-1924-1.jpg",
@@ -1547,6 +2090,7 @@
         "date": "1953",
         "place": "chicago"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/brennan-peter-1.jpg",
@@ -1554,8 +2098,7 @@
           "date": "2018",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "ward-susan",
@@ -1581,6 +2124,7 @@
         "date": "1985",
         "place": "chicago"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/brennan-colin-1.jpg",
@@ -1588,8 +2132,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "brennan-eileen-1924",
@@ -1613,7 +2156,17 @@
           "source": "Fictional archives, Chicago, deaths 2009, no. 62",
           "image": "63"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
+        },
+        {
+          "title": "United States census, Cook County, Illinois, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Cook&page=1&state=IL"
+        }
+      ]
     },
     {
       "id": "hayes-isaiah-1895",
@@ -1640,6 +2193,12 @@
       },
       "stories": [
         {
+          "title": "The return to Greenwood",
+          "date": "1919",
+          "text": "Back from the army camp, Isaiah walked the last twelve miles with his boots around his neck to save the leather. He was married in them on 20 December.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "The night train",
           "date": "1937",
           "text": "Isaiah left for Chicago with a cardboard suitcase and a cousin's address. He had saved the fare for two years in a baking powder tin. Lula and the children joined him in the spring.",
@@ -1647,6 +2206,16 @@
         }
       ],
       "events": [
+        {
+          "type": "census",
+          "date": "1900",
+          "place": "greenwood",
+          "note": "Aged five, with his parents Moses and Hattie.",
+          "record": {
+            "source": "United States census, Leflore County, Mississippi, 1900 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/12thcensusofpopu817unit/page/n100/mode/1up"
+          }
+        },
         {
           "type": "military",
           "date": "1918",
@@ -1658,10 +2227,30 @@
           }
         },
         {
+          "type": "census",
+          "date": "1920",
+          "place": "greenwood",
+          "note": "Newly married, on Moses's land.",
+          "record": {
+            "source": "United States census, Leflore County, Mississippi, 1920 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/14thcensusofpopu884unit/page/n60/mode/1up"
+          }
+        },
+        {
           "type": "emigration",
           "date": "1937",
           "place": "chicago",
           "note": "Hired at the stockyards."
+        }
+      ],
+      "details": {
+        "Height": "1.80 m",
+        "Keepsake": "His cap, worn by Marcus"
+      },
+      "sources": [
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
         }
       ],
       "photos": [
@@ -1704,6 +2293,12 @@
       },
       "stories": [
         {
+          "title": "The cornmeal on the roof",
+          "date": "1927",
+          "text": "When the Mississippi flooded in 1927, Lula carried the cornmeal up to the roof before the furniture. She baked cornbread there for the neighbours until the water went down.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "Sundays at Lula's",
           "date": "1938",
           "text": "In Chicago, Lula cooked every Sunday for people newly arrived from the South. The rule was simple: eat first, look for work on Monday. Some stayed three months.",
@@ -1712,10 +2307,40 @@
       ],
       "events": [
         {
+          "type": "census",
+          "date": "1910",
+          "place": "greenwood",
+          "note": "Aged ten, at school three months a year.",
+          "record": {
+            "source": "United States census, Leflore County, Mississippi, 1910 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/13thcensus1910po748unit/page/n900/mode/1up"
+          }
+        },
+        {
           "type": "emigration",
           "date": "1938",
           "place": "chicago",
           "note": "Joins Isaiah with the three children."
+        },
+        {
+          "type": "occupation",
+          "date": "1940",
+          "place": "chicago",
+          "note": "Cook in a school canteen."
+        }
+      ],
+      "details": {
+        "Height": "1.58 m",
+        "Keepsake": "Her cast-iron pan"
+      },
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1900 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/12thcensusofpopu817unit/page/n100/mode/1up"
+        },
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
         }
       ],
       "photos": [
@@ -1764,6 +2389,16 @@
           "note": "First of the family to go north."
         }
       ],
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1900 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/12thcensusofpopu817unit/page/n100/mode/1up"
+        },
+        {
+          "title": "United States census, Wayne County, Michigan, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/michigancensus00reel1044ns/page/n200/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/hayes-otis-1898-1.jpg",
@@ -1807,6 +2442,22 @@
       "events": [
         {
           "type": "census",
+          "date": "1900",
+          "place": "memphis",
+          "note": "Aged two, with his parents Henry and Sarah.",
+          "record": {
+            "source": "United States census, Shelby County, Tennessee, 1900 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/12thcensusofpopu1598unit/page/n200/mode/1up"
+          }
+        },
+        {
+          "type": "occupation",
+          "date": "1920",
+          "place": "memphis",
+          "note": "Hired on the night trains."
+        },
+        {
+          "type": "census",
           "date": "1930",
           "place": "memphis",
           "note": "With Ida and their two children.",
@@ -1814,6 +2465,16 @@
             "source": "Fictional archives, Memphis, census 1930, no. 10",
             "image": "11"
           }
+        }
+      ],
+      "details": {
+        "Height": "1.76 m",
+        "Keepsake": "Forty-seven postcards"
+      },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus2276unit/page/n300/mode/1up"
         }
       ],
       "photos": [
@@ -1854,6 +2515,34 @@
           "date": "1936",
           "text": "Ida's school had no books. She filled the trunk of her car with donated ones and drove round to the families every other Saturday.",
           "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "census",
+          "date": "1910",
+          "place": "memphis",
+          "note": "Aged seven, already reads to the younger ones.",
+          "record": {
+            "source": "United States census, Shelby County, Tennessee, 1910 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/13thcensus1910po1519unit/page/n300/mode/1up"
+          }
+        },
+        {
+          "type": "occupation",
+          "date": "1923",
+          "place": "memphis",
+          "note": "First post as a schoolteacher."
+        }
+      ],
+      "details": {
+        "Signature": "Fine, regular hand",
+        "Keepsake": "A dictionary with her notes in the margin"
+      },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1950 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://1950census.archives.gov/search/?county=Shelby&page=1&state=TN"
         }
       ]
     },
@@ -1905,8 +2594,8 @@
           "place": "willmar",
           "note": "Farm hand at the Ostbergs'.",
           "record": {
-            "source": "United States census, Minnesota, 1910 (real record linked as an example, unrelated to this invented family)",
-            "url": "https://archive.org/details/13thcensus1910po706unit"
+            "source": "United States census, Kandiyohi County, Minnesota, 1910 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/13thcensus1910po708unit/page/n100/mode/1up"
           }
         },
         {
@@ -1914,6 +2603,21 @@
           "date": "1916",
           "place": "willmar",
           "note": "Becomes an American citizen."
+        }
+      ],
+      "details": {
+        "Height": "1.81 m",
+        "Languages": "Swedish, English",
+        "Keepsake": "The painted trunk"
+      },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/minnesotacensus00reel1104/page/n300/mode/1up"
         }
       ],
       "photos": [
@@ -1956,6 +2660,38 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "census",
+          "date": "1900",
+          "place": "willmar",
+          "note": "Aged five, daughter of Swedish farmers.",
+          "record": {
+            "source": "United States census, Kandiyohi County, Minnesota, 1900 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/12thcensusofpopu772unit/page/n100/mode/1up"
+          }
+        },
+        {
+          "type": "census",
+          "date": "1920",
+          "place": "willmar",
+          "note": "With Nils and little Edith.",
+          "record": {
+            "source": "United States census, Kandiyohi County, Minnesota, 1920 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/14thcensusofpopu841unit/page/n400/mode/1up"
+          }
+        }
+      ],
+      "details": {
+        "Languages": "Swedish, English",
+        "Keepsake": "A quilt of thirty-six squares"
+      },
+      "sources": [
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/minnesotacensus00reel1104/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/ostberg-hilda-1894-1.jpg",
@@ -1994,6 +2730,12 @@
           "date": "1946",
           "text": "Elin never saw her brother again. Every Christmas she sent him a woven ribbon the length of her arm, so that he would know she was well.",
           "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
         }
       ],
       "photos": [
@@ -2038,6 +2780,16 @@
       ],
       "events": [
         {
+          "type": "census",
+          "date": "1900",
+          "place": "newyork",
+          "note": "Aged six, near the docks.",
+          "record": {
+            "source": "United States census, New York County, New York, 1900 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/12thcensusofpopu1085unit/page/n200/mode/1up"
+          }
+        },
+        {
           "type": "residence",
           "date": "1913",
           "place": "chicago",
@@ -2046,6 +2798,22 @@
             "source": "Chicago city directory, 1911 (real record linked as an example, unrelated to this invented family)",
             "url": "https://archive.org/details/lakesideannualdi1911unse"
           }
+        },
+        {
+          "type": "occupation",
+          "date": "1929",
+          "place": "chicago",
+          "note": "Foreman of a riveting team."
+        }
+      ],
+      "details": {
+        "Height": "1.74 m",
+        "Keepsake": "His lunch box"
+      },
+      "sources": [
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
         }
       ],
       "photos": [
@@ -2094,6 +2862,32 @@
           "date": "1915",
           "place": "chicago",
           "note": "Goes into service in a doctor's house."
+        },
+        {
+          "type": "census",
+          "date": "1920",
+          "place": "chicago",
+          "note": "Married in May; lodges with her brother William.",
+          "record": {
+            "source": "United States census, Cook County, Illinois, 1920 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/14thcensusofpopu340unit/page/n200/mode/1up"
+          }
+        },
+        {
+          "type": "naturalisation",
+          "date": "1926",
+          "place": "chicago",
+          "note": "Takes American citizenship."
+        }
+      ],
+      "details": {
+        "Languages": "Irish, English",
+        "Keepsake": "The jar of sea water"
+      },
+      "sources": [
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
         }
       ],
       "photos": [
@@ -2148,6 +2942,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "United States census, New York County, New York, 1900 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/12thcensusofpopu1085unit/page/n200/mode/1up"
+        },
+        {
+          "title": "United States census, New York County, New York, 1910 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/13thcensus1910po1031unit/page/n200/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/brennan-daniel-1889-1.jpg",
@@ -2197,6 +3001,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus0654unit/page/n600/mode/1up"
+        },
+        {
+          "title": "United States census, Leflore County, Mississippi, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus1156unit/page/n200/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/hayes-moses-1.jpg",
@@ -2224,7 +3038,17 @@
           "source": "Fictional archives, Greenwood, deaths 1940, no. 177",
           "image": "88"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus0654unit/page/n600/mode/1up"
+        },
+        {
+          "title": "United States census, Leflore County, Mississippi, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus1156unit/page/n200/mode/1up"
+        }
+      ]
     },
     {
       "id": "tatum-robert",
@@ -2246,6 +3070,16 @@
           "image": "73"
         }
       },
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus0654unit/page/n600/mode/1up"
+        },
+        {
+          "title": "United States census, Leflore County, Mississippi, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus1156unit/page/n200/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/tatum-robert-1.jpg",
@@ -2285,6 +3119,16 @@
           "text": "During the great flood of 1927, Viola went from house to house in a rowing boat. She delivered three babies in one week, one of them in an attic.",
           "source": "Story made up for this example"
         }
+      ],
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus0654unit/page/n600/mode/1up"
+        },
+        {
+          "title": "United States census, Leflore County, Mississippi, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus1156unit/page/n200/mode/1up"
+        }
       ]
     },
     {
@@ -2310,6 +3154,16 @@
           "image": "16"
         }
       },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/populationschedu1561unit/page/n120/mode/1up"
+        },
+        {
+          "title": "United States census, Shelby County, Tennessee, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus2276unit/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/booker-henry-1868-1.jpg",
@@ -2342,6 +3196,16 @@
           "image": "82"
         }
       },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus1279unit/page/n100/mode/1up"
+        },
+        {
+          "title": "United States census, Shelby County, Tennessee, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus2276unit/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/mosby-sarah-1874-1.jpg",
@@ -2374,6 +3238,16 @@
           "image": "11"
         }
       },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus1279unit/page/n100/mode/1up"
+        },
+        {
+          "title": "United States census, Shelby County, Tennessee, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus2276unit/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/gaines-elijah-1872-1.jpg",
@@ -2406,6 +3280,16 @@
           "image": "3"
         }
       },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus1279unit/page/n100/mode/1up"
+        },
+        {
+          "title": "United States census, Shelby County, Tennessee, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus2276unit/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/winston-cora-1879-1.jpg",
@@ -2438,6 +3322,12 @@
           "image": "8"
         }
       },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/lindgren-anders-1855-1.jpg",
@@ -2469,6 +3359,12 @@
           "image": "73"
         }
       },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/sjoberg-kristina-1860-1.jpg",
@@ -2521,6 +3417,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/minnesotacensus00reel1104/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/ostberg-erik-1861-1.jpg",
@@ -2560,6 +3466,16 @@
           "note": "Arrives with her parents."
         }
       ],
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/minnesotacensus00reel1104/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/dahlin-anna-1868-1.jpg",
@@ -2592,6 +3508,16 @@
           "image": "34"
         }
       },
+      "sources": [
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1900 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/12thcensusofpopu772unit/page/n100/mode/1up"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/minnesotacensus00reel1104/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/ostberg-gustav-1891-1.jpg",
@@ -2644,6 +3570,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1827-1863 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633022#page/60/mode/1up"
+        },
+        {
+          "title": "Passenger list, port of New York, 1886 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/passengerlistsof0501unit/page/n200/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/brennan-patrick-1860-1.jpg",
@@ -2688,6 +3624,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1863-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633023#page/20/mode/1up"
+        },
+        {
+          "title": "Passenger list, port of New York, 1886 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/passengerlistsof0501unit/page/n200/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/doyle-bridget-1864-1.jpg",
@@ -2728,6 +3674,16 @@
           "note": "Joins his children."
         }
       ],
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1863-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633023#page/20/mode/1up"
+        },
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/callahan-michael-1866-1.jpg",
@@ -2766,6 +3722,16 @@
           "date": "1921",
           "place": "chicago",
           "note": "Joins her children with Michael."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1863-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633023#page/20/mode/1up"
+        },
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
         }
       ],
       "photos": [
@@ -2810,6 +3776,12 @@
             "source": "Chicago city directory, 1911 (real record linked as an example, unrelated to this invented family)",
             "url": "https://archive.org/details/lakesideannualdi1911unse"
           }
+        }
+      ],
+      "sources": [
+        {
+          "title": "United States census, Cook County, Illinois, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/illinoiscensus00reel498/page/n300/mode/1up"
         }
       ],
       "photos": [
@@ -2861,6 +3833,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus0654unit/page/n600/mode/1up"
+        },
+        {
+          "title": "United States census, Leflore County, Mississippi, 1900 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/12thcensusofpopu817unit/page/n100/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/hayes-abram-1.jpg",
@@ -2895,6 +3877,16 @@
           "date": "1866",
           "text": "Dinah and Abram had been living together for five years when the law finally let them marry. She insisted on a proper party, with their son Moses in the front row.",
           "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "United States census, Leflore County, Mississippi, 1880 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/10thcensus0654unit/page/n600/mode/1up"
+        },
+        {
+          "title": "United States census, Leflore County, Mississippi, 1900 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/12thcensusofpopu817unit/page/n100/mode/1up"
         }
       ],
       "photos": [
@@ -2946,6 +3938,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/populationschedu1561unit/page/n120/mode/1up"
+        },
+        {
+          "title": "United States census, Shelby County, Tennessee, 1910 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/13thcensus1910po1519unit/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/booker-george-1.jpg",
@@ -2975,6 +3977,16 @@
           "image": "19"
         }
       },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/populationschedu1561unit/page/n120/mode/1up"
+        },
+        {
+          "title": "United States census, Shelby County, Tennessee, 1920 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/14thcensusofpopu1764unit/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/lewis-martha-1.jpg",
@@ -3012,6 +4024,16 @@
           "source": "Story made up for this example"
         }
       ],
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/populationschedu1561unit/page/n120/mode/1up"
+        },
+        {
+          "title": "United States census, Shelby County, Tennessee, 1910 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/13thcensus1910po1519unit/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/winston-samuel-1.jpg",
@@ -3040,6 +4062,16 @@
           "image": "87"
         }
       },
+      "sources": [
+        {
+          "title": "United States census, Shelby County, Tennessee, 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/populationschedu1561unit/page/n120/mode/1up"
+        },
+        {
+          "title": "United States census, Shelby County, Tennessee, 1930 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/15thcensus2276unit/page/n300/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/grant-louisa-1.jpg",
@@ -3072,6 +4104,12 @@
           "image": "75"
         }
       },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/lindgren-johan-1824-1.jpg",
@@ -3103,6 +4141,12 @@
           "image": "55"
         }
       },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/ekman-brita-1829-1.jpg",
@@ -3134,7 +4178,13 @@
           "source": "Fictional archives, Växjö, deaths 1904, no. 17",
           "image": "18"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ]
     },
     {
       "id": "nordin-maja-1834",
@@ -3158,6 +4208,12 @@
           "image": "86"
         }
       },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/nordin-maja-1834-1.jpg",
@@ -3197,6 +4253,16 @@
           "place": "willmar",
           "note": "Sells everything to pay for the crossing."
         }
+      ],
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1910 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/13thcensus1910po708unit/page/n100/mode/1up"
+        }
       ]
     },
     {
@@ -3221,6 +4287,16 @@
           "image": "22"
         }
       },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        },
+        {
+          "title": "United States census, Kandiyohi County, Minnesota, 1920 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/14thcensusofpopu841unit/page/n400/mode/1up"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/holm-karin-1843-1.jpg",
@@ -3249,7 +4325,17 @@
           "source": "Fictional archives, Cork, deaths 1891, no. 103",
           "image": "14"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1821-1827 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633021#page/10/mode/1up"
+        },
+        {
+          "title": "Marriage register, Cobh (County Cork), 1812-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633020#page/20/mode/1up"
+        }
+      ]
     },
     {
       "id": "murphy-honora",
@@ -3269,7 +4355,17 @@
           "source": "Fictional archives, Cork, deaths 1899, no. 127",
           "image": "38"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1827-1863 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633022#page/60/mode/1up"
+        },
+        {
+          "title": "Marriage register, Cobh (County Cork), 1812-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633020#page/20/mode/1up"
+        }
+      ]
     },
     {
       "id": "doyle-timothy",
@@ -3290,7 +4386,17 @@
           "source": "Fictional archives, Cork, deaths 1888, no. 96",
           "image": "7"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1827-1863 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633022#page/60/mode/1up"
+        },
+        {
+          "title": "Marriage register, Cobh (County Cork), 1812-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633020#page/20/mode/1up"
+        }
+      ]
     },
     {
       "id": "barry-ellen",
@@ -3310,7 +4416,17 @@
           "source": "Fictional archives, Cork, deaths 1905, no. 85",
           "image": "86"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1827-1863 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633022#page/60/mode/1up"
+        },
+        {
+          "title": "Marriage register, Cobh (County Cork), 1812-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633020#page/20/mode/1up"
+        }
+      ]
     },
     {
       "id": "callahan-daniel",
@@ -3331,7 +4447,17 @@
           "source": "Fictional archives, Cork, deaths 1901, no. 94",
           "image": "5"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1827-1863 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633022#page/60/mode/1up"
+        },
+        {
+          "title": "Marriage register, Cobh (County Cork), 1812-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633020#page/20/mode/1up"
+        }
+      ]
     },
     {
       "id": "lynch-catherine",
@@ -3351,7 +4477,17 @@
           "source": "Fictional archives, Cork, deaths 1912, no. 82",
           "image": "83"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Baptism register, Cobh (County Cork), 1827-1863 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633022#page/60/mode/1up"
+        },
+        {
+          "title": "Marriage register, Cobh (County Cork), 1812-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633020#page/20/mode/1up"
+        }
+      ]
     },
     {
       "id": "lindgren-magnus-1795",
@@ -3421,6 +4557,12 @@
           "image": "54"
         }
       },
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/berglund-stina-1800-1.jpg",
@@ -3457,6 +4599,12 @@
           "text": "Denis played the fiddle at weddings and was paid in potatoes. The instrument vanished during the famine, but the Brennans of Chicago still whistle one of his tunes.",
           "source": "Story made up for this example"
         }
+      ],
+      "sources": [
+        {
+          "title": "Marriage register, Cobh (County Cork), 1812-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633020#page/20/mode/1up"
+        }
       ]
     },
     {
@@ -3477,7 +4625,13 @@
           "source": "Fictional archives, Cork, deaths 1871, no. 60",
           "image": "61"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Marriage register, Cobh (County Cork), 1812-1877 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://registers.nli.ie/registers/vtls000633020#page/20/mode/1up"
+        }
+      ]
     }
   ],
   "unions": [

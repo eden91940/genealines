@@ -40,7 +40,7 @@ npm test
 npm run conventions
 ```
 
-The second command checks the rules a machine can check: English, file names, no packages, access control switched on.
+The second command checks the rules a machine can check: English, file names, no packages, access control switched on, links of the example trees.
 
 You need Node 22.13 or later, Python 3 and Pillow (`python -m pip install Pillow`). There is nothing to install with npm.
 `npm run test:browser` also runs the pages in a real Chrome; it needs an internet connection.
@@ -57,6 +57,34 @@ You need Node 22.13 or later, Python 3 and Pillow (`python -m pip install Pillow
 
 English is the key: write `tr('See {0} on the map', name)` in the code, then add that sentence and its translation to every file in `public/languages/`.
 The tests report anything missing or unused.
+
+## Example trees
+
+The trees marked `"fictional": true` are the demo: visitors open them to see what a finished tree looks like. They are the only place where facts are made up.
+
+**The people are invented, always.** No name, date, photo or story taken from a real family, yours included, even with the names changed.
+
+**Every tree gets the same care.** When you add something to one, look at the others. The people offered by "Who are you?", their partners and children, and everyone up to the great-grandparents have:
+
+- at least one story, two for adults and grandparents. Two to four sentences, one precise and cheerful detail, and links between generations: an object handed down, a trade, a place;
+- a journey (`events`) and `details`. Children only need a story and what they like;
+- dates that agree with each other: check ages, marriages and who was alive.
+
+Stories have the source `Story made up for this example`. Invented records start with `Fictional archives` and have no link.
+
+**Everyone who has died links to at least one real digitised register**, in `sources` or in the `record` of an event, so that visitors see that a source can be opened. These links are examples, and say so:
+
+- The title gives the type, the place and the year, then ends with exactly ` (real record linked as an example, unrelated to this invented family)`:
+  `Birth register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)`.
+- It fits the person: same country and region, years as close as possible. If the archives of that place are not open online, take the nearest that are, and name the real place in the title.
+- It opens for everyone, without an account or payment, on the website of the archives or a public library, if possible on a page of the register. Open it yourself and read the place and the year: a catalogue can be wrong.
+- Only the link. Never copy a name, a fact or an image from the register into the tree, and do not point to the record of a particular person.
+- Not a register you use for your own family: it would say where you come from.
+- No getting around a CAPTCHA, an anti-robot page or terms of use, and no bulk requests to find links.
+
+A person who appears in two trees (`otherTree`) has the same stories, journey, details and sources in both. Every new text is translated into every language (`node tools/translations.mjs --to-translate fr <tree>`).
+
+Then run `python tools/check.py` on each tree you changed, `npm test`, and `npm run conventions`, which checks the links, their wording and the shared people.
 
 ## Adding a language
 

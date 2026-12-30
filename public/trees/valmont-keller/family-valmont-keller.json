@@ -164,6 +164,8 @@
           "image": "40"
         }
       },
+      "occupation": "Organ restorer",
+      "photoConsent": true,
       "stories": [
         {
           "title": "The forgotten pipe",
@@ -216,7 +218,6 @@
           "note": "Restores the organ in his ancestors' village."
         }
       ],
-      "occupation": "Organ restorer",
       "details": {
         "Languages": "French, German, a little Italian",
         "Interests": "Organs, mountain biking, Alsatian cooking",
@@ -256,8 +257,7 @@
           "date": "2010",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "santoro-elena",
@@ -271,6 +271,8 @@
         "place": "nice"
       },
       "otherTree": "santoro-bellini",
+      "occupation": "Marine biologist",
+      "photoConsent": true,
       "stories": [
         {
           "title": "The bathtub aquarium",
@@ -317,7 +319,6 @@
           "note": "Survey of the seagrass meadows."
         }
       ],
-      "occupation": "Marine biologist",
       "details": {
         "Languages": "French, Italian, English",
         "Interests": "Diving, drawing seaweed, embroidery",
@@ -349,8 +350,7 @@
           "date": "2010",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "valmont-noe",
@@ -362,6 +362,38 @@
       "birth": {
         "date": "2012-06-21",
         "place": "lyon"
+      },
+      "stories": [
+        {
+          "title": "The organ of bottles",
+          "date": "2022",
+          "text": "At ten, Noé built an organ from forty-four glass bottles for the street party. The lowest note was a carboy lent by the neighbour, and it needed two people to blow it.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Counting fish with his mother",
+          "date": "2025",
+          "text": "On holiday in Camogli, Noé dived with Elena for the first time. He counted sixty-one fish; she had counted sixty. He is still certain about the last one.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2018",
+          "place": "lyon",
+          "note": "First organ lesson, feet not reaching the pedals."
+        },
+        {
+          "type": "other",
+          "date": "2025",
+          "place": "camogli",
+          "note": "First dive in the reserve."
+        }
+      ],
+      "details": {
+        "Languages": "French, Italian",
+        "Interests": "Building instruments, diving, comics"
       }
     },
     {
@@ -375,6 +407,46 @@
         "date": "1988-01-30",
         "place": "lyon"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The tenant in the loom",
+          "date": "1997",
+          "text": "At nine, Julie made a den under her great-grandfather Jules's old loom. She paid her grandfather Émile rent: one biscuit a week.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "A proposal in silk",
+          "date": "2013",
+          "text": "Julie wove her answer to Marco's proposal into a ribbon. He had to hold it up to the light to read \"yes\".",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2008",
+          "place": "lyon",
+          "note": "Studies textile design."
+        },
+        {
+          "type": "occupation",
+          "date": "2011",
+          "place": "lyon",
+          "note": "Restores fabrics for a museum."
+        },
+        {
+          "type": "other",
+          "date": "2022",
+          "place": "annecy",
+          "note": "Exhibition of her ribbons."
+        }
+      ],
+      "details": {
+        "Languages": "French, Italian",
+        "Interests": "Weaving, climbing, dyeing with plants",
+        "Distinguishing feature": "Never wears two matching socks"
+      },
       "photos": [
         {
           "file": "img/people/valmont-julie-1.jpg",
@@ -382,8 +454,7 @@
           "date": "2019",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "rovelli-marco",
@@ -396,6 +467,27 @@
         "date": "1986",
         "place": "lyon"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The parcel for the museum",
+          "date": "2012",
+          "text": "Marco came to repair the museum's lift and stayed stuck in it with Julie and an eighteenth-century dress. By the time they got out he knew how to tell satin from taffeta.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "2008",
+          "place": "lyon",
+          "note": "Lift engineer."
+        }
+      ],
+      "details": {
+        "Languages": "French, Italian",
+        "Interests": "Clocks, football, risotto"
+      },
       "photos": [
         {
           "file": "img/people/rovelli-marco-2.jpg",
@@ -403,8 +495,7 @@
           "date": "2014",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "rovelli-lina",
@@ -416,6 +507,17 @@
       "birth": {
         "date": "2016",
         "place": "lyon"
+      },
+      "stories": [
+        {
+          "title": "The ribbon library",
+          "date": "2025",
+          "text": "Lina lends out her mother's ribbon ends with a stamp and a return date, sitting on her grandmother Odile's cushion. There are two fines outstanding.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "details": {
+        "Interests": "Stamps, skipping, stories"
       }
     },
     {
@@ -430,14 +532,46 @@
         "date": "1955-11-08",
         "place": "lyon"
       },
+      "photoConsent": true,
       "stories": [
         {
           "title": "The leaning house",
           "date": "1976",
           "text": "Philippe's first plan had a mistake in it: the house leans by one degree. The owners would not let him fix it. They say marbles roll better there.",
           "source": "Story made up for this example"
+        },
+        {
+          "title": "A workshop for giants",
+          "date": "2011",
+          "text": "Philippe drew the plans of Camille's workshop himself. He raised the ceiling by a metre so that the longest organ pipes could stand up straight.",
+          "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "other",
+          "date": "1974",
+          "place": "lyon",
+          "note": "Studies architecture."
+        },
+        {
+          "type": "occupation",
+          "date": "1984",
+          "place": "lyon",
+          "note": "Opens his own practice."
+        },
+        {
+          "type": "other",
+          "date": "2020",
+          "place": "lyon",
+          "note": "Retires; draws doll's houses for his grandchildren."
+        }
+      ],
+      "details": {
+        "Languages": "French, German",
+        "Interests": "Staircases, watercolours, marbles",
+        "Distinguishing feature": "Checks every table with a spirit level"
+      },
       "photos": [
         {
           "file": "img/people/valmont-philippe-1.jpg",
@@ -457,8 +591,7 @@
           "date": "2023",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "aubrac-odile",
@@ -471,6 +604,46 @@
       "birth": {
         "date": "1958-02-17",
         "place": "lyon"
+      },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The book that was not for sale",
+          "date": "1981",
+          "text": "Philippe came in for a book on bridges. Odile was reading it herself and asked him to come back the next day, then the day after. It has three hundred pages.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The shelf for the small ones",
+          "date": "2016",
+          "text": "Odile put the picture books on the lowest shelf and sold them sitting on the floor. When she retired, the cushion went to her granddaughter Lina.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1979",
+          "place": "lyon",
+          "note": "First job in a bookshop."
+        },
+        {
+          "type": "occupation",
+          "date": "1992",
+          "place": "lyon",
+          "note": "Buys the shop."
+        },
+        {
+          "type": "other",
+          "date": "2021",
+          "place": "lyon",
+          "note": "Hands it over to two former trainees."
+        }
+      ],
+      "details": {
+        "Languages": "French, English",
+        "Interests": "Crime novels, silk scarves, tea",
+        "Distinguishing feature": "Reads the last page first"
       },
       "photos": [
         {
@@ -491,8 +664,7 @@
           "date": "2023",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "valmont-helene",
@@ -504,6 +676,46 @@
       "birth": {
         "date": "1951-07-02",
         "place": "strasbourg"
+      },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The letter in the wrong case",
+          "date": "1959",
+          "text": "At eight, Hélène tidied her father Lucien's type by colour, that is to say not at all. He printed her birthday card with the result, and no one has ever managed to read it.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The engineer and the kite",
+          "date": "1974",
+          "text": "On a hill above Lyon, Hélène's kite came down on a stranger's sandwiches. Didier, an engineer, drew her a better one on the wrapping paper.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1951",
+          "place": "lyon",
+          "note": "Arrives in a printer's van, a few months old."
+        },
+        {
+          "type": "occupation",
+          "date": "1973",
+          "place": "lyon",
+          "note": "Keeps the accounts of the printing shop."
+        },
+        {
+          "type": "other",
+          "date": "2001",
+          "place": "strasbourg",
+          "note": "Finds the house where she was born."
+        }
+      ],
+      "details": {
+        "Languages": "French, Alsatian",
+        "Interests": "Kites, old typefaces, jam",
+        "Distinguishing feature": "Finds a misprint in every menu"
       },
       "photos": [
         {
@@ -518,8 +730,7 @@
           "date": "2020",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "valmont-lucien-1922",
@@ -544,6 +755,20 @@
           "image": "33"
         }
       },
+      "stories": [
+        {
+          "title": "The invitation with two dates",
+          "date": "1949",
+          "text": "Lucien printed his own wedding invitations and got the date wrong on half of them. Some guests came a week early, and Marthe gave them lunch.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The first book",
+          "date": "1951",
+          "text": "When he reaches Lyon, Lucien has only a treadle press and two cases of type. The first book he prints is a collection of his mother Louise's recipes, thirty copies for the family.",
+          "source": "Story made up for this example"
+        }
+      ],
       "events": [
         {
           "type": "census",
@@ -556,24 +781,33 @@
           }
         },
         {
+          "type": "occupation",
+          "date": "1937",
+          "place": "colmar",
+          "note": "Apprentice printer."
+        },
+        {
           "type": "emigration",
           "date": "1951",
           "place": "lyon",
           "note": "Opens a printing shop in the Croix-Rousse district."
         }
       ],
-      "stories": [
-        {
-          "title": "The first book",
-          "date": "1951",
-          "text": "When he reaches Lyon, Lucien has only a treadle press and two cases of type. The first book he prints is a collection of his mother Louise's recipes, thirty copies for the family.",
-          "source": "Story made up for this example"
-        }
-      ],
       "details": {
         "Height": "1.74 m",
-        "Eyes": "grey"
+        "Eyes": "grey",
+        "Keepsake": "The treadle press, in Camille's workshop"
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/pw3h4608zb7r/79d7897d-6dd1-4ecb-a3b9-7060cf6c6922"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/valmont-lucien-1922-2.jpg",
@@ -608,10 +842,51 @@
       },
       "stories": [
         {
+          "title": "The girl inside the organ",
+          "date": "1934",
+          "text": "Marthe was the only one small enough to crawl behind the pipes, so her father Otto sent her in with a candle and a cloth. She came out grey from head to foot and asked for wages.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "The birds' dictation",
           "date": "1953",
           "text": "In spring, Marthe opened the classroom windows and had her pupils write down what the birds were saying. Nobody could make a mistake.",
           "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1947",
+          "place": "strasbourg",
+          "note": "First post as a schoolteacher."
+        },
+        {
+          "type": "residence",
+          "date": "1951",
+          "place": "lyon",
+          "note": "Settles there with Lucien and Hélène."
+        },
+        {
+          "type": "residence",
+          "date": "1987",
+          "place": "colmar",
+          "note": "Retires to the family house."
+        }
+      ],
+      "details": {
+        "Height": "1.61 m",
+        "Eyes": "blue",
+        "Keepsake": "The little pipe signed by Otto"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1924 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/r41cx7kqjvg3/1e55d69b-f9c6-4adc-bc4c-643d20d67b9c"
         }
       ],
       "photos": [
@@ -646,6 +921,55 @@
           "image": "46"
         }
       },
+      "stories": [
+        {
+          "title": "The silent loom",
+          "date": "1944",
+          "text": "During the war there was no silk left, so Émile wove string. He made a shopping bag so strong that Odile still carries books in it.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The scarf left on the lake",
+          "date": "1954",
+          "text": "On holiday in Annecy, Émile lent his scarf to a young woman who was cold on the boat. Simone returned it a week later, hemmed: she could not bear a loose thread.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1943",
+          "place": "lyon",
+          "note": "Learns to weave with his father Jules."
+        },
+        {
+          "type": "occupation",
+          "date": "1960",
+          "place": "lyon",
+          "note": "Works in a silk mill."
+        },
+        {
+          "type": "other",
+          "date": "1988",
+          "place": "lyon",
+          "note": "Retires; shows visitors how the old loom works."
+        }
+      ],
+      "details": {
+        "Height": "1.71 m",
+        "Eyes": "brown",
+        "Keepsake": "Jules's loom, now in Julie's workshop"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/aubrac-emile-1928-1.jpg",
@@ -686,10 +1010,51 @@
       },
       "stories": [
         {
+          "title": "Buttons from the clock",
+          "date": "1947",
+          "text": "Buttons were scarce, so Simone sewed small brass cogs from her father Félix's workshop on to her first coat. People asked her the time.",
+          "source": "Story made up for this example"
+        },
+        {
           "title": "A dress in one night",
           "date": "1956",
           "text": "On the eve of a wedding, the bride's dress was scorched by the iron. Simone made another before dawn. She never said who it was for.",
           "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1946",
+          "place": "annecy",
+          "note": "Apprentice dressmaker."
+        },
+        {
+          "type": "residence",
+          "date": "1955",
+          "place": "lyon",
+          "note": "Settles there after her marriage."
+        },
+        {
+          "type": "occupation",
+          "date": "1962",
+          "place": "lyon",
+          "note": "Opens her own workshop."
+        }
+      ],
+      "details": {
+        "Height": "1.66 m",
+        "Eyes": "green",
+        "Keepsake": "The coat with brass buttons"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
         }
       ],
       "photos": [
@@ -730,6 +1095,42 @@
           "image": "73"
         }
       },
+      "stories": [
+        {
+          "title": "Married between two flags",
+          "date": "1918",
+          "text": "In December 1918 the town hall of Colmar had just changed countries. Auguste signed the register in French, his first time, and the clerk checked the spelling with him.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1904",
+          "place": "riquewihr",
+          "note": "Works his father Joseph's vines."
+        },
+        {
+          "type": "residence",
+          "date": "1919",
+          "place": "colmar",
+          "note": "Settles there; keeps two rows of vines."
+        }
+      ],
+      "details": {
+        "Languages": "Alsatian, German, French",
+        "Keepsake": "His pruning knife"
+      },
+      "sources": [
+        {
+          "title": "Ten-year tables, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/p3km0vsjb78l/6a5d834a-d740-4f94-87f2-4d694aa17c03"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/valmont-auguste-1890-2.jpg",
@@ -761,6 +1162,42 @@
           "image": "27"
         }
       },
+      "stories": [
+        {
+          "title": "The recipe with no quantities",
+          "date": "1925",
+          "text": "Louise wrote her recipes down without quantities, \"because everyone knows\". Her son Lucien printed them just as they were, and every branch of the family makes a different cake.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1912",
+          "place": "colmar",
+          "note": "Helps in her father Théophile's class."
+        },
+        {
+          "type": "census",
+          "date": "1936",
+          "place": "colmar",
+          "note": "With Auguste and their children."
+        }
+      ],
+      "details": {
+        "Languages": "Alsatian, German, French",
+        "Keepsake": "The printed book of recipes"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Colmar, 1894-1895 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/x0trqmlg28dv/b44ed476-32a7-43ba-95d4-797e75447c18"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/hertz-louise-1895-1.jpg",
@@ -792,6 +1229,16 @@
           "image": "35"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/pw3h4608zb7r/79d7897d-6dd1-4ecb-a3b9-7060cf6c6922"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/valmont-rene-1919-1.jpg",
@@ -824,20 +1271,46 @@
           "image": "24"
         }
       },
-      "events": [
-        {
-          "type": "emigration",
-          "date": "1920",
-          "place": "strasbourg",
-          "note": "Called in to repair an organ damaged during the war."
-        }
-      ],
       "stories": [
         {
           "title": "The six-month organ",
           "date": "1920",
           "text": "Otto was meant to stay in Strasbourg for six months, long enough to repair an organ. There he met Emma, who sang in the choir, and he never left.",
           "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1907",
+          "place": "nuremberg",
+          "note": "Joiner's apprentice with his father Georg."
+        },
+        {
+          "type": "emigration",
+          "date": "1920",
+          "place": "strasbourg",
+          "note": "Called in to repair an organ damaged during the war."
+        },
+        {
+          "type": "occupation",
+          "date": "1926",
+          "place": "riquewihr",
+          "note": "Repairs the village organ and leaves his initials."
+        }
+      ],
+      "details": {
+        "Languages": "German, French",
+        "Signature": "\"O. K.\", in pencil"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Colmar, 1894-1895 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/x0trqmlg28dv/b44ed476-32a7-43ba-95d4-797e75447c18"
+        },
+        {
+          "title": "Marriage register, Lyon, 1924 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/r41cx7kqjvg3/1e55d69b-f9c6-4adc-bc4c-643d20d67b9c"
         }
       ],
       "photos": [
@@ -871,6 +1344,42 @@
           "image": "30"
         }
       },
+      "stories": [
+        {
+          "title": "The note held too long",
+          "date": "1920",
+          "text": "To test the repaired pipes, Otto asked the choir for one note. Emma held hers until he looked up from the keyboard. She said later that she had forgotten to breathe.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1919",
+          "place": "strasbourg",
+          "note": "Arrives to work for an aunt."
+        },
+        {
+          "type": "other",
+          "date": "1932",
+          "place": "strasbourg",
+          "note": "Leads the parish choir."
+        }
+      ],
+      "details": {
+        "Languages": "German, French",
+        "Keepsake": "Her choir book"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/sbd287rjwnzx/e74d8273-a182-4b07-9c2c-682304d82139"
+        },
+        {
+          "title": "Marriage register, Lyon, 1924 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/r41cx7kqjvg3/1e55d69b-f9c6-4adc-bc4c-643d20d67b9c"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/bauer-emma-1899-1.jpg",
@@ -911,6 +1420,34 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1912",
+          "place": "lyon",
+          "note": "Winds silk for his father Pierre."
+        },
+        {
+          "type": "military",
+          "date": "1918",
+          "place": "lyon",
+          "note": "Called up at eighteen."
+        }
+      ],
+      "details": {
+        "Distinguishing feature": "Walked in time with his loom",
+        "Keepsake": "The loom from the fourth floor"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/sbd287rjwnzx/e74d8273-a182-4b07-9c2c-682304d82139"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/aubrac-jules-1899-2.jpg",
@@ -943,6 +1480,42 @@
           "image": "26"
         }
       },
+      "stories": [
+        {
+          "title": "Seven thousand threads",
+          "date": "1925",
+          "text": "Rose prepared a warp of seven thousand threads for Jules and counted one too many. He found it, tied it round his finger and came to give it back in person.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1917",
+          "place": "lyon",
+          "note": "Apprentice warper."
+        },
+        {
+          "type": "occupation",
+          "date": "1926",
+          "place": "lyon",
+          "note": "Works beside Jules, on the fourth floor."
+        }
+      ],
+      "details": {
+        "Distinguishing feature": "Counted everything, even stairs",
+        "Keepsake": "One red silk thread"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1903 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/620kv9pjsb3w/78da7da1-c7bc-4dec-ae7e-ab64f77a6858"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/perrachon-rose-1903-1.jpg",
@@ -983,6 +1556,34 @@
           "source": "Story made up for this example"
         }
       ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1915",
+          "place": "annecy",
+          "note": "Apprentice in his father François's workshop."
+        },
+        {
+          "type": "occupation",
+          "date": "1932",
+          "place": "annecy",
+          "note": "Put in charge of the town hall clock."
+        }
+      ],
+      "details": {
+        "Distinguishing feature": "Wore two watches",
+        "Keepsake": "The winding key of the clock"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nmh543xqpdzf/19d27ae6-ff79-4924-bee4-17a8692fafe0"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/delorme-felix-1901-2.jpg",
@@ -1014,6 +1615,42 @@
           "image": "52"
         }
       },
+      "stories": [
+        {
+          "title": "The last boat",
+          "date": "1928",
+          "text": "Anna missed the last boat because Félix, still an ordinary watchmaker, had set her watch right. He rowed her across the lake and swore that it would not happen to anyone again.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1921",
+          "place": "annecy",
+          "note": "Sells cheese at the market with her mother Célestine."
+        },
+        {
+          "type": "residence",
+          "date": "1929",
+          "place": "annecy",
+          "note": "Moves in above the watchmaker's workshop."
+        }
+      ],
+      "details": {
+        "Distinguishing feature": "Always arrived early",
+        "Keepsake": "The watch that was right"
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1905 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/jm5vzw846cp9/521267aa-251f-4430-a83a-45ac82611b17"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/savoyen-anna-1905-1.jpg",
@@ -1059,6 +1696,16 @@
         }
       ],
       "notes": "An online tree says he was born in 1857: the birth record gives 1858, to be checked in the ten-year index.",
+      "sources": [
+        {
+          "title": "Birth register, Riquewihr, 1831-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/xt8dq5mcflrb/6814839f-36a6-4e5a-90a8-c27acc9c62d6"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/pc8703wx1ljm/df5c431d-5cc4-47b8-8797-cd152c5472b8"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/valmont-joseph-1858-1.jpg",
@@ -1090,6 +1737,16 @@
           "image": "45"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Riquewihr, 1863-1872 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/jxdrh87f3zn4/fff31bbe-6dd0-407c-b9a0-df97baed716d"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/pc8703wx1ljm/df5c431d-5cc4-47b8-8797-cd152c5472b8"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/klein-marie-1863-1.jpg",
@@ -1122,6 +1779,16 @@
           "image": "37"
         }
       },
+      "sources": [
+        {
+          "title": "Baptism register, Bamberg, 1856-1869 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://data.matricula-online.eu/de/deutschland/bamberg/bamberg-st-gangolf/M6%252F25/?pg=20"
+        },
+        {
+          "title": "Marriage register, Bamberg, 1865-1886 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://data.matricula-online.eu/de/deutschland/bamberg/bamberg-st-gangolf/M10%252F32/?pg=20"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/keller-georg-1861-1.jpg",
@@ -1150,6 +1817,16 @@
           "image": "37"
         }
       },
+      "sources": [
+        {
+          "title": "Baptism register, Bamberg, 1856-1869 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://data.matricula-online.eu/de/deutschland/bamberg/bamberg-st-gangolf/M6%252F25/?pg=20"
+        },
+        {
+          "title": "Marriage register, Bamberg, 1865-1886 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://data.matricula-online.eu/de/deutschland/bamberg/bamberg-st-gangolf/M10%252F32/?pg=20"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/vogel-klara-1.jpg",
@@ -1182,6 +1859,16 @@
           "image": "75"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/w3xm24zsjqg1/22f98e65-45b0-472d-aff1-fbd89442e460"
+        },
+        {
+          "title": "Marriage register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/xsm7pwbrnhf0/1e363c18-31c0-4120-8abc-549692179333"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/aubrac-pierre-1870-1.jpg",
@@ -1218,6 +1905,14 @@
         {
           "title": "Archives of Alsace, Colmar (real record linked as an example, unrelated to this invented family)",
           "url": "https://archives68.alsace.eu/"
+        },
+        {
+          "title": "Birth register, Riquewihr, 1810-1830 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/zk6bvm79x40s/65778adb-e666-4e00-a6d9-4cc944af9ece"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1828-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/mckwfltpbg85/ba300daf-ccf5-4448-b207-0dfd09acb377"
         }
       ],
       "photos": [
@@ -1251,6 +1946,16 @@
           "image": "44"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Colmar, 1830-1834 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/17rfqc3ldkn0/5451ffd3-7dff-429e-b7bd-e358090b51fd"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1828-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/mckwfltpbg85/ba300daf-ccf5-4448-b207-0dfd09acb377"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/schmitt-barbe-1830-1.jpg",
@@ -1290,6 +1995,16 @@
           "text": "Mathieu could tell a good barrel by ear: three knocks, then he listened. He knocked the same way at Salomé's door before asking for her hand.",
           "source": "Story made up for this example"
         }
+      ],
+      "sources": [
+        {
+          "title": "Parish register, Riquewihr, 1788-1791 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/6zr4klx51b8w/621cb7f5-9f0a-462e-85ac-e765e095fcd8"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1793-1827 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/szbjfg36wc14/bdbb0826-feca-4d0f-a926-fb0535b408b4"
+        }
       ]
     },
     {
@@ -1310,7 +2025,17 @@
           "source": "Fictional archives, Riquewihr, deaths 1860, no. 27",
           "image": "28"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Parish register, Riquewihr, 1788-1791 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/6zr4klx51b8w/621cb7f5-9f0a-462e-85ac-e765e095fcd8"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1793-1827 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/szbjfg36wc14/bdbb0826-feca-4d0f-a926-fb0535b408b4"
+        }
+      ]
     },
     {
       "id": "valmont-jacques-1755",
@@ -1334,7 +2059,13 @@
           "source": "Fictional archives, Riquewihr, deaths 1822, no. 5",
           "image": "6"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Marriage register, Riquewihr, 1768-1789 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/kv2x5dt8b43g/4eb6c5ab-7d1f-4ab7-a1a4-a65742f25445"
+        }
+      ]
     },
     {
       "id": "lauth-ursule",
@@ -1354,7 +2085,13 @@
           "source": "Fictional archives, Riquewihr, deaths 1831, no. 137",
           "image": "48"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Marriage register, Riquewihr, 1768-1789 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/kv2x5dt8b43g/4eb6c5ab-7d1f-4ab7-a1a4-a65742f25445"
+        }
+      ]
     },
     {
       "id": "bonnard-clotilde-1875",
@@ -1385,6 +2122,16 @@
           "date": "1912",
           "text": "All her life Clotilde kept a length of blue silk woven by Pierre. She never had it made into a dress, for fear of spoiling it.",
           "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1875 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/3stp602dwq51/e9d3bd47-c05d-4d55-b35c-f6fa5a1e3466"
+        },
+        {
+          "title": "Marriage register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/xsm7pwbrnhf0/1e363c18-31c0-4120-8abc-549692179333"
         }
       ],
       "photos": [
@@ -1431,6 +2178,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon (Croix-Rousse), 1838-1840 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/r5zt4bjdx8f7/760c5fdc-3b40-4a2a-ad61-6df0239f2f46"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fafa758b/arko_default_6a6b4d70c2bc6/image/136944"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/aubrac-benoit-1840-1.jpg",
@@ -1463,6 +2220,16 @@
           "image": "19"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon (Croix-Rousse), 1838-1840 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/r5zt4bjdx8f7/760c5fdc-3b40-4a2a-ad61-6df0239f2f46"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fafa758b/arko_default_6a6b4d70c2bc6/image/136944"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/guyot-philomene-1846-1.jpg",
@@ -1507,6 +2274,14 @@
         {
           "title": "Lyon city archives (real record linked as an example, unrelated to this invented family)",
           "url": "https://www.archives-lyon.fr/"
+        },
+        {
+          "title": "Birth register, Lyon (Croix-Rousse), 1802-1812 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/cp0nd32slwrk/95749c8d-e881-4592-9dde-d109a200977f"
+        },
+        {
+          "title": "Marriage register, Lyon, 1840 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/c7f5swnp93t8/c8642d8a-1f31-42d5-9a93-7d107e9c5a08"
         }
       ]
     },
@@ -1531,7 +2306,17 @@
           "source": "Fictional archives, Lyon, deaths 1880, no. 177",
           "image": "88"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon (Croix-Rousse), 1802-1812 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/cp0nd32slwrk/95749c8d-e881-4592-9dde-d109a200977f"
+        },
+        {
+          "title": "Marriage register, Lyon, 1840 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/c7f5swnp93t8/c8642d8a-1f31-42d5-9a93-7d107e9c5a08"
+        }
+      ]
     },
     {
       "id": "hertz-theophile-1862",
@@ -1576,6 +2361,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Colmar, 1860-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/b4lvqj2xk07n/402e52fa-17d7-4402-b33d-eae72fe71021"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/pc8703wx1ljm/df5c431d-5cc4-47b8-8797-cd152c5472b8"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/hertz-theophile-1862-1.jpg",
@@ -1607,6 +2402,16 @@
           "image": "6"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Riquewihr, 1863-1872 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/jxdrh87f3zn4/fff31bbe-6dd0-407c-b9a0-df97baed716d"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/pc8703wx1ljm/df5c431d-5cc4-47b8-8797-cd152c5472b8"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/zeller-sophie-1868-1.jpg",
@@ -1638,7 +2443,17 @@
           "source": "Fictional archives, Colmar, deaths 1897, no. 166",
           "image": "77"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Birth register, Colmar, 1830-1834 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/17rfqc3ldkn0/5451ffd3-7dff-429e-b7bd-e358090b51fd"
+        },
+        {
+          "title": "Death register, Genoa, 1898 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/ark:/12657/an_ua18355817/wQlrVKY"
+        }
+      ]
     },
     {
       "id": "klein-michel-1832",
@@ -1663,6 +2478,16 @@
           "image": "2"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Riquewihr, 1831-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/xt8dq5mcflrb/6814839f-36a6-4e5a-90a8-c27acc9c62d6"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1828-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/mckwfltpbg85/ba300daf-ccf5-4448-b207-0dfd09acb377"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/klein-michel-1832-1.jpg",
@@ -1700,6 +2525,16 @@
           "image": "42"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Riquewihr, 1831-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/xt8dq5mcflrb/6814839f-36a6-4e5a-90a8-c27acc9c62d6"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1828-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/mckwfltpbg85/ba300daf-ccf5-4448-b207-0dfd09acb377"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/riegert-catherine-1838-1.jpg",
@@ -1738,6 +2573,16 @@
           "image": "20"
         }
       },
+      "sources": [
+        {
+          "title": "Baptism register, Bamberg, 1856-1869 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://data.matricula-online.eu/de/deutschland/bamberg/bamberg-st-gangolf/M6%252F25/?pg=20"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fbaa916d/arko_default_6a6b4d70c2bc6/image/136970"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/bauer-konrad-1868-2.jpg",
@@ -1769,6 +2614,16 @@
           "image": "79"
         }
       },
+      "sources": [
+        {
+          "title": "Baptism register, Bamberg, 1870-1884 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://data.matricula-online.eu/de/deutschland/bamberg/bamberg-st-gangolf/M7%252F27/?pg=20"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1896 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fbaa916d/arko_default_6a6b4d70c2bc6/image/136970"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/lindner-therese-1872-1.jpg",
@@ -1805,6 +2660,14 @@
         {
           "title": "Parish register of Benterode, 1642-1874 (real record linked as an example, unrelated to this invented family)",
           "url": "https://archive.org/details/kirchenbuch-benterode-sichelnstein-1642-1874_202207"
+        },
+        {
+          "title": "Baptism register, Nuremberg, 1824-1834 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://data.matricula-online.eu/de/deutschland/bamberg/nurnberg-unsere-liebe-frau/M4%252F46/?pg=20"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1828-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/mckwfltpbg85/ba300daf-ccf5-4448-b207-0dfd09acb377"
         }
       ],
       "photos": [
@@ -1844,6 +2707,16 @@
           "image": "74"
         }
       },
+      "sources": [
+        {
+          "title": "Baptism register, Nuremberg, 1824-1834 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://data.matricula-online.eu/de/deutschland/bamberg/nurnberg-unsere-liebe-frau/M4%252F46/?pg=20"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1828-1862 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/mckwfltpbg85/ba300daf-ccf5-4448-b207-0dfd09acb377"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/brandt-margarete-1834-1.jpg",
@@ -1882,6 +2755,16 @@
           "image": "22"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1875 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/3stp602dwq51/e9d3bd47-c05d-4d55-b35c-f6fa5a1e3466"
+        },
+        {
+          "title": "Marriage register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/xsm7pwbrnhf0/1e363c18-31c0-4120-8abc-549692179333"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/perrachon-antoine-1873-2.jpg",
@@ -1914,6 +2797,16 @@
           "image": "31"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1876 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/6z5n9t4gh37r/c4067117-2461-4534-a6f4-a193f614b6a6"
+        },
+        {
+          "title": "Marriage register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/xsm7pwbrnhf0/1e363c18-31c0-4120-8abc-549692179333"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/chabert-marguerite-1878-1.jpg",
@@ -1958,6 +2851,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1868 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/b5r1wlc70mjd/4871453f-891b-4d18-b368-1497dc9900b8"
+        },
+        {
+          "title": "Marriage register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/xsm7pwbrnhf0/1e363c18-31c0-4120-8abc-549692179333"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/delorme-francois-1869-1.jpg",
@@ -1989,6 +2892,16 @@
           "image": "76"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1875 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/3stp602dwq51/e9d3bd47-c05d-4d55-b35c-f6fa5a1e3466"
+        },
+        {
+          "title": "Marriage register, Lyon, 1899 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/xsm7pwbrnhf0/1e363c18-31c0-4120-8abc-549692179333"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/vittoz-adele-1874-1.jpg",
@@ -2021,6 +2934,16 @@
           "image": "64"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon (Croix-Rousse), 1838-1840 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/r5zt4bjdx8f7/760c5fdc-3b40-4a2a-ad61-6df0239f2f46"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fafa758b/arko_default_6a6b4d70c2bc6/image/136944"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/delorme-joseph-1838-1.jpg",
@@ -2052,6 +2975,16 @@
           "image": "62"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon (Croix-Rousse), 1838-1840 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/r5zt4bjdx8f7/760c5fdc-3b40-4a2a-ad61-6df0239f2f46"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b6fafa758b/arko_default_6a6b4d70c2bc6/image/136944"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/lavorel-peronne-1842-1.jpg",
@@ -2104,6 +3037,16 @@
           }
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1876 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/6z5n9t4gh37r/c4067117-2461-4534-a6f4-a193f614b6a6"
+        },
+        {
+          "title": "Marriage register, Lyon, 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/ft9mpvn1rslg/52d501c8-ae5c-40de-9f8c-efb31dd047aa"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/savoyen-jean-1876-1.jpg",
@@ -2143,6 +3086,16 @@
           "text": "A widow at thirty-five, Célestine took over the dairy with her daughter Anna. She recorded every wheel of cheese in a notebook, in a hand that grew firmer month by month.",
           "source": "Story made up for this example"
         }
+      ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1876 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/6z5n9t4gh37r/c4067117-2461-4534-a6f4-a193f614b6a6"
+        },
+        {
+          "title": "Marriage register, Lyon, 1901 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/ft9mpvn1rslg/52d501c8-ae5c-40de-9f8c-efb31dd047aa"
+        }
       ]
     },
     {
@@ -2167,6 +3120,16 @@
           "image": "61"
         }
       },
+      "sources": [
+        {
+          "title": "Ten-year tables, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/p3km0vsjb78l/6a5d834a-d740-4f94-87f2-4d694aa17c03"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1908 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b968c7c839/arko_default_6a6b4d70c2bc6/image/186809"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/valmont-eugenie-1886-1.jpg",
@@ -2199,6 +3162,16 @@
           "image": "73"
         }
       },
+      "sources": [
+        {
+          "title": "Ten-year tables, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/p3km0vsjb78l/6a5d834a-d740-4f94-87f2-4d694aa17c03"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1908 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b968c7c839/arko_default_6a6b4d70c2bc6/image/186809"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/mosser-charles-1882-2.jpg",
@@ -2239,6 +3212,16 @@
           "source": "Story made up for this example"
         }
       ],
+      "sources": [
+        {
+          "title": "Ten-year tables, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/p3km0vsjb78l/6a5d834a-d740-4f94-87f2-4d694aa17c03"
+        },
+        {
+          "title": "Marriage register, Riquewihr, 1883-1892 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/ark:/46858/pc8703wx1ljm/df5c431d-5cc4-47b8-8797-cd152c5472b8"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/valmont-emilie-1893-1.jpg",
@@ -2271,6 +3254,16 @@
           "image": "53"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1908 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/968cf3s4bzk5/0320a4c7-3773-46a6-92e8-9c5657098e01"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1908 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b968c7c839/arko_default_6a6b4d70c2bc6/image/186809"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/mosser-berthe-1912-1.jpg",
@@ -2319,6 +3312,16 @@
           "note": "Opens a photography studio with Yvonne."
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1908 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/968cf3s4bzk5/0320a4c7-3773-46a6-92e8-9c5657098e01"
+        },
+        {
+          "title": "Marriage register, La Turballe (Loire-Atlantique), 1908 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives-numerisees.loire-atlantique.fr/chercher/etat-civil-et-registres-paroissiaux#/_recherche-api/visionneuse-infos/arko_default_6a6b4ac0309a5/arko_fiche_6a6b968c7c839/arko_default_6a6b4d70c2bc6/image/186809"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/mosser-paul-1915-2.jpg",
@@ -2351,6 +3354,12 @@
           "image": "57"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/pw3h4608zb7r/79d7897d-6dd1-4ecb-a3b9-7060cf6c6922"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/staub-yvonne-1920-1.jpg",
@@ -2372,6 +3381,7 @@
         "date": "1947-10-02",
         "place": "strasbourg"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/mosser-gerard-1.jpg",
@@ -2379,8 +3389,7 @@
           "date": "2015",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "hugel-monique",
@@ -2393,6 +3402,7 @@
         "date": "1950",
         "place": "strasbourg"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/hugel-monique-1.jpg",
@@ -2406,8 +3416,7 @@
           "date": "2022",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "mosser-sandrine",
@@ -2421,6 +3430,7 @@
         "date": "1975",
         "place": "strasbourg"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/mosser-sandrine-1.jpg",
@@ -2434,8 +3444,7 @@
           "date": "2022",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "mosser-thomas",
@@ -2449,6 +3458,7 @@
         "date": "1979",
         "place": "strasbourg"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/mosser-thomas-1.jpg",
@@ -2456,8 +3466,7 @@
           "date": "2021",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "valmont-jeanne-1925",
@@ -2498,6 +3507,16 @@
           "note": "Joins her brother Lucien's printing shop."
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/nlpcxh4g8v07/915bdb64-50f6-4d6f-96b6-ae8f603bc92f"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/valmont-jeanne-1925-1.jpg",
@@ -2530,6 +3549,12 @@
           "image": "49"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1922 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/pw3h4608zb7r/79d7897d-6dd1-4ecb-a3b9-7060cf6c6922"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/grandval-marcel-1921-2.jpg",
@@ -2564,6 +3589,7 @@
         "date": "1953-08-27",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/grandval-bernard-1.jpg",
@@ -2577,8 +3603,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "perret-chantal",
@@ -2604,6 +3629,7 @@
         "date": "1981",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/grandval-celine-1.jpg",
@@ -2611,8 +3637,7 @@
           "date": "2021",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "grandval-guillaume",
@@ -2626,6 +3651,7 @@
         "date": "1984",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/grandval-guillaume-1.jpg",
@@ -2639,8 +3665,7 @@
           "date": "2024",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "meunier-laura",
@@ -2653,6 +3678,7 @@
         "date": "1986",
         "place": "annecy"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/meunier-laura-1.jpg",
@@ -2666,8 +3692,7 @@
           "date": "2024",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "grandval-zoe",
@@ -2680,6 +3705,7 @@
         "date": "2015",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/grandval-guillaume-2.jpg",
@@ -2687,8 +3713,7 @@
           "date": "2024",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "grandval-hugo",
@@ -2701,6 +3726,7 @@
         "date": "2018",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/grandval-guillaume-2.jpg",
@@ -2708,8 +3734,7 @@
           "date": "2024",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "gauthier-didier",
@@ -2723,6 +3748,32 @@
         "date": "1948",
         "place": "strasbourg"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The bridge for hedgehogs",
+          "date": "1996",
+          "text": "Didier designed a footbridge and added, without a word to anyone, a tunnel for hedgehogs. It appears on the plans as \"outlet no. 7\".",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "1971",
+          "place": "strasbourg",
+          "note": "Engineering degree."
+        },
+        {
+          "type": "occupation",
+          "date": "1972",
+          "place": "lyon",
+          "note": "Joins a bridge design office."
+        }
+      ],
+      "details": {
+        "Interests": "Bridges, hedgehogs, chess"
+      },
       "photos": [
         {
           "file": "img/people/gauthier-didier-1.jpg",
@@ -2730,8 +3781,7 @@
           "date": "2020",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "gauthier-claire",
@@ -2745,6 +3795,26 @@
         "date": "1977",
         "place": "lyon"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "Concerto for cello and cat",
+          "date": "1995",
+          "text": "Claire recorded her first piece on the cello at her grandmother Marthe's. The cat miaowed in tune in the ninth bar, and she kept that take.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "2001",
+          "place": "lyon",
+          "note": "Joins an orchestra."
+        }
+      ],
+      "details": {
+        "Interests": "Cello, cats, night trains"
+      },
       "photos": [
         {
           "file": "img/people/gauthier-claire-1.jpg",
@@ -2752,8 +3822,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "gauthier-mathieu",
@@ -2767,6 +3836,15 @@
         "date": "1980",
         "place": "lyon"
       },
+      "photoConsent": true,
+      "stories": [
+        {
+          "title": "The cow on the ferry",
+          "date": "2012",
+          "text": "Called to a cow on the far side of the lake, Mathieu found it quicker to bring her back by boat. She stood at the bow the whole way.",
+          "source": "Story made up for this example"
+        }
+      ],
       "events": [
         {
           "type": "residence",
@@ -2775,6 +3853,9 @@
           "note": "Opens his practice."
         }
       ],
+      "details": {
+        "Interests": "Mountain walks, cheese, stray dogs"
+      },
       "photos": [
         {
           "file": "img/people/gauthier-mathieu-2.jpg",
@@ -2782,8 +3863,7 @@
           "date": "2008",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "renard-aude",
@@ -2796,6 +3876,7 @@
         "date": "1982",
         "place": "annecy"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/renard-aude-1.jpg",
@@ -2803,8 +3884,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "gauthier-jules",
@@ -2869,6 +3949,16 @@
           "note": "Goes to repair an organ and settles there."
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1924 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/r41cx7kqjvg3/1e55d69b-f9c6-4adc-bc4c-643d20d67b9c"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/keller-friedrich-1929-1.jpg",
@@ -2899,7 +3989,13 @@
           "source": "Fictional archives, Nuremberg, deaths 2020, no. 161",
           "image": "72"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        }
+      ]
     },
     {
       "id": "keller-petra",
@@ -2938,6 +4034,7 @@
         "date": "1988",
         "place": "nuremberg"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/braun-jonas-1.jpg",
@@ -2945,8 +4042,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "aubrac-suzette-1931",
@@ -2977,6 +4073,16 @@
           "date": "1952",
           "text": "Suzette left a hat on the tram. It took the driver, Robert, three weeks to find her, then a year to propose.",
           "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
         }
       ],
       "photos": [
@@ -3011,6 +4117,12 @@
           "image": "42"
         }
       },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/fayolle-robert-1927-2.jpg",
@@ -3072,6 +4184,16 @@
           "note": "Joins a silk house."
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/aubrac-louis-1934-2.jpg",
@@ -3092,6 +4214,7 @@
         "date": "1938",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/chavant-denise-1.jpg",
@@ -3099,8 +4222,7 @@
           "date": "1961",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "aubrac-patrick",
@@ -3139,6 +4261,7 @@
         "date": "1993",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/aubrac-manon-1.jpg",
@@ -3146,8 +4269,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "aubrac-theo",
@@ -3160,6 +4282,7 @@
         "date": "1996",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/aubrac-theo-1.jpg",
@@ -3167,8 +4290,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "aubrac-michel",
@@ -3182,6 +4304,7 @@
         "date": "1961",
         "place": "lyon"
       },
+      "photoConsent": true,
       "stories": [
         {
           "title": "A violin for Chloé",
@@ -3203,8 +4326,7 @@
           "date": "2015",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "mercier-isabelle",
@@ -3230,6 +4352,7 @@
         "date": "1991",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/aubrac-maxime-1.jpg",
@@ -3237,8 +4360,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "aubrac-chloe",
@@ -3252,6 +4374,7 @@
         "date": "1994",
         "place": "lyon"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/aubrac-chloe-1.jpg",
@@ -3259,8 +4382,7 @@
           "date": "2017",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "delorme-georges-1934",
@@ -3293,6 +4415,16 @@
           "source": "Story made up for this example"
         }
       ],
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        },
+        {
+          "title": "Marriage register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/1mt92jf6ksrl/885a5759-5c5e-457b-b9aa-8ef7de91aaab"
+        }
+      ],
       "photos": [
         {
           "file": "img/people/delorme-georges-1934-1.jpg",
@@ -3323,7 +4455,13 @@
           "source": "Fictional archives, Annecy, deaths 2016, no. 180",
           "image": "1"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Birth register, Lyon, 1925 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://recherches.archives-lyon.fr/ark:/18811/p21nzhwt9kdv/d7c53af4-f125-4797-9bb4-db14e3b619d4"
+        }
+      ]
     },
     {
       "id": "delorme-alain",
@@ -3337,6 +4475,7 @@
         "date": "1962",
         "place": "annecy"
       },
+      "photoConsent": true,
       "photos": [
         {
           "file": "img/people/delorme-alain-1.jpg",
@@ -3350,8 +4489,7 @@
           "date": "2016",
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
-      ],
-      "photoConsent": true
+      ]
     },
     {
       "id": "valmont-iris",
@@ -3363,6 +4501,17 @@
       "birth": {
         "date": "2015",
         "place": "lyon"
+      },
+      "stories": [
+        {
+          "title": "The octopus's name",
+          "date": "2024",
+          "text": "Iris wrote to an aquarium to ask the name of its octopus. It had none, so they let her choose: it is called Shampoo, after her mother's.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "details": {
+        "Interests": "Octopuses, drawing, roller skating"
       }
     }
   ],
