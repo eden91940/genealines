@@ -288,9 +288,9 @@ test('personne désignée par l\'invitation : dite à ses appareils seulement, l
   const c1 = s.cookieDe(await s.aller('/acces/entrer', { corps: { code: x.code } })), c2 = s.cookieDe(await s.aller('/acces/entrer', { corps: { code: y.code } }));
   assert.deepEqual(await qui(c1), ['valmont-julie']); assert.deepEqual(await qui(c2), []); assert.deepEqual(await qui(a), []);
   assert.deepEqual(await qui(s.cookieDe(await s.aller('/acces/entrer', { cookie: c1, corps: { code: z.code } }))), ['santoro-elena', 'valmont-julie']);
-  assert.equal((await post('personne', { id: y.id, personne: 'serra-marco' })).status, 200); assert.deepEqual(await qui(c2), ['serra-marco']);
+  assert.equal((await post('personne', { id: y.id, personne: 'rovelli-marco' })).status, 200); assert.deepEqual(await qui(c2), ['rovelli-marco']);
   assert.equal((await post('personne', { id: y.id, personne: '<b>' })).status, 400); assert.equal((await post('personne', { id: 99, personne: '' })).status, 404);
-  assert.equal((await s.aller('/acces/admin/personne', { cookie: c1, corps: { id: x.id, personne: 'serra-marco' } })).status, 403);
+  assert.equal((await s.aller('/acces/admin/personne', { cookie: c1, corps: { id: x.id, personne: 'rovelli-marco' } })).status, 403);
   await post('personne', { id: y.id, personne: '' }); assert.deepEqual(await qui(c2), []);
   await s.aller('/acces/demander', { corps: { prenom: 'Inès', nom: 'Essai', contact: 'f@example.org' } });
   const lire = async () => (await s.aller('/acces/admin', { cookie: a })).json(), [q] = (await lire()).demandes;

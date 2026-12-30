@@ -202,11 +202,11 @@
       "accordPhotos": true
     },
     {
-      "id": "serra-marco",
+      "id": "rovelli-marco",
       "prenom": "Marco",
-      "nom": "SERRA",
+      "nom": "ROVELLI",
       "sexe": "M",
-      "famille": "SERRA",
+      "famille": "ROVELLI",
       "vivant": true,
       "naissance": {
         "date": "1986",
@@ -214,7 +214,7 @@
       },
       "photos": [
         {
-          "fichier": "img/personnes/serra-marco-2.jpg",
+          "fichier": "img/personnes/rovelli-marco-2.jpg",
           "legende": "Portrait",
           "date": "2014",
           "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
@@ -223,11 +223,11 @@
       "accordPhotos": true
     },
     {
-      "id": "serra-lina",
+      "id": "rovelli-lina",
       "prenom": "Lina",
-      "nom": "SERRA",
+      "nom": "ROVELLI",
       "sexe": "F",
-      "famille": "SERRA",
+      "famille": "ROVELLI",
       "vivant": true,
       "naissance": {
         "date": "2016",
@@ -3155,9 +3155,9 @@
       ]
     },
     {
-      "id": "u-serra-marco--valmont-julie",
+      "id": "u-rovelli-marco--valmont-julie",
       "conjoints": [
-        "serra-marco",
+        "rovelli-marco",
         "valmont-julie"
       ],
       "mariage": {
@@ -3165,11 +3165,11 @@
         "lieu": "lyon"
       },
       "enfants": [
-        "serra-lina"
+        "rovelli-lina"
       ],
       "photos": [
         {
-          "fichier": "img/personnes/serra-marco-1.jpg",
+          "fichier": "img/personnes/rovelli-marco-1.jpg",
           "legende": "Mariage",
           "date": "2014-06-14",
           "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
