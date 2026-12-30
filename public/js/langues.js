@@ -2,6 +2,7 @@
 // Une langue, c'est : une ligne ici ; langues/<code>.json, { "texte français": "traduction" } ;
 // ses mots de la parenté dans parente-grammaires.js (en attendant, ceux de l'anglais) ; ses formules de doute dans certitude.js.
 // Contrôle : node outils/tester_langues.mjs ; textes à traduire : node outils/traductions.mjs --interface <code>
+import { SECOURS } from './reglages.js';
 // Drapeaux 24 × 16 : dessinés ici, car Windows n'affiche pas les drapeaux en emoji
 const bandes = (cs, debout) => cs.map((c, i) => debout ? `<path fill="${c}" d="M${i * 8} 0h8v16h-8z"/>` : `<path fill="${c}" d="M0 ${i * 16 / 3}h24v${16 / 3}H0z"/>`).join('');
 export const LANGUES = {
@@ -10,8 +11,6 @@ export const LANGUES = {
   it: { nom: 'Italiano', drapeau: bandes(['#009246', '#fff', '#ce2b37'], true) },
   de: { nom: 'Deutsch', drapeau: bandes(['#000', '#d00', '#ffce00']) },
 };
-// Langue d'un visiteur dont le navigateur n'en demande aucune de la liste
-export const SECOURS = 'en';
 export const connue = l => typeof l === 'string' && Object.hasOwn(LANGUES, l);
 const CLE = 'arbre.langue';
 export const lireChoix = () => { try { return localStorage.getItem(CLE); } catch { return null; /* navigation privée */ } };

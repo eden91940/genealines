@@ -374,3 +374,9 @@ test('chaque arbre déclaré a son fichier, au même titre', () => {
     for (const [autre, { familles }] of Object.entries(meta.autresArbres || {})) assert.deepEqual(Object.entries(familles).map(([n, f]) => [n, f.couleur]), SITE[autre].noms.map(([n, c]) => [n.toUpperCase(), c]), `${a} : noms et couleurs de ${autre}`);
   }
 });
+
+test('version du site : lisible sans invitation, vide sans mise en ligne', async () => {
+  const lire = async plus => { const r = await site(plus).aller('/acces/version'); assert.equal(r.status, 200); return r.json(); };
+  assert.deepEqual(await lire({ VERSION: { id: '01234567-89ab-cdef', tag: '', timestamp: '2026-01-02T03:04:05Z' } }), { id: '01234567', date: '2026-01-02T03:04:05Z' });
+  assert.deepEqual(await lire({}), { id: null, date: null });
+});

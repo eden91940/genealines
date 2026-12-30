@@ -81,4 +81,6 @@ Follow `CONTRIBUTING.md`. In particular:
 - `run_worker_first` in `wrangler.jsonc` must stay `true`: without it, every family's data is public.
 - Access is refused by default. Any change to `serveur/acces.js` needs a test in `outils/tester_acces.mjs`.
 - No dependency, no build step, no inline script.
+- If `genealines.json` exists, this is someone's site following a released version. Do not edit the code files it lists: suggest the change to the Genealines project,
+  then update with `node outils/genealines.mjs <version>`.
 - Test with the example trees. Never put real data in a test, an issue or a commit message.

@@ -154,6 +154,20 @@ The agent will find its rules in [AGENTS.md](AGENTS.md): invent nothing, cite so
 4. Add photos: [PHOTOS.md](PHOTOS.md).
 5. When you no longer need the examples, remove their folders and their entries in `serveur/arbres.js`.
 
+## Update your site
+
+Your site is your own copy. To move its code to a newer version, commit your work, then:
+
+```
+node outils/genealines.mjs            # your version, and the latest one
+node outils/genealines.mjs derniere   # install the latest ("derniere"), or give a number such as 1.2.0
+npm test
+```
+
+Your trees, `serveur/arbres.js`, `public/js/reglages.js` (default language), icons, `wrangler.jsonc` and documents are never changed.
+Look at the changes with `git diff`, then commit. If you edited other code files, the command stops and lists them.
+What changed is in the [changelog](CHANGELOG.md). The help page of your site shows both versions, at the bottom.
+
 ## Privacy
 
 - People marked `"vivant": true` (living) have their dates, places and stories hidden, unless you set `masquerVivants` to `false`.
@@ -170,7 +184,7 @@ The agent will find its rules in [AGENTS.md](AGENTS.md): invent nothing, cite so
 | `public/arbres/<tree>/` | A tree's data, photos and translations |
 | `public/langues/` | The interface, one file per language |
 | `serveur/` | Access control (`acces.js`), list of trees (`arbres.js`), security headers (`securite.js`) |
-| `outils/` | Local server, checks, GEDCOM import, photos, translations, tests |
+| `outils/` | Local server, checks, GEDCOM import, photos, translations, updates, tests |
 
 Documentation is in English. File names, field names, code comments and command-line messages are in French, where the project started.
 

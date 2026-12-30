@@ -7,6 +7,8 @@
   "preview_urls": false,
   // Keep variables set by hand in the dashboard.
   "keep_vars": true,
+  // Date and number of each deployment, shown at the bottom of the help page.
+  "version_metadata": { "binding": "VERSION" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",

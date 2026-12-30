@@ -40,3 +40,13 @@ For Spanish (`es`), for example:
 6. Run `npm test`.
 
 Languages written from right to left would also need layout work.
+
+## Releasing a version
+
+Sites follow numbered versions (`node outils/genealines.mjs`), never the latest commit.
+
+1. Set the new number in `public/js/version.js` and describe the changes in `CHANGELOG.md`.
+2. Run `npm test` and `npm run test:navigateur`, then commit.
+3. Tag the commit with the same number and push it: `git tag v1.2.0`, then `git push origin main v1.2.0`. A published tag never moves.
+
+A file that belongs to each site, not to the project, goes in the `A_VOUS` list of `outils/genealines.mjs`.

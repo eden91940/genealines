@@ -36,6 +36,14 @@ class Site(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(corps)
             return
+        if c == '/acces/version':  # pas de mise en ligne en local : l'aide n'écrit que la version de Genealines
+            corps = b'{"id":null,"date":null}'
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(corps)))
+            self.end_headers()
+            self.wfile.write(corps)
+            return
         m = re.fullmatch(r'/([a-z0-9-]+)(?:/(.*))?', c)
         if c == '/':
             self.path = '/choix.html'

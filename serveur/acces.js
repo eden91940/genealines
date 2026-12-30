@@ -187,6 +187,8 @@ async function api(req, env, url, ctx) {
     if (!await estAdmin(req, env)) return refus('Clé demandée.');
     await tables(env.DB); return lister(env);
   }
+  // Version du site : la mise en ligne en cours, que Cloudflare date et numérote (wrangler.jsonc, version_metadata). Rien de privé.
+  if (req.method === 'GET' && c === '/acces/version') return json({ id: env.VERSION?.id?.slice(0, 8) || null, date: env.VERSION?.timestamp || null });
   if (req.method === 'GET' && c === '/acces/arbres') {      // les arbres ouverts à ce visiteur : page de choix, accueil
     const a = await estAdmin(req, env) ? { arbres: Object.keys(ARBRES), personnes: [] } : await appareil(req, env);
     return a || PUBLICS.length ? json({ arbres: choix(avecPublics(a?.arbres || [])), personnes: a?.personnes || [], premier: PREMIER }) : refus('Accès réservé.');
@@ -244,7 +246,7 @@ async function entree(env, url, arbre, statut, index) {
 }
 
 // Le code des deux pages lisibles sans invitation (entrée, gestion) : aucune donnée
-const OUVERTS = new Set(['/js/paysages.js', '/js/langues.js', '/js/entree.js', '/js/gestion.js', '/js/langue.js', '/js/traduire.js']), TEXTES = /^\/langues\/[a-z]{2}\.json$/;
+const OUVERTS = new Set(['/js/paysages.js', '/js/langues.js', '/js/reglages.js', '/js/entree.js', '/js/gestion.js', '/js/langue.js', '/js/traduire.js']), TEXTES = /^\/langues\/[a-z]{2}\.json$/;
 async function repondre(req, env, ctx) {
   const url = new URL(req.url), c = url.pathname;
   // Jamais en clair : le code et la clé seraient lisibles en route, et le navigateur refuserait le cookie
