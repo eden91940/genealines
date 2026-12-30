@@ -14,9 +14,7 @@ You can put it online for free, open to invited guests only.
 | **Map** | **Home page** |
 | [![Places where the family lived, and the moves between them](screenshots/map.webp)](https://genealines.pages.dev/valmont-keller/arbre.html?lang=en#carte) | [![A family story on a night map](screenshots/home.webp)](https://genealines.pages.dev/valmont-keller/?lang=en) |
 
-<!-- To show once the repository is public:
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/eden91940/genealines)
--->
 
 - **Chart** of the lines of descent through time, **Couples** to see who married whom, **Map** of where people lived.
 - A page per person: stories, facts, family, sources, photos, and how they are related to *you* ("your great-grandfather").
