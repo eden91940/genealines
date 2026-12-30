@@ -1,0 +1,19 @@
+name: Bug
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**No real family data**, in the text or in screenshots. Try to see the problem on the [demo](https://genealines.pages.dev/), whose families are invented."
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it
+      description: What you did, what you expected, what happened. A link to the demo helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version, browser and device
+      description: The version is at the bottom of the help page.

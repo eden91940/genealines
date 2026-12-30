@@ -1,0 +1,17 @@
+name: Idea
+description: A view, a language, a source, an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would it help you do?
+      description: The need first, then the solution you imagine. **No real family data.**
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Your help
+      options:
+        - label: I would like to work on it, once we agree on the direction

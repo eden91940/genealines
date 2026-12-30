@@ -8,7 +8,8 @@
   "scripts": {
     "start": "python tools/serve.py",
     "test": "node tools/test_all.mjs",
-    "test:browser": "node tools/test_all.mjs --browser"
+    "test:browser": "node tools/test_all.mjs --browser",
+    "conventions": "node .github/check_conventions.mjs"
   },
   "cloudflare": {
     "bindings": {

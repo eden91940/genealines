@@ -247,7 +247,9 @@ Genealines is a young project, and help of any size is welcome: a new view, a la
 
 - **An idea or a bug?** [Open an issue](https://github.com/eden91940/genealines/issues).
 - **A change?** Send a pull request. For a large one, open an issue first so that we can agree on the direction.
-- [CONTRIBUTING.md](CONTRIBUTING.md) explains the code, the tests and how to add a language. Use the invented trees, **never real family data**.
+- [CONTRIBUTING.md](CONTRIBUTING.md) gives the few rules to follow, the tests and how to add a language. English is the default language. Use the invented trees, **never real family data**.
+- **With an AI agent?** It finds the same rules in [AGENTS.md](AGENTS.md). You remain the author: read and try the change before sending it.
+- Automatic checks run on every pull request; the maintainer reviews and merges.
 
 [Reporting a security problem](SECURITY.md)
 
