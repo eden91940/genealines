@@ -1,0 +1,42 @@
+/* Choix de la langue (js/choix-langue.js) : bouton à drapeau des en-têtes, et sa liste. Les couleurs suivent la page :
+   --l-bord et --l-survol sont fixés par chaque en-tête ; la liste est toujours claire. */
+.langue{--l-bord:rgba(244,241,234,.6);--l-survol:#f4f1ea;--l-survol-texte:#0f1720;position:relative;flex:none}
+.langue button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.langue-bouton{display:flex;align-items:center;gap:8px;height:42px;padding:0 13px;border-radius:999px;border:1px solid var(--l-bord);background:transparent;font-weight:700!important;font-size:14px!important;line-height:1;white-space:nowrap}
+.langue-bouton:hover,.langue-bouton[aria-expanded=true]{background:var(--l-survol);color:var(--l-survol-texte)}
+.langue-bouton:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.drapeau{flex:none;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(24,33,43,.22)}
+.langue-fleche{transition:transform .16s}[aria-expanded=true] .langue-fleche{transform:rotate(180deg)}
+#langues{position:absolute;z-index:1200;top:calc(100% + 8px);right:0;margin:0;padding:6px;list-style:none;min-width:172px;border-radius:14px;background:#fff;color:#18212b;box-shadow:0 10px 34px rgba(15,23,32,.32)}
+#langues[hidden]{display:none}
+#langues button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;font-weight:600;font-size:15px;text-align:left}
+#langues button:hover{background:#eef0ee}#langues button[aria-current]{background:#e4e8e4;font-weight:800}
+#langues button:focus-visible{outline:2px solid #18212b;outline-offset:-2px}
+/* Barre de l'arbre : à gauche, à côté du bouton d'accueil ; la liste s'ouvre vers la droite */
+.bar .langue{--l-bord:var(--trait);--l-survol:#fff;--l-survol-texte:var(--encre)}
+.bar .langue-bouton{height:40px;font-size:13px!important}
+.bar .langue-bouton:hover{border-color:var(--encre)}
+.bar #langues{right:auto;left:0}
+/* Accueil et diaporama : à droite, contre le bouton « Diaporama » ou « Plein écran » */
+.tete .langue{margin-left:auto}.tete .langue + .plein{margin-left:0}
+@media (min-width:761px){.tete .aide{margin-left:auto}.autres:not([hidden]) + .aide,.tete .aide + .langue{margin-left:0}}   /* « Autres arbres », « Aide », la langue : le premier pousse le groupe à droite */
+.repos .langue{opacity:0}
+/* Téléphone : le drapeau seul */
+@media (max-width:760px){
+  .langue-bouton{width:42px;padding:0;justify-content:center}.langue-bouton span,.langue-fleche{display:none}
+  .bar .langue-bouton{width:36px;border-color:transparent}
+  /* Accueil : le titre, le drapeau et le diaporama tiennent sur une ligne dès 320 px */
+  .tete:has(#titre){gap:6px}.tete:has(#titre) #titre{font-size:clamp(13.5px,4.3vw,27px)}.tete:has(#titre) :is(.langue-bouton,.diaporama){width:40px;height:40px}
+  .tete:has(#titre) #titre.long{font-size:min(5.9vw - 7.1px,4.3vw,27px)}   /* « Santoro, Bellini, Marchetti, Fontana » */
+  .tete .plein{flex:none}
+}
+@media (min-width:761px) and (max-width:859px){.tete:has(#titre.long){right:12px;gap:8px}#titre.long{font-size:20px}}
+/* Accueil en allemand sur téléphone : « Ein anderer Name » et « Nur umsehen » tiennent à côté du titre */
+@media (max-width:480px){:root[lang=de] .liens{gap:10px}:root[lang=de] .lien{font-size:12px}:root[lang=de] .bande h2{font-size:22px}:root[lang=de] .entrer h3{font-size:14.5px}}
+/* Diaporama sur petit téléphone : « Récit 1 sur 30 » suffit */
+@media (max-width:480px){#saison{display:none}}
+/* Téléphone : les trois vues sans leurs icônes, pour que « Carte » ne touche pas la loupe */
+@media (max-width:480px){.seg button svg{display:none}}
+/* Fiche : des onglets à la largeur de leur mot, plus long qu'en français (« Geschichte ») */
+:root:not([lang=fr]) .onglets button{flex:1 1 auto;padding:0 5px}
+@media (prefers-reduced-motion:reduce){.langue-fleche{transition:none}}

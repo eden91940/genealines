@@ -1,0 +1,34 @@
+/* Passage vers un autre arbre (js/correspondance.js) : lien de la fiche, pilule du plan, bouton de la tuile, écran de correspondance */
+#volet .corresp{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 14px;border-radius:12px;background:var(--encre);color:#f4f1ea;text-decoration:none}
+#volet.serre .corresp{min-height:44px;padding:5px 14px}#volet.serre .corresp small{display:none}
+#volet .corresp:hover{background:#0f1720}
+#volet .corresp:focus-visible{outline:3px solid #e8cd85;outline-offset:2px}
+.corresp i{flex:none;width:14px;height:30px;border:3px solid #fff;border-radius:7px;background:linear-gradient(color-mix(in srgb,var(--de) 72%,#fff) 50%,color-mix(in srgb,var(--vers) 72%,#fff) 50%)}
+.corresp span:not(.nf){flex:1;min-width:0;display:grid;gap:1px}
+.corresp small{font-size:12px;line-height:1.35;color:#b3bdc5}
+.corresp b{font-size:16px;line-height:1.4;font-weight:800}
+.corresp .nf,.corr .nf{text-decoration-color:color-mix(in srgb,var(--nf) 72%,#fff)}
+.corresp svg{flex:none}.corresp svg:last-child,.corresp.ferme svg:nth-last-child(2){display:none}.corresp.ferme svg:last-child{display:block}
+.vc-corr{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;box-sizing:border-box;transform:scale(var(--kc,1));display:grid;place-items:center;border:1.5px solid #fff;border-radius:50%;background:var(--encre);color:#fff;cursor:pointer;transition:background-color .15s}
+.vc-corr:hover{background:var(--accent)}
+.vc-corr:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vc-corr svg:last-child,.vc-corr.ferme svg:first-child{display:none}.vc-corr.ferme svg:last-child{display:block}
+.tres-loin .vc-corr{visibility:hidden}
+.pilule.corr-p text{fill:#fff}.pilule.corr-p .fond{fill:var(--encre)}
+.corr{position:fixed;inset:0;z-index:5000;display:grid;align-content:center;justify-items:center;overflow:hidden;padding:24px;background:#0f1720;color:#f4f1ea;text-align:center;font-family:Overpass,system-ui,sans-serif;animation:corr-nuit .28s ease-out}
+.corr p{margin:0;text-wrap:balance}
+.corr-mot{font-size:15px;font-weight:600;color:#b3bdc5}
+.corr-plan{width:320px;max-width:100%;overflow:visible;margin:22px 0 18px}
+.corr-plan path{fill:none;stroke:color-mix(in srgb,var(--c) 72%,#fff);stroke-width:12;stroke-dasharray:1;animation:corr-trait .55s .12s cubic-bezier(.3,0,.2,1) backwards}
+.corr-plan .a{animation-delay:.8s}
+.corr-plan rect{fill:#0f1720;stroke:#fff;stroke-width:7;transform-box:fill-box;transform-origin:center;animation:corr-gare .3s .58s cubic-bezier(.2,.8,.3,1) backwards}
+.corr-gare{font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.corr-vers{margin-top:8px!important;font-size:19px;font-weight:600;line-height:1.5}
+.corr.arrivee,.corr.arrivee *{animation:none}
+.corr.arrivee{animation:corr-fin .4s 8s forwards}          /* secours : l'arbre n'a pas pu se charger */
+.corr.part{opacity:0;pointer-events:none;transition:opacity .45s ease-out}
+@keyframes corr-nuit{from{opacity:0}}
+@keyframes corr-trait{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes corr-gare{from{transform:scale(0)}}
+@keyframes corr-fin{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.corr,.corr *{animation:none}.corr.part{transition:none}}

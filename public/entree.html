@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arbres de famille</title>
+<meta name="description" content="Arbres généalogiques familiaux. Accès sur invitation.">
+<!-- Seule page visible sans invitation (serveur/acces.js) : textes dans langues/, paysages dans js/paysages.js ; aucun nom de personne vivante n'y figure.
+     Titre, description, h1 et liste « arbres » sont remplis par le serveur (serveur/arbres.js) : les garder chacun sur une ligne. -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#18212b;--doux:#535d68;--alerte:#8c2f39}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--encre);font:17px/1.5 Overpass,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,p,ul{margin:0;padding:0;list-style:none}h1,h2{font-weight:800;line-height:1.14;letter-spacing:-.02em;text-wrap:balance}h1:focus{outline:0}p{text-wrap:pretty}svg{display:block}
+button,input,select{font:inherit;color:inherit}button{padding:0;border:0;background:none;text-align:inherit;cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid #2f5d8c;outline-offset:3px}
+h1{font-size:clamp(34px,4.2vw,58px)}
+/* Les familles soulignées de la couleur de leur ligne, comme sur l'accueil (couleurs de serveur/arbres.js) */
+.nf{white-space:nowrap;text-decoration:underline;text-decoration-color:var(--nf);text-decoration-thickness:.12em;text-underline-offset:.16em;text-decoration-skip-ink:none}
+.barre{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font-size:18px;font-weight:800}
+.barre select{height:44px;margin-left:auto;padding:2px 6px 0;border:0;background:#fff;font-size:15px;font-weight:700}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:4px 28px 0;border-radius:999px;background:var(--encre);color:#fff;font-size:18px;font-weight:800}.go:hover{background:#2c3a49}.go:disabled{opacity:.6}.go svg{flex:none}
+.jaune{background:#f2d27a;color:var(--encre)}.jaune:hover{background:#e8c25a}
+.lk{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+label{display:grid;gap:6px;font-weight:700}small{font-size:15px;font-weight:400}
+input{width:100%;height:52px;padding:2px 16px 0;border:2px solid var(--encre);border-radius:12px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:46px;padding:6px 16px 4px;border:2px solid var(--encre);border-radius:23px;background:#fff;font-weight:700;line-height:1.2}.chips [aria-pressed=true]{background:var(--encre);color:#fff}
+[role=alert]{color:var(--alerte);font-weight:700}[role=alert]:empty{display:none}
+.piege{position:absolute;left:-9999px}.suivi{font-size:15px;color:var(--doux)}
+#f-code{display:grid;gap:8px;width:100%;max-width:440px}#f-code div{display:flex;gap:8px}#f-code .go{min-height:52px;padding:4px 22px 0}#f-code input{min-width:0;text-transform:uppercase}#f-code input::placeholder{color:#69737d}
+
+/* Choix de la famille : une porte par arbre */
+.large{display:flex;flex-direction:column;gap:24px;min-height:100dvh;padding:24px clamp(32px,4vw,56px) 28px}
+.tete{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 64px;align-items:end}.tete p{font-size:19px}
+#portes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));grid-auto-rows:minmax(230px,1fr);gap:14px;flex:1}
+.porte{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden}
+.porte span{display:grid;gap:6px;padding:24px 70px 10px 26px}.porte b{font-size:25px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
+.porte svg.decor{flex:1 1 0px;width:100%;min-height:0}
+.porte i{position:absolute;right:20px;top:22px;width:38px;height:38px;border:3px solid var(--encre);border-radius:50%;display:grid;place-items:center;background:#fff;color:transparent}
+.porte[aria-pressed=true] i{background:var(--encre);color:#fff}.porte[aria-pressed=true]::after{content:"";position:absolute;inset:0;border:5px solid var(--encre);border-radius:22px}
+.porte:disabled i{display:none}
+.pied{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}.pied>.go{margin-left:auto}
+
+/* Les autres étapes : le paysage à côté du texte (au-dessus, au téléphone) */
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100dvh}
+.fond{position:sticky;top:0;height:100dvh;overflow:hidden}.fond svg{width:100%;height:100%}
+.corps{display:flex;flex-direction:column;gap:24px;padding:28px clamp(40px,6vw,88px) 48px}
+.champs{display:grid;gap:24px;width:100%;max-width:580px;margin:auto 0;justify-items:start}.champs>div,.champs>label,.champs>ul,.champs>.recu{width:100%}
+.champs h2{font-size:20px}.grand{font-size:20px}.noms{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bloc{display:grid;gap:10px}
+.double{display:grid;grid-template-columns:1fr 1fr;gap:12px}.double label{align-content:start}
+.recu{padding:18px 20px 16px;border-radius:16px;background:#eef3ef}.regles{display:grid;gap:20px}.regles li{display:grid;gap:4px}.regles h2{font-size:23px}
+.env{display:inline-block;vertical-align:-4px;margin:0 2px}.suites{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px}
+#demande h1{font-size:clamp(31px,3vw,36px)}.seul .champs{margin:auto 0 0}.seul .pied{margin-bottom:auto}.seul h1{font-size:clamp(32px,3.6vw,50px);line-height:1.3}
+
+/* Sur ordinateur, chaque écran tient sans défiler : les paysages prennent la place qui reste, les textes se resserrent si la fenêtre est basse */
+@media (min-width:801px){
+  .corps{padding-top:20px;padding-bottom:24px;gap:16px}#demande{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}#demande .corps{padding-inline:clamp(32px,4.5vw,72px)}#demande .champs{max-width:760px;gap:20px}#portes{flex:1 1 0px;min-height:230px}.porte{container-type:inline-size;min-height:0}.porte svg.decor{min-height:90cqw}
+}
+@media (min-width:801px) and (max-height:820px){
+  .large{gap:16px;padding-top:16px;padding-bottom:16px}h1{font-size:clamp(32px,3.6vw,46px)}.tete p{font-size:17px}.porte span{gap:2px;padding:14px 64px 0 22px}.porte b{font-size:22px}.porte i{top:14px}
+  .champs,#demande .champs{gap:16px}.regles{gap:14px}.regles h2{font-size:20px}.grand{font-size:18px}
+  #demande h1{font-size:30px}#demande input{height:46px}.go{min-height:50px}.chips button{min-height:40px;padding:4px 14px 2px}
+}
+@media (min-width:801px) and (max-height:680px){
+  .large{gap:10px;padding-top:8px;padding-bottom:10px}.corps{padding-top:8px;padding-bottom:12px;gap:8px}
+  .champs,#demande .champs{gap:10px}.regles{gap:8px}.bloc{gap:6px}#demande{font-size:16px;line-height:1.4}#demande h1{font-size:26px}#demande input{height:42px}#demande .phrase{margin-top:2px!important}
+}
+@media (max-width:800px){
+  .large{gap:14px;min-height:0;padding:12px 16px 24px}.tete{grid-template-columns:minmax(0,1fr)}.tete p,.grand{font-size:18px}
+  #portes{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:10px;flex:none}
+  .porte{flex-direction:row-reverse;min-height:108px}.porte span{flex:1;align-content:center;padding:8px 52px 6px 14px}.porte b{font-size:18px}.porte svg.decor{flex:0 0 118px;height:auto;align-self:stretch}.porte i{right:12px;top:calc(50% - 16px);width:32px;height:32px}
+  .pied>.go{width:100%;margin:0}
+  .duo{display:block;min-height:0}.fond{position:relative;height:clamp(130px,23dvh,190px)}.double{grid-template-columns:minmax(0,1fr);gap:20px}#demande .fond{height:96px}.corps{padding:14px 20px 28px}.champs{gap:20px;margin:0}
+  .seul .champs,.seul .pied{margin:0}.champs>.go,.suites .go{width:100%}.regles h2{font-size:21px}
+}
+</style>
+<link rel="modulepreload" href="/js/langues.js">
+<link rel="modulepreload" href="/js/paysages.js">
+</head>
+<body>
+<script type="application/json" id="arbres">[]</script>
+<main>
+<section id="arrivee">
+  <div class="fond" hidden></div>
+  <div class="cadre">
+    <div class="barre"><span class="marque">Arbres de famille</span><select aria-label="Langue"></select></div>
+    <div class="tete">
+      <h1 tabindex="-1">De quelle famille es-tu proche ?</h1>
+      <p id="reserve">Ces arbres généalogiques sont privés, réservés à la famille et aux proches. Choisis le tien, ou plusieurs, pour demander à entrer.</p>
+      <div id="ailleurs" hidden><p>Cet arbre a sa propre invitation. Tu peux demander à entrer, ou utiliser ton code s'il t'en a été donné un. Ton accès actuel ne change pas.</p><a class="lk" id="retour" href="/"></a></div>
+    </div>
+    <div id="portes" role="group" aria-label="Familles"></div>
+    <div class="pied">
+      <div class="chips"><button type="button" id="inconnu" aria-pressed="false">Je ne sais pas</button></div>
+      <button type="button" class="lk" id="vers-code">J'ai déjà un code</button>
+      <form id="f-code" hidden>
+        <label for="code">Ton code d'invitation</label>
+        <div><input id="code" name="code" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"><button class="go">Entrer</button></div>
+        <p role="alert"></p>
+        <button type="button" class="lk" id="sans-code">Je n'ai pas de code</button>
+      </form>
+      <p role="alert" id="manque"></p>
+      <button type="button" class="go" id="continuer"><span>Continuer</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="suivi">Le site note les dates de tes visites et le nombre d'appareils, rien d'autre.</p>
+  </div>
+</section>
+
+<section id="demande" class="duo" hidden>
+  <div class="fond"></div>
+  <div class="corps">
+    <div class="barre"><button type="button" class="lk" id="changer"></button></div>
+    <form id="f-demande" class="champs" novalidate>
+      <div><h1 tabindex="-1">Faisons connaissance</h1><p class="phrase" style="margin-top:8px"></p></div>
+      <div class="noms"><label>Prénom<input name="prenom" maxlength="90" autocomplete="given-name"></label><label>Nom<input name="nom" maxlength="90" autocomplete="family-name"></label></div>
+      <div class="bloc"><h2 id="t-lien">Ton lien avec cette famille</h2><div class="chips" id="liens" role="group" aria-labelledby="t-lien"></div><p>Pas besoin d'être dans l'arbre pour venir.</p></div>
+      <div class="double"><label><span>Qui connais-tu dans cette famille ?</span><input name="qui" maxlength="200" autocomplete="off"><small>Un prénom suffit, pour qu'on te situe.</small></label>
+      <label>Ton e-mail<input name="contact" type="email" maxlength="200" autocomplete="email"><small>Il sert à t'envoyer ton accès. Il sera effacé dès que ta demande sera traitée.</small></label></div>
+      <label class="piege" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
+      <div class="suites"><p role="alert"></p><button class="go"><span>Envoyer ma demande</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></div>
+    </form>
+  </div>
+</section>
+
+<section id="merci" class="duo" hidden>
+  <div class="fond"></div>
+  <div class="corps">
+    <div class="barre"><span class="marque">Arbres de famille</span></div>
+    <div class="champs">
+      <h1 tabindex="-1"></h1>
+      <p class="grand">Chaque demande est lue à la main. Si elle est acceptée, tu recevras un lien personnel par e-mail.</p>
+      <p class="recu phrase"></p>
+      <p id="partie">On t'ouvrira peut-être une partie seulement de ces arbres, selon ton lien avec chaque famille.</p>
+      <button type="button" class="lk" id="modifier">Modifier ma demande</button>
+    </div>
+  </div>
+</section>
+
+<section id="bienvenue" class="duo" hidden>
+  <div class="fond"></div>
+  <div class="corps">
+    <div class="barre"><span class="marque">Arbres de famille</span></div>
+    <div class="champs">
+      <div><h1 tabindex="-1"></h1><p class="grand phrase" style="margin-top:12px"></p></div>
+      <ul class="regles">
+        <li><h2>Ton lien est personnel</h2><p>Garde-le pour toi. Si un proche veut venir, il peut demander son propre accès.</p></li>
+        <li><h2>Une information te gêne ?</h2><p><span>Ouvre la fiche, touche l'enveloppe</span> <svg class="env" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> <span id="dis"></span></p></li>
+        <li><h2>Tu as des photos ou des souvenirs ?</h2><p>Envoie-les par la même enveloppe, depuis la fiche de la personne.</p></li>
+      </ul>
+      <div class="suites"><button type="button" class="go" id="voir"><span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button><button type="button" class="go jaune" id="guidee">Visite guidée, 1 minute</button><a class="lk" id="autre" href="/entrer">Demander un autre arbre</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<script type="module" src="/js/entree.js"></script>
+</body>
+</html>

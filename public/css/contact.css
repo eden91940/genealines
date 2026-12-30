@@ -1,0 +1,11 @@
+/* Menu des messageries (js/contact.js), ordinateur seulement : choix de la messagerie, au-dessus du lien cliqué */
+.messageries{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:316px;max-height:calc(100dvh - 16px);overflow:auto;padding:14px 8px 12px;border:0;border-radius:14px;background:#fff;color:#18212b;box-shadow:0 0 0 1px #d8dcd8,0 10px 36px rgba(24,33,43,.3);font:15px/1.4 Overpass,system-ui,sans-serif}
+.messageries::backdrop{background:rgba(24,33,43,.18)}
+.messageries h2{margin:0 10px 4px;font-size:17px;line-height:1.25;text-wrap:balance;font-weight:800;letter-spacing:-.01em}
+.messageries a{display:flex;align-items:center;min-height:42px;padding:0 10px;border-radius:9px;color:inherit;font-weight:700;text-decoration:none}
+.messageries a:hover{background:#eef0ee}
+.messageries div{margin:8px 10px 0;padding-top:10px;border-top:1px solid #d8dcd8}
+.messageries > p{margin:0 10px 6px;font-size:14px;color:inherit}
+.messageries div p{margin:0 0 6px;font-size:13px;color:#5b6570}.messageries b{display:block;margin-bottom:8px;font-size:14px;overflow-wrap:anywhere;user-select:all}
+.messageries button{min-height:36px;margin:0 4px 4px 0;padding:0 11px;border:1.5px solid #bfc6bf;border-radius:999px;background:#fff;color:inherit;font:700 13px Overpass,system-ui,sans-serif;cursor:pointer}.messageries button:hover{border-color:#18212b}
+.messageries :focus-visible{outline:2px solid #18212b;outline-offset:-2px}

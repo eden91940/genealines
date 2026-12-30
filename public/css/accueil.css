@@ -1,0 +1,118 @@
+/* Page d'accueil : un récit sur sa carte de nuit, puis « Qui es-tu ? ». Même langage que le plan (couleur = famille, forme = sexe).
+   Règle : jamais de défilement horizontal, aucun prénom ni lieu coupé, de 320 px au grand écran. */
+:root{--fond:#eef0ee;--encre:#18212b;--doux:#5b6570;--nuit:#0f1720;--neige:#f4f1ea;--gris:#b3bdc5;--k:#8c2f39}
+/* Au toucher, pas de rectangle gris du navigateur autour des boutons : leur propre couleur de survol suffit */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.leaflet-container a{-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:var(--nuit);color:var(--neige);font-family:Overpass,system-ui,sans-serif}
+::selection{background:#e8cd85;color:var(--nuit)}
+button,a,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}svg{flex:none}[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Récit */
+.scene{position:relative;flex:1;min-height:0;overflow:hidden}
+#carte,.voile{position:absolute;inset:0}#carte{z-index:0;background:var(--nuit)}
+.leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.95) contrast(1.05)}
+.voile{z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--nuit) 30%,rgba(15,23,32,.75) 42%,rgba(15,23,32,0) 58%)}
+.lieu i{position:absolute;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:var(--k);border:3px solid var(--neige)}
+.lieu b{position:absolute;font:800 13px/18px Overpass,sans-serif;color:var(--neige);white-space:nowrap;text-shadow:0 0 5px var(--nuit),0 0 5px var(--nuit),0 0 5px var(--nuit)}
+.tete{position:absolute;z-index:2;top:22px;left:44px;right:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+#compte{color:var(--gris);margin-left:.8em;white-space:nowrap}
+/* Les familles, sujet du site : grandes, chacune soulignée de la couleur de sa ligne */
+#titre{font-size:clamp(22px,2.1vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+.nf{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--nf) 72%,#fff);text-decoration-thickness:.16em;text-underline-offset:.2em;text-decoration-skip-ink:none}
+.diaporama{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,241,234,.6);background:var(--nuit);font-weight:700;text-decoration:none}
+.autres,.aide{flex:none;font-weight:700;text-underline-offset:4px;white-space:nowrap}.autres{margin-left:auto}
+.diaporama:hover,.nav button:hover{background:var(--neige);color:var(--nuit)}
+.bloc{position:absolute;z-index:2;left:44px;width:min(540px,40vw);top:80px;bottom:26px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+#recit{display:flex;flex-direction:column;align-items:flex-start;min-height:0}
+#recit h1{font-size:clamp(36px,3.75vw,60px);font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+.mot{white-space:nowrap}
+.qui-r{margin-top:18px;font-size:17px;line-height:1.4;color:var(--gris)}
+.qui-r a{margin-right:6px;white-space:nowrap;color:var(--neige);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.qui-r b{font-weight:800}.qui-r svg{vertical-align:-3px;margin-right:8px}
+.texte{margin-top:14px;font-size:18px;line-height:1.5;max-width:56ch;text-wrap:pretty;overflow:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:#51606d transparent}
+.deplie .texte{overflow-y:auto}
+.suite{flex:none;height:34px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.nav{display:flex;gap:8px;flex:none}
+.nav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(244,241,234,.7);background:var(--nuit)}
+.osm{position:absolute;z-index:2;right:10px;bottom:6px;font-size:11px;color:var(--gris)}.osm a{text-decoration:none}
+
+/* Bande « Qui es-tu ? » */
+.bande{flex:none;background:var(--fond);color:var(--encre);padding:20px 44px calc(20px + env(safe-area-inset-bottom))}
+.bande h2{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+/* La question et la visite guidée sur une ligne, les prénoms à la suite, puis les deux autres réponses, soulignées, au bout */
+.question{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.question h2{white-space:nowrap}.liens{display:flex;gap:18px}
+.visite{display:inline-flex;align-items:center;height:42px;padding:0 17px;border-radius:999px;background:#f2d27a;color:var(--encre);font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}.visite:hover{background:#e8c25a}
+.lien{display:inline-flex;align-items:center;min-height:36px;font-size:14.5px;font-weight:700;text-decoration:underline;text-decoration-color:#a3ada6;text-underline-offset:4px;white-space:nowrap}.lien:hover{text-decoration-color:currentColor}
+.generations{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.generation{display:flex;flex-wrap:wrap;gap:8px 6px}
+.prenom{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 12px 0 9px;border-radius:999px;background:#fff;font-size:15px;font-weight:700;line-height:1.05;white-space:nowrap;transition:background-color .15s,color .15s}
+.prenom:hover{background:var(--encre);color:#fff}
+.recherche{grid-column:1/-1;position:relative;display:flex;align-items:center;gap:12px;width:min(420px,100%);height:44px}
+.recherche label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:999px;background:#fff}.recherche label:focus-within{outline:2px solid var(--encre)}
+.recherche input{width:100%;min-width:0;border:0;outline:0;background:none;font-size:16px}
+.recherche ul{position:absolute;z-index:5;left:0;right:0;bottom:calc(100% + 8px);padding:5px;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(15,23,32,.35)}.recherche ul:empty{display:none}
+.recherche li button{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:4px 10px;border-radius:9px;text-align:left}.recherche li button:hover,.recherche li button:focus-visible{background:var(--fond)}
+.recherche li small{margin-left:auto;color:var(--doux);white-space:nowrap}.rien{padding:12px;color:var(--doux)}
+.choisi{display:flex;align-items:center;gap:10px 26px}
+.choisi .liens{align-self:center}
+.choisi h2{display:flex;align-items:center;gap:12px}
+/* « Comment voir l'arbre ? » : trois cartes égales (aucune ne paraît déjà choisie). Elles montent en place, puis leurs flèches avancent deux fois */
+.entrer{margin-left:auto}
+.entrer-tete{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:5px}
+.entrer h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.vers{display:flex;gap:10px}
+.vers a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 12px;height:64px;padding:0 16px;border-radius:14px;background:#fff;text-decoration:none;white-space:nowrap;transition:background-color .15s,color .15s;animation:monte .45s cubic-bezier(.16,1,.3,1) calc(var(--n,0)*.07s) backwards}
+.vers a:nth-child(2){--n:1}.vers a:nth-child(3){--n:2}
+.vers svg:first-child{width:24px;height:24px}.vers svg:last-child{margin-left:4px;overflow:visible}
+.vers b{display:block;font-size:17px;font-weight:800;line-height:1.2}.vers small{display:block;font-size:14px;font-weight:600;line-height:1.25;color:var(--doux);transition:color .15s}
+.vers a:hover,.vers a:focus-visible{background:var(--encre);color:#fff}.vers a:hover small,.vers a:focus-visible small{color:var(--gris)}
+.vers a:focus-visible{outline-color:var(--encre)}
+.fleche{animation:avance 2.4s ease-in-out calc(.7s + var(--n,0)*.15s) 2}.vers:hover .fleche{animation:none}
+@keyframes monte{from{transform:translateY(16px)}}
+@keyframes avance{0%,30%,100%{transform:none}12%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.vers a,.fleche{animation:none}}
+
+/* Ordinateurs courants : mêmes prénoms sur une ligne, un peu plus serrés */
+@media (max-width:1439px){.generations{column-gap:14px}.generation{column-gap:4px}.prenom{font-size:14px;gap:5px;padding:0 10px 0 7px}.bande h2{font-size:28px}.liens{gap:14px}.lien{font-size:14px}}
+@media (min-width:761px) and (max-width:899px){.diaporama{width:42px;padding:0;justify-content:center}.diaporama span{display:none}}
+@media (max-width:999px){#compte{display:none}}   /* « Aide », la langue et le diaporama d'abord */
+@media (max-width:1099px){.choisi{flex-wrap:wrap}.entrer{width:100%}.vers a{flex:1}}
+@media (max-width:760px){
+  /* Le voile suit la hauteur réelle du récit (--recit, posée par accueil.js), replié ou déplié : au-dessus, la carte reste visible */
+  .voile{background:linear-gradient(180deg,rgba(15,23,32,.75),rgba(15,23,32,0) 90px),linear-gradient(0deg,var(--nuit) calc(var(--recit,50%) - 30px),rgba(15,23,32,.82) var(--recit,50%),rgba(15,23,32,0) calc(var(--recit,50%) + 48px))}
+  .tete{top:10px;left:16px;right:12px;font-size:13px}#titre{font-size:clamp(15px,4.75vw,27px);text-shadow:0 0 8px var(--nuit),0 0 8px var(--nuit)}#compte{display:none}
+  /* Sous la ligne du titre, qui n'a pas la place : « Aide », et « Autres arbres » à sa gauche */
+  .autres,.aide{position:absolute;right:4px;top:44px;font-size:14px;line-height:40px;text-shadow:0 0 8px var(--nuit),0 0 8px var(--nuit)}.autres{right:calc(4px + 3.6em)}
+  .diaporama{width:42px;padding:0;justify-content:center}.diaporama span{display:none}
+  /* Mention obligatoire (licence OpenStreetMap) : dans le coin bas droit de la carte visible, au-dessus du récit */
+  .osm{right:16px;bottom:calc(var(--recit,50%) + 10px);font-size:10.5px;text-shadow:0 0 6px var(--nuit)}
+  .bloc{left:16px;right:14px;width:auto;top:auto;bottom:8px;max-height:calc(100% - clamp(84px,30%,200px));justify-content:flex-end;gap:0}
+  #recit h1{font-size:26px;line-height:1.06;padding-right:92px;min-height:34px;display:flex;align-items:center}
+  .nav{position:absolute;right:0;top:-4px;gap:6px}.nav button{width:42px;height:42px}
+  .qui-r{font-size:14.5px;margin-top:6px}
+  .texte{font-size:15.5px;line-height:1.4;margin-top:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+  .deplie .texte{display:block}
+  .bande{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}.bande h2{font-size:25px}
+  .question{gap:8px 10px}.liens{gap:14px}.lien{font-size:13.5px;min-height:40px}.visite{height:40px;padding:0 14px;font-size:14px}
+  /* Les prénoms se suivent, chacun à sa largeur : aucun n'est coupé, et la bande reste basse */
+  .generations{gap:6px}.generation{display:contents}.generations .liens{padding-left:4px}
+  .prenom{height:40px;padding:0 9px 0 7px;font-size:14px;gap:4px}.prenom svg{width:13px;height:13px}
+  .choisi .liens{margin-left:auto;flex-direction:column;align-items:flex-end;gap:0}.choisi .liens .lien{min-height:30px}.entrer h3{font-size:17px}.vers{gap:8px}
+  .vers a{flex:1 1 0;min-width:0;grid-template-columns:1fr auto;align-content:center;gap:4px 0;height:72px;padding:9px 10px}
+  .vers svg:first-child{width:21px;height:21px}.vers svg:last-child{grid-area:1/2;margin-right:4px}
+  .vers span{grid-area:2/1/auto/-1}.vers b{font-size:15.5px}.vers small{display:none}
+}
+@media (max-width:359px){.bande h2{font-size:22px}.lien{font-size:12.5px}.liens{gap:10px}.generations{gap:5px}.prenom{height:38px;font-size:13px;padding:0 8px 0 6px}}
+/* Fenêtres basses (téléphone couché, petite hauteur) : récit resserré */
+@media (min-width:761px) and (max-height:680px){.bloc{top:66px;bottom:14px;gap:12px}#recit h1{font-size:32px}.qui-r{margin-top:8px;font-size:15px}.texte{font-size:16px;margin-top:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}.deplie .texte{display:block}.tete{top:14px}}
+@media (min-width:761px) and (max-height:520px){.bloc{top:42px;bottom:6px;gap:0;width:min(540px,50vw)}.tete{top:4px}#titre{font-size:18px}#compte{display:none}.diaporama{height:36px}#recit h1{font-size:22px;padding-right:100px}.nav{position:absolute;right:0;top:0}.qui-r{padding-right:96px}.nav button{width:40px;height:40px}.texte{-webkit-line-clamp:2;font-size:14.5px}.bande{padding-block:8px}.bande h2{font-size:22px}.prenom{height:36px}.question{row-gap:4px}.visite{height:36px}.choisi{row-gap:4px}.entrer{display:flex;align-items:center;gap:16px}.entrer-tete{margin:0}.entrer h3{font-size:16px}.vers{flex:1}.vers a{height:44px}.vers small{display:none}}
+@media (max-width:760px) and (max-height:640px){.texte{-webkit-line-clamp:2}}
+/* Très petit téléphone : une ligne de récit, le reste derrière « Lire la suite », pour garder la carte visible */
+@media (max-width:760px) and (max-height:600px){#recit h1{font-size:20px;min-height:35px}.nav{top:-6px}.nav button{width:40px;height:40px}.qui-r{font-size:13.5px;margin-top:2px}.texte{-webkit-line-clamp:1;font-size:14.5px;margin-top:2px}.suite{height:28px;font-size:14px}.bande{padding-top:8px}}
+/* Petit téléphone couché : la question et ses trois cartes sur une seule ligne */
+@media (min-width:560px) and (max-width:760px) and (max-height:520px){.choisi{row-gap:4px}.choisi .liens{flex-direction:row;gap:14px}.entrer{display:flex;align-items:center;gap:14px}.entrer-tete{margin:0}.entrer h3{font-size:15px}.vers{flex:1}.vers a{grid-template-columns:auto 1fr auto;gap:0 8px;height:44px;padding:0 10px}.vers span,.vers svg:last-child{grid-area:auto}}
+@media (min-width:560px) and (max-width:620px) and (max-height:520px){.vers a{grid-template-columns:auto 1fr}.vers svg:last-child{display:none}}

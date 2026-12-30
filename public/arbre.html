@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arbre généalogique</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#eef0ee">
+<meta name="description" content="Arbre généalogique familial : plan des lignées, couples et carte des lieux.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/visite.css">
+<link rel="stylesheet" href="css/langue.css">
+<link rel="stylesheet" href="css/contact.css">
+<link rel="stylesheet" href="css/correspondance.css">
+<!-- Tous les modules de la page, demandés ensemble plutôt qu'en cascade (contrôlé par outils/tester_securite.mjs) -->
+<link rel="modulepreload" href="js/site.js">
+<link rel="modulepreload" href="js/langue.js">
+<link rel="modulepreload" href="js/langues.js">
+<link rel="modulepreload" href="js/traduire.js">
+<link rel="modulepreload" href="js/texte.js">
+<link rel="modulepreload" href="js/choix-langue.js">
+<link rel="modulepreload" href="js/fond-carte.js">
+<link rel="modulepreload" href="js/arbre.js">
+<link rel="modulepreload" href="js/vivants.js">
+<link rel="modulepreload" href="js/annees.js">
+<link rel="modulepreload" href="js/certitude.js">
+<link rel="modulepreload" href="js/proches.js">
+<link rel="modulepreload" href="js/familles.js">
+<link rel="modulepreload" href="js/parente.js">
+<link rel="modulepreload" href="js/parente-grammaires.js">
+<link rel="modulepreload" href="js/repartition.js">
+<link rel="modulepreload" href="js/disposition.js">
+<link rel="modulepreload" href="js/voies.js">
+<link rel="modulepreload" href="js/lignee.js">
+<link rel="modulepreload" href="js/recherche.js">
+<link rel="modulepreload" href="js/contact.js">
+<link rel="modulepreload" href="js/correspondance.js">
+<link rel="modulepreload" href="js/photos.js">
+<link rel="modulepreload" href="js/zoom.js">
+<link rel="modulepreload" href="js/visite.js">
+</head>
+<body>
+<!-- Arrivée depuis un autre arbre : l'écran de correspondance reste posé pendant le chargement (js/correspondance.js) -->
+<script src="js/arrivee.js"></script>
+<header class="bar">
+  <div class="b-gauche">
+    <a class="b-accueil" href="./" title="Page d'accueil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 8.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8.6"/><path d="M9.5 21v-6h5v6"/></svg><span>Accueil</span></a>
+    <a class="b-aide" href="aide.html">Aide</a>
+    <p class="infos" id="infos" aria-live="polite"></p>
+  </div>
+  <div class="seg" id="vue" role="tablist">
+    <button data-v="plan" class="on" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg><span>Plan</span></button>
+    <button data-v="couples" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Couples</span></button>
+    <button data-v="carte" role="tab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg><span>Carte</span></button>
+  </div>
+  <div class="b-droite">
+    <div class="rech"><input id="q" type="search" placeholder="Nom, lieu ou année…" autocomplete="off" aria-label="Chercher un nom, un lieu, une année"><ul id="res" hidden></ul></div>
+    <button type="button" id="loupe" class="loupe" aria-label="Chercher un nom, un lieu, une année" title="Chercher un nom, un lieu, une année"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></button>
+    <button type="button" id="moi" class="moi"></button>
+  </div>
+</header>
+<svg id="plan"></svg>
+<div id="carte"></div>
+<div id="couples"></div>
+<p id="titre-arbre" aria-hidden="true"></p>
+<div id="origines" hidden></div>
+<svg id="mini" aria-label="Mini-carte : revenir à tout le plan"></svg>
+<button type="button" id="remonter"></button>
+<button id="tout"><span class="long">Voir toute la carte</span><span class="court">Tout voir</span></button>
+<div id="legende" aria-hidden="true"></div>
+<aside id="volet" aria-hidden="true"></aside>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.2/dist/d3.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

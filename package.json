@@ -1,0 +1,19 @@
+{
+  "name": "genealines",
+  "description": "A family tree website drawn like a metro map",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "python outils/servir.py",
+    "test": "node outils/tout_tester.mjs",
+    "test:navigateur": "node outils/tout_tester.mjs --navigateur"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": { "description": "Invitations and access requests." },
+      "ADMIN_KEY": { "description": "Your key for the `/admin` page: at least 20 characters. Keep it in your password manager." }
+    }
+  }
+}

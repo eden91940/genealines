@@ -1,0 +1,3967 @@
+{
+  "meta": {
+    "titre": "Valmont, Aubrac, Keller, Delorme",
+    "fictif": true,
+    "sousTitre": "Une famille inventée, d'Alsace, de Bavière et de Lyon",
+    "racine": "valmont-camille",
+    "conjoints": [
+      "santoro-elena"
+    ],
+    "onclesTantes": [
+      "valmont-helene"
+    ],
+    "autresArbres": {
+      "santoro-bellini": {
+        "familles": {
+          "SANTORO": {
+            "couleur": "#3f7d4e"
+          },
+          "BELLINI": {
+            "couleur": "#b07d2b"
+          },
+          "MARCHETTI": {
+            "couleur": "#2f5d8c"
+          },
+          "FONTANA": {
+            "couleur": "#8c2f39"
+          }
+        }
+      }
+    },
+    "familles": {
+      "VALMONT": {
+        "couleur": "#8c2f39",
+        "description": "Famille inventée de vignerons, de Riquewihr à Lyon."
+      },
+      "AUBRAC": {
+        "couleur": "#3f7d4e",
+        "description": "Famille inventée de soyeux lyonnais."
+      },
+      "KELLER": {
+        "couleur": "#2f5d8c",
+        "description": "Famille inventée de facteurs d'orgues, venue de Bavière."
+      },
+      "DELORME": {
+        "couleur": "#b07d2b",
+        "description": "Famille inventée d'Annecy."
+      }
+    },
+    "masquerVivants": false,
+    "contact": "admin@example.org",
+    "contactNom": "Camille"
+  },
+  "lieux": {
+    "annecy": {
+      "nom": "Annecy",
+      "detail": "Haute-Savoie",
+      "pays": "FR",
+      "region": "Haute-Savoie",
+      "lat": 45.8992,
+      "lon": 6.1294
+    },
+    "bamberg": {
+      "nom": "Bamberg",
+      "detail": "Bavière, Allemagne",
+      "pays": "DE",
+      "region": "Bavière",
+      "lat": 49.8988,
+      "lon": 10.9028
+    },
+    "colmar": {
+      "nom": "Colmar",
+      "detail": "Haut-Rhin",
+      "pays": "FR",
+      "region": "Haut-Rhin",
+      "lat": 48.0794,
+      "lon": 7.3585
+    },
+    "lyon": {
+      "nom": "Lyon",
+      "detail": "Rhône",
+      "pays": "FR",
+      "region": "Rhône",
+      "lat": 45.764,
+      "lon": 4.8357
+    },
+    "nice": {
+      "nom": "Nice",
+      "detail": "Alpes-Maritimes",
+      "pays": "FR",
+      "region": "Alpes-Maritimes",
+      "lat": 43.7102,
+      "lon": 7.262
+    },
+    "nuremberg": {
+      "nom": "Nuremberg",
+      "detail": "Bavière, Allemagne",
+      "pays": "DE",
+      "region": "Bavière",
+      "lat": 49.4521,
+      "lon": 11.0767
+    },
+    "riquewihr": {
+      "nom": "Riquewihr",
+      "detail": "Haut-Rhin",
+      "pays": "FR",
+      "region": "Haut-Rhin",
+      "lat": 48.1668,
+      "lon": 7.2978
+    },
+    "strasbourg": {
+      "nom": "Strasbourg",
+      "detail": "Bas-Rhin",
+      "pays": "FR",
+      "region": "Bas-Rhin",
+      "lat": 48.5734,
+      "lon": 7.7521
+    },
+    "verdun": {
+      "nom": "Verdun",
+      "detail": "Meuse",
+      "pays": "FR",
+      "region": "Meuse",
+      "lat": 49.1599,
+      "lon": 5.3829
+    }
+  },
+  "personnes": [
+    {
+      "id": "valmont-camille",
+      "prenom": "Camille",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "vivant": true,
+      "naissance": {
+        "date": "1985-04-12",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-camille-3.jpg",
+          "legende": "Portrait",
+          "date": "2010",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "santoro-elena",
+      "prenom": "Elena",
+      "nom": "SANTORO",
+      "sexe": "F",
+      "famille": "SANTORO",
+      "vivant": true,
+      "naissance": {
+        "date": "1987-09-03",
+        "lieu": "nice"
+      },
+      "autreArbre": "santoro-bellini",
+      "photos": [
+        {
+          "fichier": "img/personnes/santoro-elena-1.jpg",
+          "legende": "Portrait",
+          "date": "2010",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "valmont-noe",
+      "prenom": "Noé",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "vivant": true,
+      "naissance": {
+        "date": "2012-06-21",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "valmont-julie",
+      "prenom": "Julie",
+      "nom": "VALMONT",
+      "sexe": "F",
+      "famille": "VALMONT",
+      "vivant": true,
+      "naissance": {
+        "date": "1988-01-30",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-julie-1.jpg",
+          "legende": "Portrait",
+          "date": "2019",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "serra-marco",
+      "prenom": "Marco",
+      "nom": "SERRA",
+      "sexe": "M",
+      "famille": "SERRA",
+      "vivant": true,
+      "naissance": {
+        "date": "1986",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/serra-marco-2.jpg",
+          "legende": "Portrait",
+          "date": "2014",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "serra-lina",
+      "prenom": "Lina",
+      "nom": "SERRA",
+      "sexe": "F",
+      "famille": "SERRA",
+      "vivant": true,
+      "naissance": {
+        "date": "2016",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "valmont-philippe",
+      "prenom": "Philippe",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "profession": "Architecte",
+      "vivant": true,
+      "naissance": {
+        "date": "1955-11-08",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-philippe-1.jpg",
+          "legende": "Portrait",
+          "date": "2022",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/valmont-philippe-2.jpg",
+          "legende": "Au bord du lac",
+          "date": "2022",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/valmont-philippe-3.jpg",
+          "legende": "Une pause en hiver",
+          "date": "2023",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "aubrac-odile",
+      "prenom": "Odile",
+      "nom": "AUBRAC",
+      "sexe": "F",
+      "famille": "AUBRAC",
+      "profession": "Libraire",
+      "vivant": true,
+      "naissance": {
+        "date": "1958-02-17",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-odile-1.jpg",
+          "legende": "Portrait",
+          "date": "2022",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/valmont-philippe-2.jpg",
+          "legende": "Au bord du lac",
+          "date": "2022",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/valmont-philippe-3.jpg",
+          "legende": "Une pause en hiver",
+          "date": "2023",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "valmont-helene",
+      "prenom": "Hélène",
+      "nom": "VALMONT",
+      "sexe": "F",
+      "famille": "VALMONT",
+      "vivant": true,
+      "naissance": {
+        "date": "1951-07-02",
+        "lieu": "strasbourg"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-helene-1.jpg",
+          "legende": "Portrait",
+          "date": "2020",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/valmont-helene-2.jpg",
+          "legende": "Une réunion de l'association",
+          "date": "2020",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "valmont-lucien-1922",
+      "prenom": "Lucien",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "profession": "Imprimeur",
+      "naissance": {
+        "date": "1922-03-05",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1922, n° 137",
+          "vue": "48"
+        }
+      },
+      "deces": {
+        "date": "1998-10-19",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1998, n° 32",
+          "vue": "33"
+        }
+      },
+      "evenements": [
+        {
+          "type": "recensement",
+          "date": "1936",
+          "lieu": "colmar",
+          "note": "Avec ses parents et son frère René.",
+          "acte": {
+            "source": "Archives fictives, Colmar, recensement 1936, n° 22",
+            "vue": "23"
+          }
+        },
+        {
+          "type": "emigration",
+          "date": "1951",
+          "lieu": "lyon",
+          "note": "Ouvre une imprimerie à la Croix-Rousse."
+        }
+      ],
+      "anecdotes": [
+        {
+          "titre": "Le premier livre",
+          "date": "1951",
+          "texte": "En arrivant à Lyon, Lucien n'a qu'une presse à pédale et deux casses de caractères. Le premier livre qu'il imprime est un recueil de recettes de sa mère Louise, tiré à trente exemplaires pour la famille.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "details": {
+        "Taille": "1,74 m",
+        "Yeux": "gris"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-lucien-1922-2.jpg",
+          "legende": "Portrait",
+          "date": "1949",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "keller-marthe-1926",
+      "prenom": "Marthe",
+      "nom": "KELLER",
+      "sexe": "F",
+      "famille": "KELLER",
+      "profession": "Institutrice",
+      "naissance": {
+        "date": "1926-08-14",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, naissances 1926, n° 42",
+          "vue": "43"
+        }
+      },
+      "deces": {
+        "date": "2011-01-27",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 2011, n° 147",
+          "vue": "58"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/keller-marthe-1926-1.jpg",
+          "legende": "Portrait",
+          "date": "1949",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-emile-1928",
+      "prenom": "Émile",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Tisseur",
+      "naissance": {
+        "date": "1928-12-01",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1928, n° 120",
+          "vue": "31"
+        }
+      },
+      "deces": {
+        "date": "2003-05-09",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 2003, n° 45",
+          "vue": "46"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-emile-1928-1.jpg",
+          "legende": "Portrait",
+          "date": "~1956",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/aubrac-emile-1928-2.jpg",
+          "legende": "Au bord du lac",
+          "date": "~1956",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "delorme-simone-1931",
+      "prenom": "Simone",
+      "nom": "DELORME",
+      "sexe": "F",
+      "famille": "DELORME",
+      "profession": "Couturière",
+      "naissance": {
+        "date": "1931-06-23",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1931, n° 33",
+          "vue": "34"
+        }
+      },
+      "deces": {
+        "date": "2015-03-11",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 2015, n° 48",
+          "vue": "49"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/delorme-simone-1931-1.jpg",
+          "legende": "Portrait",
+          "date": "~1956",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/aubrac-emile-1928-2.jpg",
+          "legende": "Au bord du lac",
+          "date": "~1956",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-auguste-1890",
+      "prenom": "Auguste",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "profession": "Vigneron",
+      "naissance": {
+        "date": "1890-09-17",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, naissances 1890, n° 147",
+          "vue": "58"
+        }
+      },
+      "deces": {
+        "date": "1961-02-02",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, décès 1961, n° 162",
+          "vue": "73"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-auguste-1890-2.jpg",
+          "legende": "Portrait",
+          "date": "1918",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hertz-louise-1895",
+      "prenom": "Louise",
+      "nom": "HERTZ",
+      "sexe": "F",
+      "famille": "HERTZ",
+      "naissance": {
+        "date": "1895-04-28",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1895, n° 41",
+          "vue": "42"
+        }
+      },
+      "deces": {
+        "date": "1970-12-13",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, décès 1970, n° 116",
+          "vue": "27"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/hertz-louise-1895-1.jpg",
+          "legende": "Portrait",
+          "date": "1918",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-rene-1919",
+      "prenom": "René",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "naissance": {
+        "date": "1919-11-30",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1919, n° 79",
+          "vue": "80"
+        }
+      },
+      "deces": {
+        "date": "1944-09-08",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 1944, n° 34",
+          "vue": "35"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-rene-1919-1.jpg",
+          "legende": "Portrait",
+          "date": "1939",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "keller-otto-1893",
+      "prenom": "Otto",
+      "nom": "KELLER",
+      "sexe": "M",
+      "famille": "KELLER",
+      "profession": "Facteur d'orgues",
+      "naissance": {
+        "date": "1893-01-09",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, naissances 1893, n° 38",
+          "vue": "39"
+        }
+      },
+      "deces": {
+        "date": "1959-07-21",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, décès 1959, n° 23",
+          "vue": "24"
+        }
+      },
+      "evenements": [
+        {
+          "type": "emigration",
+          "date": "1920",
+          "lieu": "strasbourg",
+          "note": "Appelé pour réparer un orgue abîmé pendant la guerre."
+        }
+      ],
+      "anecdotes": [
+        {
+          "titre": "L'orgue de six mois",
+          "date": "1920",
+          "texte": "Otto devait rester six mois à Strasbourg, le temps de réparer un orgue. Il y rencontre Emma, qui chantait dans le chœur, et n'en repart jamais.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/keller-otto-1893-2.jpg",
+          "legende": "Portrait",
+          "date": "1924",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bauer-emma-1899",
+      "prenom": "Emma",
+      "nom": "BAUER",
+      "sexe": "F",
+      "famille": "BAUER",
+      "naissance": {
+        "date": "1899-10-10",
+        "lieu": "bamberg",
+        "acte": {
+          "source": "Archives fictives, Bamberg, naissances 1899, n° 134",
+          "vue": "45"
+        }
+      },
+      "deces": {
+        "date": "1982-04-04",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, décès 1982, n° 119",
+          "vue": "30"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/bauer-emma-1899-1.jpg",
+          "legende": "Portrait",
+          "date": "1924",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-jules-1899",
+      "prenom": "Jules",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Canut",
+      "naissance": {
+        "date": "1899-05-26",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1899, n° 180",
+          "vue": "1"
+        }
+      },
+      "deces": {
+        "date": "1967-08-30",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1967, n° 105",
+          "vue": "16"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le métier au quatrième étage",
+          "date": "1926",
+          "texte": "Le métier à tisser de Jules occupait presque toute la pièce. Ses voisins disaient reconnaître son humeur au rythme du battant.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-jules-1899-2.jpg",
+          "legende": "Portrait",
+          "date": "1926",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "perrachon-rose-1903",
+      "prenom": "Rose",
+      "nom": "PERRACHON",
+      "sexe": "F",
+      "famille": "PERRACHON",
+      "profession": "Ourdisseuse",
+      "naissance": {
+        "date": "1903-02-14",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1903, n° 160",
+          "vue": "71"
+        }
+      },
+      "deces": {
+        "date": "1988-06-06",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1988, n° 25",
+          "vue": "26"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/perrachon-rose-1903-1.jpg",
+          "legende": "Portrait",
+          "date": "1926",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "delorme-felix-1901",
+      "prenom": "Félix",
+      "nom": "DELORME",
+      "sexe": "M",
+      "famille": "DELORME",
+      "profession": "Horloger",
+      "naissance": {
+        "date": "1901-03-19",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1901, n° 35",
+          "vue": "36"
+        }
+      },
+      "deces": {
+        "date": "1975-11-23",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 1975, n° 110",
+          "vue": "21"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/delorme-felix-1901-2.jpg",
+          "legende": "Portrait",
+          "date": "1929",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "savoyen-anna-1905",
+      "prenom": "Anna",
+      "nom": "SAVOYEN",
+      "sexe": "F",
+      "famille": "SAVOYEN",
+      "naissance": {
+        "date": "1905-07-07",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1905, n° 36",
+          "vue": "37"
+        }
+      },
+      "deces": {
+        "date": "1990-09-15",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 1990, n° 141",
+          "vue": "52"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/savoyen-anna-1905-1.jpg",
+          "legende": "Portrait",
+          "date": "1929",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-joseph-1858",
+      "prenom": "Joseph",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "profession": "Vigneron",
+      "naissance": {
+        "date": "1858-02-11",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, naissances 1858, n° 124",
+          "vue": "35"
+        }
+      },
+      "deces": {
+        "date": "1931-01-18",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1931, n° 169",
+          "vue": "80"
+        }
+      },
+      "evenements": [
+        {
+          "type": "militaire",
+          "date": "1878",
+          "lieu": "colmar",
+          "note": "Bon pour le service.",
+          "acte": {
+            "source": "Archives fictives, Colmar, registre matricule 1878, n° 150",
+            "vue": "61"
+          }
+        }
+      ],
+      "notes": "Un arbre en ligne le dit né en 1857 : l'acte de naissance donne 1858, à vérifier sur la table décennale.",
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-joseph-1858-1.jpg",
+          "legende": "Portrait",
+          "date": "~1895",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "klein-marie-1863",
+      "prenom": "Marie",
+      "nom": "KLEIN",
+      "sexe": "F",
+      "famille": "KLEIN",
+      "naissance": {
+        "date": "1863-12-24",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, naissances 1863, n° 149",
+          "vue": "60"
+        }
+      },
+      "deces": {
+        "date": "1940-05-05",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1940, n° 44",
+          "vue": "45"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/klein-marie-1863-1.jpg",
+          "legende": "Portrait",
+          "date": "~1900",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "keller-georg-1861",
+      "prenom": "Georg",
+      "nom": "KELLER",
+      "sexe": "M",
+      "famille": "KELLER",
+      "profession": "Menuisier",
+      "naissance": {
+        "date": "1861-06-13",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, naissances 1861, n° 111",
+          "vue": "22"
+        }
+      },
+      "deces": {
+        "date": "1925-10-29",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, décès 1925, n° 126",
+          "vue": "37"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/keller-georg-1861-1.jpg",
+          "legende": "Portrait",
+          "date": "~1900",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "vogel-klara",
+      "prenom": "Klara",
+      "nom": "VOGEL",
+      "sexe": "F",
+      "famille": "VOGEL",
+      "naissance": {
+        "date": "~1866",
+        "lieu": "bamberg",
+        "note": "D'après l'âge donné à son mariage."
+      },
+      "deces": {
+        "date": "1933-03-22",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, décès 1933, n° 126",
+          "vue": "37"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/vogel-klara-1.jpg",
+          "legende": "Portrait",
+          "date": "~1900",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-pierre-1870",
+      "prenom": "Pierre",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Canut",
+      "naissance": {
+        "date": "1870-08-08",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1870, n° 179",
+          "vue": "90"
+        }
+      },
+      "deces": {
+        "date": "1936-12-31",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1936, n° 74",
+          "vue": "75"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-pierre-1870-1.jpg",
+          "legende": "Portrait",
+          "date": "~1905",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-antoine-1825",
+      "prenom": "Antoine",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "profession": "Tonnelier",
+      "naissance": {
+        "date": "1825-10-04",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, naissances 1825, n° 129",
+          "vue": "40"
+        }
+      },
+      "deces": {
+        "date": "1889-04-16",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1889, n° 144",
+          "vue": "55"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-antoine-1825-1.jpg",
+          "legende": "Portrait",
+          "date": "~1885",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "schmitt-barbe-1830",
+      "prenom": "Barbe",
+      "nom": "SCHMITT",
+      "sexe": "F",
+      "famille": "SCHMITT",
+      "naissance": {
+        "date": "1830-01-21",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1830, n° 178",
+          "vue": "89"
+        }
+      },
+      "deces": {
+        "date": "1902-07-28",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1902, n° 43",
+          "vue": "44"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/schmitt-barbe-1830-1.jpg",
+          "legende": "Portrait",
+          "date": "~1895",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-mathieu-1788",
+      "prenom": "Mathieu",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "profession": "Tonnelier",
+      "naissance": {
+        "date": "1788-09-29",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, baptêmes 1788, n° 114",
+          "vue": "25"
+        }
+      },
+      "deces": {
+        "date": "1851-02-20",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1851, n° 121",
+          "vue": "32"
+        }
+      }
+    },
+    {
+      "id": "strobel-salome",
+      "prenom": "Salomé",
+      "nom": "STROBEL",
+      "sexe": "F",
+      "famille": "STROBEL",
+      "naissance": {
+        "date": "~1795",
+        "lieu": "riquewihr",
+        "note": "D'après l'âge donné à son mariage."
+      },
+      "deces": {
+        "date": "1860-03-14",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1860, n° 27",
+          "vue": "28"
+        }
+      }
+    },
+    {
+      "id": "valmont-jacques-1755",
+      "prenom": "Jacques",
+      "nom": "VALMONT",
+      "sexe": "M",
+      "famille": "VALMONT",
+      "profession": "Tonnelier",
+      "naissance": {
+        "date": "1755-11-02",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, baptêmes 1755, n° 15",
+          "vue": "16"
+        }
+      },
+      "deces": {
+        "date": "1822-01-19",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1822, n° 5",
+          "vue": "6"
+        }
+      }
+    },
+    {
+      "id": "lauth-ursule",
+      "prenom": "Ursule",
+      "nom": "LAUTH",
+      "sexe": "F",
+      "famille": "LAUTH",
+      "naissance": {
+        "date": "~1760",
+        "lieu": "colmar",
+        "note": "D'après l'âge donné à son mariage."
+      },
+      "deces": {
+        "date": "1831-06-08",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1831, n° 137",
+          "vue": "48"
+        }
+      }
+    },
+    {
+      "id": "bonnard-clotilde-1875",
+      "prenom": "Clotilde",
+      "nom": "BONNARD",
+      "sexe": "F",
+      "famille": "BONNARD",
+      "profession": "Dévideuse de soie",
+      "naissance": {
+        "date": "1875-04-22",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1875, n° 149",
+          "vue": "60"
+        }
+      },
+      "deces": {
+        "date": "1949-10-03",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1949, n° 139",
+          "vue": "50"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "La robe bleue",
+          "date": "1912",
+          "texte": "Clotilde a gardé toute sa vie un coupon de soie bleue tissé par Pierre. Elle ne l'a jamais fait coudre, de peur de l'abîmer.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/bonnard-clotilde-1875-1.jpg",
+          "legende": "Portrait",
+          "date": "~1896",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-benoit-1840",
+      "prenom": "Benoît",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Canut",
+      "naissance": {
+        "date": "1840-09-12",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1840, n° 26",
+          "vue": "27"
+        }
+      },
+      "deces": {
+        "date": "1905-02-27",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1905, n° 16",
+          "vue": "17"
+        }
+      },
+      "evenements": [
+        {
+          "type": "recensement",
+          "date": "1891",
+          "lieu": "lyon",
+          "note": "Avec sa femme et son fils Pierre.",
+          "acte": {
+            "source": "Archives fictives, Lyon, recensement 1891, n° 30",
+            "vue": "31"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-benoit-1840-1.jpg",
+          "legende": "Portrait",
+          "date": "~1875",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "guyot-philomene-1846",
+      "prenom": "Philomène",
+      "nom": "GUYOT",
+      "sexe": "F",
+      "famille": "GUYOT",
+      "profession": "Ourdisseuse",
+      "naissance": {
+        "date": "1846-05-30",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1846, n° 28",
+          "vue": "29"
+        }
+      },
+      "deces": {
+        "date": "1919-11-15",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1919, n° 18",
+          "vue": "19"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/guyot-philomene-1846-1.jpg",
+          "legende": "Portrait",
+          "date": "~1885",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-claude-1808",
+      "prenom": "Claude",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Canut",
+      "naissance": {
+        "date": "1808-01-17",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1808, n° 41",
+          "vue": "42"
+        }
+      },
+      "deces": {
+        "date": "1871-08-04",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1871, n° 31",
+          "vue": "32"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le métier dans la soupente",
+          "date": "1831",
+          "texte": "À la Croix-Rousse, Claude dort au-dessus de son métier, dans une soupente où l'on ne tient pas debout. Il disait que le silence le réveillait plus sûrement que le bruit.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ]
+    },
+    {
+      "id": "tissot-jeanne-1814",
+      "prenom": "Jeanne",
+      "nom": "TISSOT",
+      "sexe": "F",
+      "famille": "TISSOT",
+      "naissance": {
+        "date": "1814-12-09",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1814, n° 7",
+          "vue": "8"
+        }
+      },
+      "deces": {
+        "date": "1880-04-21",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1880, n° 177",
+          "vue": "88"
+        }
+      }
+    },
+    {
+      "id": "hertz-theophile-1862",
+      "prenom": "Théophile",
+      "nom": "HERTZ",
+      "sexe": "M",
+      "famille": "HERTZ",
+      "profession": "Instituteur",
+      "naissance": {
+        "date": "1862-07-06",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1862, n° 166",
+          "vue": "77"
+        }
+      },
+      "deces": {
+        "date": "1929-09-18",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, décès 1929, n° 156",
+          "vue": "67"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Deux langues au tableau",
+          "date": "1899",
+          "texte": "Théophile écrivait la date en allemand sur le tableau, puis la disait en français à voix basse. Ses anciens élèves s'en souvenaient encore cinquante ans plus tard.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "recensement",
+          "date": "1905",
+          "lieu": "colmar",
+          "note": "Logé à l'école.",
+          "acte": {
+            "source": "Archives fictives, Colmar, recensement 1905, n° 170",
+            "vue": "81"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/hertz-theophile-1862-1.jpg",
+          "legende": "Portrait",
+          "date": "~1910",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "zeller-sophie-1868",
+      "prenom": "Sophie",
+      "nom": "ZELLER",
+      "sexe": "F",
+      "famille": "ZELLER",
+      "naissance": {
+        "date": "1868-10-25",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1868, n° 15",
+          "vue": "16"
+        }
+      },
+      "deces": {
+        "date": "1944-02-11",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, décès 1944, n° 5",
+          "vue": "6"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/zeller-sophie-1868-1.jpg",
+          "legende": "Portrait",
+          "date": "~1891",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hertz-samuel-1830",
+      "prenom": "Samuel",
+      "nom": "HERTZ",
+      "sexe": "M",
+      "famille": "HERTZ",
+      "profession": "Meunier",
+      "naissance": {
+        "date": "1830-03-03",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1830, n° 176",
+          "vue": "87"
+        }
+      },
+      "deces": {
+        "date": "1897-12-01",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, décès 1897, n° 166",
+          "vue": "77"
+        }
+      }
+    },
+    {
+      "id": "klein-michel-1832",
+      "prenom": "Michel",
+      "nom": "KLEIN",
+      "sexe": "M",
+      "famille": "KLEIN",
+      "profession": "Vigneron",
+      "naissance": {
+        "date": "1832-08-19",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, naissances 1832, n° 11",
+          "vue": "12"
+        }
+      },
+      "deces": {
+        "date": "1899-05-26",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1899, n° 1",
+          "vue": "2"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/klein-michel-1832-1.jpg",
+          "legende": "Portrait",
+          "date": "~1890",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/klein-michel-1832-2.jpg",
+          "legende": "En couple",
+          "date": "~1890",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "riegert-catherine-1838",
+      "prenom": "Catherine",
+      "nom": "RIEGERT",
+      "sexe": "F",
+      "famille": "RIEGERT",
+      "naissance": {
+        "date": "1838-02-13",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, naissances 1838, n° 141",
+          "vue": "52"
+        }
+      },
+      "deces": {
+        "date": "1911-07-30",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1911, n° 131",
+          "vue": "42"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/riegert-catherine-1838-1.jpg",
+          "legende": "Portrait",
+          "date": "~1890",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/klein-michel-1832-2.jpg",
+          "legende": "En couple",
+          "date": "~1890",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bauer-konrad-1868",
+      "prenom": "Konrad",
+      "nom": "BAUER",
+      "sexe": "M",
+      "famille": "BAUER",
+      "profession": "Brasseur",
+      "naissance": {
+        "date": "1868-11-11",
+        "lieu": "bamberg",
+        "acte": {
+          "source": "Archives fictives, Bamberg, naissances 1868, n° 29",
+          "vue": "30"
+        }
+      },
+      "deces": {
+        "date": "1938-06-05",
+        "lieu": "bamberg",
+        "acte": {
+          "source": "Archives fictives, Bamberg, décès 1938, n° 19",
+          "vue": "20"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/bauer-konrad-1868-2.jpg",
+          "legende": "Portrait",
+          "date": "1895",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lindner-therese-1872",
+      "prenom": "Therese",
+      "nom": "LINDNER",
+      "sexe": "F",
+      "famille": "LINDNER",
+      "naissance": {
+        "date": "1872-01-08",
+        "lieu": "bamberg",
+        "acte": {
+          "source": "Archives fictives, Bamberg, naissances 1872, n° 178",
+          "vue": "89"
+        }
+      },
+      "deces": {
+        "date": "1951-03-17",
+        "lieu": "bamberg",
+        "acte": {
+          "source": "Archives fictives, Bamberg, décès 1951, n° 168",
+          "vue": "79"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/lindner-therese-1872-1.jpg",
+          "legende": "Portrait",
+          "date": "1895",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "keller-johann-1828",
+      "prenom": "Johann",
+      "nom": "KELLER",
+      "sexe": "M",
+      "famille": "KELLER",
+      "profession": "Menuisier",
+      "naissance": {
+        "date": "1828-04-02",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, naissances 1828, n° 106",
+          "vue": "17"
+        }
+      },
+      "deces": {
+        "date": "1890-10-12",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, décès 1890, n° 96",
+          "vue": "7"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/keller-johann-1828-1.jpg",
+          "legende": "Portrait",
+          "date": "~1875",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/keller-johann-1828-2.jpg",
+          "legende": "En couple",
+          "date": "~1875",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "brandt-margarete-1834",
+      "prenom": "Margarete",
+      "nom": "BRANDT",
+      "sexe": "F",
+      "famille": "BRANDT",
+      "naissance": {
+        "date": "1834-09-27",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, naissances 1834, n° 173",
+          "vue": "84"
+        }
+      },
+      "deces": {
+        "date": "1907-01-05",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, décès 1907, n° 163",
+          "vue": "74"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/brandt-margarete-1834-1.jpg",
+          "legende": "Portrait",
+          "date": "~1875",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/keller-johann-1828-2.jpg",
+          "legende": "En couple",
+          "date": "~1875",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "perrachon-antoine-1873",
+      "prenom": "Antoine",
+      "nom": "PERRACHON",
+      "sexe": "M",
+      "famille": "PERRACHON",
+      "profession": "Batelier",
+      "naissance": {
+        "date": "1873-06-14",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1873, n° 31",
+          "vue": "32"
+        }
+      },
+      "deces": {
+        "date": "1942-12-20",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1942, n° 21",
+          "vue": "22"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/perrachon-antoine-1873-2.jpg",
+          "legende": "Portrait",
+          "date": "1899",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "chabert-marguerite-1878",
+      "prenom": "Marguerite",
+      "nom": "CHABERT",
+      "sexe": "F",
+      "famille": "CHABERT",
+      "profession": "Blanchisseuse",
+      "naissance": {
+        "date": "1878-03-29",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1878, n° 130",
+          "vue": "41"
+        }
+      },
+      "deces": {
+        "date": "1960-08-08",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1960, n° 120",
+          "vue": "31"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/chabert-marguerite-1878-1.jpg",
+          "legende": "Portrait",
+          "date": "1899",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "delorme-francois-1869",
+      "prenom": "François",
+      "nom": "DELORME",
+      "sexe": "M",
+      "famille": "DELORME",
+      "profession": "Horloger",
+      "naissance": {
+        "date": "1869-05-05",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1869, n° 101",
+          "vue": "12"
+        }
+      },
+      "deces": {
+        "date": "1937-04-16",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 1937, n° 91",
+          "vue": "2"
+        }
+      },
+      "evenements": [
+        {
+          "type": "recensement",
+          "date": "1906",
+          "lieu": "annecy",
+          "note": "Tient une boutique d'horloger.",
+          "acte": {
+            "source": "Archives fictives, Annecy, recensement 1906, n° 105",
+            "vue": "16"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/delorme-francois-1869-1.jpg",
+          "legende": "Portrait",
+          "date": "~1910",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "vittoz-adele-1874",
+      "prenom": "Adèle",
+      "nom": "VITTOZ",
+      "sexe": "F",
+      "famille": "VITTOZ",
+      "naissance": {
+        "date": "1874-12-18",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1874, n° 85",
+          "vue": "86"
+        }
+      },
+      "deces": {
+        "date": "1953-09-22",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 1953, n° 75",
+          "vue": "76"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/vittoz-adele-1874-1.jpg",
+          "legende": "Portrait",
+          "date": "~1898",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "delorme-joseph-1838",
+      "prenom": "Joseph",
+      "nom": "DELORME",
+      "sexe": "M",
+      "famille": "DELORME",
+      "profession": "Forgeron",
+      "naissance": {
+        "date": "1838-10-10",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1838, n° 163",
+          "vue": "74"
+        }
+      },
+      "deces": {
+        "date": "1908-06-27",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 1908, n° 153",
+          "vue": "64"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/delorme-joseph-1838-1.jpg",
+          "legende": "Portrait",
+          "date": "~1895",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lavorel-peronne-1842",
+      "prenom": "Péronne",
+      "nom": "LAVOREL",
+      "sexe": "F",
+      "famille": "LAVOREL",
+      "naissance": {
+        "date": "1842-02-02",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1842, n° 71",
+          "vue": "72"
+        }
+      },
+      "deces": {
+        "date": "1920-11-09",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 1920, n° 61",
+          "vue": "62"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/lavorel-peronne-1842-1.jpg",
+          "legende": "Portrait",
+          "date": "~1880",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "savoyen-jean-1876",
+      "prenom": "Jean",
+      "nom": "SAVOYEN",
+      "sexe": "M",
+      "famille": "SAVOYEN",
+      "profession": "Fromager",
+      "naissance": {
+        "date": "1876-08-23",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1876, n° 109",
+          "vue": "20"
+        }
+      },
+      "deces": {
+        "date": "1916-06-23",
+        "lieu": "verdun",
+        "acte": {
+          "source": "Archives fictives, Verdun, décès 1916, n° 99",
+          "vue": "10"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "La dernière carte",
+          "date": "1915",
+          "texte": "Dans sa dernière carte, Jean demande seulement si les vaches sont montées à l'alpage. Célestine l'a gardée dans son livre de comptes.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "militaire",
+          "date": "1914",
+          "lieu": "annecy",
+          "note": "Mobilisé en août.",
+          "acte": {
+            "source": "Archives fictives, Annecy, registre matricule 1914, n° 108",
+            "vue": "19"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/savoyen-jean-1876-1.jpg",
+          "legende": "Portrait",
+          "date": "~1912",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "dunand-celestine-1881",
+      "prenom": "Célestine",
+      "nom": "DUNAND",
+      "sexe": "F",
+      "famille": "DUNAND",
+      "profession": "Fromagère",
+      "naissance": {
+        "date": "1881-04-07",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1881, n° 178",
+          "vue": "89"
+        }
+      },
+      "deces": {
+        "date": "1965-05-13",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 1965, n° 168",
+          "vue": "79"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Seule à la fromagerie",
+          "date": "1917",
+          "texte": "Veuve à trente-cinq ans, Célestine reprend la fromagerie avec sa fille Anna. Elle note chaque meule dans un cahier, d'une écriture qui s'affermit de mois en mois.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ]
+    },
+    {
+      "id": "valmont-eugenie-1886",
+      "prenom": "Eugénie",
+      "nom": "VALMONT",
+      "sexe": "F",
+      "famille": "VALMONT",
+      "naissance": {
+        "date": "1886-06-19",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, naissances 1886, n° 70",
+          "vue": "71"
+        }
+      },
+      "deces": {
+        "date": "1963-10-28",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, décès 1963, n° 60",
+          "vue": "61"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-eugenie-1886-1.jpg",
+          "legende": "Portrait",
+          "date": "1910",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosser-charles-1882",
+      "prenom": "Charles",
+      "nom": "MOSSER",
+      "sexe": "M",
+      "famille": "MOSSER",
+      "profession": "Relieur",
+      "naissance": {
+        "date": "1882-01-31",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1882, n° 82",
+          "vue": "83"
+        }
+      },
+      "deces": {
+        "date": "1950-07-15",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, décès 1950, n° 72",
+          "vue": "73"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/mosser-charles-1882-2.jpg",
+          "legende": "Portrait",
+          "date": "1910",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-emilie-1893",
+      "prenom": "Émilie",
+      "nom": "VALMONT",
+      "sexe": "F",
+      "famille": "VALMONT",
+      "profession": "Institutrice",
+      "naissance": {
+        "date": "1893-03-24",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, naissances 1893, n° 139",
+          "vue": "50"
+        }
+      },
+      "deces": {
+        "date": "1918-10-30",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, décès 1918, n° 129",
+          "vue": "40"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "L'herbier d'Émilie",
+          "date": "1918",
+          "texte": "Émilie faisait collectionner des fleurs à ses élèves. Son herbier, retrouvé dans une malle, porte un prénom d'enfant sous chaque plante.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-emilie-1893-1.jpg",
+          "legende": "Portrait",
+          "date": "~1914",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosser-berthe-1912",
+      "prenom": "Berthe",
+      "nom": "MOSSER",
+      "sexe": "F",
+      "famille": "MOSSER",
+      "profession": "Infirmière",
+      "naissance": {
+        "date": "1912-09-05",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1912, n° 62",
+          "vue": "63"
+        }
+      },
+      "deces": {
+        "date": "1999-02-14",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, décès 1999, n° 52",
+          "vue": "53"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/mosser-berthe-1912-1.jpg",
+          "legende": "Portrait",
+          "date": "~1935",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosser-paul-1915",
+      "prenom": "Paul",
+      "nom": "MOSSER",
+      "sexe": "M",
+      "famille": "MOSSER",
+      "profession": "Photographe",
+      "naissance": {
+        "date": "1915-12-12",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1915, n° 105",
+          "vue": "16"
+        }
+      },
+      "deces": {
+        "date": "1978-08-01",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, décès 1978, n° 95",
+          "vue": "6"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le studio de la rue des Orfèvres",
+          "date": "1946",
+          "texte": "Paul et Yvonne ouvrent un studio de photographie avec un seul appareil. Les premiers mois, ils se font payer en œufs et en bois de chauffage.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "profession",
+          "date": "1946",
+          "lieu": "strasbourg",
+          "note": "Ouvre un studio de photographie avec Yvonne."
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/mosser-paul-1915-2.jpg",
+          "legende": "Portrait",
+          "date": "1945",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "staub-yvonne-1920",
+      "prenom": "Yvonne",
+      "nom": "STAUB",
+      "sexe": "F",
+      "famille": "STAUB",
+      "profession": "Photographe",
+      "naissance": {
+        "date": "1920-05-21",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, naissances 1920, n° 66",
+          "vue": "67"
+        }
+      },
+      "deces": {
+        "date": "2006-11-23",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, décès 2006, n° 56",
+          "vue": "57"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/staub-yvonne-1920-1.jpg",
+          "legende": "Portrait",
+          "date": "1945",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosser-gerard",
+      "prenom": "Gérard",
+      "nom": "MOSSER",
+      "sexe": "M",
+      "famille": "MOSSER",
+      "profession": "Professeur",
+      "vivant": true,
+      "naissance": {
+        "date": "1947-10-02",
+        "lieu": "strasbourg"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/mosser-gerard-1.jpg",
+          "legende": "Portrait",
+          "date": "2015",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "hugel-monique",
+      "prenom": "Monique",
+      "nom": "HUGEL",
+      "sexe": "F",
+      "famille": "HUGEL",
+      "vivant": true,
+      "naissance": {
+        "date": "1950",
+        "lieu": "strasbourg"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/hugel-monique-1.jpg",
+          "legende": "Portrait",
+          "date": "2022",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/hugel-monique-2.jpg",
+          "legende": "Mère et fille",
+          "date": "2022",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "mosser-sandrine",
+      "prenom": "Sandrine",
+      "nom": "MOSSER",
+      "sexe": "F",
+      "famille": "MOSSER",
+      "profession": "Médecin",
+      "vivant": true,
+      "naissance": {
+        "date": "1975",
+        "lieu": "strasbourg"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/mosser-sandrine-1.jpg",
+          "legende": "Portrait",
+          "date": "2022",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/hugel-monique-2.jpg",
+          "legende": "Mère et fille",
+          "date": "2022",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "mosser-thomas",
+      "prenom": "Thomas",
+      "nom": "MOSSER",
+      "sexe": "M",
+      "famille": "MOSSER",
+      "profession": "Cuisinier",
+      "vivant": true,
+      "naissance": {
+        "date": "1979",
+        "lieu": "strasbourg"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/mosser-thomas-1.jpg",
+          "legende": "Portrait",
+          "date": "2021",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "valmont-jeanne-1925",
+      "prenom": "Jeanne",
+      "nom": "VALMONT",
+      "sexe": "F",
+      "famille": "VALMONT",
+      "profession": "Relieuse",
+      "naissance": {
+        "date": "1925-07-14",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1925, n° 101",
+          "vue": "12"
+        }
+      },
+      "deces": {
+        "date": "2014-04-03",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 2014, n° 91",
+          "vue": "2"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Relié par sa sœur",
+          "date": "1949",
+          "texte": "Jeanne reliait les livres que son frère Lucien imprimait. Elle glissait toujours un fil rouge dans la couture : c'était leur signature.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "emigration",
+          "date": "1951",
+          "lieu": "lyon",
+          "note": "Rejoint l'imprimerie de son frère Lucien."
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-jeanne-1925-1.jpg",
+          "legende": "Portrait",
+          "date": "1948",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "grandval-marcel-1921",
+      "prenom": "Marcel",
+      "nom": "GRANDVAL",
+      "sexe": "M",
+      "famille": "GRANDVAL",
+      "profession": "Cheminot",
+      "naissance": {
+        "date": "1921-02-26",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, naissances 1921, n° 148",
+          "vue": "59"
+        }
+      },
+      "deces": {
+        "date": "1989-12-07",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1989, n° 138",
+          "vue": "49"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/grandval-marcel-1921-2.jpg",
+          "legende": "Portrait",
+          "date": "1948",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "grandval-colette",
+      "prenom": "Colette",
+      "nom": "GRANDVAL",
+      "sexe": "F",
+      "famille": "GRANDVAL",
+      "profession": "Institutrice",
+      "vivant": true,
+      "naissance": {
+        "date": "1950-03-11",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "grandval-bernard",
+      "prenom": "Bernard",
+      "nom": "GRANDVAL",
+      "sexe": "M",
+      "famille": "GRANDVAL",
+      "profession": "Ébéniste",
+      "vivant": true,
+      "naissance": {
+        "date": "1953-08-27",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/grandval-bernard-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/grandval-bernard-2.jpg",
+          "legende": "À l'atelier",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "perret-chantal",
+      "prenom": "Chantal",
+      "nom": "PERRET",
+      "sexe": "F",
+      "famille": "PERRET",
+      "vivant": true,
+      "naissance": {
+        "date": "1956",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "grandval-celine",
+      "prenom": "Céline",
+      "nom": "GRANDVAL",
+      "sexe": "F",
+      "famille": "GRANDVAL",
+      "profession": "Journaliste",
+      "vivant": true,
+      "naissance": {
+        "date": "1981",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/grandval-celine-1.jpg",
+          "legende": "Portrait",
+          "date": "2021",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "grandval-guillaume",
+      "prenom": "Guillaume",
+      "nom": "GRANDVAL",
+      "sexe": "M",
+      "famille": "GRANDVAL",
+      "profession": "Paysagiste",
+      "vivant": true,
+      "naissance": {
+        "date": "1984",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/grandval-guillaume-1.jpg",
+          "legende": "Portrait",
+          "date": "2024",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/grandval-guillaume-2.jpg",
+          "legende": "Promenade en famille",
+          "date": "2024",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "meunier-laura",
+      "prenom": "Laura",
+      "nom": "MEUNIER",
+      "sexe": "F",
+      "famille": "MEUNIER",
+      "vivant": true,
+      "naissance": {
+        "date": "1986",
+        "lieu": "annecy"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/meunier-laura-1.jpg",
+          "legende": "Portrait",
+          "date": "2024",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/grandval-guillaume-2.jpg",
+          "legende": "Promenade en famille",
+          "date": "2024",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "grandval-zoe",
+      "prenom": "Zoé",
+      "nom": "GRANDVAL",
+      "sexe": "F",
+      "famille": "GRANDVAL",
+      "vivant": true,
+      "naissance": {
+        "date": "2015",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/grandval-guillaume-2.jpg",
+          "legende": "Promenade en famille",
+          "date": "2024",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "grandval-hugo",
+      "prenom": "Hugo",
+      "nom": "GRANDVAL",
+      "sexe": "M",
+      "famille": "GRANDVAL",
+      "vivant": true,
+      "naissance": {
+        "date": "2018",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/grandval-guillaume-2.jpg",
+          "legende": "Promenade en famille",
+          "date": "2024",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "gauthier-didier",
+      "prenom": "Didier",
+      "nom": "GAUTHIER",
+      "sexe": "M",
+      "famille": "GAUTHIER",
+      "profession": "Ingénieur",
+      "vivant": true,
+      "naissance": {
+        "date": "1948",
+        "lieu": "strasbourg"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/gauthier-didier-1.jpg",
+          "legende": "Portrait",
+          "date": "2020",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "gauthier-claire",
+      "prenom": "Claire",
+      "nom": "GAUTHIER",
+      "sexe": "F",
+      "famille": "GAUTHIER",
+      "profession": "Musicienne",
+      "vivant": true,
+      "naissance": {
+        "date": "1977",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/gauthier-claire-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "gauthier-mathieu",
+      "prenom": "Mathieu",
+      "nom": "GAUTHIER",
+      "sexe": "M",
+      "famille": "GAUTHIER",
+      "profession": "Vétérinaire",
+      "vivant": true,
+      "naissance": {
+        "date": "1980",
+        "lieu": "lyon"
+      },
+      "evenements": [
+        {
+          "type": "residence",
+          "date": "2010",
+          "lieu": "annecy",
+          "note": "Ouvre son cabinet."
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/gauthier-mathieu-2.jpg",
+          "legende": "Portrait",
+          "date": "2008",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "renard-aude",
+      "prenom": "Aude",
+      "nom": "RENARD",
+      "sexe": "F",
+      "famille": "RENARD",
+      "vivant": true,
+      "naissance": {
+        "date": "1982",
+        "lieu": "annecy"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/renard-aude-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "gauthier-jules",
+      "prenom": "Jules",
+      "nom": "GAUTHIER",
+      "sexe": "M",
+      "famille": "GAUTHIER",
+      "vivant": true,
+      "naissance": {
+        "date": "2011",
+        "lieu": "annecy"
+      }
+    },
+    {
+      "id": "gauthier-alice",
+      "prenom": "Alice",
+      "nom": "GAUTHIER",
+      "sexe": "F",
+      "famille": "GAUTHIER",
+      "vivant": true,
+      "naissance": {
+        "date": "2014",
+        "lieu": "annecy"
+      }
+    },
+    {
+      "id": "keller-friedrich-1929",
+      "prenom": "Friedrich",
+      "nom": "KELLER",
+      "sexe": "M",
+      "famille": "KELLER",
+      "profession": "Facteur d'orgues",
+      "naissance": {
+        "date": "1929-04-18",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, naissances 1929, n° 144",
+          "vue": "55"
+        }
+      },
+      "deces": {
+        "date": "1999-09-09",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, décès 1999, n° 134",
+          "vue": "45"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le retour à Nuremberg",
+          "date": "1955",
+          "texte": "Friedrich part à Nuremberg réparer un orgue construit par son grand-père Georg. Il pensait y rester un mois ; il y a rencontré Inge.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "emigration",
+          "date": "1955",
+          "lieu": "nuremberg",
+          "note": "Part réparer un orgue et s'y installe."
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/keller-friedrich-1929-1.jpg",
+          "legende": "Portrait",
+          "date": "~1955",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "albrecht-inge-1932",
+      "prenom": "Inge",
+      "nom": "ALBRECHT",
+      "sexe": "F",
+      "famille": "ALBRECHT",
+      "naissance": {
+        "date": "1932-12-06",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, naissances 1932, n° 171",
+          "vue": "82"
+        }
+      },
+      "deces": {
+        "date": "2020-01-25",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, décès 2020, n° 161",
+          "vue": "72"
+        }
+      }
+    },
+    {
+      "id": "keller-petra",
+      "prenom": "Petra",
+      "nom": "KELLER",
+      "sexe": "F",
+      "famille": "KELLER",
+      "profession": "Pharmacienne",
+      "vivant": true,
+      "naissance": {
+        "date": "1958",
+        "lieu": "nuremberg"
+      }
+    },
+    {
+      "id": "braun-stefan",
+      "prenom": "Stefan",
+      "nom": "BRAUN",
+      "sexe": "M",
+      "famille": "BRAUN",
+      "vivant": true,
+      "naissance": {
+        "date": "1955",
+        "lieu": "bamberg"
+      }
+    },
+    {
+      "id": "braun-jonas",
+      "prenom": "Jonas",
+      "nom": "BRAUN",
+      "sexe": "M",
+      "famille": "BRAUN",
+      "profession": "Musicien",
+      "vivant": true,
+      "naissance": {
+        "date": "1988",
+        "lieu": "nuremberg"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/braun-jonas-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "aubrac-suzette-1931",
+      "prenom": "Suzette",
+      "nom": "AUBRAC",
+      "sexe": "F",
+      "famille": "AUBRAC",
+      "profession": "Modiste",
+      "naissance": {
+        "date": "1931-01-20",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1931, n° 84",
+          "vue": "85"
+        }
+      },
+      "deces": {
+        "date": "2009-07-07",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 2009, n° 74",
+          "vue": "75"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le chapeau du tramway",
+          "date": "1952",
+          "texte": "Suzette oublie un chapeau dans le tramway. Le conducteur, Robert, met trois semaines à la retrouver, puis un an à la demander en mariage.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-suzette-1931-1.jpg",
+          "legende": "Portrait",
+          "date": "1953",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "fayolle-robert-1927",
+      "prenom": "Robert",
+      "nom": "FAYOLLE",
+      "sexe": "M",
+      "famille": "FAYOLLE",
+      "profession": "Conducteur de tramway",
+      "naissance": {
+        "date": "1927-05-15",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1927, n° 51",
+          "vue": "52"
+        }
+      },
+      "deces": {
+        "date": "1996-03-30",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 1996, n° 41",
+          "vue": "42"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/fayolle-robert-1927-2.jpg",
+          "legende": "Portrait",
+          "date": "1953",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "fayolle-martine",
+      "prenom": "Martine",
+      "nom": "FAYOLLE",
+      "sexe": "F",
+      "famille": "FAYOLLE",
+      "profession": "Costumière",
+      "vivant": true,
+      "naissance": {
+        "date": "1956",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "aubrac-louis-1934",
+      "prenom": "Louis",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Dessinateur en soierie",
+      "naissance": {
+        "date": "1934-11-03",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1934, n° 125",
+          "vue": "36"
+        }
+      },
+      "deces": {
+        "date": "2018-02-08",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, décès 2018, n° 115",
+          "vue": "26"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Mille motifs",
+          "date": "1968",
+          "texte": "Louis dessinait des motifs de soie sur tout ce qu'il trouvait, tickets et nappes compris. À la retraite, il en a compté plus de mille.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "profession",
+          "date": "1958",
+          "lieu": "lyon",
+          "note": "Entre dans une maison de soierie."
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-louis-1934-2.jpg",
+          "legende": "Portrait",
+          "date": "1961",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "chavant-denise",
+      "prenom": "Denise",
+      "nom": "CHAVANT",
+      "sexe": "F",
+      "famille": "CHAVANT",
+      "vivant": true,
+      "naissance": {
+        "date": "1938",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/chavant-denise-1.jpg",
+          "legende": "Portrait",
+          "date": "1961",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "aubrac-patrick",
+      "prenom": "Patrick",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Restaurateur",
+      "vivant": true,
+      "naissance": {
+        "date": "1963",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "roche-nathalie",
+      "prenom": "Nathalie",
+      "nom": "ROCHE",
+      "sexe": "F",
+      "famille": "ROCHE",
+      "vivant": true,
+      "naissance": {
+        "date": "1965",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "aubrac-manon",
+      "prenom": "Manon",
+      "nom": "AUBRAC",
+      "sexe": "F",
+      "famille": "AUBRAC",
+      "profession": "Styliste",
+      "vivant": true,
+      "naissance": {
+        "date": "1993",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-manon-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "aubrac-theo",
+      "prenom": "Théo",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "vivant": true,
+      "naissance": {
+        "date": "1996",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-theo-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "aubrac-michel",
+      "prenom": "Michel",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Luthier",
+      "vivant": true,
+      "naissance": {
+        "date": "1961",
+        "lieu": "lyon"
+      },
+      "anecdotes": [
+        {
+          "titre": "Un violon pour Chloé",
+          "date": "1999",
+          "texte": "Michel a fabriqué un petit violon pour les cinq ans de Chloé. Elle a préféré la boîte, où dormait son ours.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-michel-1.jpg",
+          "legende": "Portrait",
+          "date": "2015",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/aubrac-michel-2.jpg",
+          "legende": "Le jour des voitures anciennes",
+          "date": "2015",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "mercier-isabelle",
+      "prenom": "Isabelle",
+      "nom": "MERCIER",
+      "sexe": "F",
+      "famille": "MERCIER",
+      "vivant": true,
+      "naissance": {
+        "date": "1964",
+        "lieu": "annecy"
+      }
+    },
+    {
+      "id": "aubrac-maxime",
+      "prenom": "Maxime",
+      "nom": "AUBRAC",
+      "sexe": "M",
+      "famille": "AUBRAC",
+      "profession": "Boulanger",
+      "vivant": true,
+      "naissance": {
+        "date": "1991",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-maxime-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "aubrac-chloe",
+      "prenom": "Chloé",
+      "nom": "AUBRAC",
+      "sexe": "F",
+      "famille": "AUBRAC",
+      "profession": "Étudiante en histoire",
+      "vivant": true,
+      "naissance": {
+        "date": "1994",
+        "lieu": "lyon"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-chloe-1.jpg",
+          "legende": "Portrait",
+          "date": "2017",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "delorme-georges-1934",
+      "prenom": "Georges",
+      "nom": "DELORME",
+      "sexe": "M",
+      "famille": "DELORME",
+      "profession": "Guide de montagne",
+      "naissance": {
+        "date": "1934-08-12",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1934, n° 19",
+          "vue": "20"
+        }
+      },
+      "deces": {
+        "date": "2005-10-31",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 2005, n° 9",
+          "vue": "10"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le col dans le brouillard",
+          "date": "1964",
+          "texte": "Pris dans le brouillard avec six promeneurs, Georges les fait chanter toute la descente pour ne perdre personne. Au refuge, il manquait seulement un chapeau.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/delorme-georges-1934-1.jpg",
+          "legende": "Portrait",
+          "date": "~1960",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "jacquier-paulette-1937",
+      "prenom": "Paulette",
+      "nom": "JACQUIER",
+      "sexe": "F",
+      "famille": "JACQUIER",
+      "naissance": {
+        "date": "1937-03-04",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, naissances 1937, n° 10",
+          "vue": "11"
+        }
+      },
+      "deces": {
+        "date": "2016-12-19",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, décès 2016, n° 180",
+          "vue": "1"
+        }
+      }
+    },
+    {
+      "id": "delorme-alain",
+      "prenom": "Alain",
+      "nom": "DELORME",
+      "sexe": "M",
+      "famille": "DELORME",
+      "profession": "Horloger",
+      "vivant": true,
+      "naissance": {
+        "date": "1962",
+        "lieu": "annecy"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/delorme-alain-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/delorme-alain-2.jpg",
+          "legende": "Un café avant d'ouvrir",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
+    },
+    {
+      "id": "valmont-iris",
+      "prenom": "Iris",
+      "nom": "VALMONT",
+      "sexe": "F",
+      "famille": "VALMONT",
+      "vivant": true,
+      "naissance": {
+        "date": "2015",
+        "lieu": "lyon"
+      }
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-valmont-camille--santoro-elena",
+      "conjoints": [
+        "valmont-camille",
+        "santoro-elena"
+      ],
+      "mariage": {
+        "date": "2010-07-10",
+        "lieu": "nice"
+      },
+      "enfants": [
+        "valmont-noe",
+        "valmont-iris"
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-camille-1.jpg",
+          "legende": "Mariage",
+          "date": "2010-07-10",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/valmont-camille-2.jpg",
+          "legende": "Mariage",
+          "date": "2010-07-10",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-serra-marco--valmont-julie",
+      "conjoints": [
+        "serra-marco",
+        "valmont-julie"
+      ],
+      "mariage": {
+        "date": "2014-06-14",
+        "lieu": "lyon"
+      },
+      "enfants": [
+        "serra-lina"
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/serra-marco-1.jpg",
+          "legende": "Mariage",
+          "date": "2014-06-14",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-valmont-philippe--aubrac-odile",
+      "conjoints": [
+        "valmont-philippe",
+        "aubrac-odile"
+      ],
+      "mariage": {
+        "date": "1982-09-18",
+        "lieu": "lyon"
+      },
+      "enfants": [
+        "valmont-camille",
+        "valmont-julie"
+      ]
+    },
+    {
+      "id": "u-valmont-lucien-1922--keller-marthe-1926",
+      "conjoints": [
+        "valmont-lucien-1922",
+        "keller-marthe-1926"
+      ],
+      "mariage": {
+        "date": "1949-04-23",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, mariages 1949, n° 175",
+          "vue": "86"
+        }
+      },
+      "enfants": [
+        "valmont-helene",
+        "valmont-philippe"
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-lucien-1922-1.jpg",
+          "legende": "Mariage",
+          "date": "1949-04-23",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-aubrac-emile-1928--delorme-simone-1931",
+      "conjoints": [
+        "aubrac-emile-1928",
+        "delorme-simone-1931"
+      ],
+      "mariage": {
+        "date": "1955-08-06",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, mariages 1955, n° 179",
+          "vue": "90"
+        }
+      },
+      "enfants": [
+        "aubrac-odile",
+        "aubrac-michel"
+      ]
+    },
+    {
+      "id": "u-valmont-auguste-1890--hertz-louise-1895",
+      "conjoints": [
+        "valmont-auguste-1890",
+        "hertz-louise-1895"
+      ],
+      "mariage": {
+        "date": "1918-12-28",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, mariages 1918, n° 94",
+          "vue": "5"
+        }
+      },
+      "enfants": [
+        "valmont-rene-1919",
+        "valmont-lucien-1922",
+        "valmont-jeanne-1925"
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/valmont-auguste-1890-1.jpg",
+          "legende": "Mariage",
+          "date": "1918-12-28",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-keller-otto-1893--bauer-emma-1899",
+      "conjoints": [
+        "keller-otto-1893",
+        "bauer-emma-1899"
+      ],
+      "mariage": {
+        "date": "1924-05-17",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, mariages 1924, n° 18",
+          "vue": "19"
+        }
+      },
+      "enfants": [
+        "keller-marthe-1926",
+        "keller-friedrich-1929"
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/keller-otto-1893-1.jpg",
+          "legende": "Mariage",
+          "date": "1924-05-17",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-aubrac-jules-1899--perrachon-rose-1903",
+      "conjoints": [
+        "aubrac-jules-1899",
+        "perrachon-rose-1903"
+      ],
+      "mariage": {
+        "date": "1926-10-09",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, mariages 1926, n° 66",
+          "vue": "67"
+        }
+      },
+      "enfants": [
+        "aubrac-emile-1928",
+        "aubrac-suzette-1931",
+        "aubrac-louis-1934"
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-jules-1899-1.jpg",
+          "legende": "Mariage",
+          "date": "1926-10-09",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-delorme-felix-1901--savoyen-anna-1905",
+      "conjoints": [
+        "delorme-felix-1901",
+        "savoyen-anna-1905"
+      ],
+      "mariage": {
+        "date": "1929-09-14",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, mariages 1929, n° 157",
+          "vue": "68"
+        }
+      },
+      "enfants": [
+        "delorme-simone-1931",
+        "delorme-georges-1934"
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/delorme-felix-1901-1.jpg",
+          "legende": "Mariage",
+          "date": "1929-09-14",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-valmont-joseph-1858--klein-marie-1863",
+      "conjoints": [
+        "valmont-joseph-1858",
+        "klein-marie-1863"
+      ],
+      "mariage": {
+        "date": "1885-11-07",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, mariages 1885, n° 179",
+          "vue": "90"
+        }
+      },
+      "enfants": [
+        "valmont-eugenie-1886",
+        "valmont-auguste-1890",
+        "valmont-emilie-1893"
+      ]
+    },
+    {
+      "id": "u-keller-georg-1861--vogel-klara",
+      "conjoints": [
+        "keller-georg-1861",
+        "vogel-klara"
+      ],
+      "mariage": {
+        "date": "1889-02-16",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, mariages 1889, n° 8",
+          "vue": "9"
+        }
+      },
+      "enfants": [
+        "keller-otto-1893"
+      ]
+    },
+    {
+      "id": "u-aubrac-pierre-1870",
+      "conjoints": [
+        "aubrac-pierre-1870",
+        "bonnard-clotilde-1875"
+      ],
+      "enfants": [
+        "aubrac-jules-1899"
+      ],
+      "mariage": {
+        "date": "1896-04-25",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, mariages 1896, n° 78",
+          "vue": "79"
+        }
+      }
+    },
+    {
+      "id": "u-valmont-antoine-1825--schmitt-barbe-1830",
+      "conjoints": [
+        "valmont-antoine-1825",
+        "schmitt-barbe-1830"
+      ],
+      "mariage": {
+        "date": "1853-06-11",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, mariages 1853, n° 3",
+          "vue": "4"
+        }
+      },
+      "enfants": [
+        "valmont-joseph-1858"
+      ]
+    },
+    {
+      "id": "u-valmont-mathieu-1788",
+      "conjoints": [
+        "valmont-mathieu-1788",
+        "strobel-salome"
+      ],
+      "enfants": [
+        "valmont-antoine-1825"
+      ],
+      "mariage": {
+        "date": "1818-05-19",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, mariages 1818, n° 103",
+          "vue": "14"
+        }
+      }
+    },
+    {
+      "id": "u-valmont-jacques-1755--lauth-ursule",
+      "conjoints": [
+        "valmont-jacques-1755",
+        "lauth-ursule"
+      ],
+      "enfants": [
+        "valmont-mathieu-1788"
+      ],
+      "mariage": {
+        "date": "1785-02-08",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, mariages 1785, n° 146",
+          "vue": "57"
+        }
+      }
+    },
+    {
+      "id": "u-aubrac-benoit-1840--guyot-philomene-1846",
+      "conjoints": [
+        "aubrac-benoit-1840",
+        "guyot-philomene-1846"
+      ],
+      "enfants": [
+        "aubrac-pierre-1870"
+      ],
+      "mariage": {
+        "date": "1867-09-07",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, mariages 1867, n° 8",
+          "vue": "9"
+        }
+      }
+    },
+    {
+      "id": "u-aubrac-claude-1808--tissot-jeanne-1814",
+      "conjoints": [
+        "aubrac-claude-1808",
+        "tissot-jeanne-1814"
+      ],
+      "enfants": [
+        "aubrac-benoit-1840"
+      ],
+      "mariage": {
+        "date": "1836-10-22",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, mariages 1836, n° 92",
+          "vue": "3"
+        }
+      }
+    },
+    {
+      "id": "u-hertz-theophile-1862--zeller-sophie-1868",
+      "conjoints": [
+        "hertz-theophile-1862",
+        "zeller-sophie-1868"
+      ],
+      "enfants": [
+        "hertz-louise-1895"
+      ],
+      "mariage": {
+        "date": "1891-08-01",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, mariages 1891, n° 165",
+          "vue": "76"
+        }
+      }
+    },
+    {
+      "id": "u-hertz-samuel-1830",
+      "conjoints": [
+        "hertz-samuel-1830"
+      ],
+      "enfants": [
+        "hertz-theophile-1862"
+      ]
+    },
+    {
+      "id": "u-klein-michel-1832--riegert-catherine-1838",
+      "conjoints": [
+        "klein-michel-1832",
+        "riegert-catherine-1838"
+      ],
+      "enfants": [
+        "klein-marie-1863"
+      ],
+      "mariage": {
+        "date": "1859-11-12",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, mariages 1859, n° 136",
+          "vue": "47"
+        }
+      }
+    },
+    {
+      "id": "u-bauer-konrad-1868--lindner-therese-1872",
+      "conjoints": [
+        "bauer-konrad-1868",
+        "lindner-therese-1872"
+      ],
+      "enfants": [
+        "bauer-emma-1899"
+      ],
+      "mariage": {
+        "date": "1895-06-15",
+        "lieu": "bamberg",
+        "acte": {
+          "source": "Archives fictives, Bamberg, mariages 1895, n° 161",
+          "vue": "72"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/bauer-konrad-1868-1.jpg",
+          "legende": "Portraits de mariage",
+          "date": "1895",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-keller-johann-1828--brandt-margarete-1834",
+      "conjoints": [
+        "keller-johann-1828",
+        "brandt-margarete-1834"
+      ],
+      "enfants": [
+        "keller-georg-1861"
+      ],
+      "mariage": {
+        "date": "1857-04-18",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, mariages 1857, n° 23",
+          "vue": "24"
+        }
+      }
+    },
+    {
+      "id": "u-perrachon-antoine-1873--chabert-marguerite-1878",
+      "conjoints": [
+        "perrachon-antoine-1873",
+        "chabert-marguerite-1878"
+      ],
+      "enfants": [
+        "perrachon-rose-1903"
+      ],
+      "mariage": {
+        "date": "1899-07-01",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, mariages 1899, n° 145",
+          "vue": "56"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/perrachon-antoine-1873-1.jpg",
+          "legende": "Mariage",
+          "date": "1899-07-01",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-delorme-francois-1869--vittoz-adele-1874",
+      "conjoints": [
+        "delorme-francois-1869",
+        "vittoz-adele-1874"
+      ],
+      "enfants": [
+        "delorme-felix-1901"
+      ],
+      "mariage": {
+        "date": "1898-10-08",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, mariages 1898, n° 140",
+          "vue": "51"
+        }
+      }
+    },
+    {
+      "id": "u-delorme-joseph-1838--lavorel-peronne-1842",
+      "conjoints": [
+        "delorme-joseph-1838",
+        "lavorel-peronne-1842"
+      ],
+      "enfants": [
+        "delorme-francois-1869"
+      ],
+      "mariage": {
+        "date": "1865-01-28",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, mariages 1865, n° 98",
+          "vue": "9"
+        }
+      }
+    },
+    {
+      "id": "u-savoyen-jean-1876--dunand-celestine-1881",
+      "conjoints": [
+        "savoyen-jean-1876",
+        "dunand-celestine-1881"
+      ],
+      "enfants": [
+        "savoyen-anna-1905"
+      ],
+      "mariage": {
+        "date": "1903-05-16",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, mariages 1903, n° 151",
+          "vue": "62"
+        }
+      }
+    },
+    {
+      "id": "u-mosser-charles-1882--valmont-eugenie-1886",
+      "conjoints": [
+        "mosser-charles-1882",
+        "valmont-eugenie-1886"
+      ],
+      "enfants": [
+        "mosser-berthe-1912",
+        "mosser-paul-1915"
+      ],
+      "mariage": {
+        "date": "1910-09-24",
+        "lieu": "riquewihr",
+        "acte": {
+          "source": "Archives fictives, Riquewihr, mariages 1910, n° 46",
+          "vue": "47"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/mosser-charles-1882-1.jpg",
+          "legende": "Mariage",
+          "date": "1910-09-24",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-mosser-paul-1915--staub-yvonne-1920",
+      "conjoints": [
+        "mosser-paul-1915",
+        "staub-yvonne-1920"
+      ],
+      "enfants": [
+        "mosser-gerard"
+      ],
+      "mariage": {
+        "date": "1945-12-22",
+        "lieu": "strasbourg",
+        "acte": {
+          "source": "Archives fictives, Strasbourg, mariages 1945, n° 35",
+          "vue": "36"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/mosser-paul-1915-1.jpg",
+          "legende": "Mariage",
+          "date": "1945-12-22",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-mosser-gerard--hugel-monique",
+      "conjoints": [
+        "mosser-gerard",
+        "hugel-monique"
+      ],
+      "enfants": [
+        "mosser-sandrine",
+        "mosser-thomas"
+      ],
+      "mariage": {
+        "date": "1973-06-30",
+        "lieu": "strasbourg"
+      }
+    },
+    {
+      "id": "u-grandval-marcel-1921--valmont-jeanne-1925",
+      "conjoints": [
+        "grandval-marcel-1921",
+        "valmont-jeanne-1925"
+      ],
+      "enfants": [
+        "grandval-colette",
+        "grandval-bernard"
+      ],
+      "mariage": {
+        "date": "1948-08-28",
+        "lieu": "colmar",
+        "acte": {
+          "source": "Archives fictives, Colmar, mariages 1948, n° 53",
+          "vue": "54"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/grandval-marcel-1921-1.jpg",
+          "legende": "Mariage",
+          "date": "1948-08-28",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        },
+        {
+          "fichier": "img/personnes/grandval-marcel-1921-3.jpg",
+          "legende": "Avec les témoins",
+          "date": "1948-08-28",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-grandval-bernard--perret-chantal",
+      "conjoints": [
+        "grandval-bernard",
+        "perret-chantal"
+      ],
+      "enfants": [
+        "grandval-celine",
+        "grandval-guillaume"
+      ],
+      "mariage": {
+        "date": "1979-05-19",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "u-grandval-guillaume--meunier-laura",
+      "conjoints": [
+        "grandval-guillaume",
+        "meunier-laura"
+      ],
+      "enfants": [
+        "grandval-zoe",
+        "grandval-hugo"
+      ],
+      "mariage": {
+        "date": "2013-07-06",
+        "lieu": "annecy"
+      }
+    },
+    {
+      "id": "u-gauthier-didier--valmont-helene",
+      "conjoints": [
+        "gauthier-didier",
+        "valmont-helene"
+      ],
+      "enfants": [
+        "gauthier-claire",
+        "gauthier-mathieu"
+      ],
+      "mariage": {
+        "date": "1975-09-13",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "u-gauthier-mathieu--renard-aude",
+      "conjoints": [
+        "gauthier-mathieu",
+        "renard-aude"
+      ],
+      "enfants": [
+        "gauthier-jules",
+        "gauthier-alice"
+      ],
+      "mariage": {
+        "date": "2009-08-22",
+        "lieu": "annecy"
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/gauthier-mathieu-1.jpg",
+          "legende": "Fiançailles",
+          "date": "2008",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-keller-friedrich-1929--albrecht-inge-1932",
+      "conjoints": [
+        "keller-friedrich-1929",
+        "albrecht-inge-1932"
+      ],
+      "enfants": [
+        "keller-petra"
+      ],
+      "mariage": {
+        "date": "1956-05-05",
+        "lieu": "nuremberg",
+        "acte": {
+          "source": "Archives fictives, Nuremberg, mariages 1956, n° 119",
+          "vue": "30"
+        }
+      }
+    },
+    {
+      "id": "u-braun-stefan--keller-petra",
+      "conjoints": [
+        "braun-stefan",
+        "keller-petra"
+      ],
+      "enfants": [
+        "braun-jonas"
+      ],
+      "mariage": {
+        "date": "1984-10-13",
+        "lieu": "bamberg"
+      }
+    },
+    {
+      "id": "u-fayolle-robert-1927--aubrac-suzette-1931",
+      "conjoints": [
+        "fayolle-robert-1927",
+        "aubrac-suzette-1931"
+      ],
+      "enfants": [
+        "fayolle-martine"
+      ],
+      "mariage": {
+        "date": "1953-04-11",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, mariages 1953, n° 59",
+          "vue": "60"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/fayolle-robert-1927-1.jpg",
+          "legende": "Mariage",
+          "date": "1953-04-11",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-aubrac-louis-1934--chavant-denise",
+      "conjoints": [
+        "aubrac-louis-1934",
+        "chavant-denise"
+      ],
+      "enfants": [
+        "aubrac-patrick"
+      ],
+      "mariage": {
+        "date": "1961-07-22",
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, mariages 1961, n° 145",
+          "vue": "56"
+        }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/aubrac-louis-1934-1.jpg",
+          "legende": "Mariage",
+          "date": "1961-07-22",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-aubrac-patrick--roche-nathalie",
+      "conjoints": [
+        "aubrac-patrick",
+        "roche-nathalie"
+      ],
+      "enfants": [
+        "aubrac-manon",
+        "aubrac-theo"
+      ],
+      "mariage": {
+        "date": "1990-06-16",
+        "lieu": "lyon"
+      }
+    },
+    {
+      "id": "u-aubrac-michel--mercier-isabelle",
+      "conjoints": [
+        "aubrac-michel",
+        "mercier-isabelle"
+      ],
+      "enfants": [
+        "aubrac-maxime",
+        "aubrac-chloe"
+      ],
+      "mariage": {
+        "date": "1988-09-10",
+        "lieu": "annecy"
+      }
+    },
+    {
+      "id": "u-delorme-georges-1934--jacquier-paulette-1937",
+      "conjoints": [
+        "delorme-georges-1934",
+        "jacquier-paulette-1937"
+      ],
+      "enfants": [
+        "delorme-alain"
+      ],
+      "mariage": {
+        "date": "1960-02-20",
+        "lieu": "annecy",
+        "acte": {
+          "source": "Archives fictives, Annecy, mariages 1960, n° 43",
+          "vue": "44"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Les quatre lignées du plan convergent vers une gare ; en dessous, la ligne des descendants -->
+  <defs><clipPath id="c"><rect width="64" height="64" rx="14"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="64" height="64" fill="#eef0ee"/>
+    <g fill="none" stroke-width="9" stroke-linejoin="round">
+      <path d="M7 -6V12L24 29" stroke="#8c2f39"/>
+      <path d="M57 -6V12L40 29" stroke="#b07d2b"/>
+      <path d="M23 -6V22L29 28" stroke="#2f5d8c"/>
+      <path d="M41 -6V22L35 28" stroke="#3f7d4e"/>
+      <path d="M32 40V70" stroke="#18212b"/>
+    </g>
+    <circle cx="32" cy="40" r="11.5" fill="#fff" stroke="#18212b" stroke-width="6"/>
+  </g>
+</svg>

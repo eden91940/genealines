@@ -1,0 +1,518 @@
+{
+  "meta": {
+    "titre": "Riou, Tanguy, Kermarec, Lanval",
+    "fictif": true,
+    "sousTitre": "Une famille inventée, de Bretagne",
+    "racine": "riou-maelle",
+    "conjoints": [
+      "santoro-paolo"
+    ],
+    "autresArbres": {
+      "santoro-bellini": {
+        "familles": {
+          "SANTORO": {
+            "couleur": "#3f7d4e"
+          },
+          "BELLINI": {
+            "couleur": "#b07d2b"
+          },
+          "MARCHETTI": {
+            "couleur": "#2f5d8c"
+          },
+          "FONTANA": {
+            "couleur": "#8c2f39"
+          }
+        }
+      }
+    },
+    "familles": {
+      "RIOU": {
+        "couleur": "#2f5d8c",
+        "description": "Famille inventée de pêcheurs de Douarnenez."
+      },
+      "TANGUY": {
+        "couleur": "#8c2f39",
+        "description": "Famille inventée de Quimper."
+      },
+      "KERMAREC": {
+        "couleur": "#b07d2b",
+        "description": "Famille inventée de Brest."
+      },
+      "LANVAL": {
+        "couleur": "#3f7d4e",
+        "description": "Famille inventée de Nantes."
+      }
+    },
+    "masquerVivants": false,
+    "contact": "admin@example.org",
+    "contactNom": "Camille"
+  },
+  "lieux": {
+    "brest": {
+      "nom": "Brest",
+      "detail": "Finistère",
+      "pays": "FR",
+      "region": "Finistère",
+      "lat": 48.3904,
+      "lon": -4.4861
+    },
+    "douarnenez": {
+      "nom": "Douarnenez",
+      "detail": "Finistère",
+      "pays": "FR",
+      "region": "Finistère",
+      "lat": 48.0925,
+      "lon": -4.3283
+    },
+    "nantes": {
+      "nom": "Nantes",
+      "detail": "Loire-Atlantique",
+      "pays": "FR",
+      "region": "Loire-Atlantique",
+      "lat": 47.2184,
+      "lon": -1.5536
+    },
+    "nice": {
+      "nom": "Nice",
+      "detail": "Alpes-Maritimes",
+      "pays": "FR",
+      "region": "Alpes-Maritimes",
+      "lat": 43.7102,
+      "lon": 7.262
+    },
+    "quimper": {
+      "nom": "Quimper",
+      "detail": "Finistère",
+      "pays": "FR",
+      "region": "Finistère",
+      "lat": 47.996,
+      "lon": -4.1024
+    }
+  },
+  "personnes": [
+    {
+      "id": "riou-maelle",
+      "prenom": "Maëlle",
+      "nom": "RIOU",
+      "sexe": "F",
+      "famille": "RIOU",
+      "vivant": true,
+      "naissance": {
+        "date": "1991-03-08",
+        "lieu": "quimper"
+      }
+    },
+    {
+      "id": "santoro-paolo",
+      "prenom": "Paolo",
+      "nom": "SANTORO",
+      "sexe": "M",
+      "famille": "SANTORO",
+      "vivant": true,
+      "naissance": {
+        "date": "1990-05-15",
+        "lieu": "nice"
+      },
+      "autreArbre": "santoro-bellini"
+    },
+    {
+      "id": "riou-ewen",
+      "prenom": "Ewen",
+      "nom": "RIOU",
+      "sexe": "M",
+      "famille": "RIOU",
+      "vivant": true,
+      "naissance": {
+        "date": "1994-07-19",
+        "lieu": "quimper"
+      }
+    },
+    {
+      "id": "riou-alain",
+      "prenom": "Alain",
+      "nom": "RIOU",
+      "sexe": "M",
+      "famille": "RIOU",
+      "vivant": true,
+      "naissance": {
+        "date": "1961-01-25",
+        "lieu": "douarnenez"
+      }
+    },
+    {
+      "id": "kermarec-nolwenn",
+      "prenom": "Nolwenn",
+      "nom": "KERMAREC",
+      "sexe": "F",
+      "famille": "KERMAREC",
+      "vivant": true,
+      "naissance": {
+        "date": "1963-10-13",
+        "lieu": "brest"
+      }
+    },
+    {
+      "id": "riou-corentin-1929",
+      "prenom": "Corentin",
+      "nom": "RIOU",
+      "sexe": "M",
+      "famille": "RIOU",
+      "profession": "Patron pêcheur",
+      "naissance": {
+        "date": "1929-12-12",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, naissances 1929, n° 108",
+          "vue": "19"
+        }
+      },
+      "deces": {
+        "date": "1999-04-01",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, décès 1999, n° 33",
+          "vue": "34"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "La nuit sans phare",
+          "date": "1956",
+          "texte": "Une panne éteint le phare pendant que Corentin rentre au port. Les femmes du quai allument alors toutes leurs lampes aux fenêtres, et les bateaux s'alignent sur elles.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ]
+    },
+    {
+      "id": "tanguy-annaig-1933",
+      "prenom": "Annaïg",
+      "nom": "TANGUY",
+      "sexe": "F",
+      "famille": "TANGUY",
+      "profession": "Sardinière",
+      "naissance": {
+        "date": "1933-05-20",
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, naissances 1933, n° 106",
+          "vue": "17"
+        }
+      },
+      "deces": {
+        "date": "2012-09-09",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, décès 2012, n° 151",
+          "vue": "62"
+        }
+      }
+    },
+    {
+      "id": "kermarec-goulven-1931",
+      "prenom": "Goulven",
+      "nom": "KERMAREC",
+      "sexe": "M",
+      "famille": "KERMAREC",
+      "profession": "Charpentier de marine",
+      "naissance": {
+        "date": "1931-03-03",
+        "lieu": "brest",
+        "acte": {
+          "source": "Archives fictives, Brest, naissances 1931, n° 68",
+          "vue": "69"
+        }
+      },
+      "deces": {
+        "date": "2008-11-28",
+        "lieu": "brest",
+        "acte": {
+          "source": "Archives fictives, Brest, décès 2008, n° 53",
+          "vue": "54"
+        }
+      }
+    },
+    {
+      "id": "lanval-jeanne-1936",
+      "prenom": "Jeanne",
+      "nom": "LANVAL",
+      "sexe": "F",
+      "famille": "LANVAL",
+      "naissance": {
+        "date": "1936-06-16",
+        "lieu": "nantes",
+        "acte": {
+          "source": "Archives fictives, Nantes, naissances 1936, n° 146",
+          "vue": "57"
+        }
+      },
+      "deces": {
+        "date": "2020-02-23",
+        "lieu": "brest",
+        "acte": {
+          "source": "Archives fictives, Brest, décès 2020, n° 131",
+          "vue": "42"
+        }
+      }
+    },
+    {
+      "id": "riou-tudal-1899",
+      "prenom": "Tudal",
+      "nom": "RIOU",
+      "sexe": "M",
+      "famille": "RIOU",
+      "profession": "Pêcheur",
+      "naissance": {
+        "date": "1899-02-02",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, naissances 1899, n° 86",
+          "vue": "87"
+        }
+      },
+      "deces": {
+        "date": "1957-10-30",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, décès 1957, n° 71",
+          "vue": "72"
+        }
+      }
+    },
+    {
+      "id": "hascoet-soizic-1906",
+      "prenom": "Soizic",
+      "nom": "HASCOET",
+      "sexe": "F",
+      "famille": "HASCOET",
+      "naissance": {
+        "date": "1906-08-18",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, naissances 1906, n° 40",
+          "vue": "41"
+        }
+      },
+      "deces": {
+        "date": "1991-12-08",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, décès 1991, n° 85",
+          "vue": "86"
+        }
+      }
+    },
+    {
+      "id": "tanguy-herve-1902",
+      "prenom": "Hervé",
+      "nom": "TANGUY",
+      "sexe": "M",
+      "famille": "TANGUY",
+      "profession": "Faïencier",
+      "naissance": {
+        "date": "1902-04-24",
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, naissances 1902, n° 18",
+          "vue": "19"
+        }
+      },
+      "deces": {
+        "date": "1968-07-17",
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, décès 1968, n° 123",
+          "vue": "34"
+        }
+      }
+    },
+    {
+      "id": "coadou-maria-1908",
+      "prenom": "Maria",
+      "nom": "COADOU",
+      "sexe": "F",
+      "famille": "COADOU",
+      "naissance": {
+        "date": "1908-09-01",
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, naissances 1908, n° 39",
+          "vue": "40"
+        }
+      },
+      "deces": {
+        "date": "1996-05-31",
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, décès 1996, n° 54",
+          "vue": "55"
+        }
+      }
+    },
+    {
+      "id": "riou-youenn-1870",
+      "prenom": "Youenn",
+      "nom": "RIOU",
+      "sexe": "M",
+      "famille": "RIOU",
+      "profession": "Pêcheur",
+      "naissance": {
+        "date": "1870-11-19",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, naissances 1870, n° 117",
+          "vue": "28"
+        }
+      },
+      "deces": {
+        "date": "1926-01-06",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, décès 1926, n° 132",
+          "vue": "43"
+        }
+      }
+    },
+    {
+      "id": "bescond-corentine-1875",
+      "prenom": "Corentine",
+      "nom": "BESCOND",
+      "sexe": "F",
+      "famille": "BESCOND",
+      "naissance": {
+        "date": "1875-03-27",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, naissances 1875, n° 136",
+          "vue": "47"
+        }
+      },
+      "deces": {
+        "date": "1950-08-21",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, décès 1950, n° 1",
+          "vue": "2"
+        }
+      }
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-santoro-paolo--riou-maelle",
+      "conjoints": [
+        "santoro-paolo",
+        "riou-maelle"
+      ],
+      "mariage": {
+        "date": "2019-08-24",
+        "lieu": "quimper"
+      },
+      "enfants": []
+    },
+    {
+      "id": "u-riou-alain--kermarec-nolwenn",
+      "conjoints": [
+        "riou-alain",
+        "kermarec-nolwenn"
+      ],
+      "mariage": {
+        "date": "1988-05-28",
+        "lieu": "brest"
+      },
+      "enfants": [
+        "riou-maelle",
+        "riou-ewen"
+      ]
+    },
+    {
+      "id": "u-riou-corentin-1929--tanguy-annaig-1933",
+      "conjoints": [
+        "riou-corentin-1929",
+        "tanguy-annaig-1933"
+      ],
+      "mariage": {
+        "date": "1957-07-06",
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, mariages 1957, n° 180",
+          "vue": "1"
+        }
+      },
+      "enfants": [
+        "riou-alain"
+      ]
+    },
+    {
+      "id": "u-kermarec-goulven-1931--lanval-jeanne-1936",
+      "conjoints": [
+        "kermarec-goulven-1931",
+        "lanval-jeanne-1936"
+      ],
+      "mariage": {
+        "date": "1960-04-30",
+        "lieu": "nantes",
+        "acte": {
+          "source": "Archives fictives, Nantes, mariages 1960, n° 60",
+          "vue": "61"
+        }
+      },
+      "enfants": [
+        "kermarec-nolwenn"
+      ]
+    },
+    {
+      "id": "u-riou-tudal-1899--hascoet-soizic-1906",
+      "conjoints": [
+        "riou-tudal-1899",
+        "hascoet-soizic-1906"
+      ],
+      "mariage": {
+        "date": "1927-11-26",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, mariages 1927, n° 92",
+          "vue": "3"
+        }
+      },
+      "enfants": [
+        "riou-corentin-1929"
+      ]
+    },
+    {
+      "id": "u-tanguy-herve-1902--coadou-maria-1908",
+      "conjoints": [
+        "tanguy-herve-1902",
+        "coadou-maria-1908"
+      ],
+      "mariage": {
+        "date": "1930-06-21",
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, mariages 1930, n° 23",
+          "vue": "24"
+        }
+      },
+      "enfants": [
+        "tanguy-annaig-1933"
+      ]
+    },
+    {
+      "id": "u-riou-youenn-1870--bescond-corentine-1875",
+      "conjoints": [
+        "riou-youenn-1870",
+        "bescond-corentine-1875"
+      ],
+      "mariage": {
+        "date": "1897-02-13",
+        "lieu": "douarnenez",
+        "acte": {
+          "source": "Archives fictives, Douarnenez, mariages 1897, n° 69",
+          "vue": "70"
+        }
+      },
+      "enfants": [
+        "riou-tudal-1899"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aide</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#eef0ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/aide.css">
+<!-- Tous les modules de la page, demandés ensemble plutôt qu'en cascade (contrôlé par outils/tester_securite.mjs) -->
+<link rel="modulepreload" href="js/aide.js">
+<link rel="modulepreload" href="js/langue.js">
+<link rel="modulepreload" href="js/langues.js">
+<link rel="modulepreload" href="js/traduire.js">
+<link rel="modulepreload" href="js/texte.js">
+<link rel="modulepreload" href="js/arbre.js">
+<link rel="modulepreload" href="js/vivants.js">
+<link rel="modulepreload" href="js/fond-carte.js">
+<link rel="modulepreload" href="js/exemple.js">
+<link rel="modulepreload" href="js/aide-fiche.js">
+<link rel="modulepreload" href="js/contact.js">
+<link rel="modulepreload" href="js/parente.js">
+<link rel="modulepreload" href="js/parente-grammaires.js">
+<link rel="modulepreload" href="js/photos.js">
+<link rel="modulepreload" href="js/zoom.js">
+<link rel="modulepreload" href="js/annees.js">
+</head>
+<body>
+<header class="haut">
+  <h1>Aide</h1>
+  <div class="onglets" role="tablist">
+    <button type="button" role="tab" id="o-vues" data-o="vues" aria-controls="pan">Les trois vues</button>
+    <button type="button" role="tab" id="o-fiche" data-o="fiche" aria-controls="pan">Lire une fiche</button>
+    <button type="button" role="tab" id="o-faire" data-o="faire" aria-controls="pan">Je voudrais…</button>
+  </div>
+  <a class="visite" href="arbre.html?visite">Visite guidée</a>
+  <a class="croix" href="./" aria-label="Fermer l'aide" title="Fermer l'aide"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></a>
+</header>
+<main id="pan" role="tabpanel"></main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script type="module" src="js/aide.js"></script>
+</body>
+</html>
