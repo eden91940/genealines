@@ -72,6 +72,14 @@
       "lat": 42.697,
       "lon": 9.4509
     },
+    "brest": {
+      "nom": "Brest",
+      "detail": "Finistère",
+      "pays": "FR",
+      "region": "Finistère",
+      "lat": 48.3904,
+      "lon": -4.4861
+    },
     "calvi": {
       "nom": "Calvi",
       "detail": "Haute-Corse",
@@ -87,6 +95,22 @@
       "region": "Ligurie",
       "lat": 44.3487,
       "lon": 9.1553
+    },
+    "colmar": {
+      "nom": "Colmar",
+      "detail": "Haut-Rhin",
+      "pays": "FR",
+      "region": "Haut-Rhin",
+      "lat": 48.0794,
+      "lon": 7.3585
+    },
+    "douarnenez": {
+      "nom": "Douarnenez",
+      "detail": "Finistère",
+      "pays": "FR",
+      "region": "Finistère",
+      "lat": 48.0925,
+      "lon": -4.3283
     },
     "genes": {
       "nom": "Gênes",
@@ -104,6 +128,14 @@
       "lat": 45.764,
       "lon": 4.8357
     },
+    "nantes": {
+      "nom": "Nantes",
+      "detail": "Loire-Atlantique",
+      "pays": "FR",
+      "region": "Loire-Atlantique",
+      "lat": 47.2184,
+      "lon": -1.5536
+    },
     "nice": {
       "nom": "Nice",
       "detail": "Alpes-Maritimes",
@@ -112,6 +144,14 @@
       "lat": 43.7102,
       "lon": 7.262
     },
+    "nuremberg": {
+      "nom": "Nuremberg",
+      "detail": "Bavière, Allemagne",
+      "pays": "DE",
+      "region": "Bavière",
+      "lat": 49.4521,
+      "lon": 11.0767
+    },
     "quimper": {
       "nom": "Quimper",
       "detail": "Finistère",
@@ -119,6 +159,22 @@
       "region": "Finistère",
       "lat": 47.996,
       "lon": -4.1024
+    },
+    "riquewihr": {
+      "nom": "Riquewihr",
+      "detail": "Haut-Rhin",
+      "pays": "FR",
+      "region": "Haut-Rhin",
+      "lat": 48.1668,
+      "lon": 7.2978
+    },
+    "strasbourg": {
+      "nom": "Strasbourg",
+      "detail": "Bas-Rhin",
+      "pays": "FR",
+      "region": "Bas-Rhin",
+      "lat": 48.5734,
+      "lon": 7.7521
     }
   },
   "personnes": [
@@ -131,8 +187,83 @@
       "vivant": true,
       "naissance": {
         "date": "1987-09-03",
-        "lieu": "nice"
+        "lieu": "nice",
+        "acte": {
+          "source": "Archives fictives, Nice, naissances 1987, n° 14",
+          "vue": "15"
+        }
       },
+      "anecdotes": [
+        {
+          "titre": "L'aquarium de la baignoire",
+          "date": "1995",
+          "texte": "À huit ans, Elena garde un petit poulpe trois jours dans la baignoire. Il ouvre les flacons de shampooing un par un. Son père André le ramène au port, avec les honneurs.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "La bouteille de Carlo",
+          "date": "2009",
+          "texte": "En plongée devant Camogli, Elena remonte une vieille bouteille fermée. Le papier est illisible. Elle préfère croire que c'est une lettre de son grand-père Carlo.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "Le treizième prénom",
+          "date": "2010",
+          "texte": "Le jour de son mariage, sa grand-mère Rosa sort la nappe aux prénoms et l'aiguille. Camille a dû broder le sien lui-même. On lit « Camile ».",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "autre",
+          "date": "2005",
+          "lieu": "genes",
+          "note": "Études de biologie marine."
+        },
+        {
+          "type": "profession",
+          "date": "2009",
+          "lieu": "camogli",
+          "note": "Compte les poissons de la réserve pendant un an."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "lieu": "lyon",
+          "note": "Rejoint Camille ; travaille sur les poissons du Rhône."
+        },
+        {
+          "type": "profession",
+          "date": "2018",
+          "lieu": "bastia",
+          "note": "Mission sur les herbiers de posidonie."
+        }
+      ],
+      "profession": "Biologiste marine",
+      "details": {
+        "Langues": "Français, italien, anglais",
+        "Passions": "Plongée, dessin d'algues, broderie",
+        "Signe particulier": "Reconnaît un poisson à son ombre"
+      },
+      "notes": "Fiche d'exemple complète : récits, faits, parcours, détails et sources. Les personnes et les faits sont inventés ; les liens de l'onglet Sources ouvrent de vrais registres, sans rapport avec eux.",
+      "sources": [
+        {
+          "titre": "Registre des baptêmes, San Pellegrinetto, 1709 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/File:1709_-_Nascimento_de_Maria_Annunziata_Corsi_(San_Pellegrinetto).jpg"
+        },
+        {
+          "titre": "Antenati, portail des archives d'État italiennes (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://antenati.cultura.gov.it/"
+        },
+        {
+          "titre": "Pages de registres paroissiaux français (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_in_France"
+        },
+        {
+          "titre": "Pages de registres paroissiaux, par pays (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_by_country"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/santoro-elena-1.jpg",
@@ -155,6 +286,91 @@
         "lieu": "lyon"
       },
       "autreArbre": "valmont-keller",
+      "anecdotes": [
+        {
+          "titre": "Le tuyau oublié",
+          "date": "1994",
+          "texte": "À neuf ans, Camille trouve dans le grenier de sa grand-mère Marthe un petit tuyau d'orgue signé Otto Keller. Il souffle dedans tout l'été. Le voisin a fini par demander grâce ; le métier, lui, est resté.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "Le quai numéro deux",
+          "date": "2009",
+          "texte": "À la gare de Gênes, Camille et Elena attendent le même train en retard de quatre heures. Ils partagent une fougasse et se trompent de quai ensemble.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "Le nom sous le clavier",
+          "date": "2019",
+          "texte": "En démontant l'orgue de Riquewihr, Camille découvre une date et deux initiales : « O. K., 1926 ». Il ajoute les siennes à côté, au crayon, et referme.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "residence",
+          "date": "1994",
+          "lieu": "colmar",
+          "note": "Un été chez sa grand-mère Marthe, à écouter des orgues."
+        },
+        {
+          "type": "autre",
+          "date": "2003",
+          "lieu": "strasbourg",
+          "note": "Études de musique et de menuiserie."
+        },
+        {
+          "type": "profession",
+          "date": "2006",
+          "lieu": "nuremberg",
+          "note": "Apprenti dans un atelier d'orgues."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "lieu": "lyon",
+          "note": "Ouvre son atelier à la Croix-Rousse."
+        },
+        {
+          "type": "profession",
+          "date": "2019",
+          "lieu": "riquewihr",
+          "note": "Restaure l'orgue du village de ses ancêtres."
+        }
+      ],
+      "profession": "Restaurateur d'orgues",
+      "details": {
+        "Langues": "Français, allemand, un peu d'italien",
+        "Passions": "Orgues, vélo de montagne, cuisine alsacienne",
+        "Signe particulier": "Siffle toujours un la avant de parler d'accordage"
+      },
+      "notes": "Fiche d'exemple complète : récits, faits, parcours, détails et sources. Les personnes et les faits sont inventés ; les liens de l'onglet Sources ouvrent de vrais registres, sans rapport avec eux.",
+      "sources": [
+        {
+          "titre": "Registre des baptêmes, Lyon, 1788 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lyon_(paroisse_Saint-Pierre_Saint-Saturnin),_69,_bapt%C3%AAme_Joseph_SEVE_19_mai_1788.jpg"
+        },
+        {
+          "titre": "Registre des naissances, Lans, 1794 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lans._Registre_des_naissances._1794.JPG"
+        },
+        {
+          "titre": "Registre des baptêmes, Schweinfurt, 1788 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/File:1788_Birth_and_Baptismal_Record_of_Johann_Michael_Friedrich_R%C3%BCckert,_Schweinfurt.jpg"
+        },
+        {
+          "titre": "Registre paroissial de Benterode, 1642-1874 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archive.org/details/kirchenbuch-benterode-sichelnstein-1642-1874_202207"
+        },
+        {
+          "titre": "Archives municipales de Lyon (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://www.archives-lyon.fr/"
+        },
+        {
+          "titre": "Archives d'Alsace, site de Colmar (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archives68.alsace.eu/"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/valmont-camille-2.jpg",
@@ -176,6 +392,7 @@
         "date": "1990-05-15",
         "lieu": "nice"
       },
+      "profession": "Skipper",
       "photos": [
         {
           "fichier": "img/personnes/santoro-paolo-2.jpg",
@@ -198,6 +415,72 @@
         "lieu": "quimper"
       },
       "autreArbre": "riou-tanguy",
+      "anecdotes": [
+        {
+          "titre": "La voile en rideaux",
+          "date": "2002",
+          "texte": "À onze ans, Maëlle coud une voile avec les rideaux du salon pour le canot de son frère Ewen. Le canot a traversé la baie. Le salon est resté sans rideaux jusqu'à Noël.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "La voile à l'envers",
+          "date": "2017",
+          "texte": "Paolo commande une voile avec un grand S. Maëlle la livre à Nice et la hisse à l'envers. C'est toujours un S. Il l'a invitée à dîner.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "Une noce sous le grain",
+          "date": "2019",
+          "texte": "L'averse tombe au premier pas de danse. Maëlle fait tendre une grand-voile entre deux arbres, et la fête continue dessous jusqu'au matin.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "autre",
+          "date": "2009",
+          "lieu": "brest",
+          "note": "Apprend à dessiner et à couper les voiles."
+        },
+        {
+          "type": "profession",
+          "date": "2012",
+          "lieu": "nantes",
+          "note": "Premier emploi dans une voilerie."
+        },
+        {
+          "type": "profession",
+          "date": "2016",
+          "lieu": "douarnenez",
+          "note": "Ouvre sa voilerie, sur le port de son grand-père."
+        },
+        {
+          "type": "autre",
+          "date": "2017",
+          "lieu": "nice",
+          "note": "Livre une voile à un skipper nommé Paolo."
+        }
+      ],
+      "profession": "Voilière",
+      "details": {
+        "Langues": "Français, breton, anglais",
+        "Passions": "Régates, couture, fest-noz"
+      },
+      "notes": "Fiche d'exemple complète : récits, faits, parcours, détails et sources. Les personnes et les faits sont inventés ; les liens de l'onglet Sources ouvrent de vrais registres, sans rapport avec eux.",
+      "sources": [
+        {
+          "titre": "Anciens registres paroissiaux de Bretagne, relevés publiés en 1894 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archive.org/details/anciensregistre00parigoog"
+        },
+        {
+          "titre": "Pages de registres paroissiaux français (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_in_France"
+        },
+        {
+          "titre": "Archives départementales du Finistère (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archives.finistere.fr/"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/riou-maelle-1.jpg",
@@ -220,6 +503,14 @@
         "date": "1957-10-20",
         "lieu": "nice"
       },
+      "anecdotes": [
+        {
+          "titre": "Le paquebot et le canard",
+          "date": "1989",
+          "texte": "André fait attendre un paquebot neuf minutes à l'entrée du port pour laisser passer une cane et ses petits. Le commandant lui a envoyé une boîte de chocolats.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/santoro-andre-1.jpg",
@@ -366,7 +657,15 @@
           "source": "Archives fictives, Bastia, décès 2001, n° 60",
           "vue": "61"
         }
-      }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le berger au transistor",
+          "date": "1951",
+          "texte": "Ange monte une radio au pâturage pour écouter le cyclisme. Les brebis se sont habituées : elles ne rentraient plus sans le résultat de l'étape.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ]
     },
     {
       "id": "fontana-lila-1934",
@@ -390,6 +689,14 @@
           "vue": "58"
         }
       },
+      "anecdotes": [
+        {
+          "titre": "La photo du phare",
+          "date": "1953",
+          "texte": "Lila pose devant le phare de Calvi pour un touriste. Dix ans plus tard, elle se découvre sur une carte postale, chez un marchand de Nice. Elle a acheté tout le stock.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
       "evenements": [
         {
           "type": "residence",
@@ -461,6 +768,14 @@
           "vue": "46"
         }
       },
+      "anecdotes": [
+        {
+          "titre": "Le balcon d'en face",
+          "date": "1922",
+          "texte": "Gina et Nino se parlent d'un balcon à l'autre avec le linge : un drap blanc, il peut venir ; deux chaussettes, son père est là.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/rossi-gina-1901-1.jpg",
@@ -701,7 +1016,21 @@
           "source": "Archives fictives, Camogli, décès 1866, n° 76",
           "vue": "77"
         }
-      }
+      },
+      "anecdotes": [
+        {
+          "titre": "La mer par cœur",
+          "date": "1834",
+          "texte": "Bartolomeo ne sait pas lire les cartes. Il connaît la côte par l'odeur : le pin, le four à pain, puis la maison.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Antenati, portail des archives d'État italiennes (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://antenati.cultura.gov.it/"
+        }
+      ]
     },
     {
       "id": "neri-agostino-1840",
@@ -2062,7 +2391,11 @@
       ],
       "mariage": {
         "date": "2010-07-10",
-        "lieu": "nice"
+        "lieu": "nice",
+        "acte": {
+          "source": "Archives fictives, Nice, mariages 2010, n° 13",
+          "vue": "14"
+        }
       },
       "enfants": [],
       "photos": [

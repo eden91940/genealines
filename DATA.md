@@ -48,6 +48,7 @@ All names, places and records below are invented.
 | `titre` | Title. Must be the same as in `serveur/arbres.js` |
 | `racine` | id of the person the tree starts from, usually someone of the youngest generation |
 | `masquerVivants` | `true` or absent: facts about living people are hidden on the site (but still in the file). `false`: they are shown |
+| `pays` | Optional, `FR` by default: two-letter code of the family's home country. The chart shows a country code only for places elsewhere |
 | `contact`, `contactNom` | Your email address and first name, for the "write to…" links. **Every visitor can read them.** Leave out to remove the links |
 | `familles` | The main families: colour `#rrggbb` and a short description. Others get an automatic colour. `"discrete": true`: no label on the map view |
 | `onclesTantes`, `conjoints` | Optional ids to offer as well under "Who are you?" |
@@ -103,7 +104,7 @@ All names, places and records below are invented.
 | `accordPhotos` | `true` once a living person, or a child's parents, agreed to their photos being shown |
 | `heritier`, `maison` | For a house, farm or shop handed down: `true` and its name |
 | `autreArbre` | This person is also in another tree, **under the same `id`**. Set it on both sides |
-| `sources` | General sources: `[{ "titre": "…", "url": "…" }]` |
+| `sources` | General sources: `[{ "titre": "…", "url": "…" }]`. In the example trees, these links open real registers unrelated to the invented people |
 | `photos` | Filled in by the tool, see [PHOTOS.md](PHOTOS.md) |
 
 **Events with their own field**: `naissance` (birth), `bapteme` (baptism), `deces` (death), `inhumation` (burial).

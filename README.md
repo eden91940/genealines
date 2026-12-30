@@ -6,7 +6,7 @@ A website for exploring a family tree: one line per family, one station per pers
 Plain HTML, CSS and JavaScript, **no build step and no packages to install**. One JSON file per tree.
 You can put it online for free, open to invited guests only.
 
-**[Try the live demo](https://genealines.pages.dev/)** · three invented families, no sign-up
+**[Try the live demo](https://genealines.pages.dev/)** · four invented families, no sign-up
 
 | Chart | Couples |
 |---|---|
@@ -25,8 +25,13 @@ You can put it online for free, open to invited guests only.
 - **Several trees** on one site, linked by the people they share.
 - Interface in **English, French, Italian and German**. [Adding a language](CONTRIBUTING.md#adding-a-language) takes one file and a few lines.
 
-The three trees included here are **entirely invented**: 180 or so people who never existed. The photos are free-to-use pictures of strangers
+The four trees included here are **entirely invented**: about 290 people who never existed, in Europe and the United States. The photos are free-to-use pictures of strangers
 ([credits](PHOTO-CREDITS.md)).
+
+Each tree starts from one person whose page is filled in completely: stories, dated facts, a journey on the map, details and sources. Start with
+[Naomi Hayes](https://genealines.pages.dev/hayes-lindgren/arbre.html?lang=en#plan/personne/hayes-naomi), whose family came to Chicago from Mississippi, Sweden and Ireland.
+**Some sources open real registers** (US censuses, passenger lists, parish books) to show what a source link looks like. Those records have **nothing to do** with the invented people
+they appear next to, and the page says so on each link.
 
 ## Invitations: who can see what
 
@@ -68,7 +73,7 @@ their last visit. Someone without a link can ask for access from the entry page,
 - A link works for whoever holds it. If one is passed around, the device count goes up: cut it and create another.
 - Guests can look, not edit. Whoever has opened a tree could have saved a copy: cutting an invitation stops the next visit, not the past.
 - One site can hold several trees, with different guests for each.
-- `public: true` on a tree, in `serveur/arbres.js`, opens it to everyone. The three examples use it, which is why the demo needs no invitation. Keep it for invented trees,
+- `public: true` on a tree, in `serveur/arbres.js`, opens it to everyone. The four examples use it, which is why the demo needs no invitation. Keep it for invented trees,
   or trees without any living person.
 
 ## 1. Try it on your computer

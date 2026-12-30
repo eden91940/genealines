@@ -99,8 +99,87 @@
       "vivant": true,
       "naissance": {
         "date": "1991-03-08",
-        "lieu": "quimper"
-      }
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, naissances 1991, n° 154",
+          "vue": "65"
+        }
+      },
+      "anecdotes": [
+        {
+          "titre": "La voile en rideaux",
+          "date": "2002",
+          "texte": "À onze ans, Maëlle coud une voile avec les rideaux du salon pour le canot de son frère Ewen. Le canot a traversé la baie. Le salon est resté sans rideaux jusqu'à Noël.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "La voile à l'envers",
+          "date": "2017",
+          "texte": "Paolo commande une voile avec un grand S. Maëlle la livre à Nice et la hisse à l'envers. C'est toujours un S. Il l'a invitée à dîner.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "Une noce sous le grain",
+          "date": "2019",
+          "texte": "L'averse tombe au premier pas de danse. Maëlle fait tendre une grand-voile entre deux arbres, et la fête continue dessous jusqu'au matin.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "autre",
+          "date": "2009",
+          "lieu": "brest",
+          "note": "Apprend à dessiner et à couper les voiles."
+        },
+        {
+          "type": "profession",
+          "date": "2012",
+          "lieu": "nantes",
+          "note": "Premier emploi dans une voilerie."
+        },
+        {
+          "type": "profession",
+          "date": "2016",
+          "lieu": "douarnenez",
+          "note": "Ouvre sa voilerie, sur le port de son grand-père."
+        },
+        {
+          "type": "autre",
+          "date": "2017",
+          "lieu": "nice",
+          "note": "Livre une voile à un skipper nommé Paolo."
+        }
+      ],
+      "profession": "Voilière",
+      "details": {
+        "Langues": "Français, breton, anglais",
+        "Passions": "Régates, couture, fest-noz"
+      },
+      "notes": "Fiche d'exemple complète : récits, faits, parcours, détails et sources. Les personnes et les faits sont inventés ; les liens de l'onglet Sources ouvrent de vrais registres, sans rapport avec eux.",
+      "sources": [
+        {
+          "titre": "Anciens registres paroissiaux de Bretagne, relevés publiés en 1894 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archive.org/details/anciensregistre00parigoog"
+        },
+        {
+          "titre": "Pages de registres paroissiaux français (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_in_France"
+        },
+        {
+          "titre": "Archives départementales du Finistère (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archives.finistere.fr/"
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/riou-maelle-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
     },
     {
       "id": "santoro-paolo",
@@ -113,7 +192,17 @@
         "date": "1990-05-15",
         "lieu": "nice"
       },
-      "autreArbre": "santoro-bellini"
+      "autreArbre": "santoro-bellini",
+      "profession": "Skipper",
+      "photos": [
+        {
+          "fichier": "img/personnes/santoro-paolo-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
     },
     {
       "id": "riou-ewen",
@@ -125,7 +214,17 @@
       "naissance": {
         "date": "1994-07-19",
         "lieu": "quimper"
-      }
+      },
+      "profession": "Cuisinier",
+      "photos": [
+        {
+          "fichier": "img/personnes/riou-ewen-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
     },
     {
       "id": "riou-alain",
@@ -137,7 +236,17 @@
       "naissance": {
         "date": "1961-01-25",
         "lieu": "douarnenez"
-      }
+      },
+      "profession": "Patron pêcheur",
+      "photos": [
+        {
+          "fichier": "img/personnes/riou-alain-1.jpg",
+          "legende": "Portrait",
+          "date": "2016",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ],
+      "accordPhotos": true
     },
     {
       "id": "kermarec-nolwenn",
@@ -149,7 +258,8 @@
       "naissance": {
         "date": "1963-10-13",
         "lieu": "brest"
-      }
+      },
+      "profession": "Institutrice"
     },
     {
       "id": "riou-corentin-1929",
@@ -181,6 +291,14 @@
           "texte": "Une panne éteint le phare pendant que Corentin rentre au port. Les femmes du quai allument alors toutes leurs lampes aux fenêtres, et les bateaux s'alignent sur elles.",
           "source": "Récit inventé pour l'exemple"
         }
+      ],
+      "evenements": [
+        {
+          "type": "profession",
+          "date": "1955",
+          "lieu": "douarnenez",
+          "note": "Achète son premier bateau."
+        }
       ]
     },
     {
@@ -205,7 +323,23 @@
           "source": "Archives fictives, Douarnenez, décès 2012, n° 151",
           "vue": "62"
         }
-      }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le refrain des sardinières",
+          "date": "1954",
+          "texte": "À la conserverie, Annaïg invente un couplet par jour pour tenir la cadence. Le contremaître n'a jamais compris que la chanson parlait de lui.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "emigration",
+          "date": "1957",
+          "lieu": "douarnenez",
+          "note": "Quitte Quimper pour la conserverie."
+        }
+      ]
     },
     {
       "id": "kermarec-goulven-1931",
@@ -229,7 +363,15 @@
           "source": "Archives fictives, Brest, décès 2008, n° 53",
           "vue": "54"
         }
-      }
+      },
+      "anecdotes": [
+        {
+          "titre": "La barque du salon",
+          "date": "1962",
+          "texte": "Goulven construit une barque dans son salon tout un hiver. Au printemps, elle ne passe pas la porte. Il a démonté la fenêtre, puis un bout du mur.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ]
     },
     {
       "id": "lanval-jeanne-1936",
@@ -276,7 +418,27 @@
           "source": "Archives fictives, Douarnenez, décès 1957, n° 71",
           "vue": "72"
         }
-      }
+      },
+      "evenements": [
+        {
+          "type": "militaire",
+          "date": "1918",
+          "lieu": "brest",
+          "note": "Matelot, à dix-neuf ans.",
+          "acte": {
+            "source": "Archives fictives, Brest, registre matricule 1918, n° 91",
+            "vue": "2"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "fichier": "img/personnes/riou-tudal-1899-1.jpg",
+          "legende": "Portrait",
+          "date": "1918",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
     },
     {
       "id": "hascoet-soizic-1906",
@@ -323,7 +485,15 @@
           "source": "Archives fictives, Quimper, décès 1968, n° 123",
           "vue": "34"
         }
-      }
+      },
+      "anecdotes": [
+        {
+          "titre": "L'assiette au coq bleu",
+          "date": "1928",
+          "texte": "Hervé se trompe de pot et peint un coq tout bleu. L'assiette, invendable, est accrochée depuis dans la cuisine de la famille.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ]
     },
     {
       "id": "coadou-maria-1908",
@@ -346,7 +516,15 @@
           "source": "Archives fictives, Quimper, décès 1996, n° 54",
           "vue": "55"
         }
-      }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/coadou-maria-1908-1.jpg",
+          "legende": "Portrait",
+          "date": "1932",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
     },
     {
       "id": "riou-youenn-1870",
@@ -370,7 +548,21 @@
           "source": "Archives fictives, Douarnenez, décès 1926, n° 132",
           "vue": "43"
         }
-      }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le bonnet de laine",
+          "date": "1905",
+          "texte": "Youenn n'a jamais appris à nager, comme beaucoup de pêcheurs. Il disait que son bonnet le ramènerait. On l'a retrouvé une fois sur la plage, le bonnet, et lui une heure plus tard, à pied.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Archives départementales du Finistère (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archives.finistere.fr/"
+        }
+      ]
     },
     {
       "id": "bescond-corentine-1875",
@@ -393,7 +585,15 @@
           "source": "Archives fictives, Douarnenez, décès 1950, n° 1",
           "vue": "2"
         }
-      }
+      },
+      "photos": [
+        {
+          "fichier": "img/personnes/bescond-corentine-1875-1.jpg",
+          "legende": "Portrait",
+          "date": "~1900",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
     }
   ],
   "unions": [
@@ -405,9 +605,21 @@
       ],
       "mariage": {
         "date": "2019-08-24",
-        "lieu": "quimper"
+        "lieu": "quimper",
+        "acte": {
+          "source": "Archives fictives, Quimper, mariages 2019, n° 153",
+          "vue": "64"
+        }
       },
-      "enfants": []
+      "enfants": [],
+      "photos": [
+        {
+          "fichier": "img/personnes/santoro-paolo-2.jpg",
+          "legende": "Mariage",
+          "date": "2019-08-24",
+          "source": "Photo libre de droits, sans lien avec cette famille inventée. Auteur et origine : PHOTO-CREDITS.md"
+        }
+      ]
     },
     {
       "id": "u-riou-alain--kermarec-nolwenn",

@@ -67,6 +67,22 @@
       "lat": 49.8988,
       "lon": 10.9028
     },
+    "bastia": {
+      "nom": "Bastia",
+      "detail": "Haute-Corse",
+      "pays": "FR",
+      "region": "Haute-Corse",
+      "lat": 42.697,
+      "lon": 9.4509
+    },
+    "camogli": {
+      "nom": "Camogli",
+      "detail": "Ligurie, Italie",
+      "pays": "IT",
+      "region": "Ligurie",
+      "lat": 44.3487,
+      "lon": 9.1553
+    },
     "colmar": {
       "nom": "Colmar",
       "detail": "Haut-Rhin",
@@ -74,6 +90,14 @@
       "region": "Haut-Rhin",
       "lat": 48.0794,
       "lon": 7.3585
+    },
+    "genes": {
+      "nom": "Gênes",
+      "detail": "Ligurie, Italie",
+      "pays": "IT",
+      "region": "Ligurie",
+      "lat": 44.4056,
+      "lon": 8.9463
     },
     "lyon": {
       "nom": "Lyon",
@@ -134,8 +158,97 @@
       "vivant": true,
       "naissance": {
         "date": "1985-04-12",
-        "lieu": "lyon"
+        "lieu": "lyon",
+        "acte": {
+          "source": "Archives fictives, Lyon, naissances 1985, n° 39",
+          "vue": "40"
+        }
       },
+      "anecdotes": [
+        {
+          "titre": "Le tuyau oublié",
+          "date": "1994",
+          "texte": "À neuf ans, Camille trouve dans le grenier de sa grand-mère Marthe un petit tuyau d'orgue signé Otto Keller. Il souffle dedans tout l'été. Le voisin a fini par demander grâce ; le métier, lui, est resté.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "Le quai numéro deux",
+          "date": "2009",
+          "texte": "À la gare de Gênes, Camille et Elena attendent le même train en retard de quatre heures. Ils partagent une fougasse et se trompent de quai ensemble.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "Le nom sous le clavier",
+          "date": "2019",
+          "texte": "En démontant l'orgue de Riquewihr, Camille découvre une date et deux initiales : « O. K., 1926 ». Il ajoute les siennes à côté, au crayon, et referme.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "residence",
+          "date": "1994",
+          "lieu": "colmar",
+          "note": "Un été chez sa grand-mère Marthe, à écouter des orgues."
+        },
+        {
+          "type": "autre",
+          "date": "2003",
+          "lieu": "strasbourg",
+          "note": "Études de musique et de menuiserie."
+        },
+        {
+          "type": "profession",
+          "date": "2006",
+          "lieu": "nuremberg",
+          "note": "Apprenti dans un atelier d'orgues."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "lieu": "lyon",
+          "note": "Ouvre son atelier à la Croix-Rousse."
+        },
+        {
+          "type": "profession",
+          "date": "2019",
+          "lieu": "riquewihr",
+          "note": "Restaure l'orgue du village de ses ancêtres."
+        }
+      ],
+      "profession": "Restaurateur d'orgues",
+      "details": {
+        "Langues": "Français, allemand, un peu d'italien",
+        "Passions": "Orgues, vélo de montagne, cuisine alsacienne",
+        "Signe particulier": "Siffle toujours un la avant de parler d'accordage"
+      },
+      "notes": "Fiche d'exemple complète : récits, faits, parcours, détails et sources. Les personnes et les faits sont inventés ; les liens de l'onglet Sources ouvrent de vrais registres, sans rapport avec eux.",
+      "sources": [
+        {
+          "titre": "Registre des baptêmes, Lyon, 1788 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lyon_(paroisse_Saint-Pierre_Saint-Saturnin),_69,_bapt%C3%AAme_Joseph_SEVE_19_mai_1788.jpg"
+        },
+        {
+          "titre": "Registre des naissances, Lans, 1794 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lans._Registre_des_naissances._1794.JPG"
+        },
+        {
+          "titre": "Registre des baptêmes, Schweinfurt, 1788 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/File:1788_Birth_and_Baptismal_Record_of_Johann_Michael_Friedrich_R%C3%BCckert,_Schweinfurt.jpg"
+        },
+        {
+          "titre": "Registre paroissial de Benterode, 1642-1874 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archive.org/details/kirchenbuch-benterode-sichelnstein-1642-1874_202207"
+        },
+        {
+          "titre": "Archives municipales de Lyon (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://www.archives-lyon.fr/"
+        },
+        {
+          "titre": "Archives d'Alsace, site de Colmar (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archives68.alsace.eu/"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/valmont-camille-3.jpg",
@@ -158,6 +271,77 @@
         "lieu": "nice"
       },
       "autreArbre": "santoro-bellini",
+      "anecdotes": [
+        {
+          "titre": "L'aquarium de la baignoire",
+          "date": "1995",
+          "texte": "À huit ans, Elena garde un petit poulpe trois jours dans la baignoire. Il ouvre les flacons de shampooing un par un. Son père André le ramène au port, avec les honneurs.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "La bouteille de Carlo",
+          "date": "2009",
+          "texte": "En plongée devant Camogli, Elena remonte une vieille bouteille fermée. Le papier est illisible. Elle préfère croire que c'est une lettre de son grand-père Carlo.",
+          "source": "Récit inventé pour l'exemple"
+        },
+        {
+          "titre": "Le treizième prénom",
+          "date": "2010",
+          "texte": "Le jour de son mariage, sa grand-mère Rosa sort la nappe aux prénoms et l'aiguille. Camille a dû broder le sien lui-même. On lit « Camile ».",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "evenements": [
+        {
+          "type": "autre",
+          "date": "2005",
+          "lieu": "genes",
+          "note": "Études de biologie marine."
+        },
+        {
+          "type": "profession",
+          "date": "2009",
+          "lieu": "camogli",
+          "note": "Compte les poissons de la réserve pendant un an."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "lieu": "lyon",
+          "note": "Rejoint Camille ; travaille sur les poissons du Rhône."
+        },
+        {
+          "type": "profession",
+          "date": "2018",
+          "lieu": "bastia",
+          "note": "Mission sur les herbiers de posidonie."
+        }
+      ],
+      "profession": "Biologiste marine",
+      "details": {
+        "Langues": "Français, italien, anglais",
+        "Passions": "Plongée, dessin d'algues, broderie",
+        "Signe particulier": "Reconnaît un poisson à son ombre"
+      },
+      "notes": "Fiche d'exemple complète : récits, faits, parcours, détails et sources. Les personnes et les faits sont inventés ; les liens de l'onglet Sources ouvrent de vrais registres, sans rapport avec eux.",
+      "sources": [
+        {
+          "titre": "Registre des baptêmes, San Pellegrinetto, 1709 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/File:1709_-_Nascimento_de_Maria_Annunziata_Corsi_(San_Pellegrinetto).jpg"
+        },
+        {
+          "titre": "Antenati, portail des archives d'État italiennes (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://antenati.cultura.gov.it/"
+        },
+        {
+          "titre": "Pages de registres paroissiaux français (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_in_France"
+        },
+        {
+          "titre": "Pages de registres paroissiaux, par pays (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_by_country"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/santoro-elena-1.jpg",
@@ -246,6 +430,14 @@
         "date": "1955-11-08",
         "lieu": "lyon"
       },
+      "anecdotes": [
+        {
+          "titre": "La maison penchée",
+          "date": "1976",
+          "texte": "Le premier plan de Philippe comporte une erreur : la maison penche d'un degré. Les propriétaires ont refusé qu'il la redresse. Ils disent que les billes roulent mieux.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/valmont-philippe-1.jpg",
@@ -414,6 +606,14 @@
           "vue": "58"
         }
       },
+      "anecdotes": [
+        {
+          "titre": "La dictée des oiseaux",
+          "date": "1953",
+          "texte": "Au printemps, Marthe ouvre les fenêtres de sa classe et fait écrire aux élèves ce que disent les oiseaux. Il n'y avait pas de fautes possibles.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/keller-marthe-1926-1.jpg",
@@ -484,6 +684,14 @@
           "vue": "49"
         }
       },
+      "anecdotes": [
+        {
+          "titre": "La robe en une nuit",
+          "date": "1956",
+          "texte": "La veille d'un mariage, la robe de la mariée brûle sous le fer. Simone en coud une autre avant l'aube. Elle n'a jamais dit pour qui.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/delorme-simone-1931-1.jpg",
@@ -767,6 +975,14 @@
           "vue": "21"
         }
       },
+      "anecdotes": [
+        {
+          "titre": "L'heure de Félix",
+          "date": "1938",
+          "texte": "Félix règle l'horloge de la mairie et la laisse avancer de quatre minutes, pour que personne ne rate le dernier bateau du lac.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/delorme-felix-1901-2.jpg",
@@ -998,6 +1214,12 @@
           "vue": "55"
         }
       },
+      "sources": [
+        {
+          "titre": "Archives d'Alsace, site de Colmar (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archives68.alsace.eu/"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/valmont-antoine-1825-1.jpg",
@@ -1060,7 +1282,15 @@
           "source": "Archives fictives, Riquewihr, décès 1851, n° 121",
           "vue": "32"
         }
-      }
+      },
+      "anecdotes": [
+        {
+          "titre": "Le tonneau qui chante",
+          "date": "1811",
+          "texte": "Mathieu reconnaît un bon tonneau à l'oreille : il frappe trois coups et écoute. Il a frappé de même à la porte de Salomé, avant de demander sa main.",
+          "source": "Récit inventé pour l'exemple"
+        }
+      ]
     },
     {
       "id": "strobel-salome",
@@ -1271,6 +1501,12 @@
           "date": "1831",
           "texte": "À la Croix-Rousse, Claude dort au-dessus de son métier, dans une soupente où l'on ne tient pas debout. Il disait que le silence le réveillait plus sûrement que le bruit.",
           "source": "Récit inventé pour l'exemple"
+        }
+      ],
+      "sources": [
+        {
+          "titre": "Archives municipales de Lyon (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://www.archives-lyon.fr/"
         }
       ]
     },
@@ -1565,6 +1801,12 @@
           "vue": "7"
         }
       },
+      "sources": [
+        {
+          "titre": "Registre paroissial de Benterode, 1642-1874 (vrai registre donné en exemple, sans rapport avec cette famille inventée)",
+          "url": "https://archive.org/details/kirchenbuch-benterode-sichelnstein-1642-1874_202207"
+        }
+      ],
       "photos": [
         {
           "fichier": "img/personnes/keller-johann-1828-1.jpg",
@@ -3133,7 +3375,11 @@
       ],
       "mariage": {
         "date": "2010-07-10",
-        "lieu": "nice"
+        "lieu": "nice",
+        "acte": {
+          "source": "Archives fictives, Nice, mariages 2010, n° 38",
+          "vue": "39"
+        }
       },
       "enfants": [
         "valmont-noe",

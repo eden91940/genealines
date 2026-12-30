@@ -2,7 +2,7 @@
 // The key is the address (/valmont-keller/): lower case letters, digits, hyphens. Never change it, shared links use it.
 //   titre        same as meta.titre in the JSON file          famille   short name, for the entry and admin pages
 //   noms         main families and their colours              lieux     places: one text, or one per language
-//   decor        landscape: alpes, mer or collines (public/js/paysages.js)
+//   decor        landscape: alpes, mer, collines, sardaigne or ville (public/js/paysages.js)
 //   indexe       true: search engines may list this tree's entry page
 //   public       true: the tree opens to everyone, without an invitation. Only for invented trees, or trees without any living person.
 // All of this, except a closed tree's data, can be seen without an invitation: no first names here.
@@ -24,6 +24,12 @@ export const ARBRES = {
     description: 'Example family tree, entirely invented.',
     noms: [['Riou', '#2f5d8c'], ['Tanguy', '#8c2f39'], ['Kermarec', '#b07d2b'], ['Lanval', '#3f7d4e']],
     lieux: { fr: 'Bretagne', en: 'Brittany', it: 'Bretagna', de: 'Bretagne' }, decor: 'collines',
+  },
+  'hayes-lindgren': {
+    titre: 'Hayes, Lindgren, Brennan, Booker', famille: 'Hayes Lindgren', indexe: false, public: true,
+    description: 'Example family tree, entirely invented.',
+    noms: [['Hayes', '#8c2f39'], ['Lindgren', '#2f5d8c'], ['Brennan', '#3f7d4e'], ['Booker', '#b07d2b']],
+    lieux: { fr: 'Mississippi, Minnesota, Chicago', en: 'Mississippi, Minnesota, Chicago', it: 'Mississippi, Minnesota, Chicago', de: 'Mississippi, Minnesota, Chicago' }, decor: 'ville',
   },
 };
 // The admin's first name, shown to guests once their code is accepted

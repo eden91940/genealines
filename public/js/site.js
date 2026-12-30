@@ -1,5 +1,5 @@
 // Point d'entrée du site. Données : data/famille.json de l'arbre affiché (js/arbre.js, format décrit dans DATA.md).
-import { jourMois, min1, trad, tradN } from './langue.js';
+import { jourMois, langue, min1, trad, tradN } from './langue.js';
 import { QUAL, cap, esc, fam, nom, teinte } from './texte.js';
 import { poserChoixLangue } from './choix-langue.js';
 import { poserFond } from './fond-carte.js';
@@ -38,7 +38,7 @@ const srcHtml = a => { if (!a?.source && !a?.url) return '';
   return `<span class="fait-src">${trad('Source : {0}', t)}${u ? `, <a href="${u}" target="_blank" rel="noopener">${trad('voir')}</a>` : ''}</span>`; };
 // --- Pays et régions (champs « pays » et « region » des lieux) ---
 // Le détail suit la place : code discret hors de France sur le plan et dans Couples, pastille + région + pays dans la fiche.
-const CHEZ = 'FR'; // pays de la famille : son code n'est pas répété sur le plan
+const CHEZ = D.meta.pays || 'FR'; // pays de la famille : son code n'est pas répété sur le plan
 const PAYS = {
   FR: { nom: trad('France'), drap: 'linear-gradient(90deg,#002654 33.4%,#fff 0 66.6%,#ce1126 0)', c: '#3b5b8c' },
   AT: { nom: trad('Autriche'), drap: 'linear-gradient(#c8102e 33.4%,#fff 0 66.6%,#c8102e 0)', c: '#b8323f' },
@@ -51,10 +51,18 @@ const PAYS = {
   DZ: { nom: trad('Algérie'), drap: 'linear-gradient(90deg,#006233 50%,#fff 0)', c: '#4d7c5a' },
   US: { nom: trad('États-Unis'), drap: 'linear-gradient(90deg,#3c3b6e 45%,#b22234 0)', c: '#4f5d8a' },
   CH: { nom: trad('Suisse'), drap: `url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-16 -16 32 32%22%3E%3Cpath fill=%22%23da291c%22 d=%22M-60-40H60v80H-60z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M-3-10h6v7h7v6h-7v7h-6v-7h-7v-6h7z%22/%3E%3C/svg%3E') center/cover`, c: '#b5473c' },
+  GB: { drap: 'linear-gradient(90deg,#012169 33.4%,#fff 0 66.6%,#c8102e 0)', c: '#46588f' },
+  IE: { drap: 'linear-gradient(90deg,#169b62 33.4%,#fff 0 66.6%,#ff883e 0)', c: '#3f8463' },
+  PT: { drap: 'linear-gradient(90deg,#046a38 40%,#da291c 0)', c: '#8a5a3c' },
+  NL: { drap: 'linear-gradient(#ae1c28 33.4%,#fff 0 66.6%,#21468b 0)', c: '#a5603a' },
+  PL: { drap: 'linear-gradient(#fff 50%,#dc143c 0)', c: '#a84a5e' },
+  SE: { drap: 'linear-gradient(90deg,transparent 30%,#fecc02 0 50%,transparent 0),linear-gradient(#006aa7 40%,#fecc02 0 60%,#006aa7 0)', c: '#3f7196' },
   // Croissant et étoile : un dessin, là où des bandes suffisent aux autres
   TN: { nom: trad('Tunisie'), drap: `url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-60 -40 120 80%22%3E%3Cpath fill=%22%23e70013%22 d=%22M-60-40H60v80H-60z%22/%3E%3Ccircle fill=%22%23fff%22 r=%2220%22/%3E%3Ccircle fill=%22%23e70013%22 r=%2215%22/%3E%3Ccircle fill=%22%23fff%22 cx=%224%22 r=%2212%22/%3E%3Cpath fill=%22%23e70013%22 d=%22M-5 0l16.281-5.29L1.22 8.56V-8.56L11.281 5.29z%22/%3E%3C/svg%3E') center/cover`, c: '#c4573a' },
 };
-const paysNom = c => PAYS[c]?.nom || c || '';
+// Pays sans nom ci-dessus : celui que le navigateur connaît, dans la langue du visiteur
+const paysConnus = new Intl.DisplayNames([langue], { type: 'region', fallback: 'code' });
+const paysNom = c => { if (!c) return ''; try { return PAYS[c]?.nom || paysConnus.of(c); } catch { return c; } };
 const pastille = c => c ? `<i class="pastille" style="--drap:${PAYS[c]?.drap || '#c3c9c3'}" title="${paysNom(c)}"></i>` : '';
 const paysDe = l => D.lieux[l]?.pays || '';
 const codeAilleurs = l => paysDe(l) && paysDe(l) !== CHEZ ? paysDe(l) : '';
