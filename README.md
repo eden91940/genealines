@@ -98,7 +98,8 @@ You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account.
 
 Cloudflare copies this project into **your own** GitHub or GitLab account, creates the invitations database and puts the site online. In the form:
 
-- **Repository**: make it **private**. Your family's data will go there.
+- **Tick "Create private Git repository"**. The box is empty at first, and your family's data will go into that repository.
+- **Select D1 database**: keep "new". It will store the invitations.
 - **`ADMIN_KEY`**: choose a key of at least 20 characters, and keep it in your password manager.
 
 Then open `/admin` on your site, enter the key, and [create invitations](#invitations-who-can-see-what). Each push to your copy updates the site.
