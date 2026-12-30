@@ -164,9 +164,35 @@ node outils/genealines.mjs derniere   # install the latest ("derniere"), or give
 npm test
 ```
 
-Your trees, `serveur/arbres.js`, `public/js/reglages.js` (default language), icons, `wrangler.jsonc` and documents are never changed.
+Your trees, `serveur/arbres.js`, `public/js/reglages.js` (default language), `public/js/version-site.js` (your site's own number, shown on the help page), icons, `wrangler.jsonc` and documents are never changed.
 Look at the changes with `git diff`, then commit. If you edited other code files, the command stops and lists them.
 What changed is in the [changelog](CHANGELOG.md). The help page of your site shows both versions, at the bottom.
+
+### Without a copy of the code
+
+Your repository can hold only your data and settings, and take the code from Genealines at each deployment, always at the exact version recorded in `genealines.json`:
+
+1. Install a version as above, so that `genealines.json` exists. Keep `outils/genealines.mjs` in git.
+2. In `.gitignore`, leave out the rest of the code:
+   ```
+   /public/*
+   !/public/arbres/
+   !/public/favicon.svg
+   !/public/apple-touch-icon.png
+   !/public/js/
+   /public/js/*
+   !/public/js/reglages.js
+   !/public/js/version-site.js
+   /serveur/*
+   !/serveur/arbres.js
+   /outils/*
+   !/outils/genealines.mjs
+   !/outils/particularites.mjs
+   ```
+   then `git rm -r --cached public serveur outils` and `git add public serveur outils genealines.json .gitignore`.
+3. In `wrangler.jsonc`, add `"build": { "command": "node outils/genealines.mjs installer" }`. Nothing to change on Cloudflare.
+
+After cloning your repository, run `node outils/genealines.mjs installer` once. It refuses a version whose files are not those recorded.
 
 ## Privacy
 

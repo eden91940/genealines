@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 1.1.0 (2026-12-30)
+
+- A site's repository can hold only its data and settings: `node outils/genealines.mjs installer` brings the code back at the recorded version, during deployment too (README, "Without a copy of the code").
+- `public/js/version-site.js`: a number for your own site, shown on the help page next to the version of Genealines.
+- An update now stops only for unsaved changes in the files it replaces.
+
 ## 1.0.0 (2026-12-30)
 
 First numbered version.

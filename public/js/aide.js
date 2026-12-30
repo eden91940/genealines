@@ -9,6 +9,7 @@ import { familleExemple } from './exemple.js';
 import { afficherFiche } from './aide-fiche.js';
 import { estimerAnnees, lireDate } from './annees.js';
 import { DEPOT, VERSION } from './version.js';
+import { SITE } from './version-site.js';
 const D = await chargerArbre(), F = familleExemple(D, p => p.surnom && !/\s/.test(p.surnom) ? p.surnom : (p.prenom || '')), ANNEES = estimerAnnees(D);
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ic = (d, t = 20) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -165,10 +166,11 @@ $('.croix').onclick = e => { if (e.ctrlKey || e.metaKey) return; e.preventDefaul
 addEventListener('keydown', e => { if (e.key === 'Escape') quitter(); });
 document.title = `${trad('Aide')} – ${D.meta.titre || trad('Arbre généalogique')}`;
 if (!F) $('#o-fiche').hidden = true;   // arbre trop petit pour donner une fiche d'exemple
-// Bas de page : la mise en ligne de ce site (absente en local), puis la version de Genealines qui le fait tourner
+// Bas de page : le numéro de ce site s'il en a un (version-site.js) et sa mise en ligne (absente en local), puis la version de Genealines qui le fait tourner
 const pied = $('.version'), dire = site => { pied.innerHTML = `${site ? `<span>${site}</span>` : ''}<a href="${DEPOT}/releases/tag/v${VERSION}" target="_blank" rel="noopener">Genealines ${VERSION}</a>`; };
-dire('');
+dire(SITE ? trad('Site {0}', esc(SITE)) : '');
 fetch('/acces/version').then(r => r.ok ? r.json() : null).then(v => {
-  if (v?.date) dire(trad('Site du {0}', `${esc(new Date(v.date).toLocaleString(langue, { dateStyle: 'medium', timeStyle: 'short' }))}${v.id ? ` (${esc(v.id)})` : ''}`));
+  const quand = v?.date && `${esc(new Date(v.date).toLocaleString(langue, { dateStyle: 'medium', timeStyle: 'short' }))}${v.id ? ` (${esc(v.id)})` : ''}`;
+  if (quand) dire(SITE ? trad('Site {0} du {1}', esc(SITE), quand) : trad('Site du {0}', quand));
 }).catch(() => { /* hors ligne : la version de Genealines reste */ });
 onglet(location.hash === '#faire' ? 'faire' : F && location.hash === '#fiche' ? 'fiche' : 'vues');
