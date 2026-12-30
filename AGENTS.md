@@ -1,21 +1,21 @@
 # Instructions for AI agents
 
-This repository is a family tree website: a static site in `public/`, a Cloudflare Worker for access control in `serveur/`, tools in `outils/`.
+This repository is a family tree website: a static site in `public/`, a Cloudflare Worker for access control in `server/`, tools in `tools/`.
 You may be asked to build someone's family tree, or to work on the code. The rules for both are below.
-Answer in the user's language. File and field names are in French: keep them.
+Answer in the user's language. Code, comments, file names and field names are in English: keep them so. The facts and stories of a tree are in the family's own language, set in `meta.language`.
 
 | Read | For |
 |---|---|
-| `DATA.md` | The data format, **before touching any `famille-*.json`** |
+| `DATA.md` | The data format, **before touching any `family-*.json`** |
 | `SOURCES.md` | Public registers and archives, by country, **before any research** |
 | `PHOTOS.md` | Photos |
 | `CONTRIBUTING.md` | Code and translations |
 | `README.md` | Running and deploying |
 
 ```
-python outils/servir.py                                  local site, http://localhost:8765
-python outils/verifier.py <famille-….json>               must end with "0 erreur(s)"
-python outils/verifier.py <famille-….json> --completude <NAME or id>   what is missing
+python tools/serve.py                                              local site, http://localhost:8765
+python tools/check.py <family-….json>               must end with "0 error(s)"
+python tools/check.py <family-….json> --completeness <NAME or id>   what is missing
 npm test                                                 all tests
 ```
 
@@ -25,12 +25,12 @@ npm test                                                 all tests
 
 1. **Invent nothing.** Every name, date, place and link comes from the user, a document or a source you actually read. If you do not know, leave the field out and say so.
    Never fill a gap with something plausible.
-2. **Say where each fact comes from**, in its `acte`, or in `note` when it is a memory: "According to Anna, March 2026."
+2. **Say where each fact comes from**, in its `record`, or in `note` when it is a memory: "According to Anna, March 2026."
 3. **Show doubt** with the exact phrases listed in `DATA.md`. Put "(?)" after a name that is hard to read.
-4. **Protect the living.** Anyone who may be alive gets `"vivant": true`. No postal address, phone number or email in the tree, except `meta.contact`, with the admin's agreement.
-   Add a living person's facts only when the user confirms that person agreed (a parent, for a child). Never set `accordPhotos` or `masquerVivants: false` yourself without that confirmation.
+4. **Protect the living.** Anyone who may be alive gets `"living": true`. No postal address, phone number or email in the tree, except `meta.contact`, with the admin's agreement.
+   Add a living person's facts only when the user confirms that person agreed (a parent, for a child). Never set `photoConsent` or `hideLiving: false` yourself without that confirmation.
 5. **Never change an existing `id`**, and never delete someone's work without asking.
-6. **Never mark a real tree `public` or `fictif`.** Only the invented example trees are.
+6. **Never mark a real tree `public` or `fictional`.** Only the invented example trees are.
 7. **Do not publish anything on your own**: no push, no deployment, no message to a relative or an archive unless the user asks for it.
    Before the first push, check that the repository is private.
 8. Never type a password or get past a CAPTCHA. Ask the user to do it. Respect each website's terms of use.
@@ -46,7 +46,7 @@ Indexes and other people's trees are leads, not proof.
 
 **Check in the public registers.** What the family says or an online tree shows is where the search starts, not where it ends. When asked to research or consolidate, and when you can browse the web,
 look up each fact in the sources listed in `SOURCES.md`: indexes first (FamilySearch, Geneanet), then the register itself, in national, regional or local archives.
-Link to the exact image in `acte`. If you could not open a source, say so: never imply that you checked it.
+Link to the exact image in `record`. If you could not open a source, say so: never imply that you checked it.
 
 **When is a fact established?** When it was read on the original record, or when two independent sources agree. Two online trees that copy each other count as one.
 A record proves only what it witnessed: a death record proves the death, but the birth date in it is hearsay.
@@ -57,25 +57,25 @@ A record proves only what it witnessed: a death record proves the death, but the
 
 **Read the whole record**, margins included. A marriage record can complete six people: the couple and their four parents.
 
-**Stories** (`anecdotes`) bring the site to life: two to six factual sentences, with a source. Do not embellish.
+**Stories** (`stories`) bring the site to life: two to six factual sentences, with a source. Do not embellish.
 
 **Keep a notebook**, `RESEARCH.md`: what is established, what remains to be found, and searches that found nothing (place, register, years, images), so that nobody repeats them.
 Keep `QUESTIONS.md` for what only a living relative can answer.
 
 ### Adding a new tree
 
-1. Create `public/arbres/<tree>/famille-<tree>.json`, and `traductions/<language>.json` containing `{}` for each language in `public/js/langues.js` except French.
+1. Create `public/trees/<tree>/family-<tree>.json`, and `translations/<language>.json` containing `{}` for each language in `public/js/languages.js` except the tree's own (`meta.language`).
    `<tree>`: lower case letters, digits and hyphens.
-2. Add its entry to `serveur/arbres.js`, without `public`. The title is the same as `meta.titre`.
-3. Set `PREMIER` and `ADMIN` in the same file.
+2. Add its entry to `server/trees.js`, without `public`. The title is the same as `meta.title`.
+3. Set `FIRST` and `ADMIN` in the same file.
 4. When the user no longer wants the examples, remove their folders and their entries. The tests do not depend on them.
 
 ### Before you say it is done
 
-- [ ] `verifier.py` reports 0 errors, and you have read its warnings.
+- [ ] `check.py` reports 0 errors, and you have read its warnings.
 - [ ] `npm test` passes.
 - [ ] Every new fact has a source or a note.
-- [ ] Everyone who may be alive is marked `vivant`.
+- [ ] Everyone who may be alive is marked `living`.
 - [ ] You told the user what is uncertain, what you left out, and what to look for next.
 
 ## Working on the code
@@ -84,8 +84,8 @@ Follow `CONTRIBUTING.md`. In particular:
 
 - Text from the data goes through `esc()` before it enters HTML.
 - `run_worker_first` in `wrangler.jsonc` must stay `true`: without it, every family's data is public.
-- Access is refused by default. Any change to `serveur/acces.js` needs a test in `outils/tester_acces.mjs`.
+- Access is refused by default. Any change to `server/access.js` needs a test in `tools/test_access.mjs`.
 - No dependency, no build step, no inline script.
 - If `genealines.json` exists, this is someone's site following a released version. Do not edit the code files it lists: suggest the change to the Genealines project,
-  then update with `node outils/genealines.mjs <version>`.
+  then update with `node tools/genealines.mjs <version>`.
 - Test with the example trees. Never put real data in a test, an issue or a commit message.

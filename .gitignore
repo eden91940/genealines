@@ -7,4 +7,5 @@ node_modules/
 *.ged
 
 # Photos and documents to sort: never in the repository
+private/
 prive/

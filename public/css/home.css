@@ -1,0 +1,118 @@
+/* Home page: a story on its night map, then "Who are you?". Same language as the chart (colour = family, shape = sex).
+   Rule: never any horizontal scrolling, no first name or place cut off, from 320 px to a large screen. */
+:root{--backdrop:#eef0ee;--ink:#18212b;--gentle:#5b6570;--night:#0f1720;--snow:#f4f1ea;--grey:#b3bdc5;--k:#8c2f39}
+/* On touch, no grey browser rectangle around the buttons: their own hover colour is enough */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.leaflet-container a{-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;background:var(--night);color:var(--snow);font-family:Overpass,system-ui,sans-serif}
+::selection{background:#e8cd85;color:var(--night)}
+button,a,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}svg{flex:none}[hidden]{display:none!important}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Story */
+.scene{position:relative;flex:1;min-height:0;overflow:hidden}
+#map,.veil{position:absolute;inset:0}#map{z-index:0;background:var(--night)}
+.leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.95) contrast(1.05)}
+.veil{z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--night) 30%,rgba(15,23,32,.75) 42%,rgba(15,23,32,0) 58%)}
+.place i{position:absolute;width:15px;height:15px;margin:-7.5px;border-radius:50%;background:var(--k);border:3px solid var(--snow)}
+.place b{position:absolute;font:800 13px/18px Overpass,sans-serif;color:var(--snow);white-space:nowrap;text-shadow:0 0 5px var(--night),0 0 5px var(--night),0 0 5px var(--night)}
+.headEl{position:absolute;z-index:2;top:22px;left:44px;right:44px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:14px}
+#count{color:var(--grey);margin-left:.8em;white-space:nowrap}
+/* The families, the subject of the site: large, each underlined in the colour of its line */
+#title{font-size:clamp(22px,2.1vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+.nf{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--nf) 72%,#fff);text-decoration-thickness:.16em;text-underline-offset:.2em;text-decoration-skip-ink:none}
+.slideshow{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(244,241,234,.6);background:var(--night);font-weight:700;text-decoration:none}
+.others,.help{flex:none;font-weight:700;text-underline-offset:4px;white-space:nowrap}.others{margin-left:auto}
+.slideshow:hover,.nav button:hover{background:var(--snow);color:var(--night)}
+.block{position:absolute;z-index:2;left:44px;width:min(540px,40vw);top:80px;bottom:26px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+#storyBox{display:flex;flex-direction:column;align-items:flex-start;min-height:0}
+#storyBox h1{font-size:clamp(36px,3.75vw,60px);font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+.word{white-space:nowrap}
+.who-r{margin-top:18px;font-size:17px;line-height:1.4;color:var(--grey)}
+.who-r a{margin-right:6px;white-space:nowrap;color:var(--snow);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.who-r b{font-weight:800}.who-r svg{vertical-align:-3px;margin-right:8px}
+.text{margin-top:14px;font-size:18px;line-height:1.5;max-width:56ch;text-wrap:pretty;overflow:hidden;min-height:0;scrollbar-width:thin;scrollbar-color:#51606d transparent}
+.unfolded .text{overflow-y:auto}
+.nextPart{flex:none;height:34px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.nav{display:flex;gap:8px;flex:none}
+.nav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(244,241,234,.7);background:var(--night)}
+.osm{position:absolute;z-index:2;right:10px;bottom:6px;font-size:11px;color:var(--grey)}.osm a{text-decoration:none}
+
+/* "Who are you?" band */
+.band{flex:none;background:var(--backdrop);color:var(--ink);padding:20px 44px calc(20px + env(safe-area-inset-bottom))}
+.band h2{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+/* The question and the guided tour on one line, the first names next, then the two other answers, underlined, at the end */
+.question{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.question h2{white-space:nowrap}.links{display:flex;gap:18px}
+.tour{display:inline-flex;align-items:center;height:42px;padding:0 17px;border-radius:999px;background:#f2d27a;color:var(--ink);font-size:15px;font-weight:800;text-decoration:none;white-space:nowrap}.tour:hover{background:#e8c25a}
+.link{display:inline-flex;align-items:center;min-height:36px;font-size:14.5px;font-weight:700;text-decoration:underline;text-decoration-color:#a3ada6;text-underline-offset:4px;white-space:nowrap}.link:hover{text-decoration-color:currentColor}
+.generations{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+.generation{display:flex;flex-wrap:wrap;gap:8px 6px}
+.firstName{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 12px 0 9px;border-radius:999px;background:#fff;font-size:15px;font-weight:700;line-height:1.05;white-space:nowrap;transition:background-color .15s,color .15s}
+.firstName:hover{background:var(--ink);color:#fff}
+.searchField{grid-column:1/-1;position:relative;display:flex;align-items:center;gap:12px;width:min(420px,100%);height:44px}
+.searchField label{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:999px;background:#fff}.searchField label:focus-within{outline:2px solid var(--ink)}
+.searchField input{width:100%;min-width:0;border:0;outline:0;background:none;font-size:16px}
+.searchField ul{position:absolute;z-index:5;left:0;right:0;bottom:calc(100% + 8px);padding:5px;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(15,23,32,.35)}.searchField ul:empty{display:none}
+.searchField li button{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:4px 10px;border-radius:9px;text-align:left}.searchField li button:hover,.searchField li button:focus-visible{background:var(--backdrop)}
+.searchField li small{margin-left:auto;color:var(--gentle);white-space:nowrap}.nothing{padding:12px;color:var(--gentle)}
+.chosen{display:flex;align-items:center;gap:10px 26px}
+.chosen .links{align-self:center}
+.chosen h2{display:flex;align-items:center;gap:12px}
+/* "How do you want to see the tree?": three equal cards (none looks already chosen). They rise into place, then their arrows move forward twice */
+.enter{margin-left:auto}
+.enter-headEl{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:5px}
+.enter h3{font-size:19px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.to{display:flex;gap:10px}
+.to a{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 12px;height:64px;padding:0 16px;border-radius:14px;background:#fff;text-decoration:none;white-space:nowrap;transition:background-color .15s,color .15s;animation:rises .45s cubic-bezier(.16,1,.3,1) calc(var(--n,0)*.07s) backwards}
+.to a:nth-child(2){--n:1}.to a:nth-child(3){--n:2}
+.to svg:first-child{width:24px;height:24px}.to svg:last-child{margin-left:4px;overflow:visible}
+.to b{display:block;font-size:17px;font-weight:800;line-height:1.2}.to small{display:block;font-size:14px;font-weight:600;line-height:1.25;color:var(--gentle);transition:color .15s}
+.to a:hover,.to a:focus-visible{background:var(--ink);color:#fff}.to a:hover small,.to a:focus-visible small{color:var(--grey)}
+.to a:focus-visible{outline-color:var(--ink)}
+.arrow{animation:progress 2.4s ease-in-out calc(.7s + var(--n,0)*.15s) 2}.to:hover .arrow{animation:none}
+@keyframes rises{from{transform:translateY(16px)}}
+@keyframes progress{0%,30%,100%{transform:none}12%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.to a,.arrow{animation:none}}
+
+/* Common computers: same first names on one line, a little tighter */
+@media (max-width:1439px){.generations{column-gap:14px}.generation{column-gap:4px}.firstName{font-size:14px;gap:5px;padding:0 10px 0 7px}.band h2{font-size:28px}.links{gap:14px}.link{font-size:14px}}
+@media (min-width:761px) and (max-width:899px){.slideshow{width:42px;padding:0;justify-content:center}.slideshow span{display:none}}
+@media (max-width:999px){#count{display:none}}   /* "Help", the language and the slideshow first */
+@media (max-width:1099px){.chosen{flex-wrap:wrap}.enter{width:100%}.to a{flex:1}}
+@media (max-width:760px){
+  /* The veil follows the real height of the story (--story, set by home.js), folded or unfolded: above it, the map stays visible */
+  .veil{background:linear-gradient(180deg,rgba(15,23,32,.75),rgba(15,23,32,0) 90px),linear-gradient(0deg,var(--night) calc(var(--story,50%) - 30px),rgba(15,23,32,.82) var(--story,50%),rgba(15,23,32,0) calc(var(--story,50%) + 48px))}
+  .headEl{top:10px;left:16px;right:12px;font-size:13px}#title{font-size:clamp(15px,4.75vw,27px);text-shadow:0 0 8px var(--night),0 0 8px var(--night)}#count{display:none}
+  /* Under the title line, which has no room: "Help", with "Other trees" to its left */
+  .others,.help{position:absolute;right:4px;top:44px;font-size:14px;line-height:40px;text-shadow:0 0 8px var(--night),0 0 8px var(--night)}.others{right:calc(4px + 3.6em)}
+  .slideshow{width:42px;padding:0;justify-content:center}.slideshow span{display:none}
+  /* Required notice (OpenStreetMap licence): in the bottom right corner of the visible map, above the story */
+  .osm{right:16px;bottom:calc(var(--story,50%) + 10px);font-size:10.5px;text-shadow:0 0 6px var(--night)}
+  .block{left:16px;right:14px;width:auto;top:auto;bottom:8px;max-height:calc(100% - clamp(84px,30%,200px));justify-content:flex-end;gap:0}
+  #storyBox h1{font-size:26px;line-height:1.06;padding-right:92px;min-height:34px;display:flex;align-items:center}
+  .nav{position:absolute;right:0;top:-4px;gap:6px}.nav button{width:42px;height:42px}
+  .who-r{font-size:14.5px;margin-top:6px}
+  .text{font-size:15.5px;line-height:1.4;margin-top:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
+  .unfolded .text{display:block}
+  .band{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}.band h2{font-size:25px}
+  .question{gap:8px 10px}.links{gap:14px}.link{font-size:13.5px;min-height:40px}.tour{height:40px;padding:0 14px;font-size:14px}
+  /* First names follow one another, each at its own width: none is cut off, and the band stays low */
+  .generations{gap:6px}.generation{display:contents}.generations .links{padding-left:4px}
+  .firstName{height:40px;padding:0 9px 0 7px;font-size:14px;gap:4px}.firstName svg{width:13px;height:13px}
+  .chosen .links{margin-left:auto;flex-direction:column;align-items:flex-end;gap:0}.chosen .links .link{min-height:30px}.enter h3{font-size:17px}.to{gap:8px}
+  .to a{flex:1 1 0;min-width:0;grid-template-columns:1fr auto;align-content:center;gap:4px 0;height:72px;padding:9px 10px}
+  .to svg:first-child{width:21px;height:21px}.to svg:last-child{grid-area:1/2;margin-right:4px}
+  .to span{grid-area:2/1/auto/-1}.to b{font-size:15.5px}.to small{display:none}
+}
+@media (max-width:359px){.band h2{font-size:22px}.link{font-size:12.5px}.links{gap:10px}.generations{gap:5px}.firstName{height:38px;font-size:13px;padding:0 8px 0 6px}}
+/* Low windows (phone on its side, small height): tighter story */
+@media (min-width:761px) and (max-height:680px){.block{top:66px;bottom:14px;gap:12px}#storyBox h1{font-size:32px}.who-r{margin-top:8px;font-size:15px}.text{font-size:16px;margin-top:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}.unfolded .text{display:block}.headEl{top:14px}}
+@media (min-width:761px) and (max-height:520px){.block{top:42px;bottom:6px;gap:0;width:min(540px,50vw)}.headEl{top:4px}#title{font-size:18px}#count{display:none}.slideshow{height:36px}#storyBox h1{font-size:22px;padding-right:100px}.nav{position:absolute;right:0;top:0}.who-r{padding-right:96px}.nav button{width:40px;height:40px}.text{-webkit-line-clamp:2;font-size:14.5px}.band{padding-block:8px}.band h2{font-size:22px}.firstName{height:36px}.question{row-gap:4px}.tour{height:36px}.chosen{row-gap:4px}.enter{display:flex;align-items:center;gap:16px}.enter-headEl{margin:0}.enter h3{font-size:16px}.to{flex:1}.to a{height:44px}.to small{display:none}}
+@media (max-width:760px) and (max-height:640px){.text{-webkit-line-clamp:2}}
+/* Very small phone: one line of story, the rest behind "Read more", to keep the map visible */
+@media (max-width:760px) and (max-height:600px){#storyBox h1{font-size:20px;min-height:35px}.nav{top:-6px}.nav button{width:40px;height:40px}.who-r{font-size:13.5px;margin-top:2px}.text{-webkit-line-clamp:1;font-size:14.5px;margin-top:2px}.nextPart{height:28px;font-size:14px}.band{padding-top:8px}}
+/* Small phone on its side: the question and its three cards on a single line */
+@media (min-width:560px) and (max-width:760px) and (max-height:520px){.chosen{row-gap:4px}.chosen .links{flex-direction:row;gap:14px}.enter{display:flex;align-items:center;gap:14px}.enter-headEl{margin:0}.enter h3{font-size:15px}.to{flex:1}.to a{grid-template-columns:auto 1fr auto;gap:0 8px;height:44px;padding:0 10px}.to span,.to svg:last-child{grid-area:auto}}
+@media (min-width:560px) and (max-width:620px) and (max-height:520px){.to a{grid-template-columns:auto 1fr}.to svg:last-child{display:none}}

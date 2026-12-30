@@ -1,0 +1,30 @@
+/* Guided tour (js/tour.js): invitation banner under the tree, stages panel, circle on what to tap. Yellow always means "tour". */
+.guide{position:fixed;z-index:1250;background:#f2d27a;color:var(--ink);font-size:16px;line-height:1.35}
+body.home-open .guide,body.home-open .ringMark{display:none}
+.guide h2,.guide p{margin:0}.guide h2{font-size:23px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.g-parts{display:flex;align-items:center;gap:18px}
+.g-go{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:800 15px Overpass,sans-serif;white-space:nowrap;cursor:pointer}.g-go:hover{background:#2c3a49}
+.g-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:700 15px Overpass,sans-serif;text-decoration:underline;text-decoration-color:rgba(24,33,43,.45);text-underline-offset:4px;white-space:nowrap;cursor:pointer}.g-link:hover{text-decoration-color:currentColor}
+.guide :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.guide.invites{left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:8px 24px;min-height:60px;padding:8px 20px calc(8px + env(safe-area-inset-bottom));font-weight:700}
+.guide.tour{left:16px;top:calc(var(--top) + 16px);width:392px;display:grid;gap:12px;padding:16px 20px 14px;border-radius:18px;box-shadow:0 8px 30px rgba(15,23,32,.28)}
+.g-top{display:flex;align-items:center;gap:18px}.g-top .g-link{min-height:32px}.g-line{flex:1;display:flex;align-items:center}
+.g-line i{flex:none;box-sizing:border-box;width:15px;height:15px;border:3.5px solid var(--ink);border-radius:50%;background:#fff}.g-line i.g-fact{background:var(--ink)}.g-line i.g-there{width:21px;height:21px;background:#8c2f39}.g-line u{flex:1;height:4px;background:var(--ink)}
+.guide.tour p{margin-top:4px}
+.ringMark{position:fixed;z-index:1251;box-sizing:border-box;border:5px solid #e0a100;pointer-events:none;animation:ringMark 1.3s ease-in-out infinite}.ringMark[hidden]{display:none}
+@keyframes ringMark{50%{transform:scale(1.08);opacity:.5}}
+@media (max-width:760px){
+  .guide.invites{flex-direction:column;align-items:flex-start;gap:0;padding:9px 16px calc(5px + env(safe-area-inset-bottom));font-size:15px}
+  .guide.tour{left:0;right:0;top:auto;bottom:0;width:auto;gap:6px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));border-radius:0;box-shadow:none;font-size:15px}.guide.tour h2{font-size:20px}.guide.tour p{margin-top:1px}.g-go{min-height:42px}
+  /* During the tour, the screen keeps only what it is about */
+  body.guided :is(#ctl-chart,#mini,#everything,#goUp,#caption,#origins,.vc-ctl){display:none!important}
+  body.guided.guide-bottom #map{bottom:var(--guide)}
+  body.guide-bottom #sheet:not(.big){height:min(50dvh,calc(100dvh - var(--top) - var(--guide) - 70px))}
+  body.guide-bottom #sheet{max-height:calc(100dvh - var(--top) - var(--guide) - 8px)}
+}
+/* What is at the bottom of the screen moves up by the height of the banner */
+body.guide-bottom :is(#ctl-chart,#mini,#everything,#goUp,#origins){translate:0 calc(-1*var(--guide))}
+@media (min-width:761px){body.guide-bottom #caption{translate:0 calc(-1*var(--guide))}}
+body.guide-bottom #sheet,body.guide-bottom #couples{bottom:var(--guide)}
+body.guide-bottom:not(.guided) #map{bottom:calc(var(--timeline,0px) + var(--guide))}
+@media (prefers-reduced-motion:reduce){.ringMark{animation:none}}

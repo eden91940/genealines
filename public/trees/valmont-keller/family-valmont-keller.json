@@ -1,0 +1,4213 @@
+{
+  "meta": {
+    "title": "Valmont, Aubrac, Keller, Delorme",
+    "fictional": true,
+    "subtitle": "An invented family from Alsace, Bavaria and Lyon",
+    "root": "valmont-camille",
+    "partners": [
+      "santoro-elena"
+    ],
+    "unclesAunts": [
+      "valmont-helene"
+    ],
+    "otherTrees": {
+      "santoro-bellini": {
+        "families": {
+          "SANTORO": {
+            "color": "#3f7d4e"
+          },
+          "BELLINI": {
+            "color": "#b07d2b"
+          },
+          "MARCHETTI": {
+            "color": "#2f5d8c"
+          },
+          "FONTANA": {
+            "color": "#8c2f39"
+          }
+        }
+      }
+    },
+    "families": {
+      "VALMONT": {
+        "color": "#8c2f39",
+        "description": "An invented family of winegrowers, from Riquewihr to Lyon."
+      },
+      "AUBRAC": {
+        "color": "#3f7d4e",
+        "description": "An invented family of Lyon silk makers."
+      },
+      "KELLER": {
+        "color": "#2f5d8c",
+        "description": "An invented family of organ builders from Bavaria."
+      },
+      "DELORME": {
+        "color": "#b07d2b",
+        "description": "An invented family from Annecy."
+      }
+    },
+    "hideLiving": false,
+    "contact": "admin@example.org",
+    "contactName": "Camille"
+  },
+  "places": {
+    "annecy": {
+      "name": "Annecy",
+      "detail": "Haute-Savoie",
+      "country": "FR",
+      "region": "Haute-Savoie",
+      "lat": 45.8992,
+      "lon": 6.1294
+    },
+    "bamberg": {
+      "name": "Bamberg",
+      "detail": "Bavaria, Germany",
+      "country": "DE",
+      "region": "Bavaria",
+      "lat": 49.8988,
+      "lon": 10.9028
+    },
+    "bastia": {
+      "name": "Bastia",
+      "detail": "Haute-Corse",
+      "country": "FR",
+      "region": "Haute-Corse",
+      "lat": 42.697,
+      "lon": 9.4509
+    },
+    "camogli": {
+      "name": "Camogli",
+      "detail": "Liguria, Italy",
+      "country": "IT",
+      "region": "Liguria",
+      "lat": 44.3487,
+      "lon": 9.1553
+    },
+    "colmar": {
+      "name": "Colmar",
+      "detail": "Haut-Rhin",
+      "country": "FR",
+      "region": "Haut-Rhin",
+      "lat": 48.0794,
+      "lon": 7.3585
+    },
+    "genes": {
+      "name": "Genoa",
+      "detail": "Liguria, Italy",
+      "country": "IT",
+      "region": "Liguria",
+      "lat": 44.4056,
+      "lon": 8.9463
+    },
+    "lyon": {
+      "name": "Lyon",
+      "detail": "Rhône",
+      "country": "FR",
+      "region": "Rhône",
+      "lat": 45.764,
+      "lon": 4.8357
+    },
+    "nice": {
+      "name": "Nice",
+      "detail": "Alpes-Maritimes",
+      "country": "FR",
+      "region": "Alpes-Maritimes",
+      "lat": 43.7102,
+      "lon": 7.262
+    },
+    "nuremberg": {
+      "name": "Nuremberg",
+      "detail": "Bavaria, Germany",
+      "country": "DE",
+      "region": "Bavaria",
+      "lat": 49.4521,
+      "lon": 11.0767
+    },
+    "riquewihr": {
+      "name": "Riquewihr",
+      "detail": "Haut-Rhin",
+      "country": "FR",
+      "region": "Haut-Rhin",
+      "lat": 48.1668,
+      "lon": 7.2978
+    },
+    "strasbourg": {
+      "name": "Strasbourg",
+      "detail": "Bas-Rhin",
+      "country": "FR",
+      "region": "Bas-Rhin",
+      "lat": 48.5734,
+      "lon": 7.7521
+    },
+    "verdun": {
+      "name": "Verdun",
+      "detail": "Meuse",
+      "country": "FR",
+      "region": "Meuse",
+      "lat": 49.1599,
+      "lon": 5.3829
+    }
+  },
+  "people": [
+    {
+      "id": "valmont-camille",
+      "firstName": "Camille",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "living": true,
+      "birth": {
+        "date": "1985-04-12",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1985, no. 39",
+          "image": "40"
+        }
+      },
+      "stories": [
+        {
+          "title": "The forgotten pipe",
+          "date": "1994",
+          "text": "At nine, Camille found a small organ pipe signed by Otto Keller in his grandmother Marthe's attic. He blew into it all summer. The neighbour finally begged for mercy, but Camille had found his trade.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Platform two",
+          "date": "2009",
+          "text": "At Genoa station, Camille and Elena were waiting for the same train, four hours late. They shared a focaccia and went to the wrong platform together.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The name under the keyboard",
+          "date": "2019",
+          "text": "While taking the Riquewihr organ apart, Camille found a date and two initials: \"O. K., 1926\". He added his own next to them, in pencil, and closed it up again.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1994",
+          "place": "colmar",
+          "note": "A summer with his grandmother Marthe, listening to organs."
+        },
+        {
+          "type": "other",
+          "date": "2003",
+          "place": "strasbourg",
+          "note": "Studies music and woodwork."
+        },
+        {
+          "type": "occupation",
+          "date": "2006",
+          "place": "nuremberg",
+          "note": "Apprentice in an organ workshop."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "place": "lyon",
+          "note": "Opens his workshop in the Croix-Rousse district."
+        },
+        {
+          "type": "occupation",
+          "date": "2019",
+          "place": "riquewihr",
+          "note": "Restores the organ in his ancestors' village."
+        }
+      ],
+      "occupation": "Organ restorer",
+      "details": {
+        "Languages": "French, German, a little Italian",
+        "Interests": "Organs, mountain biking, Alsatian cooking",
+        "Distinguishing feature": "Always whistles an A before talking about tuning"
+      },
+      "notes": "A complete example record: stories, facts, journey, details and sources. The people and events are invented; the links in the Sources tab open real records that have nothing to do with them.",
+      "sources": [
+        {
+          "title": "Baptism register, Lyon, 1788 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lyon_(paroisse_Saint-Pierre_Saint-Saturnin),_69,_bapt%C3%AAme_Joseph_SEVE_19_mai_1788.jpg"
+        },
+        {
+          "title": "Birth register, Lans, 1794 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lans._Registre_des_naissances._1794.JPG"
+        },
+        {
+          "title": "Baptism register, Schweinfurt, 1788 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/File:1788_Birth_and_Baptismal_Record_of_Johann_Michael_Friedrich_R%C3%BCckert,_Schweinfurt.jpg"
+        },
+        {
+          "title": "Parish register of Benterode, 1642-1874 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/kirchenbuch-benterode-sichelnstein-1642-1874_202207"
+        },
+        {
+          "title": "Lyon city archives (real record linked as an example, unrelated to this invented family)",
+          "url": "https://www.archives-lyon.fr/"
+        },
+        {
+          "title": "Archives of Alsace, Colmar (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-camille-3.jpg",
+          "caption": "Portrait",
+          "date": "2010",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "santoro-elena",
+      "firstName": "Elena",
+      "surname": "SANTORO",
+      "sex": "F",
+      "family": "SANTORO",
+      "living": true,
+      "birth": {
+        "date": "1987-09-03",
+        "place": "nice"
+      },
+      "otherTree": "santoro-bellini",
+      "stories": [
+        {
+          "title": "The bathtub aquarium",
+          "date": "1995",
+          "text": "At eight, Elena kept a small octopus in the bathtub for three days. It opened the shampoo bottles one by one. Her father André took it back to the harbour with full honours.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Carlo's bottle",
+          "date": "2009",
+          "text": "Diving off Camogli, Elena brought up an old sealed bottle. The paper inside was illegible. She likes to think it was a letter from her grandfather Carlo.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The thirteenth name",
+          "date": "2010",
+          "text": "On her wedding day, her grandmother Rosa brought out the tablecloth with the names, and a needle. Camille had to embroider his own. It reads \"Camile\".",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2005",
+          "place": "genes",
+          "note": "Studies marine biology."
+        },
+        {
+          "type": "occupation",
+          "date": "2009",
+          "place": "camogli",
+          "note": "Spends a year counting fish in the reserve."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "place": "lyon",
+          "note": "Joins Camille; works on the fish of the Rhône."
+        },
+        {
+          "type": "occupation",
+          "date": "2018",
+          "place": "bastia",
+          "note": "Survey of the seagrass meadows."
+        }
+      ],
+      "occupation": "Marine biologist",
+      "details": {
+        "Languages": "French, Italian, English",
+        "Interests": "Diving, drawing seaweed, embroidery",
+        "Distinguishing feature": "Can tell a fish by its shadow"
+      },
+      "notes": "A complete example record: stories, facts, journey, details and sources. The people and events are invented; the links in the Sources tab open real records that have nothing to do with them.",
+      "sources": [
+        {
+          "title": "Baptism register, San Pellegrinetto, 1709 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/File:1709_-_Nascimento_de_Maria_Annunziata_Corsi_(San_Pellegrinetto).jpg"
+        },
+        {
+          "title": "Antenati, the Italian state archives portal (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/"
+        },
+        {
+          "title": "Pages from French parish registers (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_in_France"
+        },
+        {
+          "title": "Pages from parish registers, by country (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_by_country"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-elena-1.jpg",
+          "caption": "Portrait",
+          "date": "2010",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "valmont-noe",
+      "firstName": "Noé",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "living": true,
+      "birth": {
+        "date": "2012-06-21",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "valmont-julie",
+      "firstName": "Julie",
+      "surname": "VALMONT",
+      "sex": "F",
+      "family": "VALMONT",
+      "living": true,
+      "birth": {
+        "date": "1988-01-30",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/valmont-julie-1.jpg",
+          "caption": "Portrait",
+          "date": "2019",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "rovelli-marco",
+      "firstName": "Marco",
+      "surname": "ROVELLI",
+      "sex": "M",
+      "family": "ROVELLI",
+      "living": true,
+      "birth": {
+        "date": "1986",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/rovelli-marco-2.jpg",
+          "caption": "Portrait",
+          "date": "2014",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "rovelli-lina",
+      "firstName": "Lina",
+      "surname": "ROVELLI",
+      "sex": "F",
+      "family": "ROVELLI",
+      "living": true,
+      "birth": {
+        "date": "2016",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "valmont-philippe",
+      "firstName": "Philippe",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "occupation": "Architect",
+      "living": true,
+      "birth": {
+        "date": "1955-11-08",
+        "place": "lyon"
+      },
+      "stories": [
+        {
+          "title": "The leaning house",
+          "date": "1976",
+          "text": "Philippe's first plan had a mistake in it: the house leans by one degree. The owners would not let him fix it. They say marbles roll better there.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-philippe-1.jpg",
+          "caption": "Portrait",
+          "date": "2022",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/valmont-philippe-2.jpg",
+          "caption": "By the lake",
+          "date": "2022",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/valmont-philippe-3.jpg",
+          "caption": "A winter break",
+          "date": "2023",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "aubrac-odile",
+      "firstName": "Odile",
+      "surname": "AUBRAC",
+      "sex": "F",
+      "family": "AUBRAC",
+      "occupation": "Bookseller",
+      "living": true,
+      "birth": {
+        "date": "1958-02-17",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/aubrac-odile-1.jpg",
+          "caption": "Portrait",
+          "date": "2022",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/valmont-philippe-2.jpg",
+          "caption": "By the lake",
+          "date": "2022",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/valmont-philippe-3.jpg",
+          "caption": "A winter break",
+          "date": "2023",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "valmont-helene",
+      "firstName": "Hélène",
+      "surname": "VALMONT",
+      "sex": "F",
+      "family": "VALMONT",
+      "living": true,
+      "birth": {
+        "date": "1951-07-02",
+        "place": "strasbourg"
+      },
+      "photos": [
+        {
+          "file": "img/people/valmont-helene-1.jpg",
+          "caption": "Portrait",
+          "date": "2020",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/valmont-helene-2.jpg",
+          "caption": "At a club meeting",
+          "date": "2020",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "valmont-lucien-1922",
+      "firstName": "Lucien",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "occupation": "Printer",
+      "birth": {
+        "date": "1922-03-05",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1922, no. 137",
+          "image": "48"
+        }
+      },
+      "death": {
+        "date": "1998-10-19",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1998, no. 32",
+          "image": "33"
+        }
+      },
+      "events": [
+        {
+          "type": "census",
+          "date": "1936",
+          "place": "colmar",
+          "note": "With his parents and his brother René.",
+          "record": {
+            "source": "Fictional archives, Colmar, census 1936, no. 22",
+            "image": "23"
+          }
+        },
+        {
+          "type": "emigration",
+          "date": "1951",
+          "place": "lyon",
+          "note": "Opens a printing shop in the Croix-Rousse district."
+        }
+      ],
+      "stories": [
+        {
+          "title": "The first book",
+          "date": "1951",
+          "text": "When he reaches Lyon, Lucien has only a treadle press and two cases of type. The first book he prints is a collection of his mother Louise's recipes, thirty copies for the family.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "details": {
+        "Height": "1.74 m",
+        "Eyes": "grey"
+      },
+      "photos": [
+        {
+          "file": "img/people/valmont-lucien-1922-2.jpg",
+          "caption": "Portrait",
+          "date": "1949",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "keller-marthe-1926",
+      "firstName": "Marthe",
+      "surname": "KELLER",
+      "sex": "F",
+      "family": "KELLER",
+      "occupation": "Schoolteacher",
+      "birth": {
+        "date": "1926-08-14",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, births 1926, no. 42",
+          "image": "43"
+        }
+      },
+      "death": {
+        "date": "2011-01-27",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 2011, no. 147",
+          "image": "58"
+        }
+      },
+      "stories": [
+        {
+          "title": "The birds' dictation",
+          "date": "1953",
+          "text": "In spring, Marthe opened the classroom windows and had her pupils write down what the birds were saying. Nobody could make a mistake.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/keller-marthe-1926-1.jpg",
+          "caption": "Portrait",
+          "date": "1949",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-emile-1928",
+      "firstName": "Émile",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Weaver",
+      "birth": {
+        "date": "1928-12-01",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1928, no. 120",
+          "image": "31"
+        }
+      },
+      "death": {
+        "date": "2003-05-09",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 2003, no. 45",
+          "image": "46"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/aubrac-emile-1928-1.jpg",
+          "caption": "Portrait",
+          "date": "~1956",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/aubrac-emile-1928-2.jpg",
+          "caption": "By the lake",
+          "date": "~1956",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "delorme-simone-1931",
+      "firstName": "Simone",
+      "surname": "DELORME",
+      "sex": "F",
+      "family": "DELORME",
+      "occupation": "Dressmaker",
+      "birth": {
+        "date": "1931-06-23",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1931, no. 33",
+          "image": "34"
+        }
+      },
+      "death": {
+        "date": "2015-03-11",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 2015, no. 48",
+          "image": "49"
+        }
+      },
+      "stories": [
+        {
+          "title": "A dress in one night",
+          "date": "1956",
+          "text": "On the eve of a wedding, the bride's dress was scorched by the iron. Simone made another before dawn. She never said who it was for.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/delorme-simone-1931-1.jpg",
+          "caption": "Portrait",
+          "date": "~1956",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/aubrac-emile-1928-2.jpg",
+          "caption": "By the lake",
+          "date": "~1956",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-auguste-1890",
+      "firstName": "Auguste",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "occupation": "Winegrower",
+      "birth": {
+        "date": "1890-09-17",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, births 1890, no. 147",
+          "image": "58"
+        }
+      },
+      "death": {
+        "date": "1961-02-02",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, deaths 1961, no. 162",
+          "image": "73"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/valmont-auguste-1890-2.jpg",
+          "caption": "Portrait",
+          "date": "1918",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hertz-louise-1895",
+      "firstName": "Louise",
+      "surname": "HERTZ",
+      "sex": "F",
+      "family": "HERTZ",
+      "birth": {
+        "date": "1895-04-28",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1895, no. 41",
+          "image": "42"
+        }
+      },
+      "death": {
+        "date": "1970-12-13",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, deaths 1970, no. 116",
+          "image": "27"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/hertz-louise-1895-1.jpg",
+          "caption": "Portrait",
+          "date": "1918",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-rene-1919",
+      "firstName": "René",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "birth": {
+        "date": "1919-11-30",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1919, no. 79",
+          "image": "80"
+        }
+      },
+      "death": {
+        "date": "1944-09-08",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 1944, no. 34",
+          "image": "35"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/valmont-rene-1919-1.jpg",
+          "caption": "Portrait",
+          "date": "1939",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "keller-otto-1893",
+      "firstName": "Otto",
+      "surname": "KELLER",
+      "sex": "M",
+      "family": "KELLER",
+      "occupation": "Organ builder",
+      "birth": {
+        "date": "1893-01-09",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, births 1893, no. 38",
+          "image": "39"
+        }
+      },
+      "death": {
+        "date": "1959-07-21",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, deaths 1959, no. 23",
+          "image": "24"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1920",
+          "place": "strasbourg",
+          "note": "Called in to repair an organ damaged during the war."
+        }
+      ],
+      "stories": [
+        {
+          "title": "The six-month organ",
+          "date": "1920",
+          "text": "Otto was meant to stay in Strasbourg for six months, long enough to repair an organ. There he met Emma, who sang in the choir, and he never left.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/keller-otto-1893-2.jpg",
+          "caption": "Portrait",
+          "date": "1924",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bauer-emma-1899",
+      "firstName": "Emma",
+      "surname": "BAUER",
+      "sex": "F",
+      "family": "BAUER",
+      "birth": {
+        "date": "1899-10-10",
+        "place": "bamberg",
+        "record": {
+          "source": "Fictional archives, Bamberg, births 1899, no. 134",
+          "image": "45"
+        }
+      },
+      "death": {
+        "date": "1982-04-04",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, deaths 1982, no. 119",
+          "image": "30"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/bauer-emma-1899-1.jpg",
+          "caption": "Portrait",
+          "date": "1924",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-jules-1899",
+      "firstName": "Jules",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Silk weaver (canut)",
+      "birth": {
+        "date": "1899-05-26",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1899, no. 180",
+          "image": "1"
+        }
+      },
+      "death": {
+        "date": "1967-08-30",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1967, no. 105",
+          "image": "16"
+        }
+      },
+      "stories": [
+        {
+          "title": "The loom on the fourth floor",
+          "date": "1926",
+          "text": "Jules's loom took up almost the whole room. His neighbours said they could tell his mood from the rhythm of the batten.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/aubrac-jules-1899-2.jpg",
+          "caption": "Portrait",
+          "date": "1926",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "perrachon-rose-1903",
+      "firstName": "Rose",
+      "surname": "PERRACHON",
+      "sex": "F",
+      "family": "PERRACHON",
+      "occupation": "Warper",
+      "birth": {
+        "date": "1903-02-14",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1903, no. 160",
+          "image": "71"
+        }
+      },
+      "death": {
+        "date": "1988-06-06",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1988, no. 25",
+          "image": "26"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/perrachon-rose-1903-1.jpg",
+          "caption": "Portrait",
+          "date": "1926",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "delorme-felix-1901",
+      "firstName": "Félix",
+      "surname": "DELORME",
+      "sex": "M",
+      "family": "DELORME",
+      "occupation": "Watchmaker",
+      "birth": {
+        "date": "1901-03-19",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1901, no. 35",
+          "image": "36"
+        }
+      },
+      "death": {
+        "date": "1975-11-23",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 1975, no. 110",
+          "image": "21"
+        }
+      },
+      "stories": [
+        {
+          "title": "Félix's time",
+          "date": "1938",
+          "text": "Félix looked after the town hall clock and kept it four minutes fast, so that no one would miss the last boat on the lake.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/delorme-felix-1901-2.jpg",
+          "caption": "Portrait",
+          "date": "1929",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "savoyen-anna-1905",
+      "firstName": "Anna",
+      "surname": "SAVOYEN",
+      "sex": "F",
+      "family": "SAVOYEN",
+      "birth": {
+        "date": "1905-07-07",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1905, no. 36",
+          "image": "37"
+        }
+      },
+      "death": {
+        "date": "1990-09-15",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 1990, no. 141",
+          "image": "52"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/savoyen-anna-1905-1.jpg",
+          "caption": "Portrait",
+          "date": "1929",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-joseph-1858",
+      "firstName": "Joseph",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "occupation": "Winegrower",
+      "birth": {
+        "date": "1858-02-11",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, births 1858, no. 124",
+          "image": "35"
+        }
+      },
+      "death": {
+        "date": "1931-01-18",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1931, no. 169",
+          "image": "80"
+        }
+      },
+      "events": [
+        {
+          "type": "military",
+          "date": "1878",
+          "place": "colmar",
+          "note": "Fit for service.",
+          "record": {
+            "source": "Fictional archives, Colmar, military register 1878, no. 150",
+            "image": "61"
+          }
+        }
+      ],
+      "notes": "An online tree says he was born in 1857: the birth record gives 1858, to be checked in the ten-year index.",
+      "photos": [
+        {
+          "file": "img/people/valmont-joseph-1858-1.jpg",
+          "caption": "Portrait",
+          "date": "~1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "klein-marie-1863",
+      "firstName": "Marie",
+      "surname": "KLEIN",
+      "sex": "F",
+      "family": "KLEIN",
+      "birth": {
+        "date": "1863-12-24",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, births 1863, no. 149",
+          "image": "60"
+        }
+      },
+      "death": {
+        "date": "1940-05-05",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1940, no. 44",
+          "image": "45"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/klein-marie-1863-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "keller-georg-1861",
+      "firstName": "Georg",
+      "surname": "KELLER",
+      "sex": "M",
+      "family": "KELLER",
+      "occupation": "Joiner",
+      "birth": {
+        "date": "1861-06-13",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, births 1861, no. 111",
+          "image": "22"
+        }
+      },
+      "death": {
+        "date": "1925-10-29",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, deaths 1925, no. 126",
+          "image": "37"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/keller-georg-1861-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "vogel-klara",
+      "firstName": "Klara",
+      "surname": "VOGEL",
+      "sex": "F",
+      "family": "VOGEL",
+      "birth": {
+        "date": "~1866",
+        "place": "bamberg",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1933-03-22",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, deaths 1933, no. 126",
+          "image": "37"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/vogel-klara-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-pierre-1870",
+      "firstName": "Pierre",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Silk weaver (canut)",
+      "birth": {
+        "date": "1870-08-08",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1870, no. 179",
+          "image": "90"
+        }
+      },
+      "death": {
+        "date": "1936-12-31",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1936, no. 74",
+          "image": "75"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/aubrac-pierre-1870-1.jpg",
+          "caption": "Portrait",
+          "date": "~1905",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-antoine-1825",
+      "firstName": "Antoine",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "occupation": "Cooper",
+      "birth": {
+        "date": "1825-10-04",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, births 1825, no. 129",
+          "image": "40"
+        }
+      },
+      "death": {
+        "date": "1889-04-16",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1889, no. 144",
+          "image": "55"
+        }
+      },
+      "sources": [
+        {
+          "title": "Archives of Alsace, Colmar (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-antoine-1825-1.jpg",
+          "caption": "Portrait",
+          "date": "~1885",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "schmitt-barbe-1830",
+      "firstName": "Barbe",
+      "surname": "SCHMITT",
+      "sex": "F",
+      "family": "SCHMITT",
+      "birth": {
+        "date": "1830-01-21",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1830, no. 178",
+          "image": "89"
+        }
+      },
+      "death": {
+        "date": "1902-07-28",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1902, no. 43",
+          "image": "44"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/schmitt-barbe-1830-1.jpg",
+          "caption": "Portrait",
+          "date": "~1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-mathieu-1788",
+      "firstName": "Mathieu",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "occupation": "Cooper",
+      "birth": {
+        "date": "1788-09-29",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, baptisms 1788, no. 114",
+          "image": "25"
+        }
+      },
+      "death": {
+        "date": "1851-02-20",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1851, no. 121",
+          "image": "32"
+        }
+      },
+      "stories": [
+        {
+          "title": "The singing barrel",
+          "date": "1811",
+          "text": "Mathieu could tell a good barrel by ear: three knocks, then he listened. He knocked the same way at Salomé's door before asking for her hand.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "strobel-salome",
+      "firstName": "Salomé",
+      "surname": "STROBEL",
+      "sex": "F",
+      "family": "STROBEL",
+      "birth": {
+        "date": "~1795",
+        "place": "riquewihr",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1860-03-14",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1860, no. 27",
+          "image": "28"
+        }
+      }
+    },
+    {
+      "id": "valmont-jacques-1755",
+      "firstName": "Jacques",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "occupation": "Cooper",
+      "birth": {
+        "date": "1755-11-02",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, baptisms 1755, no. 15",
+          "image": "16"
+        }
+      },
+      "death": {
+        "date": "1822-01-19",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1822, no. 5",
+          "image": "6"
+        }
+      }
+    },
+    {
+      "id": "lauth-ursule",
+      "firstName": "Ursule",
+      "surname": "LAUTH",
+      "sex": "F",
+      "family": "LAUTH",
+      "birth": {
+        "date": "~1760",
+        "place": "colmar",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1831-06-08",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1831, no. 137",
+          "image": "48"
+        }
+      }
+    },
+    {
+      "id": "bonnard-clotilde-1875",
+      "firstName": "Clotilde",
+      "surname": "BONNARD",
+      "sex": "F",
+      "family": "BONNARD",
+      "occupation": "Silk winder",
+      "birth": {
+        "date": "1875-04-22",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1875, no. 149",
+          "image": "60"
+        }
+      },
+      "death": {
+        "date": "1949-10-03",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1949, no. 139",
+          "image": "50"
+        }
+      },
+      "stories": [
+        {
+          "title": "The blue dress",
+          "date": "1912",
+          "text": "All her life Clotilde kept a length of blue silk woven by Pierre. She never had it made into a dress, for fear of spoiling it.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/bonnard-clotilde-1875-1.jpg",
+          "caption": "Portrait",
+          "date": "~1896",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-benoit-1840",
+      "firstName": "Benoît",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Silk weaver (canut)",
+      "birth": {
+        "date": "1840-09-12",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1840, no. 26",
+          "image": "27"
+        }
+      },
+      "death": {
+        "date": "1905-02-27",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1905, no. 16",
+          "image": "17"
+        }
+      },
+      "events": [
+        {
+          "type": "census",
+          "date": "1891",
+          "place": "lyon",
+          "note": "With his wife and his son Pierre.",
+          "record": {
+            "source": "Fictional archives, Lyon, census 1891, no. 30",
+            "image": "31"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/aubrac-benoit-1840-1.jpg",
+          "caption": "Portrait",
+          "date": "~1875",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "guyot-philomene-1846",
+      "firstName": "Philomène",
+      "surname": "GUYOT",
+      "sex": "F",
+      "family": "GUYOT",
+      "occupation": "Warper",
+      "birth": {
+        "date": "1846-05-30",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1846, no. 28",
+          "image": "29"
+        }
+      },
+      "death": {
+        "date": "1919-11-15",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1919, no. 18",
+          "image": "19"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/guyot-philomene-1846-1.jpg",
+          "caption": "Portrait",
+          "date": "~1885",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "aubrac-claude-1808",
+      "firstName": "Claude",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Silk weaver (canut)",
+      "birth": {
+        "date": "1808-01-17",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1808, no. 41",
+          "image": "42"
+        }
+      },
+      "death": {
+        "date": "1871-08-04",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1871, no. 31",
+          "image": "32"
+        }
+      },
+      "stories": [
+        {
+          "title": "The loom in the loft",
+          "date": "1831",
+          "text": "In the Croix-Rousse, Claude slept above his loom, in a loft too low to stand up in. He used to say that silence woke him more surely than noise.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Lyon city archives (real record linked as an example, unrelated to this invented family)",
+          "url": "https://www.archives-lyon.fr/"
+        }
+      ]
+    },
+    {
+      "id": "tissot-jeanne-1814",
+      "firstName": "Jeanne",
+      "surname": "TISSOT",
+      "sex": "F",
+      "family": "TISSOT",
+      "birth": {
+        "date": "1814-12-09",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1814, no. 7",
+          "image": "8"
+        }
+      },
+      "death": {
+        "date": "1880-04-21",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1880, no. 177",
+          "image": "88"
+        }
+      }
+    },
+    {
+      "id": "hertz-theophile-1862",
+      "firstName": "Théophile",
+      "surname": "HERTZ",
+      "sex": "M",
+      "family": "HERTZ",
+      "occupation": "Schoolteacher",
+      "birth": {
+        "date": "1862-07-06",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1862, no. 166",
+          "image": "77"
+        }
+      },
+      "death": {
+        "date": "1929-09-18",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, deaths 1929, no. 156",
+          "image": "67"
+        }
+      },
+      "stories": [
+        {
+          "title": "Two languages on the board",
+          "date": "1899",
+          "text": "Théophile wrote the date on the board in German, then said it quietly in French. His former pupils still remembered it fifty years later.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "census",
+          "date": "1905",
+          "place": "colmar",
+          "note": "Lives at the school.",
+          "record": {
+            "source": "Fictional archives, Colmar, census 1905, no. 170",
+            "image": "81"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hertz-theophile-1862-1.jpg",
+          "caption": "Portrait",
+          "date": "~1910",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "zeller-sophie-1868",
+      "firstName": "Sophie",
+      "surname": "ZELLER",
+      "sex": "F",
+      "family": "ZELLER",
+      "birth": {
+        "date": "1868-10-25",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1868, no. 15",
+          "image": "16"
+        }
+      },
+      "death": {
+        "date": "1944-02-11",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, deaths 1944, no. 5",
+          "image": "6"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/zeller-sophie-1868-1.jpg",
+          "caption": "Portrait",
+          "date": "~1891",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hertz-samuel-1830",
+      "firstName": "Samuel",
+      "surname": "HERTZ",
+      "sex": "M",
+      "family": "HERTZ",
+      "occupation": "Miller",
+      "birth": {
+        "date": "1830-03-03",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1830, no. 176",
+          "image": "87"
+        }
+      },
+      "death": {
+        "date": "1897-12-01",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, deaths 1897, no. 166",
+          "image": "77"
+        }
+      }
+    },
+    {
+      "id": "klein-michel-1832",
+      "firstName": "Michel",
+      "surname": "KLEIN",
+      "sex": "M",
+      "family": "KLEIN",
+      "occupation": "Winegrower",
+      "birth": {
+        "date": "1832-08-19",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, births 1832, no. 11",
+          "image": "12"
+        }
+      },
+      "death": {
+        "date": "1899-05-26",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1899, no. 1",
+          "image": "2"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/klein-michel-1832-1.jpg",
+          "caption": "Portrait",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/klein-michel-1832-2.jpg",
+          "caption": "As a couple",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "riegert-catherine-1838",
+      "firstName": "Catherine",
+      "surname": "RIEGERT",
+      "sex": "F",
+      "family": "RIEGERT",
+      "birth": {
+        "date": "1838-02-13",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, births 1838, no. 141",
+          "image": "52"
+        }
+      },
+      "death": {
+        "date": "1911-07-30",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1911, no. 131",
+          "image": "42"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/riegert-catherine-1838-1.jpg",
+          "caption": "Portrait",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/klein-michel-1832-2.jpg",
+          "caption": "As a couple",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bauer-konrad-1868",
+      "firstName": "Konrad",
+      "surname": "BAUER",
+      "sex": "M",
+      "family": "BAUER",
+      "occupation": "Brewer",
+      "birth": {
+        "date": "1868-11-11",
+        "place": "bamberg",
+        "record": {
+          "source": "Fictional archives, Bamberg, births 1868, no. 29",
+          "image": "30"
+        }
+      },
+      "death": {
+        "date": "1938-06-05",
+        "place": "bamberg",
+        "record": {
+          "source": "Fictional archives, Bamberg, deaths 1938, no. 19",
+          "image": "20"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/bauer-konrad-1868-2.jpg",
+          "caption": "Portrait",
+          "date": "1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lindner-therese-1872",
+      "firstName": "Therese",
+      "surname": "LINDNER",
+      "sex": "F",
+      "family": "LINDNER",
+      "birth": {
+        "date": "1872-01-08",
+        "place": "bamberg",
+        "record": {
+          "source": "Fictional archives, Bamberg, births 1872, no. 178",
+          "image": "89"
+        }
+      },
+      "death": {
+        "date": "1951-03-17",
+        "place": "bamberg",
+        "record": {
+          "source": "Fictional archives, Bamberg, deaths 1951, no. 168",
+          "image": "79"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/lindner-therese-1872-1.jpg",
+          "caption": "Portrait",
+          "date": "1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "keller-johann-1828",
+      "firstName": "Johann",
+      "surname": "KELLER",
+      "sex": "M",
+      "family": "KELLER",
+      "occupation": "Joiner",
+      "birth": {
+        "date": "1828-04-02",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, births 1828, no. 106",
+          "image": "17"
+        }
+      },
+      "death": {
+        "date": "1890-10-12",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, deaths 1890, no. 96",
+          "image": "7"
+        }
+      },
+      "sources": [
+        {
+          "title": "Parish register of Benterode, 1642-1874 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/kirchenbuch-benterode-sichelnstein-1642-1874_202207"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/keller-johann-1828-1.jpg",
+          "caption": "Portrait",
+          "date": "~1875",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/keller-johann-1828-2.jpg",
+          "caption": "As a couple",
+          "date": "~1875",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "brandt-margarete-1834",
+      "firstName": "Margarete",
+      "surname": "BRANDT",
+      "sex": "F",
+      "family": "BRANDT",
+      "birth": {
+        "date": "1834-09-27",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, births 1834, no. 173",
+          "image": "84"
+        }
+      },
+      "death": {
+        "date": "1907-01-05",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, deaths 1907, no. 163",
+          "image": "74"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/brandt-margarete-1834-1.jpg",
+          "caption": "Portrait",
+          "date": "~1875",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/keller-johann-1828-2.jpg",
+          "caption": "As a couple",
+          "date": "~1875",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "perrachon-antoine-1873",
+      "firstName": "Antoine",
+      "surname": "PERRACHON",
+      "sex": "M",
+      "family": "PERRACHON",
+      "occupation": "Boatman",
+      "birth": {
+        "date": "1873-06-14",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1873, no. 31",
+          "image": "32"
+        }
+      },
+      "death": {
+        "date": "1942-12-20",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1942, no. 21",
+          "image": "22"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/perrachon-antoine-1873-2.jpg",
+          "caption": "Portrait",
+          "date": "1899",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "chabert-marguerite-1878",
+      "firstName": "Marguerite",
+      "surname": "CHABERT",
+      "sex": "F",
+      "family": "CHABERT",
+      "occupation": "Laundress",
+      "birth": {
+        "date": "1878-03-29",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1878, no. 130",
+          "image": "41"
+        }
+      },
+      "death": {
+        "date": "1960-08-08",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1960, no. 120",
+          "image": "31"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/chabert-marguerite-1878-1.jpg",
+          "caption": "Portrait",
+          "date": "1899",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "delorme-francois-1869",
+      "firstName": "François",
+      "surname": "DELORME",
+      "sex": "M",
+      "family": "DELORME",
+      "occupation": "Watchmaker",
+      "birth": {
+        "date": "1869-05-05",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1869, no. 101",
+          "image": "12"
+        }
+      },
+      "death": {
+        "date": "1937-04-16",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 1937, no. 91",
+          "image": "2"
+        }
+      },
+      "events": [
+        {
+          "type": "census",
+          "date": "1906",
+          "place": "annecy",
+          "note": "Keeps a clockmaker's shop.",
+          "record": {
+            "source": "Fictional archives, Annecy, census 1906, no. 105",
+            "image": "16"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/delorme-francois-1869-1.jpg",
+          "caption": "Portrait",
+          "date": "~1910",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "vittoz-adele-1874",
+      "firstName": "Adèle",
+      "surname": "VITTOZ",
+      "sex": "F",
+      "family": "VITTOZ",
+      "birth": {
+        "date": "1874-12-18",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1874, no. 85",
+          "image": "86"
+        }
+      },
+      "death": {
+        "date": "1953-09-22",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 1953, no. 75",
+          "image": "76"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/vittoz-adele-1874-1.jpg",
+          "caption": "Portrait",
+          "date": "~1898",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "delorme-joseph-1838",
+      "firstName": "Joseph",
+      "surname": "DELORME",
+      "sex": "M",
+      "family": "DELORME",
+      "occupation": "Blacksmith",
+      "birth": {
+        "date": "1838-10-10",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1838, no. 163",
+          "image": "74"
+        }
+      },
+      "death": {
+        "date": "1908-06-27",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 1908, no. 153",
+          "image": "64"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/delorme-joseph-1838-1.jpg",
+          "caption": "Portrait",
+          "date": "~1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lavorel-peronne-1842",
+      "firstName": "Péronne",
+      "surname": "LAVOREL",
+      "sex": "F",
+      "family": "LAVOREL",
+      "birth": {
+        "date": "1842-02-02",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1842, no. 71",
+          "image": "72"
+        }
+      },
+      "death": {
+        "date": "1920-11-09",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 1920, no. 61",
+          "image": "62"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/lavorel-peronne-1842-1.jpg",
+          "caption": "Portrait",
+          "date": "~1880",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "savoyen-jean-1876",
+      "firstName": "Jean",
+      "surname": "SAVOYEN",
+      "sex": "M",
+      "family": "SAVOYEN",
+      "occupation": "Cheesemaker",
+      "birth": {
+        "date": "1876-08-23",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1876, no. 109",
+          "image": "20"
+        }
+      },
+      "death": {
+        "date": "1916-06-23",
+        "place": "verdun",
+        "record": {
+          "source": "Fictional archives, Verdun, deaths 1916, no. 99",
+          "image": "10"
+        }
+      },
+      "stories": [
+        {
+          "title": "The last postcard",
+          "date": "1915",
+          "text": "In his last postcard, Jean only asks whether the cows have gone up to the mountain pasture. Célestine kept it in her account book.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "military",
+          "date": "1914",
+          "place": "annecy",
+          "note": "Called up in August.",
+          "record": {
+            "source": "Fictional archives, Annecy, military register 1914, no. 108",
+            "image": "19"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/savoyen-jean-1876-1.jpg",
+          "caption": "Portrait",
+          "date": "~1912",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "dunand-celestine-1881",
+      "firstName": "Célestine",
+      "surname": "DUNAND",
+      "sex": "F",
+      "family": "DUNAND",
+      "occupation": "Cheesemaker",
+      "birth": {
+        "date": "1881-04-07",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1881, no. 178",
+          "image": "89"
+        }
+      },
+      "death": {
+        "date": "1965-05-13",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 1965, no. 168",
+          "image": "79"
+        }
+      },
+      "stories": [
+        {
+          "title": "Alone at the dairy",
+          "date": "1917",
+          "text": "A widow at thirty-five, Célestine took over the dairy with her daughter Anna. She recorded every wheel of cheese in a notebook, in a hand that grew firmer month by month.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "valmont-eugenie-1886",
+      "firstName": "Eugénie",
+      "surname": "VALMONT",
+      "sex": "F",
+      "family": "VALMONT",
+      "birth": {
+        "date": "1886-06-19",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, births 1886, no. 70",
+          "image": "71"
+        }
+      },
+      "death": {
+        "date": "1963-10-28",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, deaths 1963, no. 60",
+          "image": "61"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/valmont-eugenie-1886-1.jpg",
+          "caption": "Portrait",
+          "date": "1910",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosser-charles-1882",
+      "firstName": "Charles",
+      "surname": "MOSSER",
+      "sex": "M",
+      "family": "MOSSER",
+      "occupation": "Bookbinder",
+      "birth": {
+        "date": "1882-01-31",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1882, no. 82",
+          "image": "83"
+        }
+      },
+      "death": {
+        "date": "1950-07-15",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, deaths 1950, no. 72",
+          "image": "73"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/mosser-charles-1882-2.jpg",
+          "caption": "Portrait",
+          "date": "1910",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "valmont-emilie-1893",
+      "firstName": "Émilie",
+      "surname": "VALMONT",
+      "sex": "F",
+      "family": "VALMONT",
+      "occupation": "Schoolteacher",
+      "birth": {
+        "date": "1893-03-24",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, births 1893, no. 139",
+          "image": "50"
+        }
+      },
+      "death": {
+        "date": "1918-10-30",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, deaths 1918, no. 129",
+          "image": "40"
+        }
+      },
+      "stories": [
+        {
+          "title": "Émilie's pressed flowers",
+          "date": "1918",
+          "text": "Émilie had her pupils collect flowers. Her album, found in a trunk, has a child's first name under each plant.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-emilie-1893-1.jpg",
+          "caption": "Portrait",
+          "date": "~1914",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosser-berthe-1912",
+      "firstName": "Berthe",
+      "surname": "MOSSER",
+      "sex": "F",
+      "family": "MOSSER",
+      "occupation": "Nurse",
+      "birth": {
+        "date": "1912-09-05",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1912, no. 62",
+          "image": "63"
+        }
+      },
+      "death": {
+        "date": "1999-02-14",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, deaths 1999, no. 52",
+          "image": "53"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/mosser-berthe-1912-1.jpg",
+          "caption": "Portrait",
+          "date": "~1935",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosser-paul-1915",
+      "firstName": "Paul",
+      "surname": "MOSSER",
+      "sex": "M",
+      "family": "MOSSER",
+      "occupation": "Photographer",
+      "birth": {
+        "date": "1915-12-12",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1915, no. 105",
+          "image": "16"
+        }
+      },
+      "death": {
+        "date": "1978-08-01",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, deaths 1978, no. 95",
+          "image": "6"
+        }
+      },
+      "stories": [
+        {
+          "title": "The studio on Rue des Orfèvres",
+          "date": "1946",
+          "text": "Paul and Yvonne opened a photography studio with a single camera. For the first few months, customers paid them in eggs and firewood.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1946",
+          "place": "strasbourg",
+          "note": "Opens a photography studio with Yvonne."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/mosser-paul-1915-2.jpg",
+          "caption": "Portrait",
+          "date": "1945",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "staub-yvonne-1920",
+      "firstName": "Yvonne",
+      "surname": "STAUB",
+      "sex": "F",
+      "family": "STAUB",
+      "occupation": "Photographer",
+      "birth": {
+        "date": "1920-05-21",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, births 1920, no. 66",
+          "image": "67"
+        }
+      },
+      "death": {
+        "date": "2006-11-23",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, deaths 2006, no. 56",
+          "image": "57"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/staub-yvonne-1920-1.jpg",
+          "caption": "Portrait",
+          "date": "1945",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosser-gerard",
+      "firstName": "Gérard",
+      "surname": "MOSSER",
+      "sex": "M",
+      "family": "MOSSER",
+      "occupation": "Teacher",
+      "living": true,
+      "birth": {
+        "date": "1947-10-02",
+        "place": "strasbourg"
+      },
+      "photos": [
+        {
+          "file": "img/people/mosser-gerard-1.jpg",
+          "caption": "Portrait",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "hugel-monique",
+      "firstName": "Monique",
+      "surname": "HUGEL",
+      "sex": "F",
+      "family": "HUGEL",
+      "living": true,
+      "birth": {
+        "date": "1950",
+        "place": "strasbourg"
+      },
+      "photos": [
+        {
+          "file": "img/people/hugel-monique-1.jpg",
+          "caption": "Portrait",
+          "date": "2022",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/hugel-monique-2.jpg",
+          "caption": "Mother and daughter",
+          "date": "2022",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "mosser-sandrine",
+      "firstName": "Sandrine",
+      "surname": "MOSSER",
+      "sex": "F",
+      "family": "MOSSER",
+      "occupation": "Doctor",
+      "living": true,
+      "birth": {
+        "date": "1975",
+        "place": "strasbourg"
+      },
+      "photos": [
+        {
+          "file": "img/people/mosser-sandrine-1.jpg",
+          "caption": "Portrait",
+          "date": "2022",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/hugel-monique-2.jpg",
+          "caption": "Mother and daughter",
+          "date": "2022",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "mosser-thomas",
+      "firstName": "Thomas",
+      "surname": "MOSSER",
+      "sex": "M",
+      "family": "MOSSER",
+      "occupation": "Cook",
+      "living": true,
+      "birth": {
+        "date": "1979",
+        "place": "strasbourg"
+      },
+      "photos": [
+        {
+          "file": "img/people/mosser-thomas-1.jpg",
+          "caption": "Portrait",
+          "date": "2021",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "valmont-jeanne-1925",
+      "firstName": "Jeanne",
+      "surname": "VALMONT",
+      "sex": "F",
+      "family": "VALMONT",
+      "occupation": "Bookbinder",
+      "birth": {
+        "date": "1925-07-14",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1925, no. 101",
+          "image": "12"
+        }
+      },
+      "death": {
+        "date": "2014-04-03",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 2014, no. 91",
+          "image": "2"
+        }
+      },
+      "stories": [
+        {
+          "title": "Bound by his sister",
+          "date": "1949",
+          "text": "Jeanne bound the books her brother Lucien printed. She always slipped a red thread into the stitching: it was their signature.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1951",
+          "place": "lyon",
+          "note": "Joins her brother Lucien's printing shop."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-jeanne-1925-1.jpg",
+          "caption": "Portrait",
+          "date": "1948",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "grandval-marcel-1921",
+      "firstName": "Marcel",
+      "surname": "GRANDVAL",
+      "sex": "M",
+      "family": "GRANDVAL",
+      "occupation": "Railway worker",
+      "birth": {
+        "date": "1921-02-26",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, births 1921, no. 148",
+          "image": "59"
+        }
+      },
+      "death": {
+        "date": "1989-12-07",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1989, no. 138",
+          "image": "49"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/grandval-marcel-1921-2.jpg",
+          "caption": "Portrait",
+          "date": "1948",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "grandval-colette",
+      "firstName": "Colette",
+      "surname": "GRANDVAL",
+      "sex": "F",
+      "family": "GRANDVAL",
+      "occupation": "Schoolteacher",
+      "living": true,
+      "birth": {
+        "date": "1950-03-11",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "grandval-bernard",
+      "firstName": "Bernard",
+      "surname": "GRANDVAL",
+      "sex": "M",
+      "family": "GRANDVAL",
+      "occupation": "Cabinetmaker",
+      "living": true,
+      "birth": {
+        "date": "1953-08-27",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/grandval-bernard-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/grandval-bernard-2.jpg",
+          "caption": "In the workshop",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "perret-chantal",
+      "firstName": "Chantal",
+      "surname": "PERRET",
+      "sex": "F",
+      "family": "PERRET",
+      "living": true,
+      "birth": {
+        "date": "1956",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "grandval-celine",
+      "firstName": "Céline",
+      "surname": "GRANDVAL",
+      "sex": "F",
+      "family": "GRANDVAL",
+      "occupation": "Journalist",
+      "living": true,
+      "birth": {
+        "date": "1981",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/grandval-celine-1.jpg",
+          "caption": "Portrait",
+          "date": "2021",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "grandval-guillaume",
+      "firstName": "Guillaume",
+      "surname": "GRANDVAL",
+      "sex": "M",
+      "family": "GRANDVAL",
+      "occupation": "Landscape gardener",
+      "living": true,
+      "birth": {
+        "date": "1984",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/grandval-guillaume-1.jpg",
+          "caption": "Portrait",
+          "date": "2024",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/grandval-guillaume-2.jpg",
+          "caption": "A family walk",
+          "date": "2024",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "meunier-laura",
+      "firstName": "Laura",
+      "surname": "MEUNIER",
+      "sex": "F",
+      "family": "MEUNIER",
+      "living": true,
+      "birth": {
+        "date": "1986",
+        "place": "annecy"
+      },
+      "photos": [
+        {
+          "file": "img/people/meunier-laura-1.jpg",
+          "caption": "Portrait",
+          "date": "2024",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/grandval-guillaume-2.jpg",
+          "caption": "A family walk",
+          "date": "2024",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "grandval-zoe",
+      "firstName": "Zoé",
+      "surname": "GRANDVAL",
+      "sex": "F",
+      "family": "GRANDVAL",
+      "living": true,
+      "birth": {
+        "date": "2015",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/grandval-guillaume-2.jpg",
+          "caption": "A family walk",
+          "date": "2024",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "grandval-hugo",
+      "firstName": "Hugo",
+      "surname": "GRANDVAL",
+      "sex": "M",
+      "family": "GRANDVAL",
+      "living": true,
+      "birth": {
+        "date": "2018",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/grandval-guillaume-2.jpg",
+          "caption": "A family walk",
+          "date": "2024",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "gauthier-didier",
+      "firstName": "Didier",
+      "surname": "GAUTHIER",
+      "sex": "M",
+      "family": "GAUTHIER",
+      "occupation": "Engineer",
+      "living": true,
+      "birth": {
+        "date": "1948",
+        "place": "strasbourg"
+      },
+      "photos": [
+        {
+          "file": "img/people/gauthier-didier-1.jpg",
+          "caption": "Portrait",
+          "date": "2020",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "gauthier-claire",
+      "firstName": "Claire",
+      "surname": "GAUTHIER",
+      "sex": "F",
+      "family": "GAUTHIER",
+      "occupation": "Musician",
+      "living": true,
+      "birth": {
+        "date": "1977",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/gauthier-claire-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "gauthier-mathieu",
+      "firstName": "Mathieu",
+      "surname": "GAUTHIER",
+      "sex": "M",
+      "family": "GAUTHIER",
+      "occupation": "Vet",
+      "living": true,
+      "birth": {
+        "date": "1980",
+        "place": "lyon"
+      },
+      "events": [
+        {
+          "type": "residence",
+          "date": "2010",
+          "place": "annecy",
+          "note": "Opens his practice."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/gauthier-mathieu-2.jpg",
+          "caption": "Portrait",
+          "date": "2008",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "renard-aude",
+      "firstName": "Aude",
+      "surname": "RENARD",
+      "sex": "F",
+      "family": "RENARD",
+      "living": true,
+      "birth": {
+        "date": "1982",
+        "place": "annecy"
+      },
+      "photos": [
+        {
+          "file": "img/people/renard-aude-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "gauthier-jules",
+      "firstName": "Jules",
+      "surname": "GAUTHIER",
+      "sex": "M",
+      "family": "GAUTHIER",
+      "living": true,
+      "birth": {
+        "date": "2011",
+        "place": "annecy"
+      }
+    },
+    {
+      "id": "gauthier-alice",
+      "firstName": "Alice",
+      "surname": "GAUTHIER",
+      "sex": "F",
+      "family": "GAUTHIER",
+      "living": true,
+      "birth": {
+        "date": "2014",
+        "place": "annecy"
+      }
+    },
+    {
+      "id": "keller-friedrich-1929",
+      "firstName": "Friedrich",
+      "surname": "KELLER",
+      "sex": "M",
+      "family": "KELLER",
+      "occupation": "Organ builder",
+      "birth": {
+        "date": "1929-04-18",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, births 1929, no. 144",
+          "image": "55"
+        }
+      },
+      "death": {
+        "date": "1999-09-09",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, deaths 1999, no. 134",
+          "image": "45"
+        }
+      },
+      "stories": [
+        {
+          "title": "Back to Nuremberg",
+          "date": "1955",
+          "text": "Friedrich went to Nuremberg to repair an organ his grandfather Georg had worked on. He meant to stay a month; there he met Inge.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1955",
+          "place": "nuremberg",
+          "note": "Goes to repair an organ and settles there."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/keller-friedrich-1929-1.jpg",
+          "caption": "Portrait",
+          "date": "~1955",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "albrecht-inge-1932",
+      "firstName": "Inge",
+      "surname": "ALBRECHT",
+      "sex": "F",
+      "family": "ALBRECHT",
+      "birth": {
+        "date": "1932-12-06",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, births 1932, no. 171",
+          "image": "82"
+        }
+      },
+      "death": {
+        "date": "2020-01-25",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, deaths 2020, no. 161",
+          "image": "72"
+        }
+      }
+    },
+    {
+      "id": "keller-petra",
+      "firstName": "Petra",
+      "surname": "KELLER",
+      "sex": "F",
+      "family": "KELLER",
+      "occupation": "Pharmacist",
+      "living": true,
+      "birth": {
+        "date": "1958",
+        "place": "nuremberg"
+      }
+    },
+    {
+      "id": "braun-stefan",
+      "firstName": "Stefan",
+      "surname": "BRAUN",
+      "sex": "M",
+      "family": "BRAUN",
+      "living": true,
+      "birth": {
+        "date": "1955",
+        "place": "bamberg"
+      }
+    },
+    {
+      "id": "braun-jonas",
+      "firstName": "Jonas",
+      "surname": "BRAUN",
+      "sex": "M",
+      "family": "BRAUN",
+      "occupation": "Musician",
+      "living": true,
+      "birth": {
+        "date": "1988",
+        "place": "nuremberg"
+      },
+      "photos": [
+        {
+          "file": "img/people/braun-jonas-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "aubrac-suzette-1931",
+      "firstName": "Suzette",
+      "surname": "AUBRAC",
+      "sex": "F",
+      "family": "AUBRAC",
+      "occupation": "Milliner",
+      "birth": {
+        "date": "1931-01-20",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1931, no. 84",
+          "image": "85"
+        }
+      },
+      "death": {
+        "date": "2009-07-07",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 2009, no. 74",
+          "image": "75"
+        }
+      },
+      "stories": [
+        {
+          "title": "The tram hat",
+          "date": "1952",
+          "text": "Suzette left a hat on the tram. It took the driver, Robert, three weeks to find her, then a year to propose.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/aubrac-suzette-1931-1.jpg",
+          "caption": "Portrait",
+          "date": "1953",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "fayolle-robert-1927",
+      "firstName": "Robert",
+      "surname": "FAYOLLE",
+      "sex": "M",
+      "family": "FAYOLLE",
+      "occupation": "Tram driver",
+      "birth": {
+        "date": "1927-05-15",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1927, no. 51",
+          "image": "52"
+        }
+      },
+      "death": {
+        "date": "1996-03-30",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 1996, no. 41",
+          "image": "42"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/fayolle-robert-1927-2.jpg",
+          "caption": "Portrait",
+          "date": "1953",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "fayolle-martine",
+      "firstName": "Martine",
+      "surname": "FAYOLLE",
+      "sex": "F",
+      "family": "FAYOLLE",
+      "occupation": "Costume maker",
+      "living": true,
+      "birth": {
+        "date": "1956",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "aubrac-louis-1934",
+      "firstName": "Louis",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Silk designer",
+      "birth": {
+        "date": "1934-11-03",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, births 1934, no. 125",
+          "image": "36"
+        }
+      },
+      "death": {
+        "date": "2018-02-08",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, deaths 2018, no. 115",
+          "image": "26"
+        }
+      },
+      "stories": [
+        {
+          "title": "A thousand patterns",
+          "date": "1968",
+          "text": "Louis drew silk patterns on anything he could find, tickets and tablecloths included. When he retired, he counted more than a thousand.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1958",
+          "place": "lyon",
+          "note": "Joins a silk house."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/aubrac-louis-1934-2.jpg",
+          "caption": "Portrait",
+          "date": "1961",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "chavant-denise",
+      "firstName": "Denise",
+      "surname": "CHAVANT",
+      "sex": "F",
+      "family": "CHAVANT",
+      "living": true,
+      "birth": {
+        "date": "1938",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/chavant-denise-1.jpg",
+          "caption": "Portrait",
+          "date": "1961",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "aubrac-patrick",
+      "firstName": "Patrick",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Restaurant owner",
+      "living": true,
+      "birth": {
+        "date": "1963",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "roche-nathalie",
+      "firstName": "Nathalie",
+      "surname": "ROCHE",
+      "sex": "F",
+      "family": "ROCHE",
+      "living": true,
+      "birth": {
+        "date": "1965",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "aubrac-manon",
+      "firstName": "Manon",
+      "surname": "AUBRAC",
+      "sex": "F",
+      "family": "AUBRAC",
+      "occupation": "Fashion designer",
+      "living": true,
+      "birth": {
+        "date": "1993",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/aubrac-manon-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "aubrac-theo",
+      "firstName": "Théo",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "living": true,
+      "birth": {
+        "date": "1996",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/aubrac-theo-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "aubrac-michel",
+      "firstName": "Michel",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Violin maker",
+      "living": true,
+      "birth": {
+        "date": "1961",
+        "place": "lyon"
+      },
+      "stories": [
+        {
+          "title": "A violin for Chloé",
+          "date": "1999",
+          "text": "Michel made a small violin for Chloé's fifth birthday. She preferred the case, where her teddy bear slept.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/aubrac-michel-1.jpg",
+          "caption": "Portrait",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/aubrac-michel-2.jpg",
+          "caption": "Vintage car day",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "mercier-isabelle",
+      "firstName": "Isabelle",
+      "surname": "MERCIER",
+      "sex": "F",
+      "family": "MERCIER",
+      "living": true,
+      "birth": {
+        "date": "1964",
+        "place": "annecy"
+      }
+    },
+    {
+      "id": "aubrac-maxime",
+      "firstName": "Maxime",
+      "surname": "AUBRAC",
+      "sex": "M",
+      "family": "AUBRAC",
+      "occupation": "Baker",
+      "living": true,
+      "birth": {
+        "date": "1991",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/aubrac-maxime-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "aubrac-chloe",
+      "firstName": "Chloé",
+      "surname": "AUBRAC",
+      "sex": "F",
+      "family": "AUBRAC",
+      "occupation": "History student",
+      "living": true,
+      "birth": {
+        "date": "1994",
+        "place": "lyon"
+      },
+      "photos": [
+        {
+          "file": "img/people/aubrac-chloe-1.jpg",
+          "caption": "Portrait",
+          "date": "2017",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "delorme-georges-1934",
+      "firstName": "Georges",
+      "surname": "DELORME",
+      "sex": "M",
+      "family": "DELORME",
+      "occupation": "Mountain guide",
+      "birth": {
+        "date": "1934-08-12",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1934, no. 19",
+          "image": "20"
+        }
+      },
+      "death": {
+        "date": "2005-10-31",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 2005, no. 9",
+          "image": "10"
+        }
+      },
+      "stories": [
+        {
+          "title": "The pass in the fog",
+          "date": "1964",
+          "text": "Caught in fog with six walkers, Georges had them sing all the way down so as not to lose anyone. At the hut, only one hat was missing.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/delorme-georges-1934-1.jpg",
+          "caption": "Portrait",
+          "date": "~1960",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "jacquier-paulette-1937",
+      "firstName": "Paulette",
+      "surname": "JACQUIER",
+      "sex": "F",
+      "family": "JACQUIER",
+      "birth": {
+        "date": "1937-03-04",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, births 1937, no. 10",
+          "image": "11"
+        }
+      },
+      "death": {
+        "date": "2016-12-19",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, deaths 2016, no. 180",
+          "image": "1"
+        }
+      }
+    },
+    {
+      "id": "delorme-alain",
+      "firstName": "Alain",
+      "surname": "DELORME",
+      "sex": "M",
+      "family": "DELORME",
+      "occupation": "Watchmaker",
+      "living": true,
+      "birth": {
+        "date": "1962",
+        "place": "annecy"
+      },
+      "photos": [
+        {
+          "file": "img/people/delorme-alain-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/delorme-alain-2.jpg",
+          "caption": "Coffee before opening",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "valmont-iris",
+      "firstName": "Iris",
+      "surname": "VALMONT",
+      "sex": "F",
+      "family": "VALMONT",
+      "living": true,
+      "birth": {
+        "date": "2015",
+        "place": "lyon"
+      }
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-valmont-camille--santoro-elena",
+      "partners": [
+        "valmont-camille",
+        "santoro-elena"
+      ],
+      "marriage": {
+        "date": "2010-07-10",
+        "place": "nice",
+        "record": {
+          "source": "Fictional archives, Nice, marriages 2010, no. 38",
+          "image": "39"
+        }
+      },
+      "children": [
+        "valmont-noe",
+        "valmont-iris"
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-camille-1.jpg",
+          "caption": "Wedding",
+          "date": "2010-07-10",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/valmont-camille-2.jpg",
+          "caption": "Wedding",
+          "date": "2010-07-10",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-rovelli-marco--valmont-julie",
+      "partners": [
+        "rovelli-marco",
+        "valmont-julie"
+      ],
+      "marriage": {
+        "date": "2014-06-14",
+        "place": "lyon"
+      },
+      "children": [
+        "rovelli-lina"
+      ],
+      "photos": [
+        {
+          "file": "img/people/rovelli-marco-1.jpg",
+          "caption": "Wedding",
+          "date": "2014-06-14",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-valmont-philippe--aubrac-odile",
+      "partners": [
+        "valmont-philippe",
+        "aubrac-odile"
+      ],
+      "marriage": {
+        "date": "1982-09-18",
+        "place": "lyon"
+      },
+      "children": [
+        "valmont-camille",
+        "valmont-julie"
+      ]
+    },
+    {
+      "id": "u-valmont-lucien-1922--keller-marthe-1926",
+      "partners": [
+        "valmont-lucien-1922",
+        "keller-marthe-1926"
+      ],
+      "marriage": {
+        "date": "1949-04-23",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, marriages 1949, no. 175",
+          "image": "86"
+        }
+      },
+      "children": [
+        "valmont-helene",
+        "valmont-philippe"
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-lucien-1922-1.jpg",
+          "caption": "Wedding",
+          "date": "1949-04-23",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-aubrac-emile-1928--delorme-simone-1931",
+      "partners": [
+        "aubrac-emile-1928",
+        "delorme-simone-1931"
+      ],
+      "marriage": {
+        "date": "1955-08-06",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, marriages 1955, no. 179",
+          "image": "90"
+        }
+      },
+      "children": [
+        "aubrac-odile",
+        "aubrac-michel"
+      ]
+    },
+    {
+      "id": "u-valmont-auguste-1890--hertz-louise-1895",
+      "partners": [
+        "valmont-auguste-1890",
+        "hertz-louise-1895"
+      ],
+      "marriage": {
+        "date": "1918-12-28",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, marriages 1918, no. 94",
+          "image": "5"
+        }
+      },
+      "children": [
+        "valmont-rene-1919",
+        "valmont-lucien-1922",
+        "valmont-jeanne-1925"
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-auguste-1890-1.jpg",
+          "caption": "Wedding",
+          "date": "1918-12-28",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-keller-otto-1893--bauer-emma-1899",
+      "partners": [
+        "keller-otto-1893",
+        "bauer-emma-1899"
+      ],
+      "marriage": {
+        "date": "1924-05-17",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, marriages 1924, no. 18",
+          "image": "19"
+        }
+      },
+      "children": [
+        "keller-marthe-1926",
+        "keller-friedrich-1929"
+      ],
+      "photos": [
+        {
+          "file": "img/people/keller-otto-1893-1.jpg",
+          "caption": "Wedding",
+          "date": "1924-05-17",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-aubrac-jules-1899--perrachon-rose-1903",
+      "partners": [
+        "aubrac-jules-1899",
+        "perrachon-rose-1903"
+      ],
+      "marriage": {
+        "date": "1926-10-09",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, marriages 1926, no. 66",
+          "image": "67"
+        }
+      },
+      "children": [
+        "aubrac-emile-1928",
+        "aubrac-suzette-1931",
+        "aubrac-louis-1934"
+      ],
+      "photos": [
+        {
+          "file": "img/people/aubrac-jules-1899-1.jpg",
+          "caption": "Wedding",
+          "date": "1926-10-09",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-delorme-felix-1901--savoyen-anna-1905",
+      "partners": [
+        "delorme-felix-1901",
+        "savoyen-anna-1905"
+      ],
+      "marriage": {
+        "date": "1929-09-14",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, marriages 1929, no. 157",
+          "image": "68"
+        }
+      },
+      "children": [
+        "delorme-simone-1931",
+        "delorme-georges-1934"
+      ],
+      "photos": [
+        {
+          "file": "img/people/delorme-felix-1901-1.jpg",
+          "caption": "Wedding",
+          "date": "1929-09-14",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-valmont-joseph-1858--klein-marie-1863",
+      "partners": [
+        "valmont-joseph-1858",
+        "klein-marie-1863"
+      ],
+      "marriage": {
+        "date": "1885-11-07",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, marriages 1885, no. 179",
+          "image": "90"
+        }
+      },
+      "children": [
+        "valmont-eugenie-1886",
+        "valmont-auguste-1890",
+        "valmont-emilie-1893"
+      ]
+    },
+    {
+      "id": "u-keller-georg-1861--vogel-klara",
+      "partners": [
+        "keller-georg-1861",
+        "vogel-klara"
+      ],
+      "marriage": {
+        "date": "1889-02-16",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, marriages 1889, no. 8",
+          "image": "9"
+        }
+      },
+      "children": [
+        "keller-otto-1893"
+      ]
+    },
+    {
+      "id": "u-aubrac-pierre-1870",
+      "partners": [
+        "aubrac-pierre-1870",
+        "bonnard-clotilde-1875"
+      ],
+      "children": [
+        "aubrac-jules-1899"
+      ],
+      "marriage": {
+        "date": "1896-04-25",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, marriages 1896, no. 78",
+          "image": "79"
+        }
+      }
+    },
+    {
+      "id": "u-valmont-antoine-1825--schmitt-barbe-1830",
+      "partners": [
+        "valmont-antoine-1825",
+        "schmitt-barbe-1830"
+      ],
+      "marriage": {
+        "date": "1853-06-11",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, marriages 1853, no. 3",
+          "image": "4"
+        }
+      },
+      "children": [
+        "valmont-joseph-1858"
+      ]
+    },
+    {
+      "id": "u-valmont-mathieu-1788",
+      "partners": [
+        "valmont-mathieu-1788",
+        "strobel-salome"
+      ],
+      "children": [
+        "valmont-antoine-1825"
+      ],
+      "marriage": {
+        "date": "1818-05-19",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, marriages 1818, no. 103",
+          "image": "14"
+        }
+      }
+    },
+    {
+      "id": "u-valmont-jacques-1755--lauth-ursule",
+      "partners": [
+        "valmont-jacques-1755",
+        "lauth-ursule"
+      ],
+      "children": [
+        "valmont-mathieu-1788"
+      ],
+      "marriage": {
+        "date": "1785-02-08",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, marriages 1785, no. 146",
+          "image": "57"
+        }
+      }
+    },
+    {
+      "id": "u-aubrac-benoit-1840--guyot-philomene-1846",
+      "partners": [
+        "aubrac-benoit-1840",
+        "guyot-philomene-1846"
+      ],
+      "children": [
+        "aubrac-pierre-1870"
+      ],
+      "marriage": {
+        "date": "1867-09-07",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, marriages 1867, no. 8",
+          "image": "9"
+        }
+      }
+    },
+    {
+      "id": "u-aubrac-claude-1808--tissot-jeanne-1814",
+      "partners": [
+        "aubrac-claude-1808",
+        "tissot-jeanne-1814"
+      ],
+      "children": [
+        "aubrac-benoit-1840"
+      ],
+      "marriage": {
+        "date": "1836-10-22",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, marriages 1836, no. 92",
+          "image": "3"
+        }
+      }
+    },
+    {
+      "id": "u-hertz-theophile-1862--zeller-sophie-1868",
+      "partners": [
+        "hertz-theophile-1862",
+        "zeller-sophie-1868"
+      ],
+      "children": [
+        "hertz-louise-1895"
+      ],
+      "marriage": {
+        "date": "1891-08-01",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, marriages 1891, no. 165",
+          "image": "76"
+        }
+      }
+    },
+    {
+      "id": "u-hertz-samuel-1830",
+      "partners": [
+        "hertz-samuel-1830"
+      ],
+      "children": [
+        "hertz-theophile-1862"
+      ]
+    },
+    {
+      "id": "u-klein-michel-1832--riegert-catherine-1838",
+      "partners": [
+        "klein-michel-1832",
+        "riegert-catherine-1838"
+      ],
+      "children": [
+        "klein-marie-1863"
+      ],
+      "marriage": {
+        "date": "1859-11-12",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, marriages 1859, no. 136",
+          "image": "47"
+        }
+      }
+    },
+    {
+      "id": "u-bauer-konrad-1868--lindner-therese-1872",
+      "partners": [
+        "bauer-konrad-1868",
+        "lindner-therese-1872"
+      ],
+      "children": [
+        "bauer-emma-1899"
+      ],
+      "marriage": {
+        "date": "1895-06-15",
+        "place": "bamberg",
+        "record": {
+          "source": "Fictional archives, Bamberg, marriages 1895, no. 161",
+          "image": "72"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/bauer-konrad-1868-1.jpg",
+          "caption": "Wedding portraits",
+          "date": "1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-keller-johann-1828--brandt-margarete-1834",
+      "partners": [
+        "keller-johann-1828",
+        "brandt-margarete-1834"
+      ],
+      "children": [
+        "keller-georg-1861"
+      ],
+      "marriage": {
+        "date": "1857-04-18",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, marriages 1857, no. 23",
+          "image": "24"
+        }
+      }
+    },
+    {
+      "id": "u-perrachon-antoine-1873--chabert-marguerite-1878",
+      "partners": [
+        "perrachon-antoine-1873",
+        "chabert-marguerite-1878"
+      ],
+      "children": [
+        "perrachon-rose-1903"
+      ],
+      "marriage": {
+        "date": "1899-07-01",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, marriages 1899, no. 145",
+          "image": "56"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/perrachon-antoine-1873-1.jpg",
+          "caption": "Wedding",
+          "date": "1899-07-01",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-delorme-francois-1869--vittoz-adele-1874",
+      "partners": [
+        "delorme-francois-1869",
+        "vittoz-adele-1874"
+      ],
+      "children": [
+        "delorme-felix-1901"
+      ],
+      "marriage": {
+        "date": "1898-10-08",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, marriages 1898, no. 140",
+          "image": "51"
+        }
+      }
+    },
+    {
+      "id": "u-delorme-joseph-1838--lavorel-peronne-1842",
+      "partners": [
+        "delorme-joseph-1838",
+        "lavorel-peronne-1842"
+      ],
+      "children": [
+        "delorme-francois-1869"
+      ],
+      "marriage": {
+        "date": "1865-01-28",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, marriages 1865, no. 98",
+          "image": "9"
+        }
+      }
+    },
+    {
+      "id": "u-savoyen-jean-1876--dunand-celestine-1881",
+      "partners": [
+        "savoyen-jean-1876",
+        "dunand-celestine-1881"
+      ],
+      "children": [
+        "savoyen-anna-1905"
+      ],
+      "marriage": {
+        "date": "1903-05-16",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, marriages 1903, no. 151",
+          "image": "62"
+        }
+      }
+    },
+    {
+      "id": "u-mosser-charles-1882--valmont-eugenie-1886",
+      "partners": [
+        "mosser-charles-1882",
+        "valmont-eugenie-1886"
+      ],
+      "children": [
+        "mosser-berthe-1912",
+        "mosser-paul-1915"
+      ],
+      "marriage": {
+        "date": "1910-09-24",
+        "place": "riquewihr",
+        "record": {
+          "source": "Fictional archives, Riquewihr, marriages 1910, no. 46",
+          "image": "47"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/mosser-charles-1882-1.jpg",
+          "caption": "Wedding",
+          "date": "1910-09-24",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-mosser-paul-1915--staub-yvonne-1920",
+      "partners": [
+        "mosser-paul-1915",
+        "staub-yvonne-1920"
+      ],
+      "children": [
+        "mosser-gerard"
+      ],
+      "marriage": {
+        "date": "1945-12-22",
+        "place": "strasbourg",
+        "record": {
+          "source": "Fictional archives, Strasbourg, marriages 1945, no. 35",
+          "image": "36"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/mosser-paul-1915-1.jpg",
+          "caption": "Wedding",
+          "date": "1945-12-22",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-mosser-gerard--hugel-monique",
+      "partners": [
+        "mosser-gerard",
+        "hugel-monique"
+      ],
+      "children": [
+        "mosser-sandrine",
+        "mosser-thomas"
+      ],
+      "marriage": {
+        "date": "1973-06-30",
+        "place": "strasbourg"
+      }
+    },
+    {
+      "id": "u-grandval-marcel-1921--valmont-jeanne-1925",
+      "partners": [
+        "grandval-marcel-1921",
+        "valmont-jeanne-1925"
+      ],
+      "children": [
+        "grandval-colette",
+        "grandval-bernard"
+      ],
+      "marriage": {
+        "date": "1948-08-28",
+        "place": "colmar",
+        "record": {
+          "source": "Fictional archives, Colmar, marriages 1948, no. 53",
+          "image": "54"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/grandval-marcel-1921-1.jpg",
+          "caption": "Wedding",
+          "date": "1948-08-28",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/grandval-marcel-1921-3.jpg",
+          "caption": "With the witnesses",
+          "date": "1948-08-28",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-grandval-bernard--perret-chantal",
+      "partners": [
+        "grandval-bernard",
+        "perret-chantal"
+      ],
+      "children": [
+        "grandval-celine",
+        "grandval-guillaume"
+      ],
+      "marriage": {
+        "date": "1979-05-19",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "u-grandval-guillaume--meunier-laura",
+      "partners": [
+        "grandval-guillaume",
+        "meunier-laura"
+      ],
+      "children": [
+        "grandval-zoe",
+        "grandval-hugo"
+      ],
+      "marriage": {
+        "date": "2013-07-06",
+        "place": "annecy"
+      }
+    },
+    {
+      "id": "u-gauthier-didier--valmont-helene",
+      "partners": [
+        "gauthier-didier",
+        "valmont-helene"
+      ],
+      "children": [
+        "gauthier-claire",
+        "gauthier-mathieu"
+      ],
+      "marriage": {
+        "date": "1975-09-13",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "u-gauthier-mathieu--renard-aude",
+      "partners": [
+        "gauthier-mathieu",
+        "renard-aude"
+      ],
+      "children": [
+        "gauthier-jules",
+        "gauthier-alice"
+      ],
+      "marriage": {
+        "date": "2009-08-22",
+        "place": "annecy"
+      },
+      "photos": [
+        {
+          "file": "img/people/gauthier-mathieu-1.jpg",
+          "caption": "Engagement",
+          "date": "2008",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-keller-friedrich-1929--albrecht-inge-1932",
+      "partners": [
+        "keller-friedrich-1929",
+        "albrecht-inge-1932"
+      ],
+      "children": [
+        "keller-petra"
+      ],
+      "marriage": {
+        "date": "1956-05-05",
+        "place": "nuremberg",
+        "record": {
+          "source": "Fictional archives, Nuremberg, marriages 1956, no. 119",
+          "image": "30"
+        }
+      }
+    },
+    {
+      "id": "u-braun-stefan--keller-petra",
+      "partners": [
+        "braun-stefan",
+        "keller-petra"
+      ],
+      "children": [
+        "braun-jonas"
+      ],
+      "marriage": {
+        "date": "1984-10-13",
+        "place": "bamberg"
+      }
+    },
+    {
+      "id": "u-fayolle-robert-1927--aubrac-suzette-1931",
+      "partners": [
+        "fayolle-robert-1927",
+        "aubrac-suzette-1931"
+      ],
+      "children": [
+        "fayolle-martine"
+      ],
+      "marriage": {
+        "date": "1953-04-11",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, marriages 1953, no. 59",
+          "image": "60"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/fayolle-robert-1927-1.jpg",
+          "caption": "Wedding",
+          "date": "1953-04-11",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-aubrac-louis-1934--chavant-denise",
+      "partners": [
+        "aubrac-louis-1934",
+        "chavant-denise"
+      ],
+      "children": [
+        "aubrac-patrick"
+      ],
+      "marriage": {
+        "date": "1961-07-22",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, marriages 1961, no. 145",
+          "image": "56"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/aubrac-louis-1934-1.jpg",
+          "caption": "Wedding",
+          "date": "1961-07-22",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-aubrac-patrick--roche-nathalie",
+      "partners": [
+        "aubrac-patrick",
+        "roche-nathalie"
+      ],
+      "children": [
+        "aubrac-manon",
+        "aubrac-theo"
+      ],
+      "marriage": {
+        "date": "1990-06-16",
+        "place": "lyon"
+      }
+    },
+    {
+      "id": "u-aubrac-michel--mercier-isabelle",
+      "partners": [
+        "aubrac-michel",
+        "mercier-isabelle"
+      ],
+      "children": [
+        "aubrac-maxime",
+        "aubrac-chloe"
+      ],
+      "marriage": {
+        "date": "1988-09-10",
+        "place": "annecy"
+      }
+    },
+    {
+      "id": "u-delorme-georges-1934--jacquier-paulette-1937",
+      "partners": [
+        "delorme-georges-1934",
+        "jacquier-paulette-1937"
+      ],
+      "children": [
+        "delorme-alain"
+      ],
+      "marriage": {
+        "date": "1960-02-20",
+        "place": "annecy",
+        "record": {
+          "source": "Fictional archives, Annecy, marriages 1960, no. 43",
+          "image": "44"
+        }
+      }
+    }
+  ]
+}

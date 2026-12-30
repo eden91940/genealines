@@ -1,7 +1,7 @@
-// Cloudflare Workers: the files in public/, behind the access control in serveur/acces.js.
+// Cloudflare Workers: the files in public/, behind the access control in server/access.js.
 {
   "name": "genealines",
-  "main": "serveur/acces.js",
+  "main": "server/access.js",
   "compatibility_date": "2026-12-01",
   // No preview address per version: an old deployment would stay readable.
   "preview_urls": false,
@@ -16,9 +16,10 @@
     "run_worker_first": true
   },
   // Optional: address warned of each access request (Resend, with the secret RESEND_KEY).
-  // "vars": { "ALERTE_A": "you@example.org" },
+  // ALERT_LANGUAGE: language of that email (en, fr, it or de; English without it).
+  // "vars": { "ALERT_TO": "you@example.org", "ALERT_LANGUAGE": "en" },
   "d1_databases": [
-    // Invitations. Create it with "npx wrangler d1 create arbre-acces", then copy its id here.
-    { "binding": "DB", "database_name": "arbre-acces", "database_id": "00000000-0000-0000-0000-000000000000" }
+    // Invitations. Create it with "npx wrangler d1 create genealines-access", then copy its id here.
+    { "binding": "DB", "database_name": "genealines-access", "database_id": "00000000-0000-0000-0000-000000000000" }
   ]
 }

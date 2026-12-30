@@ -6,7 +6,7 @@ public domain or without known copyright restrictions. They were only cropped, t
 
 If you are in one of these photos, or it is yours, and would like it removed, open an issue: it will be taken out.
 
-| Original | Author or collection | Status | Files, in `public/arbres/` |
+| Original | Author or collection | Status | Files, in `public/trees/` |
 |---|---|---|---|
 | [1940s - 1950s weddings 01](https://commons.wikimedia.org/wiki/File:1940s_-_1950s_weddings_01.jpg) | Unknown | CC0 | `santoro-bellini/ghio-marisa-1937-1.jpg` |
 | [1940s - 1950s weddings 04](https://commons.wikimedia.org/wiki/File:1940s_-_1950s_weddings_04.jpg) | Unknown | CC0 | `valmont-keller/fayolle-robert-1927-1.jpg`, `valmont-keller/fayolle-robert-1927-2.jpg`, `valmont-keller/aubrac-suzette-1931-1.jpg` |

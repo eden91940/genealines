@@ -1,0 +1,34 @@
+/* Going to another tree (js/interchange.js): profile link, chart pill, tile button, interchange screen */
+#sheet .corresp{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 14px;border-radius:12px;background:var(--ink);color:#f4f1ea;text-decoration:none}
+#sheet.tight .corresp{min-height:44px;padding:5px 14px}#sheet.tight .corresp small{display:none}
+#sheet .corresp:hover{background:#0f1720}
+#sheet .corresp:focus-visible{outline:3px solid #e8cd85;outline-offset:2px}
+.corresp i{flex:none;width:14px;height:30px;border:3px solid #fff;border-radius:7px;background:linear-gradient(color-mix(in srgb,var(--de) 72%,#fff) 50%,color-mix(in srgb,var(--to) 72%,#fff) 50%)}
+.corresp span:not(.nf){flex:1;min-width:0;display:grid;gap:1px}
+.corresp small{font-size:12px;line-height:1.35;color:#b3bdc5}
+.corresp b{font-size:16px;line-height:1.4;font-weight:800}
+.corresp .nf,.corr .nf{text-decoration-color:color-mix(in srgb,var(--nf) 72%,#fff)}
+.corresp svg{flex:none}.corresp svg:last-child,.corresp.isClosed svg:nth-last-child(2){display:none}.corresp.isClosed svg:last-child{display:block}
+.vc-corr{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;box-sizing:border-box;transform:scale(var(--kc,1));display:grid;place-items:center;border:1.5px solid #fff;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;transition:background-color .15s}
+.vc-corr:hover{background:var(--accent)}
+.vc-corr:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vc-corr svg:last-child,.vc-corr.isClosed svg:first-child{display:none}.vc-corr.isClosed svg:last-child{display:block}
+.very-far .vc-corr{visibility:hidden}
+.pill.corr-p text{fill:#fff}.pill.corr-p .backdrop{fill:var(--ink)}
+.corr{position:fixed;inset:0;z-index:5000;display:grid;align-content:center;justify-items:center;overflow:hidden;padding:24px;background:#0f1720;color:#f4f1ea;text-align:center;font-family:Overpass,system-ui,sans-serif;animation:corr-night .28s ease-out}
+.corr p{margin:0;text-wrap:balance}
+.corr-word{font-size:15px;font-weight:600;color:#b3bdc5}
+.corr-chart{width:320px;max-width:100%;overflow:visible;margin:22px 0 18px}
+.corr-chart path{fill:none;stroke:color-mix(in srgb,var(--c) 72%,#fff);stroke-width:12;stroke-dasharray:1;animation:corr-line .55s .12s cubic-bezier(.3,0,.2,1) backwards}
+.corr-chart .a{animation-delay:.8s}
+.corr-chart rect{fill:#0f1720;stroke:#fff;stroke-width:7;transform-box:fill-box;transform-origin:center;animation:corr-station .3s .58s cubic-bezier(.2,.8,.3,1) backwards}
+.corr-station{font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.corr-to{margin-top:8px!important;font-size:19px;font-weight:600;line-height:1.5}
+.corr.arrival,.corr.arrival *{animation:none}
+.corr.arrival{animation:corr-end .4s 8s forwards}          /* fallback: the tree could not load */
+.corr.part{opacity:0;pointer-events:none;transition:opacity .45s ease-out}
+@keyframes corr-night{from{opacity:0}}
+@keyframes corr-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes corr-station{from{transform:scale(0)}}
+@keyframes corr-end{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.corr,.corr *{animation:none}.corr.part{transition:none}}

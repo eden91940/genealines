@@ -6,9 +6,9 @@
   "type": "module",
   "engines": { "node": ">=22.13" },
   "scripts": {
-    "start": "python outils/servir.py",
-    "test": "node outils/tout_tester.mjs",
-    "test:navigateur": "node outils/tout_tester.mjs --navigateur"
+    "start": "python tools/serve.py",
+    "test": "node tools/test_all.mjs",
+    "test:browser": "node tools/test_all.mjs --browser"
   },
   "cloudflare": {
     "bindings": {

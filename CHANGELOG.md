@@ -2,6 +2,17 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.0.0 (2026-12-30)
+
+The whole project is now in English: folders, files, code, comments, messages, tests, and the format of the trees. **Moving from version 1 takes a few steps by hand**: README, "From version 1 to 2".
+
+- Trees: `public/trees/<tree>/family-<tree>.json`, with English field names (`DATA.md`). `node tools/convert_tree.mjs` converts yours, photos and translations included, and refuses to write anything if something would be lost.
+- `meta.language`: the language a tree is written in. Its readers see the original text; the others, the translations.
+- English is the source language of the interface; French is a translation like Italian and German.
+- `server/`, `tools/` and `public/languages/` replace `serveur/`, `outils/` and `public/langues/`. `check.py`, `serve.py`, `add_photo.py`… replace the French names, options included.
+- Emails to the admin are in English, or in the language of `ALERT_LANGUAGE`. `ALERT_TO` replaces `ALERTE_A`, which still works.
+- Nothing changes for guests: links, invitations, devices and choices already made are kept.
+
 ## 1.3.0 (2026-12-30)
 
 - Addresses in English: `/tree`, `/slideshow`, `/help`, `/enter`, and `#chart/person/…`, `#couples/…`, `#map`. The French ones still work: links and invitations already sent open the right page.

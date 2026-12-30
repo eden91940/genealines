@@ -13,26 +13,26 @@ Write in your own language. The agent takes its rules from [AGENTS.md](AGENTS.md
 ## 1. Start from what you know
 
 > Read AGENTS.md and DATA.md. I want to create a tree called `[smith-jones]` for my family. Interview me, a few questions at a time: first me, my parents and my grandparents,
-> then further back. Create the tree as we go, check it with `verifier.py`, and start the local site so that I can look. Mark living people as living, and do not guess anything I did not tell you.
+> then further back. Create the tree as we go, check it with `check.py`, and start the local site so that I can look. Mark living people as living, and do not guess anything I did not tell you.
 
 ## 2. Start from genealogy software
 
 > Read AGENTS.md and DATA.md. Convert `[my-tree.ged]` into a new tree called `[smith-jones]` with `gedcom2json.py`. Do not look up coordinates online before asking me.
-> Then run `verifier.py`, explain the errors and warnings in plain words, and propose fixes. List everyone who may still be alive.
+> Then run `check.py`, explain the errors and warnings in plain words, and propose fixes. List everyone who may still be alive.
 
 ## 3. Read a record
 
 > Read AGENTS.md and DATA.md. Here is a record: `[file or link]`. Transcribe it in full, margins included, with "(?)" after anything you cannot read with certainty.
-> Then list what it says about each person, compare it with the tree, and show me the changes before you make them. Cite the record in `acte` for each fact.
+> Then list what it says about each person, compare it with the tree, and show me the changes before you make them. Cite the record in `record` for each fact.
 
 ## 4. Write down a relative's memories
 
 > Here are notes from a conversation with `[my aunt Anna]` on `[date]`: `[text or file]`. Separate facts from memories. Add them with "According to `[Anna]`, `[date]`",
-> turn the best moments into short `anecdotes` without embellishing, and list the contradictions with what we already have.
+> turn the best moments into short `stories` without embellishing, and list the contradictions with what we already have.
 
 ## 5. Find out what is missing
 
-> Run `verifier.py --completude [JONES]` and read RESEARCH.md if it exists. What are the five most useful records to look for, direct line first?
+> Run `check.py --completeness [JONES]` and read RESEARCH.md if it exists. What are the five most useful records to look for, direct line first?
 > For each, say where it is probably kept, for which years, and what it could tell us. Do not repeat searches already noted as unsuccessful.
 
 ## 6. Check and complete a branch in the public registers
@@ -54,7 +54,7 @@ Write in your own language. The agent takes its rules from [AGENTS.md](AGENTS.md
 
 ## 9. Add photos
 
-> Read PHOTOS.md. My photos are in `prive/photos/[batch-1]`. Start the sorting page so that I can crop and name them, then place the ones I approved.
+> Read PHOTOS.md. My photos are in `private/photos/[batch-1]`. Start the sorting page so that I can crop and name them, then place the ones I approved.
 > Do not add a photo that shows a living person unless I confirm that they agreed.
 
 ## 10. Translate

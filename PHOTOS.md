@@ -2,9 +2,9 @@
 
 Photos are added from your computer, in the project folder. Guests cannot upload any; they can send you one by email.
 
-- Your originals stay in `prive/`, which Git ignores.
+- Your originals stay in `private/`, which Git ignores.
 - A photo you push stays in the repository's history even after you delete it. Keep the repository private.
-- **Living people: only with their consent** (a parent's for a child), recorded as `"accordPhotos": true` on that person. The tool refuses otherwise,
+- **Living people: only with their consent** (a parent's for a child), recorded as `"photoConsent": true` on that person. The tool refuses otherwise,
   but it does not recognise faces: in a group photo, check every living person yourself, or crop.
 
 ## One photo
@@ -12,40 +12,40 @@ Photos are added from your computer, in the project folder. Guests cannot upload
 Install Pillow once: `python -m pip install Pillow`. Find the person's id at the end of their page's address, after `/person/`. Then:
 
 ```
-python outils/ajouter_photo.py "prive/photos/lucien.jpg" valmont-lucien-1922 --legende "Lucien in his workshop" --date "~1950" --source "Family album"
+python tools/add_photo.py "private/photos/lucien.jpg" valmont-lucien-1922 --caption "Lucien in his workshop" --date "~1950" --source "Family album"
 ```
 
 The tool straightens the picture, reduces it to 800 px, removes hidden data (GPS position, camera) and updates the JSON file. The original is not changed.
 
 | Option | Use |
 |---|---|
-| `--legende` | Caption, required |
+| `--caption` | Caption, required |
 | `--date`, `--source` | Optional. Dates as in [DATA.md](DATA.md#dates): `1936`, `1936-07-14`, `"~1936"` |
-| `--principale` | Makes it the person's main photo. Otherwise the first photo added is |
-| `--mariage` | Give both spouses' ids: the photo goes with their marriage |
-| `--arbre <tree>` | A tree other than the default one |
+| `--main` | Makes it the person's main photo. Otherwise the first photo added is |
+| `--marriage` | Give both spouses' ids: the photo goes with their marriage |
+| `--tree <tree>` | A tree other than the default one |
 
 Several people in the picture: list their ids one after another. HEIC photos from an iPhone must first be exported as JPEG.
 
 ## A whole batch
 
 ```
-python outils/trier_photos.py prive/photos/batch-1
+python tools/sort_photos.py private/photos/batch-1
 ```
 
 This opens a local page to straighten, crop, name and caption photos one at a time. Then place the ones you approved:
 
 ```
-python outils/trier_photos.py prive/photos/batch-1 --placer
+python tools/sort_photos.py private/photos/batch-1 --place
 ```
 
 ## Check, look, publish
 
 ```
-python outils/verifier.py public/arbres/valmont-keller/famille-valmont-keller.json
-python outils/servir.py
+python tools/check.py public/trees/valmont-keller/family-valmont-keller.json
+python tools/serve.py
 ```
 
-The check must end with `0 erreur(s)`. Look at the page on <http://localhost:8765>, then commit and deploy.
+The check must end with `0 error(s)`. Look at the page on <http://localhost:8765>, then commit and deploy.
 
 To remove a photo, delete its entry from `photos` (for every person in it) and its file.

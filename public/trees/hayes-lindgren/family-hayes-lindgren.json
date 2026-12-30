@@ -1,0 +1,4208 @@
+{
+  "meta": {
+    "title": "Hayes, Lindgren, Brennan, Booker",
+    "fictional": true,
+    "country": "US",
+    "subtitle": "An invented family, from Mississippi, Sweden and Ireland to Chicago",
+    "root": "hayes-naomi",
+    "partners": [
+      "ortega-daniel"
+    ],
+    "unclesAunts": [
+      "hayes-lorraine",
+      "lindgren-maureen"
+    ],
+    "families": {
+      "HAYES": {
+        "color": "#8c2f39",
+        "description": "Invented family, from the Mississippi Delta to Chicago."
+      },
+      "LINDGREN": {
+        "color": "#2f5d8c",
+        "description": "Invented family of Swedish farmers settled in Minnesota."
+      },
+      "BRENNAN": {
+        "color": "#3f7d4e",
+        "description": "Invented family, from Cork to New York and Chicago."
+      },
+      "BOOKER": {
+        "color": "#b07d2b",
+        "description": "Invented family from Memphis."
+      }
+    },
+    "hideLiving": false,
+    "contact": "admin@example.org",
+    "contactName": "Naomi"
+  },
+  "places": {
+    "carentan": {
+      "name": "Carentan",
+      "detail": "Manche",
+      "country": "FR",
+      "region": "Manche",
+      "lat": 49.3037,
+      "lon": -1.248
+    },
+    "chicago": {
+      "name": "Chicago",
+      "detail": "Illinois",
+      "country": "US",
+      "region": "Illinois",
+      "lat": 41.8781,
+      "lon": -87.6298
+    },
+    "cork": {
+      "name": "Cork",
+      "detail": "County Cork",
+      "country": "IE",
+      "region": "County Cork",
+      "lat": 51.8985,
+      "lon": -8.4756
+    },
+    "detroit": {
+      "name": "Detroit",
+      "detail": "Michigan",
+      "country": "US",
+      "region": "Michigan",
+      "lat": 42.3314,
+      "lon": -83.0458
+    },
+    "greenwood": {
+      "name": "Greenwood",
+      "detail": "Mississippi",
+      "country": "US",
+      "region": "Mississippi",
+      "lat": 33.5162,
+      "lon": -90.1795
+    },
+    "memphis": {
+      "name": "Memphis",
+      "detail": "Tennessee",
+      "country": "US",
+      "region": "Tennessee",
+      "lat": 35.1495,
+      "lon": -90.049
+    },
+    "minneapolis": {
+      "name": "Minneapolis",
+      "detail": "Minnesota",
+      "country": "US",
+      "region": "Minnesota",
+      "lat": 44.9778,
+      "lon": -93.265
+    },
+    "neworleans": {
+      "name": "New Orleans",
+      "detail": "Louisiana",
+      "country": "US",
+      "region": "Louisiana",
+      "lat": 29.9511,
+      "lon": -90.0715
+    },
+    "newyork": {
+      "name": "New York",
+      "detail": "New York State",
+      "country": "US",
+      "region": "New York State",
+      "lat": 40.7128,
+      "lon": -74.006
+    },
+    "richmond": {
+      "name": "Richmond",
+      "detail": "Virginia",
+      "country": "US",
+      "region": "Virginia",
+      "lat": 37.5407,
+      "lon": -77.436
+    },
+    "romagne": {
+      "name": "Romagne-sous-Montfaucon",
+      "detail": "Meuse",
+      "country": "FR",
+      "region": "Meuse",
+      "lat": 49.3345,
+      "lon": 5.0846
+    },
+    "sanantonio": {
+      "name": "San Antonio",
+      "detail": "Texas",
+      "country": "US",
+      "region": "Texas",
+      "lat": 29.4241,
+      "lon": -98.4936
+    },
+    "seattle": {
+      "name": "Seattle",
+      "detail": "Washington State",
+      "country": "US",
+      "region": "Washington State",
+      "lat": 47.6062,
+      "lon": -122.3321
+    },
+    "vaxjo": {
+      "name": "Växjö",
+      "detail": "Kronoberg",
+      "country": "SE",
+      "region": "Kronoberg",
+      "lat": 56.8777,
+      "lon": 14.8091
+    },
+    "willmar": {
+      "name": "Willmar",
+      "detail": "Minnesota",
+      "country": "US",
+      "region": "Minnesota",
+      "lat": 45.1219,
+      "lon": -95.0433
+    }
+  },
+  "people": [
+    {
+      "id": "hayes-naomi",
+      "firstName": "Naomi",
+      "surname": "HAYES",
+      "sex": "F",
+      "family": "HAYES",
+      "occupation": "Architect",
+      "living": true,
+      "birth": {
+        "date": "1990-05-17",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, births 1990, no. 33",
+          "image": "34"
+        }
+      },
+      "stories": [
+        {
+          "title": "The cardboard city",
+          "date": "1998",
+          "text": "When she was eight, Naomi built Chicago in the living room out of cereal boxes. Her grandfather Walter tested every bridge by putting a tin can on it.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The trip to Greenwood",
+          "date": "2014",
+          "text": "In Mississippi, Naomi went looking for the school built on Moses's acre. Only three steps were left. She measured and drew them, and the sketch became the entrance to her first library.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Daniel's menu",
+          "date": "2016",
+          "text": "Daniel wrote his marriage proposal at the bottom of his restaurant's menu, between two desserts. Naomi ordered the pie first.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Nine generations on a wall",
+          "date": "2023",
+          "text": "In the hallway, Naomi painted the family tree as a metro map. Leo runs his train along it and calls out the stops: \"Willmar, Memphis, Cork!\"",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2008",
+          "place": "minneapolis",
+          "note": "Studies architecture; lives with her grandmother Rosemary."
+        },
+        {
+          "type": "occupation",
+          "date": "2013",
+          "place": "newyork",
+          "note": "First job at an architecture firm."
+        },
+        {
+          "type": "other",
+          "date": "2014",
+          "place": "greenwood",
+          "note": "Trip in the footsteps of Moses."
+        },
+        {
+          "type": "residence",
+          "date": "2015",
+          "place": "chicago",
+          "note": "Comes home and opens her own firm."
+        },
+        {
+          "type": "other",
+          "date": "2018",
+          "place": "cork",
+          "note": "Takes Nora's jar back and tops it up."
+        }
+      ],
+      "details": {
+        "Languages": "English, Spanish, a few words of Swedish",
+        "Interests": "Model building, jazz, swimming in Lake Michigan",
+        "Distinguishing feature": "Always has a pencil stuck in her hair"
+      },
+      "notes": "A complete example record: stories, facts, journey, details and sources. The people and events are invented; the links in the Sources tab open real records that have nothing to do with them.",
+      "sources": [
+        {
+          "title": "United States census, Mississippi, 1870 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/populationschedu0728unit"
+        },
+        {
+          "title": "United States census, Illinois, 1900 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/12thcensusofpopu286unit"
+        },
+        {
+          "title": "United States census, Minnesota, 1910 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/13thcensus1910po706unit"
+        },
+        {
+          "title": "Chicago city directory, 1911 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/lakesideannualdi1911unse"
+        },
+        {
+          "title": "Passenger lists, port of New York, 1820-1897 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/passengerlistsof0488unit"
+        },
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-naomi-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "ortega-daniel",
+      "firstName": "Daniel",
+      "surname": "ORTEGA",
+      "sex": "M",
+      "family": "ORTEGA",
+      "occupation": "Cook",
+      "living": true,
+      "birth": {
+        "date": "1988-11-02",
+        "place": "sanantonio"
+      },
+      "photos": [
+        {
+          "file": "img/people/ortega-daniel-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "ortega-leo",
+      "firstName": "Leo",
+      "surname": "ORTEGA",
+      "sex": "M",
+      "family": "ORTEGA",
+      "living": true,
+      "birth": {
+        "date": "2019-02-21",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "ortega-ruby",
+      "firstName": "Ruby",
+      "surname": "ORTEGA",
+      "sex": "F",
+      "family": "ORTEGA",
+      "living": true,
+      "birth": {
+        "date": "2022-08-09",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "hayes-julian",
+      "firstName": "Julian",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Trumpeter",
+      "living": true,
+      "birth": {
+        "date": "1986-03-30",
+        "place": "chicago"
+      },
+      "events": [
+        {
+          "type": "residence",
+          "date": "2010",
+          "place": "neworleans",
+          "note": "Two years playing in the clubs."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-julian-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "morgan-tessa",
+      "firstName": "Tessa",
+      "surname": "MORGAN",
+      "sex": "F",
+      "family": "MORGAN",
+      "occupation": "Translator",
+      "living": true,
+      "birth": {
+        "date": "1987",
+        "place": "minneapolis"
+      },
+      "photos": [
+        {
+          "file": "img/people/morgan-tessa-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "hayes-miles",
+      "firstName": "Miles",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "living": true,
+      "birth": {
+        "date": "2016",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "hayes-grace",
+      "firstName": "Grace",
+      "surname": "HAYES",
+      "sex": "F",
+      "family": "HAYES",
+      "occupation": "Nurse",
+      "living": true,
+      "birth": {
+        "date": "1994-10-12",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/hayes-grace-1.jpg",
+          "caption": "Portrait",
+          "date": "2017",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "hayes-marcus",
+      "firstName": "Marcus",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Music teacher",
+      "living": true,
+      "birth": {
+        "date": "1955-06-08",
+        "place": "chicago"
+      },
+      "stories": [
+        {
+          "title": "The lucky cap",
+          "date": "1973",
+          "text": "Marcus wore his grandfather Isaiah's cap to the high school band audition. They told him to take it off. He played louder, and they let him keep it on.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "1977",
+          "place": "neworleans",
+          "note": "A season with a brass band."
+        },
+        {
+          "type": "occupation",
+          "date": "1981",
+          "place": "chicago",
+          "note": "Appointed at his local high school."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-marcus-1.jpg",
+          "caption": "Portrait",
+          "date": "1973",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "lindgren-karen",
+      "firstName": "Karen",
+      "surname": "LINDGREN",
+      "sex": "F",
+      "family": "LINDGREN",
+      "occupation": "Librarian",
+      "living": true,
+      "birth": {
+        "date": "1958-01-27",
+        "place": "minneapolis"
+      },
+      "stories": [
+        {
+          "title": "The overdue book",
+          "date": "1982",
+          "text": "Karen chased Marcus for a score that was seven months overdue. He invited her to the concert where he was playing it. The fine was never paid.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1980",
+          "place": "chicago",
+          "note": "Joins the public library."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/lindgren-karen-1.jpg",
+          "caption": "Portrait",
+          "date": "1979",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "hayes-lorraine",
+      "firstName": "Lorraine",
+      "surname": "HAYES",
+      "sex": "F",
+      "family": "HAYES",
+      "occupation": "School principal",
+      "living": true,
+      "birth": {
+        "date": "1951-04-03",
+        "place": "chicago"
+      },
+      "stories": [
+        {
+          "title": "The singing playground",
+          "date": "1998",
+          "text": "At Lorraine's school, recess does not end with a bell but with a song, chosen by a different class each week.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-lorraine-1.jpg",
+          "caption": "Portrait",
+          "date": "1973",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "foster-raymond",
+      "firstName": "Raymond",
+      "surname": "FOSTER",
+      "sex": "M",
+      "family": "FOSTER",
+      "occupation": "Electrician",
+      "living": true,
+      "birth": {
+        "date": "1949",
+        "place": "detroit"
+      },
+      "photos": [
+        {
+          "file": "img/people/foster-raymond-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "foster-andre",
+      "firstName": "Andre",
+      "surname": "FOSTER",
+      "sex": "M",
+      "family": "FOSTER",
+      "occupation": "Lawyer",
+      "living": true,
+      "birth": {
+        "date": "1976",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/foster-andre-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "banks-nicole",
+      "firstName": "Nicole",
+      "surname": "BANKS",
+      "sex": "F",
+      "family": "BANKS",
+      "occupation": "Dentist",
+      "living": true,
+      "birth": {
+        "date": "1978",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/banks-nicole-1.jpg",
+          "caption": "Portrait",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "foster-maya",
+      "firstName": "Maya",
+      "surname": "FOSTER",
+      "sex": "F",
+      "family": "FOSTER",
+      "living": true,
+      "birth": {
+        "date": "2008",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "foster-isaiah",
+      "firstName": "Isaiah",
+      "surname": "FOSTER",
+      "sex": "M",
+      "family": "FOSTER",
+      "living": true,
+      "birth": {
+        "date": "2011",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "foster-denise",
+      "firstName": "Denise",
+      "surname": "FOSTER",
+      "sex": "F",
+      "family": "FOSTER",
+      "occupation": "Dancer",
+      "living": true,
+      "birth": {
+        "date": "1980",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/foster-denise-1.jpg",
+          "caption": "Portrait",
+          "date": "2014",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "hayes-calvin",
+      "firstName": "Calvin",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Train driver",
+      "living": true,
+      "birth": {
+        "date": "1960",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "price-yolanda",
+      "firstName": "Yolanda",
+      "surname": "PRICE",
+      "sex": "F",
+      "family": "PRICE",
+      "living": true,
+      "birth": {
+        "date": "1962",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "hayes-jordan",
+      "firstName": "Jordan",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Engineer",
+      "living": true,
+      "birth": {
+        "date": "1990",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/hayes-jordan-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/hayes-jordan-2.jpg",
+          "caption": "Graduation day",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "hayes-kayla",
+      "firstName": "Kayla",
+      "surname": "HAYES",
+      "sex": "F",
+      "family": "HAYES",
+      "occupation": "Photographer",
+      "living": true,
+      "birth": {
+        "date": "1993",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/hayes-kayla-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "lindgren-steven",
+      "firstName": "Steven",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Joiner",
+      "living": true,
+      "birth": {
+        "date": "1951",
+        "place": "minneapolis"
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-steven-1.jpg",
+          "caption": "Portrait",
+          "date": "2019",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "petersen-judy",
+      "firstName": "Judy",
+      "surname": "PETERSEN",
+      "sex": "F",
+      "family": "PETERSEN",
+      "occupation": "Florist",
+      "living": true,
+      "birth": {
+        "date": "1953",
+        "place": "minneapolis"
+      }
+    },
+    {
+      "id": "lindgren-eric",
+      "firstName": "Eric",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Park ranger",
+      "living": true,
+      "birth": {
+        "date": "1979",
+        "place": "minneapolis"
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-eric-1.jpg",
+          "caption": "Portrait",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "walsh-megan",
+      "firstName": "Megan",
+      "surname": "WALSH",
+      "sex": "F",
+      "family": "WALSH",
+      "living": true,
+      "birth": {
+        "date": "1981",
+        "place": "minneapolis"
+      },
+      "photos": [
+        {
+          "file": "img/people/walsh-megan-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "lindgren-owen",
+      "firstName": "Owen",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "living": true,
+      "birth": {
+        "date": "2012",
+        "place": "minneapolis"
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-owen-1.jpg",
+          "caption": "Portrait",
+          "date": "2017",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "lindgren-kristin",
+      "firstName": "Kristin",
+      "surname": "LINDGREN",
+      "sex": "F",
+      "family": "LINDGREN",
+      "occupation": "Vet",
+      "living": true,
+      "birth": {
+        "date": "1983",
+        "place": "minneapolis"
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-kristin-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "lindgren-maureen",
+      "firstName": "Maureen",
+      "surname": "LINDGREN",
+      "sex": "F",
+      "family": "LINDGREN",
+      "occupation": "Photographer",
+      "living": true,
+      "birth": {
+        "date": "1961-09-05",
+        "place": "minneapolis"
+      },
+      "stories": [
+        {
+          "title": "A hundred misty mornings",
+          "date": "1999",
+          "text": "Maureen photographed the same Seattle pier a hundred mornings in a row. In the hundredth picture, a stranger is holding out a coffee to her.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1990",
+          "place": "seattle",
+          "note": "Opens her studio near the harbour."
+        }
+      ]
+    },
+    {
+      "id": "hayes-walter-1926",
+      "firstName": "Walter",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Steelworker",
+      "birth": {
+        "date": "1926-09-14",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, births 1926, no. 51",
+          "image": "52"
+        }
+      },
+      "death": {
+        "date": "2004-02-20",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 2004, no. 41",
+          "image": "42"
+        }
+      },
+      "stories": [
+        {
+          "title": "The bench in Grant Park",
+          "date": "1948",
+          "text": "Every Saturday Walter sat on the same bench, because a young nurse ate her sandwich there. On the ninth Saturday, Dorothy brought him one.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The last steel",
+          "date": "1979",
+          "text": "When the steel mill closed, Walter brought home a bolt the size of a fist and used it as a paperweight. His granddaughter Naomi, the architect, has it on her desk today.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1938",
+          "place": "chicago",
+          "note": "Arrives with his mother, brother and sister."
+        },
+        {
+          "type": "occupation",
+          "date": "1946",
+          "place": "chicago",
+          "note": "Starts at the steel mill."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-walter-1926-1.jpg",
+          "caption": "Portrait",
+          "date": "1979",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "booker-dorothy-1929",
+      "firstName": "Dorothy",
+      "surname": "BOOKER",
+      "sex": "F",
+      "family": "BOOKER",
+      "occupation": "Nurse",
+      "birth": {
+        "date": "1929-12-01",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1929, no. 100",
+          "image": "11"
+        }
+      },
+      "death": {
+        "date": "2015-07-11",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 2015, no. 90",
+          "image": "1"
+        }
+      },
+      "stories": [
+        {
+          "title": "The great snowstorm",
+          "date": "1967",
+          "text": "In January 1967, snow brought Chicago to a standstill. Dorothy walked two hours to the hospital and stayed there for three days. When she got home, the neighbours had cleared her whole sidewalk.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1947",
+          "place": "chicago",
+          "note": "Starts nursing school."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/booker-dorothy-1929-1.jpg",
+          "caption": "Portrait",
+          "date": "1973",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lindgren-carl-1924",
+      "firstName": "Carl",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Radio repairman",
+      "birth": {
+        "date": "1924-04-22",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, births 1924, no. 35",
+          "image": "36"
+        }
+      },
+      "death": {
+        "date": "2001-11-08",
+        "place": "minneapolis",
+        "record": {
+          "source": "Fictional archives, Minneapolis, deaths 2001, no. 25",
+          "image": "26"
+        }
+      },
+      "stories": [
+        {
+          "title": "The radio in the barn",
+          "date": "1938",
+          "text": "At fourteen, Carl built a radio in a cigar box. The first voice he picked up came from Chicago. Eleven years later he married a switchboard operator there.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "military",
+          "date": "1943",
+          "place": "chicago",
+          "note": "Radio operator in the air force.",
+          "record": {
+            "source": "Fictional archives, Chicago, military register 1943, no. 34",
+            "image": "35"
+          }
+        },
+        {
+          "type": "residence",
+          "date": "1950",
+          "place": "minneapolis",
+          "note": "Opens a radio repair shop."
+        }
+      ]
+    },
+    {
+      "id": "brennan-rosemary-1927",
+      "firstName": "Rosemary",
+      "surname": "BRENNAN",
+      "sex": "F",
+      "family": "BRENNAN",
+      "occupation": "Switchboard operator",
+      "birth": {
+        "date": "1927-03-17",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, births 1927, no. 121",
+          "image": "32"
+        }
+      },
+      "death": {
+        "date": "2018-10-05",
+        "place": "minneapolis",
+        "record": {
+          "source": "Fictional archives, Minneapolis, deaths 2018, no. 111",
+          "image": "22"
+        }
+      },
+      "stories": [
+        {
+          "title": "The voice on the switchboard",
+          "date": "1948",
+          "text": "Rosemary put through a call to Minneapolis for a radio repairman. He rang back the next day, with no number to ask for. The conversation lasted fifty-two years.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1950",
+          "place": "minneapolis",
+          "note": "Settles there after her marriage."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/brennan-rosemary-1927-1.jpg",
+          "caption": "Portrait",
+          "date": "1945",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hayes-ruth-1921",
+      "firstName": "Ruth",
+      "surname": "HAYES",
+      "sex": "F",
+      "family": "HAYES",
+      "occupation": "Dressmaker",
+      "birth": {
+        "date": "1921-05-30",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, births 1921, no. 112",
+          "image": "23"
+        }
+      },
+      "death": {
+        "date": "1999-01-16",
+        "place": "detroit",
+        "record": {
+          "source": "Fictional archives, Detroit, deaths 1999, no. 102",
+          "image": "13"
+        }
+      },
+      "stories": [
+        {
+          "title": "The leaving dress",
+          "date": "1941",
+          "text": "Ruth made her wedding dress from a theatre curtain bought for a dollar. She then recut it into a travelling dress for Detroit, and later into cushions the family still has.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1942",
+          "place": "detroit",
+          "note": "Leon works at the car plant."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-ruth-1921-1.jpg",
+          "caption": "Portrait",
+          "date": "1940",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "parker-leon-1917",
+      "firstName": "Leon",
+      "surname": "PARKER",
+      "sex": "M",
+      "family": "PARKER",
+      "occupation": "Car plant worker",
+      "birth": {
+        "date": "1917-08-08",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1917, no. 83",
+          "image": "84"
+        }
+      },
+      "death": {
+        "date": "1983-12-12",
+        "place": "detroit",
+        "record": {
+          "source": "Fictional archives, Detroit, deaths 1983, no. 73",
+          "image": "74"
+        }
+      }
+    },
+    {
+      "id": "parker-vernon-1944",
+      "firstName": "Vernon",
+      "surname": "PARKER",
+      "sex": "M",
+      "family": "PARKER",
+      "occupation": "Postal worker",
+      "birth": {
+        "date": "1944-10-10",
+        "place": "detroit",
+        "record": {
+          "source": "Fictional archives, Detroit, births 1944, no. 47",
+          "image": "48"
+        }
+      },
+      "death": {
+        "date": "2012-03-03",
+        "place": "detroit",
+        "record": {
+          "source": "Fictional archives, Detroit, deaths 2012, no. 37",
+          "image": "38"
+        }
+      }
+    },
+    {
+      "id": "hayes-james-1923",
+      "firstName": "James",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Army truck driver",
+      "birth": {
+        "date": "1923-07-07",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, births 1923, no. 131",
+          "image": "42"
+        }
+      },
+      "death": {
+        "date": "1944-10-02",
+        "place": "carentan",
+        "record": {
+          "source": "Fictional archives, Carentan, deaths 1944, no. 121",
+          "image": "32"
+        }
+      },
+      "stories": [
+        {
+          "title": "James's letters",
+          "date": "1944",
+          "text": "James drove supply trucks in Normandy. In his last letter he drew a farm with blue shutters and promised to take his sister Ruth there. She went alone, in 1969.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "military",
+          "date": "1943",
+          "place": "newyork",
+          "note": "Sails for Europe.",
+          "record": {
+            "source": "Fictional archives, New York, military register 1943, no. 130",
+            "image": "41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "booker-harold-1925",
+      "firstName": "Harold",
+      "surname": "BOOKER",
+      "sex": "M",
+      "family": "BOOKER",
+      "occupation": "Trumpeter",
+      "birth": {
+        "date": "1925-02-11",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1925, no. 133",
+          "image": "44"
+        }
+      },
+      "death": {
+        "date": "2007-06-30",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, deaths 2007, no. 123",
+          "image": "34"
+        }
+      },
+      "stories": [
+        {
+          "title": "The trumpet in the pawnshop",
+          "date": "1952",
+          "text": "In New York, Harold pawned his trumpet every Monday and got it back every Friday. One evening a pianist called Vivian paid for him. He used to say he still owed her eleven dollars.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1946",
+          "place": "newyork",
+          "note": "Plays in a Harlem band."
+        }
+      ]
+    },
+    {
+      "id": "clark-vivian-1930",
+      "firstName": "Vivian",
+      "surname": "CLARK",
+      "sex": "F",
+      "family": "CLARK",
+      "occupation": "Pianist",
+      "birth": {
+        "date": "1930-09-09",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, births 1930, no. 151",
+          "image": "62"
+        }
+      },
+      "death": {
+        "date": "2011-04-14",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, deaths 2011, no. 141",
+          "image": "52"
+        }
+      }
+    },
+    {
+      "id": "booker-miriam",
+      "firstName": "Miriam",
+      "surname": "BOOKER",
+      "sex": "F",
+      "family": "BOOKER",
+      "occupation": "Publisher",
+      "living": true,
+      "birth": {
+        "date": "1957",
+        "place": "newyork"
+      }
+    },
+    {
+      "id": "lindgren-edith-1918",
+      "firstName": "Edith",
+      "surname": "LINDGREN",
+      "sex": "F",
+      "family": "LINDGREN",
+      "occupation": "Schoolteacher",
+      "birth": {
+        "date": "1918-11-19",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, births 1918, no. 86",
+          "image": "87"
+        }
+      },
+      "death": {
+        "date": "2005-05-26",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 2005, no. 76",
+          "image": "77"
+        }
+      },
+      "stories": [
+        {
+          "title": "The schoolhouse stove",
+          "date": "1940",
+          "text": "Edith arrived before dawn to light the stove in her one-room school. On blizzard days the pupils slept there, and she read them a whole novel.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "lindgren-arne-1920",
+      "firstName": "Arne",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "1920-08-02",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, births 1920, no. 95",
+          "image": "6"
+        }
+      },
+      "death": {
+        "date": "1998-09-21",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 1998, no. 85",
+          "image": "86"
+        }
+      },
+      "stories": [
+        {
+          "title": "The red tractor",
+          "date": "1953",
+          "text": "Arne bought his tractor jointly with a neighbour. Each painted his own side. It ploughed for forty years, red on one side and green on the other.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "halvorsen-betty-1925",
+      "firstName": "Betty",
+      "surname": "HALVORSEN",
+      "sex": "F",
+      "family": "HALVORSEN",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "1925-06-06",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, births 1925, no. 27",
+          "image": "28"
+        }
+      },
+      "death": {
+        "date": "2013-02-17",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 2013, no. 17",
+          "image": "18"
+        }
+      }
+    },
+    {
+      "id": "lindgren-gary",
+      "firstName": "Gary",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Farmer",
+      "living": true,
+      "birth": {
+        "date": "1952",
+        "place": "willmar"
+      }
+    },
+    {
+      "id": "berg-linda",
+      "firstName": "Linda",
+      "surname": "BERG",
+      "sex": "F",
+      "family": "BERG",
+      "living": true,
+      "birth": {
+        "date": "1955",
+        "place": "willmar"
+      }
+    },
+    {
+      "id": "lindgren-cody",
+      "firstName": "Cody",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Farmer",
+      "living": true,
+      "birth": {
+        "date": "1984",
+        "place": "willmar"
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-cody-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "lindgren-heather",
+      "firstName": "Heather",
+      "surname": "LINDGREN",
+      "sex": "F",
+      "family": "LINDGREN",
+      "occupation": "Schoolteacher",
+      "living": true,
+      "birth": {
+        "date": "1987",
+        "place": "willmar"
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-heather-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "brennan-john-1921",
+      "firstName": "John",
+      "surname": "BRENNAN",
+      "sex": "M",
+      "family": "BRENNAN",
+      "occupation": "Firefighter",
+      "birth": {
+        "date": "1921-12-24",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, births 1921, no. 84",
+          "image": "85"
+        }
+      },
+      "death": {
+        "date": "1996-08-13",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 1996, no. 74",
+          "image": "75"
+        }
+      },
+      "stories": [
+        {
+          "title": "The cat on the third floor",
+          "date": "1958",
+          "text": "John carried a cat out of a burning building, then went back for its basket. The cat was called Chief. It slept at the firehouse for sixteen years.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/brennan-john-1921-1.jpg",
+          "caption": "Portrait",
+          "date": "1955",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "nowak-helen-1924",
+      "firstName": "Helen",
+      "surname": "NOWAK",
+      "sex": "F",
+      "family": "NOWAK",
+      "occupation": "Welder",
+      "birth": {
+        "date": "1924-01-31",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, births 1924, no. 164",
+          "image": "75"
+        }
+      },
+      "death": {
+        "date": "2010-11-22",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 2010, no. 154",
+          "image": "65"
+        }
+      },
+      "stories": [
+        {
+          "title": "Her initials in the hull",
+          "date": "1943",
+          "text": "During the war, Helen welded the hulls of landing craft. She signed each piece with a tiny \"H.N.\". In 1981 a former sailor wrote to say he had seen it.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1942",
+          "place": "chicago",
+          "note": "Hired as a welder."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/nowak-helen-1924-1.jpg",
+          "caption": "Portrait",
+          "date": "1943",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "brennan-kathleen",
+      "firstName": "Kathleen",
+      "surname": "BRENNAN",
+      "sex": "F",
+      "family": "BRENNAN",
+      "occupation": "Judge",
+      "living": true,
+      "birth": {
+        "date": "1949",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "brennan-peter",
+      "firstName": "Peter",
+      "surname": "BRENNAN",
+      "sex": "M",
+      "family": "BRENNAN",
+      "occupation": "Firefighter",
+      "living": true,
+      "birth": {
+        "date": "1953",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/brennan-peter-1.jpg",
+          "caption": "Portrait",
+          "date": "2018",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "ward-susan",
+      "firstName": "Susan",
+      "surname": "WARD",
+      "sex": "F",
+      "family": "WARD",
+      "living": true,
+      "birth": {
+        "date": "1956",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "brennan-colin",
+      "firstName": "Colin",
+      "surname": "BRENNAN",
+      "sex": "M",
+      "family": "BRENNAN",
+      "occupation": "Brewer",
+      "living": true,
+      "birth": {
+        "date": "1985",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/brennan-colin-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "brennan-eileen-1924",
+      "firstName": "Eileen",
+      "surname": "BRENNAN",
+      "sex": "F",
+      "family": "BRENNAN",
+      "occupation": "Schoolteacher",
+      "birth": {
+        "date": "1924-06-02",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, births 1924, no. 72",
+          "image": "73"
+        }
+      },
+      "death": {
+        "date": "2009-09-19",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 2009, no. 62",
+          "image": "63"
+        }
+      }
+    },
+    {
+      "id": "hayes-isaiah-1895",
+      "firstName": "Isaiah",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Stockyard worker",
+      "birth": {
+        "date": "1895-03-08",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, births 1895, no. 54",
+          "image": "55"
+        }
+      },
+      "death": {
+        "date": "1961-10-29",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 1961, no. 44",
+          "image": "45"
+        }
+      },
+      "stories": [
+        {
+          "title": "The night train",
+          "date": "1937",
+          "text": "Isaiah left for Chicago with a cardboard suitcase and a cousin's address. He had saved the fare for two years in a baking powder tin. Lula and the children joined him in the spring.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "military",
+          "date": "1918",
+          "place": "greenwood",
+          "note": "Drafted, stays in training camp.",
+          "record": {
+            "source": "Fictional archives, Greenwood, military register 1918, no. 53",
+            "image": "54"
+          }
+        },
+        {
+          "type": "emigration",
+          "date": "1937",
+          "place": "chicago",
+          "note": "Hired at the stockyards."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-isaiah-1895-1.jpg",
+          "caption": "Portrait",
+          "date": "1918",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/hayes-isaiah-1895-2.jpg",
+          "caption": "In uniform",
+          "date": "1918",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "tatum-lula-1899",
+      "firstName": "Lula",
+      "surname": "TATUM",
+      "sex": "F",
+      "family": "TATUM",
+      "occupation": "Cook",
+      "birth": {
+        "date": "1899-08-25",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, births 1899, no. 122",
+          "image": "33"
+        }
+      },
+      "death": {
+        "date": "1978-04-04",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 1978, no. 112",
+          "image": "23"
+        }
+      },
+      "stories": [
+        {
+          "title": "Sundays at Lula's",
+          "date": "1938",
+          "text": "In Chicago, Lula cooked every Sunday for people newly arrived from the South. The rule was simple: eat first, look for work on Monday. Some stayed three months.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1938",
+          "place": "chicago",
+          "note": "Joins Isaiah with the three children."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/tatum-lula-1899-1.jpg",
+          "caption": "Portrait",
+          "date": "1926",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/tatum-lula-1899-2.jpg",
+          "caption": "With baby Walter",
+          "date": "1926",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hayes-otis-1898",
+      "firstName": "Otis",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Car plant worker",
+      "birth": {
+        "date": "1898-06-15",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, births 1898, no. 1",
+          "image": "2"
+        }
+      },
+      "death": {
+        "date": "1973-03-09",
+        "place": "detroit",
+        "record": {
+          "source": "Fictional archives, Detroit, deaths 1973, no. 171",
+          "image": "82"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1923",
+          "place": "detroit",
+          "note": "First of the family to go north."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-otis-1898-1.jpg",
+          "caption": "Portrait",
+          "date": "1972",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "booker-clarence-1897",
+      "firstName": "Clarence",
+      "surname": "BOOKER",
+      "sex": "M",
+      "family": "BOOKER",
+      "occupation": "Sleeping-car porter",
+      "birth": {
+        "date": "1897-10-03",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1897, no. 6",
+          "image": "7"
+        }
+      },
+      "death": {
+        "date": "1969-05-15",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1969, no. 176",
+          "image": "87"
+        }
+      },
+      "stories": [
+        {
+          "title": "Forty-eight states",
+          "date": "1931",
+          "text": "Clarence made up the beds on night trains. At every station he bought a cheap postcard for his children. Only one state was missing from the collection: Nevada.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "census",
+          "date": "1930",
+          "place": "memphis",
+          "note": "With Ida and their two children.",
+          "record": {
+            "source": "Fictional archives, Memphis, census 1930, no. 10",
+            "image": "11"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/booker-clarence-1897-1.jpg",
+          "caption": "Portrait",
+          "date": "1931",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "gaines-ida-1903",
+      "firstName": "Ida",
+      "surname": "GAINES",
+      "sex": "F",
+      "family": "GAINES",
+      "occupation": "Schoolteacher",
+      "birth": {
+        "date": "1903-02-14",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1903, no. 116",
+          "image": "27"
+        }
+      },
+      "death": {
+        "date": "1991-12-08",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1991, no. 106",
+          "image": "17"
+        }
+      },
+      "stories": [
+        {
+          "title": "The library in the trunk",
+          "date": "1936",
+          "text": "Ida's school had no books. She filled the trunk of her car with donated ones and drove round to the families every other Saturday.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "lindgren-nils-1888",
+      "firstName": "Nils",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "1888-05-20",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1888, no. 124",
+          "image": "35"
+        }
+      },
+      "death": {
+        "date": "1963-01-12",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 1963, no. 114",
+          "image": "25"
+        }
+      },
+      "stories": [
+        {
+          "title": "The painted trunk",
+          "date": "1909",
+          "text": "Nils landed in New York with a trunk his sister Elin had painted with flowers. He kept his seed in it for fifty years. It still bears his name and the word \"Amerika\".",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1909",
+          "place": "newyork",
+          "note": "Arrives from Sweden, then takes the train to Minnesota.",
+          "record": {
+            "source": "Passenger lists, port of New York, 1897-1957 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/passengercrewlis1529unit"
+          }
+        },
+        {
+          "type": "census",
+          "date": "1910",
+          "place": "willmar",
+          "note": "Farm hand at the Ostbergs'.",
+          "record": {
+            "source": "United States census, Minnesota, 1910 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/13thcensus1910po706unit"
+          }
+        },
+        {
+          "type": "naturalisation",
+          "date": "1916",
+          "place": "willmar",
+          "note": "Becomes an American citizen."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/lindgren-nils-1888-1.jpg",
+          "caption": "Portrait",
+          "date": "~1910",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "ostberg-hilda-1894",
+      "firstName": "Hilda",
+      "surname": "OSTBERG",
+      "sex": "F",
+      "family": "OSTBERG",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "1894-09-28",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, births 1894, no. 44",
+          "image": "45"
+        }
+      },
+      "death": {
+        "date": "1980-07-23",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 1980, no. 34",
+          "image": "35"
+        }
+      },
+      "stories": [
+        {
+          "title": "The year without a harvest",
+          "date": "1936",
+          "text": "The summer of 1936 scorched everything. Hilda sold eggs, quilts and organ lessons. By autumn the farm was still theirs, and the whole county could play the same hymn.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/ostberg-hilda-1894-1.jpg",
+          "caption": "Portrait",
+          "date": "1925",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lindgren-elin-1893",
+      "firstName": "Elin",
+      "surname": "LINDGREN",
+      "sex": "F",
+      "family": "LINDGREN",
+      "occupation": "Weaver",
+      "birth": {
+        "date": "1893-04-17",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1893, no. 16",
+          "image": "17"
+        }
+      },
+      "death": {
+        "date": "1975-08-30",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1975, no. 6",
+          "image": "7"
+        }
+      },
+      "stories": [
+        {
+          "title": "A letter every Christmas",
+          "date": "1946",
+          "text": "Elin never saw her brother again. Every Christmas she sent him a woven ribbon the length of her arm, so that he would know she was well.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/lindgren-elin-1893-1.jpg",
+          "caption": "Portrait",
+          "date": "~1912",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "brennan-thomas-1893",
+      "firstName": "Thomas",
+      "surname": "BRENNAN",
+      "sex": "M",
+      "family": "BRENNAN",
+      "occupation": "Ironworker",
+      "birth": {
+        "date": "1893-11-11",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, births 1893, no. 103",
+          "image": "14"
+        }
+      },
+      "death": {
+        "date": "1958-06-25",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 1958, no. 93",
+          "image": "4"
+        }
+      },
+      "stories": [
+        {
+          "title": "Lunch in the sky",
+          "date": "1929",
+          "text": "Thomas put together Chicago's skyscrapers. He ate his sandwiches forty floors up, but would not climb a ladder to change a light bulb.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1913",
+          "place": "chicago",
+          "note": "Follows the skyscraper building sites.",
+          "record": {
+            "source": "Chicago city directory, 1911 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/lakesideannualdi1911unse"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/brennan-thomas-1893-1.jpg",
+          "caption": "Portrait",
+          "date": "1922",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "callahan-nora-1898",
+      "firstName": "Nora",
+      "surname": "CALLAHAN",
+      "sex": "F",
+      "family": "CALLAHAN",
+      "occupation": "Domestic servant",
+      "birth": {
+        "date": "1898-02-01",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, births 1898, no. 28",
+          "image": "29"
+        }
+      },
+      "death": {
+        "date": "1984-03-17",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 1984, no. 18",
+          "image": "19"
+        }
+      },
+      "stories": [
+        {
+          "title": "The sea in a jar",
+          "date": "1915",
+          "text": "At seventeen, Nora took a jar of sea water from Cork. It crossed the Atlantic and survived four house moves. It is nearly empty now, but no one dares rinse it.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1915",
+          "place": "chicago",
+          "note": "Goes into service in a doctor's house."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/callahan-nora-1898-1.jpg",
+          "caption": "Portrait",
+          "date": "1925",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "brennan-daniel-1889",
+      "firstName": "Daniel",
+      "surname": "BRENNAN",
+      "sex": "M",
+      "family": "BRENNAN",
+      "occupation": "Dockworker",
+      "birth": {
+        "date": "1889-07-04",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, births 1889, no. 167",
+          "image": "78"
+        }
+      },
+      "death": {
+        "date": "1918-10-14",
+        "place": "romagne",
+        "record": {
+          "source": "Fictional archives, Romagne-sous-Montfaucon, deaths 1918, no. 157",
+          "image": "68"
+        }
+      },
+      "stories": [
+        {
+          "title": "Daniel's watch",
+          "date": "1918",
+          "text": "Before leaving for France, Daniel left his watch with his brother Thomas: \"Keep it wound, I'll be back for it.\" Thomas wound it every evening for forty years.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "military",
+          "date": "1918",
+          "place": "romagne",
+          "note": "Killed in the Meuse-Argonne offensive.",
+          "record": {
+            "source": "Fictional archives, Romagne-sous-Montfaucon, military register 1918, no. 166",
+            "image": "77"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/brennan-daniel-1889-1.jpg",
+          "caption": "Portrait",
+          "date": "~1912",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hayes-moses",
+      "firstName": "Moses",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "~1862",
+        "place": "greenwood",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1931-02-18",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, deaths 1931, no. 132",
+          "image": "43"
+        }
+      },
+      "stories": [
+        {
+          "title": "Forty acres, less one",
+          "date": "1903",
+          "text": "Moses bought his land piece by piece over fourteen years. He gave an acre of it straight away for a school. His two sons learned to read there, and then so did he, in the evenings.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "census",
+          "date": "1880",
+          "place": "greenwood",
+          "note": "Works on his parents' farm.",
+          "record": {
+            "source": "United States census, Mississippi, 1880 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/10thcensus0651unit"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-moses-1.jpg",
+          "caption": "Portrait",
+          "date": "~1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "coleman-hattie",
+      "firstName": "Hattie",
+      "surname": "COLEMAN",
+      "sex": "F",
+      "family": "COLEMAN",
+      "birth": {
+        "date": "~1868",
+        "place": "greenwood",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1940-06-12",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, deaths 1940, no. 177",
+          "image": "88"
+        }
+      }
+    },
+    {
+      "id": "tatum-robert",
+      "firstName": "Robert",
+      "surname": "TATUM",
+      "sex": "M",
+      "family": "TATUM",
+      "occupation": "Blacksmith",
+      "birth": {
+        "date": "~1870",
+        "place": "greenwood",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1939-11-05",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, deaths 1939, no. 162",
+          "image": "73"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/tatum-robert-1.jpg",
+          "caption": "Portrait",
+          "date": "~1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "reed-viola-1875",
+      "firstName": "Viola",
+      "surname": "REED",
+      "sex": "F",
+      "family": "REED",
+      "occupation": "Midwife",
+      "birth": {
+        "date": "1875-04-30",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, births 1875, no. 146",
+          "image": "57"
+        }
+      },
+      "death": {
+        "date": "1952-09-13",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, deaths 1952, no. 136",
+          "image": "47"
+        }
+      },
+      "stories": [
+        {
+          "title": "The midwife in the rowing boat",
+          "date": "1927",
+          "text": "During the great flood of 1927, Viola went from house to house in a rowing boat. She delivered three babies in one week, one of them in an attic.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "booker-henry-1868",
+      "firstName": "Henry",
+      "surname": "BOOKER",
+      "sex": "M",
+      "family": "BOOKER",
+      "occupation": "Carpenter",
+      "birth": {
+        "date": "1868-08-12",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1868, no. 25",
+          "image": "26"
+        }
+      },
+      "death": {
+        "date": "1936-03-22",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1936, no. 15",
+          "image": "16"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/booker-henry-1868-1.jpg",
+          "caption": "Portrait",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mosby-sarah-1874",
+      "firstName": "Sarah",
+      "surname": "MOSBY",
+      "sex": "F",
+      "family": "MOSBY",
+      "occupation": "Laundress",
+      "birth": {
+        "date": "1874-01-19",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1874, no. 1",
+          "image": "2"
+        }
+      },
+      "death": {
+        "date": "1950-10-07",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1950, no. 171",
+          "image": "82"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/mosby-sarah-1874-1.jpg",
+          "caption": "Portrait",
+          "date": "~1894",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "gaines-elijah-1872",
+      "firstName": "Elijah",
+      "surname": "GAINES",
+      "sex": "M",
+      "family": "GAINES",
+      "occupation": "Pastor",
+      "birth": {
+        "date": "1872-05-06",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1872, no. 20",
+          "image": "21"
+        }
+      },
+      "death": {
+        "date": "1945-12-16",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1945, no. 10",
+          "image": "11"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/gaines-elijah-1872-1.jpg",
+          "caption": "Portrait",
+          "date": "~1898",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "winston-cora-1879",
+      "firstName": "Cora",
+      "surname": "WINSTON",
+      "sex": "F",
+      "family": "WINSTON",
+      "occupation": "Schoolteacher",
+      "birth": {
+        "date": "1879-11-23",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, births 1879, no. 12",
+          "image": "13"
+        }
+      },
+      "death": {
+        "date": "1961-06-03",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1961, no. 2",
+          "image": "3"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/winston-cora-1879-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lindgren-anders-1855",
+      "firstName": "Anders",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "1855-03-12",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1855, no. 17",
+          "image": "18"
+        }
+      },
+      "death": {
+        "date": "1929-12-02",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1929, no. 7",
+          "image": "8"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-anders-1855-1.jpg",
+          "caption": "Portrait",
+          "date": "~1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "sjoberg-kristina-1860",
+      "firstName": "Kristina",
+      "surname": "SJÖBERG",
+      "sex": "F",
+      "family": "SJÖBERG",
+      "birth": {
+        "date": "1860-07-29",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1860, no. 82",
+          "image": "83"
+        }
+      },
+      "death": {
+        "date": "1937-05-08",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1937, no. 72",
+          "image": "73"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/sjoberg-kristina-1860-1.jpg",
+          "caption": "Portrait",
+          "date": "~1884",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "ostberg-erik-1861",
+      "firstName": "Erik",
+      "surname": "OSTBERG",
+      "sex": "M",
+      "family": "OSTBERG",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "1861-02-17",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1861, no. 131",
+          "image": "42"
+        }
+      },
+      "death": {
+        "date": "1940-08-20",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 1940, no. 121",
+          "image": "32"
+        }
+      },
+      "stories": [
+        {
+          "title": "The sod house",
+          "date": "1888",
+          "text": "Erik spent his first winter in a house built of sod. In spring the roof burst into flower. Anna, who came from the same village, said she would only marry the man with the flowering roof.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1887",
+          "place": "willmar",
+          "note": "Receives land to clear.",
+          "record": {
+            "source": "Passenger lists, port of New York, 1820-1897 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/passengerlistsof0488unit"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/ostberg-erik-1861-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "dahlin-anna-1868",
+      "firstName": "Anna",
+      "surname": "DAHLIN",
+      "sex": "F",
+      "family": "DAHLIN",
+      "birth": {
+        "date": "1868-10-09",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1868, no. 81",
+          "image": "82"
+        }
+      },
+      "death": {
+        "date": "1951-04-11",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 1951, no. 71",
+          "image": "72"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1888",
+          "place": "willmar",
+          "note": "Arrives with her parents."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/dahlin-anna-1868-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "ostberg-gustav-1891",
+      "firstName": "Gustav",
+      "surname": "OSTBERG",
+      "sex": "M",
+      "family": "OSTBERG",
+      "occupation": "Grocer",
+      "birth": {
+        "date": "1891-12-30",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, births 1891, no. 43",
+          "image": "44"
+        }
+      },
+      "death": {
+        "date": "1976-02-08",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 1976, no. 33",
+          "image": "34"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/ostberg-gustav-1891-1.jpg",
+          "caption": "Portrait",
+          "date": "1920",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "brennan-patrick-1860",
+      "firstName": "Patrick",
+      "surname": "BRENNAN",
+      "sex": "M",
+      "family": "BRENNAN",
+      "occupation": "Dockworker",
+      "birth": {
+        "date": "1860-03-17",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, births 1860, no. 45",
+          "image": "46"
+        }
+      },
+      "death": {
+        "date": "1922-09-27",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, deaths 1922, no. 35",
+          "image": "36"
+        }
+      },
+      "stories": [
+        {
+          "title": "Two days early",
+          "date": "1884",
+          "text": "Patrick reached the port two days early and gave his berth to a family in a hurry. On the next ship he met Bridget.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1884",
+          "place": "newyork",
+          "note": "Finds work on the docks.",
+          "record": {
+            "source": "Passenger lists, port of New York, 1820-1897 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/passengerlistsof0488unit"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/brennan-patrick-1860-1.jpg",
+          "caption": "Portrait",
+          "date": "1912",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "doyle-bridget-1864",
+      "firstName": "Bridget",
+      "surname": "DOYLE",
+      "sex": "F",
+      "family": "DOYLE",
+      "occupation": "Domestic servant",
+      "birth": {
+        "date": "1864-02-02",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, births 1864, no. 167",
+          "image": "78"
+        }
+      },
+      "death": {
+        "date": "1935-01-06",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, deaths 1935, no. 157",
+          "image": "68"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1884",
+          "place": "newyork",
+          "note": "Same ship as Patrick.",
+          "record": {
+            "source": "Passenger lists, port of New York, 1820-1897 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/passengerlistsof0488unit"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/doyle-bridget-1864-1.jpg",
+          "caption": "Portrait",
+          "date": "~1886",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "callahan-michael-1866",
+      "firstName": "Michael",
+      "surname": "CALLAHAN",
+      "sex": "M",
+      "family": "CALLAHAN",
+      "occupation": "Stonecutter",
+      "birth": {
+        "date": "1866-09-29",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, births 1866, no. 14",
+          "image": "15"
+        }
+      },
+      "death": {
+        "date": "1941-10-18",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 1941, no. 4",
+          "image": "5"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1921",
+          "place": "chicago",
+          "note": "Joins his children."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/callahan-michael-1866-1.jpg",
+          "caption": "Portrait",
+          "date": "1925",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "sheehan-margaret-1870",
+      "firstName": "Margaret",
+      "surname": "SHEEHAN",
+      "sex": "F",
+      "family": "SHEEHAN",
+      "occupation": "Lacemaker",
+      "birth": {
+        "date": "1870-12-27",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, births 1870, no. 139",
+          "image": "50"
+        }
+      },
+      "death": {
+        "date": "1947-08-15",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 1947, no. 129",
+          "image": "40"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1921",
+          "place": "chicago",
+          "note": "Joins her children with Michael."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/sheehan-margaret-1870-1.jpg",
+          "caption": "Portrait",
+          "date": "1940",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "callahan-william-1895",
+      "firstName": "William",
+      "surname": "CALLAHAN",
+      "sex": "M",
+      "family": "CALLAHAN",
+      "occupation": "Tram driver",
+      "birth": {
+        "date": "1895-06-21",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, births 1895, no. 14",
+          "image": "15"
+        }
+      },
+      "death": {
+        "date": "1960-02-03",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, deaths 1960, no. 4",
+          "image": "5"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1912",
+          "place": "chicago",
+          "note": "The first to leave.",
+          "record": {
+            "source": "Chicago city directory, 1911 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/lakesideannualdi1911unse"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/callahan-william-1895-1.jpg",
+          "caption": "Portrait",
+          "date": "1930",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hayes-abram",
+      "firstName": "Abram",
+      "surname": "HAYES",
+      "sex": "M",
+      "family": "HAYES",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "~1832",
+        "place": "richmond",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1899-05-28",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, deaths 1899, no. 6",
+          "image": "7"
+        }
+      },
+      "stories": [
+        {
+          "title": "A name on the record",
+          "date": "1870",
+          "text": "Born into slavery in Virginia and sold to Mississippi as a child, Abram first appears under his own name in the 1870 census. The census taker asked how to spell it. \"Like a free man's,\" he said.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "census",
+          "date": "1870",
+          "place": "greenwood",
+          "note": "With Dinah and Moses, aged 8.",
+          "record": {
+            "source": "United States census, Mississippi, 1870 (real record linked as an example, unrelated to this invented family)",
+            "url": "https://archive.org/details/populationschedu0728unit"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/hayes-abram-1.jpg",
+          "caption": "Portrait",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "freeman-dinah",
+      "firstName": "Dinah",
+      "surname": "FREEMAN",
+      "sex": "F",
+      "family": "FREEMAN",
+      "birth": {
+        "date": "~1840",
+        "place": "greenwood",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1904-08-19",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, deaths 1904, no. 143",
+          "image": "54"
+        }
+      },
+      "stories": [
+        {
+          "title": "Married a second time",
+          "date": "1866",
+          "text": "Dinah and Abram had been living together for five years when the law finally let them marry. She insisted on a proper party, with their son Moses in the front row.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/freeman-dinah-1.jpg",
+          "caption": "Portrait",
+          "date": "~1880",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "booker-george",
+      "firstName": "George",
+      "surname": "BOOKER",
+      "sex": "M",
+      "family": "BOOKER",
+      "occupation": "Carpenter",
+      "birth": {
+        "date": "~1843",
+        "place": "memphis",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1913-02-12",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1913, no. 138",
+          "image": "49"
+        }
+      },
+      "stories": [
+        {
+          "title": "The blue uniform",
+          "date": "1864",
+          "text": "George joined the Union army as soon as he could. He kept his blue jacket all his life and wore it every year on the day freedom was celebrated.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "military",
+          "date": "1864",
+          "place": "memphis",
+          "note": "Soldier in the Union army.",
+          "record": {
+            "source": "Fictional archives, Memphis, military register 1864, no. 147",
+            "image": "58"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/booker-george-1.jpg",
+          "caption": "Portrait",
+          "date": "1895",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lewis-martha",
+      "firstName": "Martha",
+      "surname": "LEWIS",
+      "sex": "F",
+      "family": "LEWIS",
+      "occupation": "Cook",
+      "birth": {
+        "date": "~1848",
+        "place": "memphis",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1920-11-27",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1920, no. 18",
+          "image": "19"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/lewis-martha-1.jpg",
+          "caption": "Portrait",
+          "date": "~1868",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "winston-samuel",
+      "firstName": "Samuel",
+      "surname": "WINSTON",
+      "sex": "M",
+      "family": "WINSTON",
+      "occupation": "Printer",
+      "birth": {
+        "date": "~1849",
+        "place": "memphis",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1918-10-20",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1918, no. 176",
+          "image": "87"
+        }
+      },
+      "stories": [
+        {
+          "title": "Letters of lead",
+          "date": "1881",
+          "text": "At night Samuel printed a small neighbourhood newspaper. He set the headlines in mismatched type, which gave every issue a festive look.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/winston-samuel-1.jpg",
+          "caption": "Portrait",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "grant-louisa",
+      "firstName": "Louisa",
+      "surname": "GRANT",
+      "sex": "F",
+      "family": "GRANT",
+      "birth": {
+        "date": "~1855",
+        "place": "memphis",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1930-04-09",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, deaths 1930, no. 176",
+          "image": "87"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/grant-louisa-1.jpg",
+          "caption": "Portrait",
+          "date": "~1875",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "lindgren-johan-1824",
+      "firstName": "Johan",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Farmer",
+      "birth": {
+        "date": "1824-01-30",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1824, no. 174",
+          "image": "85"
+        }
+      },
+      "death": {
+        "date": "1893-10-10",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1893, no. 164",
+          "image": "75"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-johan-1824-1.jpg",
+          "caption": "Portrait",
+          "date": "~1864",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "ekman-brita-1829",
+      "firstName": "Brita",
+      "surname": "EKMAN",
+      "sex": "F",
+      "family": "EKMAN",
+      "birth": {
+        "date": "1829-05-05",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1829, no. 154",
+          "image": "65"
+        }
+      },
+      "death": {
+        "date": "1901-03-31",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1901, no. 144",
+          "image": "55"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/ekman-brita-1829-1.jpg",
+          "caption": "Portrait",
+          "date": "~1866",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "ostberg-per-1830",
+      "firstName": "Per",
+      "surname": "OSTBERG",
+      "sex": "M",
+      "family": "OSTBERG",
+      "occupation": "Miller",
+      "birth": {
+        "date": "1830-06-18",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1830, no. 27",
+          "image": "28"
+        }
+      },
+      "death": {
+        "date": "1904-01-09",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1904, no. 17",
+          "image": "18"
+        }
+      }
+    },
+    {
+      "id": "nordin-maja-1834",
+      "firstName": "Maja",
+      "surname": "NORDIN",
+      "sex": "F",
+      "family": "NORDIN",
+      "birth": {
+        "date": "1834-12-13",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1834, no. 95",
+          "image": "6"
+        }
+      },
+      "death": {
+        "date": "1910-07-07",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1910, no. 85",
+          "image": "86"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/nordin-maja-1834-1.jpg",
+          "caption": "Portrait",
+          "date": "~1868",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "dahlin-jonas-1838",
+      "firstName": "Jonas",
+      "surname": "DAHLIN",
+      "sex": "M",
+      "family": "DAHLIN",
+      "occupation": "Carpenter",
+      "birth": {
+        "date": "1838-04-09",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1838, no. 53",
+          "image": "54"
+        }
+      },
+      "death": {
+        "date": "1915-11-03",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 1915, no. 43",
+          "image": "44"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1888",
+          "place": "willmar",
+          "note": "Sells everything to pay for the crossing."
+        }
+      ]
+    },
+    {
+      "id": "holm-karin-1843",
+      "firstName": "Karin",
+      "surname": "HOLM",
+      "sex": "F",
+      "family": "HOLM",
+      "birth": {
+        "date": "1843-08-15",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1843, no. 31",
+          "image": "32"
+        }
+      },
+      "death": {
+        "date": "1921-02-25",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, deaths 1921, no. 21",
+          "image": "22"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/holm-karin-1843-1.jpg",
+          "caption": "Portrait",
+          "date": "~1864",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "brennan-cornelius",
+      "firstName": "Cornelius",
+      "surname": "BRENNAN",
+      "sex": "M",
+      "family": "BRENNAN",
+      "occupation": "Day labourer",
+      "birth": {
+        "date": "~1826",
+        "place": "cork",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1891-04-06",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, deaths 1891, no. 103",
+          "image": "14"
+        }
+      }
+    },
+    {
+      "id": "murphy-honora",
+      "firstName": "Honora",
+      "surname": "MURPHY",
+      "sex": "F",
+      "family": "MURPHY",
+      "birth": {
+        "date": "~1832",
+        "place": "cork",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1899-12-29",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, deaths 1899, no. 127",
+          "image": "38"
+        }
+      }
+    },
+    {
+      "id": "doyle-timothy",
+      "firstName": "Timothy",
+      "surname": "DOYLE",
+      "sex": "M",
+      "family": "DOYLE",
+      "occupation": "Fisherman",
+      "birth": {
+        "date": "~1830",
+        "place": "cork",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1888-09-14",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, deaths 1888, no. 96",
+          "image": "7"
+        }
+      }
+    },
+    {
+      "id": "barry-ellen",
+      "firstName": "Ellen",
+      "surname": "BARRY",
+      "sex": "F",
+      "family": "BARRY",
+      "birth": {
+        "date": "~1836",
+        "place": "cork",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1905-06-16",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, deaths 1905, no. 85",
+          "image": "86"
+        }
+      }
+    },
+    {
+      "id": "callahan-daniel",
+      "firstName": "Daniel",
+      "surname": "CALLAHAN",
+      "sex": "M",
+      "family": "CALLAHAN",
+      "occupation": "Stonecutter",
+      "birth": {
+        "date": "~1835",
+        "place": "cork",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1901-02-22",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, deaths 1901, no. 94",
+          "image": "5"
+        }
+      }
+    },
+    {
+      "id": "lynch-catherine",
+      "firstName": "Catherine",
+      "surname": "LYNCH",
+      "sex": "F",
+      "family": "LYNCH",
+      "birth": {
+        "date": "~1840",
+        "place": "cork",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1912-05-19",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, deaths 1912, no. 82",
+          "image": "83"
+        }
+      }
+    },
+    {
+      "id": "lindgren-magnus-1795",
+      "firstName": "Magnus",
+      "surname": "LINDGREN",
+      "sex": "M",
+      "family": "LINDGREN",
+      "occupation": "Soldier",
+      "birth": {
+        "date": "1795-11-17",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1795, no. 64",
+          "image": "65"
+        }
+      },
+      "death": {
+        "date": "1868-04-25",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1868, no. 54",
+          "image": "55"
+        }
+      },
+      "stories": [
+        {
+          "title": "The soldier's name",
+          "date": "1821",
+          "text": "There were already nine men called Magnus in the regiment. This one was given the name Lindgren, \"linden branch\", after the tree in front of his farm. His children kept it.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Swedish National Archives, search (real record linked as an example, unrelated to this invented family)",
+          "url": "https://sok.riksarkivet.se/"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/lindgren-magnus-1795-1.jpg",
+          "caption": "Portrait",
+          "date": "~1862",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "berglund-stina-1800",
+      "firstName": "Stina",
+      "surname": "BERGLUND",
+      "sex": "F",
+      "family": "BERGLUND",
+      "birth": {
+        "date": "1800-02-08",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, births 1800, no. 63",
+          "image": "64"
+        }
+      },
+      "death": {
+        "date": "1877-09-12",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, deaths 1877, no. 53",
+          "image": "54"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/berglund-stina-1800-1.jpg",
+          "caption": "Portrait",
+          "date": "~1864",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "brennan-denis",
+      "firstName": "Denis",
+      "surname": "BRENNAN",
+      "sex": "M",
+      "family": "BRENNAN",
+      "occupation": "Day labourer",
+      "birth": {
+        "date": "~1795",
+        "place": "cork",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "~1847",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, deaths 1847, no. 104",
+          "image": "15"
+        }
+      },
+      "stories": [
+        {
+          "title": "Denis's fiddle",
+          "date": "1840",
+          "text": "Denis played the fiddle at weddings and was paid in potatoes. The instrument vanished during the famine, but the Brennans of Chicago still whistle one of his tunes.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "keane-mary",
+      "firstName": "Mary",
+      "surname": "KEANE",
+      "sex": "F",
+      "family": "KEANE",
+      "birth": {
+        "date": "~1800",
+        "place": "cork",
+        "note": "From the age given at her marriage."
+      },
+      "death": {
+        "date": "1871-03-23",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, deaths 1871, no. 60",
+          "image": "61"
+        }
+      }
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-ortega-daniel--hayes-naomi",
+      "partners": [
+        "ortega-daniel",
+        "hayes-naomi"
+      ],
+      "children": [
+        "ortega-leo",
+        "ortega-ruby"
+      ],
+      "marriage": {
+        "date": "2017-09-16",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, marriages 2017, no. 32",
+          "image": "33"
+        }
+      }
+    },
+    {
+      "id": "u-hayes-julian--morgan-tessa",
+      "partners": [
+        "hayes-julian",
+        "morgan-tessa"
+      ],
+      "children": [
+        "hayes-miles"
+      ],
+      "marriage": {
+        "date": "2013-06-22",
+        "place": "minneapolis"
+      }
+    },
+    {
+      "id": "u-hayes-marcus--lindgren-karen",
+      "partners": [
+        "hayes-marcus",
+        "lindgren-karen"
+      ],
+      "children": [
+        "hayes-julian",
+        "hayes-naomi",
+        "hayes-grace"
+      ],
+      "marriage": {
+        "date": "1984-06-23",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "u-foster-raymond--hayes-lorraine",
+      "partners": [
+        "foster-raymond",
+        "hayes-lorraine"
+      ],
+      "children": [
+        "foster-andre",
+        "foster-denise"
+      ],
+      "marriage": {
+        "date": "1974-08-17",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "u-foster-andre--banks-nicole",
+      "partners": [
+        "foster-andre",
+        "banks-nicole"
+      ],
+      "children": [
+        "foster-maya",
+        "foster-isaiah"
+      ],
+      "marriage": {
+        "date": "2005-05-28",
+        "place": "chicago"
+      },
+      "photos": [
+        {
+          "file": "img/people/foster-andre-2.jpg",
+          "caption": "Wedding",
+          "date": "2005",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-hayes-calvin--price-yolanda",
+      "partners": [
+        "hayes-calvin",
+        "price-yolanda"
+      ],
+      "children": [
+        "hayes-jordan",
+        "hayes-kayla"
+      ],
+      "marriage": {
+        "date": "1988-07-09",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "u-lindgren-steven--petersen-judy",
+      "partners": [
+        "lindgren-steven",
+        "petersen-judy"
+      ],
+      "children": [
+        "lindgren-eric",
+        "lindgren-kristin"
+      ],
+      "marriage": {
+        "date": "1977-05-14",
+        "place": "minneapolis"
+      }
+    },
+    {
+      "id": "u-lindgren-eric--walsh-megan",
+      "partners": [
+        "lindgren-eric",
+        "walsh-megan"
+      ],
+      "children": [
+        "lindgren-owen"
+      ],
+      "marriage": {
+        "date": "2009-08-29",
+        "place": "minneapolis"
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-eric-2.jpg",
+          "caption": "Wedding",
+          "date": "2009",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-hayes-walter-1926--booker-dorothy-1929",
+      "partners": [
+        "hayes-walter-1926",
+        "booker-dorothy-1929"
+      ],
+      "children": [
+        "hayes-lorraine",
+        "hayes-marcus",
+        "hayes-calvin"
+      ],
+      "marriage": {
+        "date": "1950-06-10",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, marriages 1950, no. 135",
+          "image": "46"
+        }
+      }
+    },
+    {
+      "id": "u-lindgren-carl-1924--brennan-rosemary-1927",
+      "partners": [
+        "lindgren-carl-1924",
+        "brennan-rosemary-1927"
+      ],
+      "children": [
+        "lindgren-steven",
+        "lindgren-karen",
+        "lindgren-maureen"
+      ],
+      "marriage": {
+        "date": "1949-09-03",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, marriages 1949, no. 110",
+          "image": "21"
+        }
+      }
+    },
+    {
+      "id": "u-parker-leon-1917--hayes-ruth-1921",
+      "partners": [
+        "parker-leon-1917",
+        "hayes-ruth-1921"
+      ],
+      "children": [
+        "parker-vernon-1944"
+      ],
+      "marriage": {
+        "date": "1941-07-19",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, marriages 1941, no. 59",
+          "image": "60"
+        }
+      }
+    },
+    {
+      "id": "u-booker-harold-1925--clark-vivian-1930",
+      "partners": [
+        "booker-harold-1925",
+        "clark-vivian-1930"
+      ],
+      "children": [
+        "booker-miriam"
+      ],
+      "marriage": {
+        "date": "1953-05-02",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, marriages 1953, no. 178",
+          "image": "89"
+        }
+      }
+    },
+    {
+      "id": "u-lindgren-arne-1920--halvorsen-betty-1925",
+      "partners": [
+        "lindgren-arne-1920",
+        "halvorsen-betty-1925"
+      ],
+      "children": [
+        "lindgren-gary"
+      ],
+      "marriage": {
+        "date": "1946-10-12",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, marriages 1946, no. 106",
+          "image": "17"
+        }
+      }
+    },
+    {
+      "id": "u-lindgren-gary--berg-linda",
+      "partners": [
+        "lindgren-gary",
+        "berg-linda"
+      ],
+      "children": [
+        "lindgren-cody",
+        "lindgren-heather"
+      ],
+      "marriage": {
+        "date": "1979-06-30",
+        "place": "willmar"
+      }
+    },
+    {
+      "id": "u-brennan-john-1921--nowak-helen-1924",
+      "partners": [
+        "brennan-john-1921",
+        "nowak-helen-1924"
+      ],
+      "children": [
+        "brennan-kathleen",
+        "brennan-peter"
+      ],
+      "marriage": {
+        "date": "1947-04-19",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, marriages 1947, no. 22",
+          "image": "23"
+        }
+      }
+    },
+    {
+      "id": "u-brennan-peter--ward-susan",
+      "partners": [
+        "brennan-peter",
+        "ward-susan"
+      ],
+      "children": [
+        "brennan-colin"
+      ],
+      "marriage": {
+        "date": "1981-10-03",
+        "place": "chicago"
+      }
+    },
+    {
+      "id": "u-hayes-isaiah-1895--tatum-lula-1899",
+      "partners": [
+        "hayes-isaiah-1895",
+        "tatum-lula-1899"
+      ],
+      "children": [
+        "hayes-ruth-1921",
+        "hayes-james-1923",
+        "hayes-walter-1926"
+      ],
+      "marriage": {
+        "date": "1919-12-20",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, marriages 1919, no. 10",
+          "image": "11"
+        }
+      }
+    },
+    {
+      "id": "u-booker-clarence-1897--gaines-ida-1903",
+      "partners": [
+        "booker-clarence-1897",
+        "gaines-ida-1903"
+      ],
+      "children": [
+        "booker-harold-1925",
+        "booker-dorothy-1929"
+      ],
+      "marriage": {
+        "date": "1924-06-07",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, marriages 1924, no. 136",
+          "image": "47"
+        }
+      }
+    },
+    {
+      "id": "u-lindgren-nils-1888--ostberg-hilda-1894",
+      "partners": [
+        "lindgren-nils-1888",
+        "ostberg-hilda-1894"
+      ],
+      "children": [
+        "lindgren-edith-1918",
+        "lindgren-arne-1920",
+        "lindgren-carl-1924"
+      ],
+      "marriage": {
+        "date": "1917-10-06",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, marriages 1917, no. 2",
+          "image": "3"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/lindgren-nils-1888-2.jpg",
+          "caption": "The couple at the farm",
+          "date": "1941",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-brennan-thomas-1893--callahan-nora-1898",
+      "partners": [
+        "brennan-thomas-1893",
+        "callahan-nora-1898"
+      ],
+      "children": [
+        "brennan-john-1921",
+        "brennan-eileen-1924",
+        "brennan-rosemary-1927"
+      ],
+      "marriage": {
+        "date": "1920-05-15",
+        "place": "chicago",
+        "record": {
+          "source": "Fictional archives, Chicago, marriages 1920, no. 85",
+          "image": "86"
+        }
+      }
+    },
+    {
+      "id": "u-hayes-moses--coleman-hattie",
+      "partners": [
+        "hayes-moses",
+        "coleman-hattie"
+      ],
+      "children": [
+        "hayes-isaiah-1895",
+        "hayes-otis-1898"
+      ],
+      "marriage": {
+        "date": "1889-01-10",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, marriages 1889, no. 133",
+          "image": "44"
+        }
+      }
+    },
+    {
+      "id": "u-tatum-robert--reed-viola-1875",
+      "partners": [
+        "tatum-robert",
+        "reed-viola-1875"
+      ],
+      "children": [
+        "tatum-lula-1899"
+      ],
+      "marriage": {
+        "date": "1896-12-24",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, marriages 1896, no. 152",
+          "image": "63"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/tatum-robert-2.jpg",
+          "caption": "In front of the house",
+          "date": "1937",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-booker-henry-1868--mosby-sarah-1874",
+      "partners": [
+        "booker-henry-1868",
+        "mosby-sarah-1874"
+      ],
+      "children": [
+        "booker-clarence-1897"
+      ],
+      "marriage": {
+        "date": "1894-04-14",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, marriages 1894, no. 130",
+          "image": "41"
+        }
+      }
+    },
+    {
+      "id": "u-gaines-elijah-1872--winston-cora-1879",
+      "partners": [
+        "gaines-elijah-1872",
+        "winston-cora-1879"
+      ],
+      "children": [
+        "gaines-ida-1903"
+      ],
+      "marriage": {
+        "date": "1900-09-05",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, marriages 1900, no. 106",
+          "image": "17"
+        }
+      }
+    },
+    {
+      "id": "u-lindgren-anders-1855--sjoberg-kristina-1860",
+      "partners": [
+        "lindgren-anders-1855",
+        "sjoberg-kristina-1860"
+      ],
+      "children": [
+        "lindgren-nils-1888",
+        "lindgren-elin-1893"
+      ],
+      "marriage": {
+        "date": "1884-11-01",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, marriages 1884, no. 143",
+          "image": "54"
+        }
+      }
+    },
+    {
+      "id": "u-ostberg-erik-1861--dahlin-anna-1868",
+      "partners": [
+        "ostberg-erik-1861",
+        "dahlin-anna-1868"
+      ],
+      "children": [
+        "ostberg-gustav-1891",
+        "ostberg-hilda-1894"
+      ],
+      "marriage": {
+        "date": "1890-06-21",
+        "place": "willmar",
+        "record": {
+          "source": "Fictional archives, Willmar, marriages 1890, no. 16",
+          "image": "17"
+        }
+      }
+    },
+    {
+      "id": "u-brennan-patrick-1860--doyle-bridget-1864",
+      "partners": [
+        "brennan-patrick-1860",
+        "doyle-bridget-1864"
+      ],
+      "children": [
+        "brennan-daniel-1889",
+        "brennan-thomas-1893"
+      ],
+      "marriage": {
+        "date": "1886-05-08",
+        "place": "newyork",
+        "record": {
+          "source": "Fictional archives, New York, marriages 1886, no. 136",
+          "image": "47"
+        }
+      }
+    },
+    {
+      "id": "u-callahan-michael-1866--sheehan-margaret-1870",
+      "partners": [
+        "callahan-michael-1866",
+        "sheehan-margaret-1870"
+      ],
+      "children": [
+        "callahan-william-1895",
+        "callahan-nora-1898"
+      ],
+      "marriage": {
+        "date": "1893-02-11",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, marriages 1893, no. 17",
+          "image": "18"
+        }
+      }
+    },
+    {
+      "id": "u-hayes-abram--freeman-dinah",
+      "partners": [
+        "hayes-abram",
+        "freeman-dinah"
+      ],
+      "children": [
+        "hayes-moses"
+      ],
+      "marriage": {
+        "date": "1866-07-01",
+        "place": "greenwood",
+        "record": {
+          "source": "Fictional archives, Greenwood, marriages 1866, no. 33",
+          "image": "34"
+        }
+      }
+    },
+    {
+      "id": "u-booker-george--lewis-martha",
+      "partners": [
+        "booker-george",
+        "lewis-martha"
+      ],
+      "children": [
+        "booker-henry-1868"
+      ],
+      "marriage": {
+        "date": "1866-12-25",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, marriages 1866, no. 130",
+          "image": "41"
+        }
+      }
+    },
+    {
+      "id": "u-winston-samuel--grant-louisa",
+      "partners": [
+        "winston-samuel",
+        "grant-louisa"
+      ],
+      "children": [
+        "winston-cora-1879"
+      ],
+      "marriage": {
+        "date": "1876-02-10",
+        "place": "memphis",
+        "record": {
+          "source": "Fictional archives, Memphis, marriages 1876, no. 86",
+          "image": "87"
+        }
+      }
+    },
+    {
+      "id": "u-lindgren-johan-1824--ekman-brita-1829",
+      "partners": [
+        "lindgren-johan-1824",
+        "ekman-brita-1829"
+      ],
+      "children": [
+        "lindgren-anders-1855"
+      ],
+      "marriage": {
+        "date": "1850-10-26",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, marriages 1850, no. 42",
+          "image": "43"
+        }
+      }
+    },
+    {
+      "id": "u-ostberg-per-1830--nordin-maja-1834",
+      "partners": [
+        "ostberg-per-1830",
+        "nordin-maja-1834"
+      ],
+      "children": [
+        "ostberg-erik-1861"
+      ],
+      "marriage": {
+        "date": "1857-06-24",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, marriages 1857, no. 166",
+          "image": "77"
+        }
+      }
+    },
+    {
+      "id": "u-dahlin-jonas-1838--holm-karin-1843",
+      "partners": [
+        "dahlin-jonas-1838",
+        "holm-karin-1843"
+      ],
+      "children": [
+        "dahlin-anna-1868"
+      ],
+      "marriage": {
+        "date": "1864-10-15",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, marriages 1864, no. 38",
+          "image": "39"
+        }
+      }
+    },
+    {
+      "id": "u-brennan-cornelius--murphy-honora",
+      "partners": [
+        "brennan-cornelius",
+        "murphy-honora"
+      ],
+      "children": [
+        "brennan-patrick-1860"
+      ],
+      "marriage": {
+        "date": "1853-02-07",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, marriages 1853, no. 84",
+          "image": "85"
+        }
+      }
+    },
+    {
+      "id": "u-doyle-timothy--barry-ellen",
+      "partners": [
+        "doyle-timothy",
+        "barry-ellen"
+      ],
+      "children": [
+        "doyle-bridget-1864"
+      ],
+      "marriage": {
+        "date": "1858-11-20",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, marriages 1858, no. 65",
+          "image": "66"
+        }
+      }
+    },
+    {
+      "id": "u-callahan-daniel--lynch-catherine",
+      "partners": [
+        "callahan-daniel",
+        "lynch-catherine"
+      ],
+      "children": [
+        "callahan-michael-1866"
+      ],
+      "marriage": {
+        "date": "1862-11-08",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, marriages 1862, no. 30",
+          "image": "31"
+        }
+      }
+    },
+    {
+      "id": "u-lindgren-magnus-1795--berglund-stina-1800",
+      "partners": [
+        "lindgren-magnus-1795",
+        "berglund-stina-1800"
+      ],
+      "children": [
+        "lindgren-johan-1824"
+      ],
+      "marriage": {
+        "date": "1821-12-27",
+        "place": "vaxjo",
+        "record": {
+          "source": "Fictional archives, Växjö, marriages 1821, no. 171",
+          "image": "82"
+        }
+      }
+    },
+    {
+      "id": "u-brennan-denis--keane-mary",
+      "partners": [
+        "brennan-denis",
+        "keane-mary"
+      ],
+      "children": [
+        "brennan-cornelius"
+      ],
+      "marriage": {
+        "date": "1822-01-22",
+        "place": "cork",
+        "record": {
+          "source": "Fictional archives, Cork, marriages 1822, no. 78",
+          "image": "79"
+        }
+      }
+    }
+  ]
+}

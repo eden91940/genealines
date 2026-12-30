@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Diaporama – Arbre généalogique</title>
+<title>Slideshow – Family tree</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0f1720">
@@ -11,56 +11,56 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="css/diaporama.css">
-<link rel="stylesheet" href="css/langue.css">
-<!-- Tous les modules de la page, demandés ensemble plutôt qu'en cascade (contrôlé par outils/tester_securite.mjs) -->
-<link rel="modulepreload" href="js/diaporama.js">
-<link rel="modulepreload" href="js/langue.js">
-<link rel="modulepreload" href="js/langues.js">
-<link rel="modulepreload" href="js/reglages.js">
-<link rel="modulepreload" href="js/traduire.js">
-<link rel="modulepreload" href="js/texte.js">
-<link rel="modulepreload" href="js/choix-langue.js">
-<link rel="modulepreload" href="js/fond-carte.js">
-<link rel="modulepreload" href="js/arbre.js">
-<link rel="modulepreload" href="js/vivants.js">
-<link rel="modulepreload" href="js/annees.js">
-<link rel="modulepreload" href="js/parente.js">
-<link rel="modulepreload" href="js/parente-grammaires.js">
-<link rel="modulepreload" href="js/familles.js">
+<link rel="stylesheet" href="css/slideshow.css">
+<link rel="stylesheet" href="css/language.css">
+<!-- All the modules of the page, requested together rather than in a cascade (checked by tools/test_security.mjs) -->
+<link rel="modulepreload" href="js/slideshow.js">
+<link rel="modulepreload" href="js/language.js">
+<link rel="modulepreload" href="js/languages.js">
+<link rel="modulepreload" href="js/settings.js">
+<link rel="modulepreload" href="js/translate.js">
+<link rel="modulepreload" href="js/text.js">
+<link rel="modulepreload" href="js/language-choice.js">
+<link rel="modulepreload" href="js/basemap.js">
+<link rel="modulepreload" href="js/tree.js">
+<link rel="modulepreload" href="js/living.js">
+<link rel="modulepreload" href="js/years.js">
+<link rel="modulepreload" href="js/kinship.js">
+<link rel="modulepreload" href="js/kinship-grammars.js">
+<link rel="modulepreload" href="js/families.js">
 <link rel="modulepreload" href="js/photos.js">
 <link rel="modulepreload" href="js/zoom.js">
 </head>
 <body>
-<div id="carte" aria-hidden="true"></div>
-<div class="voile" aria-hidden="true"></div>
-<div class="neige" id="neige" aria-hidden="true"></div>
-<header class="tete">
-  <a class="accueil" href="./" title="Page d'accueil (Échap)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 8.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8.6"/><path d="M9.5 21v-6h5v6"/></svg><span>Accueil</span></a>
-  <div class="infos"><p class="familles" id="familles"></p><p class="etat"><b id="rang"></b> <span id="saison">Diaporama</span></p></div>
-  <button type="button" class="plein" data-c="plein" title="Plein écran (F)" aria-label="Plein écran"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Plein écran</span></button>
+<div id="map" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<header class="headEl">
+  <a class="home" href="./" title="Home page (Esc)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 8.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8.6"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></a>
+  <div class="info"><p class="families" id="families"></p><p class="state"><b id="rank"></b> <span id="season">Slideshow</span></p></div>
+  <button type="button" class="full" data-c="full" title="Full screen (F)" aria-label="Full screen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button>
 </header>
-<main id="diapo"></main>
-<aside class="qr" id="qr" title="Touche Q pour masquer">
+<main id="slides"></main>
+<aside class="qr" id="qr" title="Press Q to hide">
   <div id="qr-code"></div>
-  <p>Explore l'arbre sur ton téléphone<small id="qr-adresse"></small></p>
+  <p>Explore the tree on your phone<small id="qr-address"></small></p>
 </aside>
 <small class="osm"><a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></small>
-<footer class="bande">
-  <div class="avance" aria-hidden="true"><i id="avance"></i></div>
-  <div class="cmd" role="group" aria-label="Commandes du diaporama">
-    <button type="button" data-c="prec" aria-label="Précédent" title="Précédent (flèche gauche)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button type="button" data-c="pause" class="pause" aria-label="Pause" title="Pause (Espace)"><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="ic i-lire" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
-    <button type="button" data-c="suiv" aria-label="Suivant" title="Suivant (flèche droite)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<footer class="band">
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+  <div class="cmd" role="group" aria-label="Slideshow controls">
+    <button type="button" data-c="prev" aria-label="Previous" title="Previous (left arrow)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" data-c="pause" class="pause" aria-label="Pause" title="Pause (Space)"><svg class="ic i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5v14M15.5 5v14"/></svg><svg class="ic i-read" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+    <button type="button" data-c="following" aria-label="Next" title="Next (right arrow)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-  <div class="ligne" id="ligne" role="group"></div>
-  <nav class="vues" aria-labelledby="voir">
-    <span id="voir"></span>
-    <a data-v="chart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Plan</a><a data-v="couples"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Couples</a><a data-v="map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>Carte</a>
+  <div class="line" id="line" role="group"></div>
+  <nav class="views" aria-labelledby="see">
+    <span id="see"></span>
+    <a data-v="chart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>Chart</a><a data-v="couples"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Couples</a><a data-v="map"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/></svg>Map</a>
   </nav>
 </footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
-<script type="module" src="js/diaporama.js"></script>
+<script type="module" src="js/slideshow.js"></script>
 </body>
 </html>

@@ -1,0 +1,730 @@
+{
+  "meta": {
+    "title": "Riou, Tanguy, Kermarec, Lanval",
+    "fictional": true,
+    "subtitle": "An invented family from Brittany",
+    "root": "riou-maelle",
+    "partners": [
+      "santoro-paolo"
+    ],
+    "otherTrees": {
+      "santoro-bellini": {
+        "families": {
+          "SANTORO": {
+            "color": "#3f7d4e"
+          },
+          "BELLINI": {
+            "color": "#b07d2b"
+          },
+          "MARCHETTI": {
+            "color": "#2f5d8c"
+          },
+          "FONTANA": {
+            "color": "#8c2f39"
+          }
+        }
+      }
+    },
+    "families": {
+      "RIOU": {
+        "color": "#2f5d8c",
+        "description": "An invented family of fishermen from Douarnenez."
+      },
+      "TANGUY": {
+        "color": "#8c2f39",
+        "description": "An invented family from Quimper."
+      },
+      "KERMAREC": {
+        "color": "#b07d2b",
+        "description": "An invented family from Brest."
+      },
+      "LANVAL": {
+        "color": "#3f7d4e",
+        "description": "An invented family from Nantes."
+      }
+    },
+    "hideLiving": false,
+    "contact": "admin@example.org",
+    "contactName": "Camille"
+  },
+  "places": {
+    "brest": {
+      "name": "Brest",
+      "detail": "Finistère",
+      "country": "FR",
+      "region": "Finistère",
+      "lat": 48.3904,
+      "lon": -4.4861
+    },
+    "douarnenez": {
+      "name": "Douarnenez",
+      "detail": "Finistère",
+      "country": "FR",
+      "region": "Finistère",
+      "lat": 48.0925,
+      "lon": -4.3283
+    },
+    "nantes": {
+      "name": "Nantes",
+      "detail": "Loire-Atlantique",
+      "country": "FR",
+      "region": "Loire-Atlantique",
+      "lat": 47.2184,
+      "lon": -1.5536
+    },
+    "nice": {
+      "name": "Nice",
+      "detail": "Alpes-Maritimes",
+      "country": "FR",
+      "region": "Alpes-Maritimes",
+      "lat": 43.7102,
+      "lon": 7.262
+    },
+    "quimper": {
+      "name": "Quimper",
+      "detail": "Finistère",
+      "country": "FR",
+      "region": "Finistère",
+      "lat": 47.996,
+      "lon": -4.1024
+    }
+  },
+  "people": [
+    {
+      "id": "riou-maelle",
+      "firstName": "Maëlle",
+      "surname": "RIOU",
+      "sex": "F",
+      "family": "RIOU",
+      "living": true,
+      "birth": {
+        "date": "1991-03-08",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, births 1991, no. 154",
+          "image": "65"
+        }
+      },
+      "stories": [
+        {
+          "title": "The curtain sail",
+          "date": "2002",
+          "text": "At eleven, Maëlle sewed the living-room curtains into a sail for her brother Ewen's dinghy. The dinghy crossed the bay. The living room had no curtains until Christmas.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The upside-down sail",
+          "date": "2017",
+          "text": "Paolo ordered a sail with a big S on it. Maëlle delivered it to Nice and hoisted it upside down. It was still an S. He asked her to dinner.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "A wedding in a squall",
+          "date": "2019",
+          "text": "The downpour began with the first dance. Maëlle had a mainsail strung between two trees, and the party went on beneath it until morning.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2009",
+          "place": "brest",
+          "note": "Learns to design and cut sails."
+        },
+        {
+          "type": "occupation",
+          "date": "2012",
+          "place": "nantes",
+          "note": "First job in a sail loft."
+        },
+        {
+          "type": "occupation",
+          "date": "2016",
+          "place": "douarnenez",
+          "note": "Opens her own sail loft, in her grandfather's harbour."
+        },
+        {
+          "type": "other",
+          "date": "2017",
+          "place": "nice",
+          "note": "Delivers a sail to a skipper called Paolo."
+        }
+      ],
+      "occupation": "Sailmaker",
+      "details": {
+        "Languages": "French, Breton, English",
+        "Interests": "Yacht racing, sewing, Breton dances"
+      },
+      "notes": "A complete example record: stories, facts, journey, details and sources. The people and events are invented; the links in the Sources tab open real records that have nothing to do with them.",
+      "sources": [
+        {
+          "title": "Old parish registers of Brittany, transcripts published in 1894 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/anciensregistre00parigoog"
+        },
+        {
+          "title": "Pages from French parish registers (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_in_France"
+        },
+        {
+          "title": "Finistère departmental archives (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives.finistere.fr/"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/riou-maelle-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "santoro-paolo",
+      "firstName": "Paolo",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "living": true,
+      "birth": {
+        "date": "1990-05-15",
+        "place": "nice"
+      },
+      "otherTree": "santoro-bellini",
+      "occupation": "Skipper",
+      "photos": [
+        {
+          "file": "img/people/santoro-paolo-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "riou-ewen",
+      "firstName": "Ewen",
+      "surname": "RIOU",
+      "sex": "M",
+      "family": "RIOU",
+      "living": true,
+      "birth": {
+        "date": "1994-07-19",
+        "place": "quimper"
+      },
+      "occupation": "Cook",
+      "photos": [
+        {
+          "file": "img/people/riou-ewen-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "riou-alain",
+      "firstName": "Alain",
+      "surname": "RIOU",
+      "sex": "M",
+      "family": "RIOU",
+      "living": true,
+      "birth": {
+        "date": "1961-01-25",
+        "place": "douarnenez"
+      },
+      "occupation": "Fishing boat skipper",
+      "photos": [
+        {
+          "file": "img/people/riou-alain-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "kermarec-nolwenn",
+      "firstName": "Nolwenn",
+      "surname": "KERMAREC",
+      "sex": "F",
+      "family": "KERMAREC",
+      "living": true,
+      "birth": {
+        "date": "1963-10-13",
+        "place": "brest"
+      },
+      "occupation": "Schoolteacher"
+    },
+    {
+      "id": "riou-corentin-1929",
+      "firstName": "Corentin",
+      "surname": "RIOU",
+      "sex": "M",
+      "family": "RIOU",
+      "occupation": "Fishing boat skipper",
+      "birth": {
+        "date": "1929-12-12",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, births 1929, no. 108",
+          "image": "19"
+        }
+      },
+      "death": {
+        "date": "1999-04-01",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, deaths 1999, no. 33",
+          "image": "34"
+        }
+      },
+      "stories": [
+        {
+          "title": "The night without a lighthouse",
+          "date": "1956",
+          "text": "A breakdown puts out the lighthouse while Corentin is heading back to port. The women along the quay light every lamp in their windows, and the boats steer by them.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "occupation",
+          "date": "1955",
+          "place": "douarnenez",
+          "note": "Buys his first boat."
+        }
+      ]
+    },
+    {
+      "id": "tanguy-annaig-1933",
+      "firstName": "Annaïg",
+      "surname": "TANGUY",
+      "sex": "F",
+      "family": "TANGUY",
+      "occupation": "Sardine cannery worker",
+      "birth": {
+        "date": "1933-05-20",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, births 1933, no. 106",
+          "image": "17"
+        }
+      },
+      "death": {
+        "date": "2012-09-09",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, deaths 2012, no. 151",
+          "image": "62"
+        }
+      },
+      "stories": [
+        {
+          "title": "The cannery song",
+          "date": "1954",
+          "text": "At the cannery, Annaïg made up a verse a day to keep the pace. The foreman never realised that the song was about him.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1957",
+          "place": "douarnenez",
+          "note": "Leaves Quimper for the cannery."
+        }
+      ]
+    },
+    {
+      "id": "kermarec-goulven-1931",
+      "firstName": "Goulven",
+      "surname": "KERMAREC",
+      "sex": "M",
+      "family": "KERMAREC",
+      "occupation": "Shipwright",
+      "birth": {
+        "date": "1931-03-03",
+        "place": "brest",
+        "record": {
+          "source": "Fictional archives, Brest, births 1931, no. 68",
+          "image": "69"
+        }
+      },
+      "death": {
+        "date": "2008-11-28",
+        "place": "brest",
+        "record": {
+          "source": "Fictional archives, Brest, deaths 2008, no. 53",
+          "image": "54"
+        }
+      },
+      "stories": [
+        {
+          "title": "The boat in the living room",
+          "date": "1962",
+          "text": "Goulven spent a whole winter building a boat in his living room. In spring it would not fit through the door. He took out the window, then part of the wall.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "lanval-jeanne-1936",
+      "firstName": "Jeanne",
+      "surname": "LANVAL",
+      "sex": "F",
+      "family": "LANVAL",
+      "birth": {
+        "date": "1936-06-16",
+        "place": "nantes",
+        "record": {
+          "source": "Fictional archives, Nantes, births 1936, no. 146",
+          "image": "57"
+        }
+      },
+      "death": {
+        "date": "2020-02-23",
+        "place": "brest",
+        "record": {
+          "source": "Fictional archives, Brest, deaths 2020, no. 131",
+          "image": "42"
+        }
+      }
+    },
+    {
+      "id": "riou-tudal-1899",
+      "firstName": "Tudal",
+      "surname": "RIOU",
+      "sex": "M",
+      "family": "RIOU",
+      "occupation": "Fisherman",
+      "birth": {
+        "date": "1899-02-02",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, births 1899, no. 86",
+          "image": "87"
+        }
+      },
+      "death": {
+        "date": "1957-10-30",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, deaths 1957, no. 71",
+          "image": "72"
+        }
+      },
+      "events": [
+        {
+          "type": "military",
+          "date": "1918",
+          "place": "brest",
+          "note": "Sailor, at nineteen.",
+          "record": {
+            "source": "Fictional archives, Brest, military register 1918, no. 91",
+            "image": "2"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/riou-tudal-1899-1.jpg",
+          "caption": "Portrait",
+          "date": "1918",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "hascoet-soizic-1906",
+      "firstName": "Soizic",
+      "surname": "HASCOET",
+      "sex": "F",
+      "family": "HASCOET",
+      "birth": {
+        "date": "1906-08-18",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, births 1906, no. 40",
+          "image": "41"
+        }
+      },
+      "death": {
+        "date": "1991-12-08",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, deaths 1991, no. 85",
+          "image": "86"
+        }
+      }
+    },
+    {
+      "id": "tanguy-herve-1902",
+      "firstName": "Hervé",
+      "surname": "TANGUY",
+      "sex": "M",
+      "family": "TANGUY",
+      "occupation": "Faience maker",
+      "birth": {
+        "date": "1902-04-24",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, births 1902, no. 18",
+          "image": "19"
+        }
+      },
+      "death": {
+        "date": "1968-07-17",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, deaths 1968, no. 123",
+          "image": "34"
+        }
+      },
+      "stories": [
+        {
+          "title": "The blue cockerel plate",
+          "date": "1928",
+          "text": "Hervé dipped into the wrong pot and painted a cockerel blue from beak to tail. The plate could not be sold and has hung in the family kitchen ever since.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "coadou-maria-1908",
+      "firstName": "Maria",
+      "surname": "COADOU",
+      "sex": "F",
+      "family": "COADOU",
+      "birth": {
+        "date": "1908-09-01",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, births 1908, no. 39",
+          "image": "40"
+        }
+      },
+      "death": {
+        "date": "1996-05-31",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, deaths 1996, no. 54",
+          "image": "55"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/coadou-maria-1908-1.jpg",
+          "caption": "Portrait",
+          "date": "1932",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "riou-youenn-1870",
+      "firstName": "Youenn",
+      "surname": "RIOU",
+      "sex": "M",
+      "family": "RIOU",
+      "occupation": "Fisherman",
+      "birth": {
+        "date": "1870-11-19",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, births 1870, no. 117",
+          "image": "28"
+        }
+      },
+      "death": {
+        "date": "1926-01-06",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, deaths 1926, no. 132",
+          "image": "43"
+        }
+      },
+      "stories": [
+        {
+          "title": "The woollen cap",
+          "date": "1905",
+          "text": "Like many fishermen, Youenn never learned to swim. He said his cap would bring him home. Once the cap was found on the beach, and he turned up an hour later, on foot.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Finistère departmental archives (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives.finistere.fr/"
+        }
+      ]
+    },
+    {
+      "id": "bescond-corentine-1875",
+      "firstName": "Corentine",
+      "surname": "BESCOND",
+      "sex": "F",
+      "family": "BESCOND",
+      "birth": {
+        "date": "1875-03-27",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, births 1875, no. 136",
+          "image": "47"
+        }
+      },
+      "death": {
+        "date": "1950-08-21",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, deaths 1950, no. 1",
+          "image": "2"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/bescond-corentine-1875-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-santoro-paolo--riou-maelle",
+      "partners": [
+        "santoro-paolo",
+        "riou-maelle"
+      ],
+      "marriage": {
+        "date": "2019-08-24",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, marriages 2019, no. 153",
+          "image": "64"
+        }
+      },
+      "children": [],
+      "photos": [
+        {
+          "file": "img/people/santoro-paolo-2.jpg",
+          "caption": "Wedding",
+          "date": "2019-08-24",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-riou-alain--kermarec-nolwenn",
+      "partners": [
+        "riou-alain",
+        "kermarec-nolwenn"
+      ],
+      "marriage": {
+        "date": "1988-05-28",
+        "place": "brest"
+      },
+      "children": [
+        "riou-maelle",
+        "riou-ewen"
+      ]
+    },
+    {
+      "id": "u-riou-corentin-1929--tanguy-annaig-1933",
+      "partners": [
+        "riou-corentin-1929",
+        "tanguy-annaig-1933"
+      ],
+      "marriage": {
+        "date": "1957-07-06",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, marriages 1957, no. 180",
+          "image": "1"
+        }
+      },
+      "children": [
+        "riou-alain"
+      ]
+    },
+    {
+      "id": "u-kermarec-goulven-1931--lanval-jeanne-1936",
+      "partners": [
+        "kermarec-goulven-1931",
+        "lanval-jeanne-1936"
+      ],
+      "marriage": {
+        "date": "1960-04-30",
+        "place": "nantes",
+        "record": {
+          "source": "Fictional archives, Nantes, marriages 1960, no. 60",
+          "image": "61"
+        }
+      },
+      "children": [
+        "kermarec-nolwenn"
+      ]
+    },
+    {
+      "id": "u-riou-tudal-1899--hascoet-soizic-1906",
+      "partners": [
+        "riou-tudal-1899",
+        "hascoet-soizic-1906"
+      ],
+      "marriage": {
+        "date": "1927-11-26",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, marriages 1927, no. 92",
+          "image": "3"
+        }
+      },
+      "children": [
+        "riou-corentin-1929"
+      ]
+    },
+    {
+      "id": "u-tanguy-herve-1902--coadou-maria-1908",
+      "partners": [
+        "tanguy-herve-1902",
+        "coadou-maria-1908"
+      ],
+      "marriage": {
+        "date": "1930-06-21",
+        "place": "quimper",
+        "record": {
+          "source": "Fictional archives, Quimper, marriages 1930, no. 23",
+          "image": "24"
+        }
+      },
+      "children": [
+        "tanguy-annaig-1933"
+      ]
+    },
+    {
+      "id": "u-riou-youenn-1870--bescond-corentine-1875",
+      "partners": [
+        "riou-youenn-1870",
+        "bescond-corentine-1875"
+      ],
+      "marriage": {
+        "date": "1897-02-13",
+        "place": "douarnenez",
+        "record": {
+          "source": "Fictional archives, Douarnenez, marriages 1897, no. 69",
+          "image": "70"
+        }
+      },
+      "children": [
+        "riou-tudal-1899"
+      ]
+    }
+  ]
+}

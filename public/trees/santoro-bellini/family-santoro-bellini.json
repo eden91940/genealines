@@ -1,0 +1,2936 @@
+{
+  "meta": {
+    "title": "Santoro, Bellini, Marchetti, Fontana",
+    "fictional": true,
+    "subtitle": "An invented family from Liguria, Corsica and Nice",
+    "root": "santoro-elena",
+    "partners": [
+      "valmont-camille"
+    ],
+    "otherTrees": {
+      "valmont-keller": {
+        "families": {
+          "VALMONT": {
+            "color": "#8c2f39"
+          },
+          "AUBRAC": {
+            "color": "#3f7d4e"
+          },
+          "KELLER": {
+            "color": "#2f5d8c"
+          },
+          "DELORME": {
+            "color": "#b07d2b"
+          }
+        }
+      },
+      "riou-tanguy": {
+        "families": {
+          "RIOU": {
+            "color": "#2f5d8c"
+          },
+          "TANGUY": {
+            "color": "#8c2f39"
+          },
+          "KERMAREC": {
+            "color": "#b07d2b"
+          },
+          "LANVAL": {
+            "color": "#3f7d4e"
+          }
+        }
+      }
+    },
+    "families": {
+      "SANTORO": {
+        "color": "#3f7d4e",
+        "description": "An invented family of sailors from Camogli."
+      },
+      "BELLINI": {
+        "color": "#b07d2b",
+        "description": "An invented family from Genoa."
+      },
+      "MARCHETTI": {
+        "color": "#2f5d8c",
+        "description": "An invented family from Bastia."
+      },
+      "FONTANA": {
+        "color": "#8c2f39",
+        "description": "An invented family from Calvi."
+      }
+    },
+    "hideLiving": false,
+    "contact": "admin@example.org",
+    "contactName": "Camille"
+  },
+  "places": {
+    "bastia": {
+      "name": "Bastia",
+      "detail": "Haute-Corse",
+      "country": "FR",
+      "region": "Haute-Corse",
+      "lat": 42.697,
+      "lon": 9.4509
+    },
+    "brest": {
+      "name": "Brest",
+      "detail": "Finistère",
+      "country": "FR",
+      "region": "Finistère",
+      "lat": 48.3904,
+      "lon": -4.4861
+    },
+    "calvi": {
+      "name": "Calvi",
+      "detail": "Haute-Corse",
+      "country": "FR",
+      "region": "Haute-Corse",
+      "lat": 42.5667,
+      "lon": 8.757
+    },
+    "camogli": {
+      "name": "Camogli",
+      "detail": "Liguria, Italy",
+      "country": "IT",
+      "region": "Liguria",
+      "lat": 44.3487,
+      "lon": 9.1553
+    },
+    "colmar": {
+      "name": "Colmar",
+      "detail": "Haut-Rhin",
+      "country": "FR",
+      "region": "Haut-Rhin",
+      "lat": 48.0794,
+      "lon": 7.3585
+    },
+    "douarnenez": {
+      "name": "Douarnenez",
+      "detail": "Finistère",
+      "country": "FR",
+      "region": "Finistère",
+      "lat": 48.0925,
+      "lon": -4.3283
+    },
+    "genes": {
+      "name": "Genoa",
+      "detail": "Liguria, Italy",
+      "country": "IT",
+      "region": "Liguria",
+      "lat": 44.4056,
+      "lon": 8.9463
+    },
+    "lyon": {
+      "name": "Lyon",
+      "detail": "Rhône",
+      "country": "FR",
+      "region": "Rhône",
+      "lat": 45.764,
+      "lon": 4.8357
+    },
+    "nantes": {
+      "name": "Nantes",
+      "detail": "Loire-Atlantique",
+      "country": "FR",
+      "region": "Loire-Atlantique",
+      "lat": 47.2184,
+      "lon": -1.5536
+    },
+    "nice": {
+      "name": "Nice",
+      "detail": "Alpes-Maritimes",
+      "country": "FR",
+      "region": "Alpes-Maritimes",
+      "lat": 43.7102,
+      "lon": 7.262
+    },
+    "nuremberg": {
+      "name": "Nuremberg",
+      "detail": "Bavaria, Germany",
+      "country": "DE",
+      "region": "Bavaria",
+      "lat": 49.4521,
+      "lon": 11.0767
+    },
+    "quimper": {
+      "name": "Quimper",
+      "detail": "Finistère",
+      "country": "FR",
+      "region": "Finistère",
+      "lat": 47.996,
+      "lon": -4.1024
+    },
+    "riquewihr": {
+      "name": "Riquewihr",
+      "detail": "Haut-Rhin",
+      "country": "FR",
+      "region": "Haut-Rhin",
+      "lat": 48.1668,
+      "lon": 7.2978
+    },
+    "strasbourg": {
+      "name": "Strasbourg",
+      "detail": "Bas-Rhin",
+      "country": "FR",
+      "region": "Bas-Rhin",
+      "lat": 48.5734,
+      "lon": 7.7521
+    }
+  },
+  "people": [
+    {
+      "id": "santoro-elena",
+      "firstName": "Elena",
+      "surname": "SANTORO",
+      "sex": "F",
+      "family": "SANTORO",
+      "living": true,
+      "birth": {
+        "date": "1987-09-03",
+        "place": "nice",
+        "record": {
+          "source": "Fictional archives, Nice, births 1987, no. 14",
+          "image": "15"
+        }
+      },
+      "stories": [
+        {
+          "title": "The bathtub aquarium",
+          "date": "1995",
+          "text": "At eight, Elena kept a small octopus in the bathtub for three days. It opened the shampoo bottles one by one. Her father André took it back to the harbour with full honours.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Carlo's bottle",
+          "date": "2009",
+          "text": "Diving off Camogli, Elena brought up an old sealed bottle. The paper inside was illegible. She likes to think it was a letter from her grandfather Carlo.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The thirteenth name",
+          "date": "2010",
+          "text": "On her wedding day, her grandmother Rosa brought out the tablecloth with the names, and a needle. Camille had to embroider his own. It reads \"Camile\".",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2005",
+          "place": "genes",
+          "note": "Studies marine biology."
+        },
+        {
+          "type": "occupation",
+          "date": "2009",
+          "place": "camogli",
+          "note": "Spends a year counting fish in the reserve."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "place": "lyon",
+          "note": "Joins Camille; works on the fish of the Rhône."
+        },
+        {
+          "type": "occupation",
+          "date": "2018",
+          "place": "bastia",
+          "note": "Survey of the seagrass meadows."
+        }
+      ],
+      "occupation": "Marine biologist",
+      "details": {
+        "Languages": "French, Italian, English",
+        "Interests": "Diving, drawing seaweed, embroidery",
+        "Distinguishing feature": "Can tell a fish by its shadow"
+      },
+      "notes": "A complete example record: stories, facts, journey, details and sources. The people and events are invented; the links in the Sources tab open real records that have nothing to do with them.",
+      "sources": [
+        {
+          "title": "Baptism register, San Pellegrinetto, 1709 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/File:1709_-_Nascimento_de_Maria_Annunziata_Corsi_(San_Pellegrinetto).jpg"
+        },
+        {
+          "title": "Antenati, the Italian state archives portal (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/"
+        },
+        {
+          "title": "Pages from French parish registers (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_in_France"
+        },
+        {
+          "title": "Pages from parish registers, by country (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_by_country"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-elena-1.jpg",
+          "caption": "Portrait",
+          "date": "2010",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "valmont-camille",
+      "firstName": "Camille",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "living": true,
+      "birth": {
+        "date": "1985-04-12",
+        "place": "lyon"
+      },
+      "otherTree": "valmont-keller",
+      "stories": [
+        {
+          "title": "The forgotten pipe",
+          "date": "1994",
+          "text": "At nine, Camille found a small organ pipe signed by Otto Keller in his grandmother Marthe's attic. He blew into it all summer. The neighbour finally begged for mercy, but Camille had found his trade.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "Platform two",
+          "date": "2009",
+          "text": "At Genoa station, Camille and Elena were waiting for the same train, four hours late. They shared a focaccia and went to the wrong platform together.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The name under the keyboard",
+          "date": "2019",
+          "text": "While taking the Riquewihr organ apart, Camille found a date and two initials: \"O. K., 1926\". He added his own next to them, in pencil, and closed it up again.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1994",
+          "place": "colmar",
+          "note": "A summer with his grandmother Marthe, listening to organs."
+        },
+        {
+          "type": "other",
+          "date": "2003",
+          "place": "strasbourg",
+          "note": "Studies music and woodwork."
+        },
+        {
+          "type": "occupation",
+          "date": "2006",
+          "place": "nuremberg",
+          "note": "Apprentice in an organ workshop."
+        },
+        {
+          "type": "residence",
+          "date": "2011",
+          "place": "lyon",
+          "note": "Opens his workshop in the Croix-Rousse district."
+        },
+        {
+          "type": "occupation",
+          "date": "2019",
+          "place": "riquewihr",
+          "note": "Restores the organ in his ancestors' village."
+        }
+      ],
+      "occupation": "Organ restorer",
+      "details": {
+        "Languages": "French, German, a little Italian",
+        "Interests": "Organs, mountain biking, Alsatian cooking",
+        "Distinguishing feature": "Always whistles an A before talking about tuning"
+      },
+      "notes": "A complete example record: stories, facts, journey, details and sources. The people and events are invented; the links in the Sources tab open real records that have nothing to do with them.",
+      "sources": [
+        {
+          "title": "Baptism register, Lyon, 1788 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lyon_(paroisse_Saint-Pierre_Saint-Saturnin),_69,_bapt%C3%AAme_Joseph_SEVE_19_mai_1788.jpg"
+        },
+        {
+          "title": "Birth register, Lans, 1794 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/File:Lans._Registre_des_naissances._1794.JPG"
+        },
+        {
+          "title": "Baptism register, Schweinfurt, 1788 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/File:1788_Birth_and_Baptismal_Record_of_Johann_Michael_Friedrich_R%C3%BCckert,_Schweinfurt.jpg"
+        },
+        {
+          "title": "Parish register of Benterode, 1642-1874 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/kirchenbuch-benterode-sichelnstein-1642-1874_202207"
+        },
+        {
+          "title": "Lyon city archives (real record linked as an example, unrelated to this invented family)",
+          "url": "https://www.archives-lyon.fr/"
+        },
+        {
+          "title": "Archives of Alsace, Colmar (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives68.alsace.eu/"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/valmont-camille-2.jpg",
+          "caption": "Portrait",
+          "date": "2010",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "santoro-paolo",
+      "firstName": "Paolo",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "living": true,
+      "birth": {
+        "date": "1990-05-15",
+        "place": "nice"
+      },
+      "occupation": "Skipper",
+      "photos": [
+        {
+          "file": "img/people/santoro-paolo-2.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "riou-maelle",
+      "firstName": "Maëlle",
+      "surname": "RIOU",
+      "sex": "F",
+      "family": "RIOU",
+      "living": true,
+      "birth": {
+        "date": "1991-03-08",
+        "place": "quimper"
+      },
+      "otherTree": "riou-tanguy",
+      "stories": [
+        {
+          "title": "The curtain sail",
+          "date": "2002",
+          "text": "At eleven, Maëlle sewed the living-room curtains into a sail for her brother Ewen's dinghy. The dinghy crossed the bay. The living room had no curtains until Christmas.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The upside-down sail",
+          "date": "2017",
+          "text": "Paolo ordered a sail with a big S on it. Maëlle delivered it to Nice and hoisted it upside down. It was still an S. He asked her to dinner.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "A wedding in a squall",
+          "date": "2019",
+          "text": "The downpour began with the first dance. Maëlle had a mainsail strung between two trees, and the party went on beneath it until morning.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2009",
+          "place": "brest",
+          "note": "Learns to design and cut sails."
+        },
+        {
+          "type": "occupation",
+          "date": "2012",
+          "place": "nantes",
+          "note": "First job in a sail loft."
+        },
+        {
+          "type": "occupation",
+          "date": "2016",
+          "place": "douarnenez",
+          "note": "Opens her own sail loft, in her grandfather's harbour."
+        },
+        {
+          "type": "other",
+          "date": "2017",
+          "place": "nice",
+          "note": "Delivers a sail to a skipper called Paolo."
+        }
+      ],
+      "occupation": "Sailmaker",
+      "details": {
+        "Languages": "French, Breton, English",
+        "Interests": "Yacht racing, sewing, Breton dances"
+      },
+      "notes": "A complete example record: stories, facts, journey, details and sources. The people and events are invented; the links in the Sources tab open real records that have nothing to do with them.",
+      "sources": [
+        {
+          "title": "Old parish registers of Brittany, transcripts published in 1894 (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archive.org/details/anciensregistre00parigoog"
+        },
+        {
+          "title": "Pages from French parish registers (real record linked as an example, unrelated to this invented family)",
+          "url": "https://commons.wikimedia.org/wiki/Category:Parish_registers_in_France"
+        },
+        {
+          "title": "Finistère departmental archives (real record linked as an example, unrelated to this invented family)",
+          "url": "https://archives.finistere.fr/"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/riou-maelle-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "santoro-andre",
+      "firstName": "André",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "occupation": "Harbour pilot",
+      "living": true,
+      "birth": {
+        "date": "1957-10-20",
+        "place": "nice"
+      },
+      "stories": [
+        {
+          "title": "The liner and the duck",
+          "date": "1989",
+          "text": "André kept a liner waiting at the harbour mouth for nine minutes to let a duck and her ducklings pass. The captain sent him a box of chocolates.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-andre-1.jpg",
+          "caption": "Portrait",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/santoro-andre-2.jpg",
+          "caption": "At the market",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "marchetti-lucie",
+      "firstName": "Lucie",
+      "surname": "MARCHETTI",
+      "sex": "F",
+      "family": "MARCHETTI",
+      "living": true,
+      "birth": {
+        "date": "1960-12-05",
+        "place": "bastia"
+      },
+      "events": [
+        {
+          "type": "residence",
+          "date": "1985",
+          "place": "nice",
+          "note": "Settles there after her marriage."
+        }
+      ]
+    },
+    {
+      "id": "santoro-carlo-1925",
+      "firstName": "Carlo",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "occupation": "Sailor",
+      "birth": {
+        "date": "1925-02-27",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1925, no. 4",
+          "image": "5"
+        }
+      },
+      "death": {
+        "date": "1994-08-16",
+        "place": "nice",
+        "record": {
+          "source": "Fictional archives, Nice, deaths 1994, no. 49",
+          "image": "50"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1955",
+          "place": "nice",
+          "note": "Hired at the port of Nice."
+        }
+      ],
+      "stories": [
+        {
+          "title": "The letter in the bottle",
+          "date": "1948",
+          "text": "Carlo used to tell how he threw a letter into the sea for fun, off the coast of Corsica. A year later, a reply was waiting for him with the Camogli postman.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-carlo-1925-2.jpg",
+          "caption": "Portrait",
+          "date": "~1948",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bellini-rosa-1930",
+      "firstName": "Rosa",
+      "surname": "BELLINI",
+      "sex": "F",
+      "family": "BELLINI",
+      "occupation": "Embroiderer",
+      "birth": {
+        "date": "1930-04-19",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1930, no. 19",
+          "image": "20"
+        }
+      },
+      "death": {
+        "date": "2017-11-02",
+        "place": "nice",
+        "record": {
+          "source": "Fictional archives, Nice, deaths 2017, no. 154",
+          "image": "65"
+        }
+      },
+      "stories": [
+        {
+          "title": "The tablecloth of names",
+          "date": "1958",
+          "text": "Rosa embroidered every guest's first name on the same tablecloth. It still comes out at Christmas, and everyone looks for their own.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/bellini-rosa-1930-1.jpg",
+          "caption": "Portrait",
+          "date": "1954",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "marchetti-ange-1927",
+      "firstName": "Ange",
+      "surname": "MARCHETTI",
+      "sex": "M",
+      "family": "MARCHETTI",
+      "occupation": "Shepherd",
+      "birth": {
+        "date": "1927-07-31",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, births 1927, no. 45",
+          "image": "46"
+        }
+      },
+      "death": {
+        "date": "2001-01-12",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 2001, no. 60",
+          "image": "61"
+        }
+      },
+      "stories": [
+        {
+          "title": "The shepherd with the radio",
+          "date": "1951",
+          "text": "Ange took a radio up to the pasture to follow the cycling. The sheep got used to it and would not come down until the stage result was in.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "fontana-lila-1934",
+      "firstName": "Lila",
+      "surname": "FONTANA",
+      "sex": "F",
+      "family": "FONTANA",
+      "birth": {
+        "date": "1934-09-25",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, births 1934, no. 132",
+          "image": "43"
+        }
+      },
+      "death": {
+        "date": "2019-06-18",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 2019, no. 57",
+          "image": "58"
+        }
+      },
+      "stories": [
+        {
+          "title": "The lighthouse photo",
+          "date": "1953",
+          "text": "Lila posed in front of the Calvi lighthouse for a tourist. Ten years later she found herself on a postcard in a shop in Nice. She bought them all.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "residence",
+          "date": "1958",
+          "place": "bastia",
+          "note": "Settles there after her marriage."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/fontana-lila-1934-1.jpg",
+          "caption": "Portrait",
+          "date": "~1956",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "santoro-nino-1896",
+      "firstName": "Nino",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "occupation": "Coastal shipping captain",
+      "birth": {
+        "date": "1896-06-02",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1896, no. 128",
+          "image": "39"
+        }
+      },
+      "death": {
+        "date": "1953-03-03",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1953, no. 113",
+          "image": "24"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/santoro-nino-1896-2.jpg",
+          "caption": "Portrait",
+          "date": "1922",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "rossi-gina-1901",
+      "firstName": "Gina",
+      "surname": "ROSSI",
+      "sex": "F",
+      "family": "ROSSI",
+      "birth": {
+        "date": "1901-08-22",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1901, no. 120",
+          "image": "31"
+        }
+      },
+      "death": {
+        "date": "1979-10-07",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1979, no. 45",
+          "image": "46"
+        }
+      },
+      "stories": [
+        {
+          "title": "The balcony opposite",
+          "date": "1922",
+          "text": "Gina and Nino talked from balcony to balcony with the washing: a white sheet meant he could come, two socks meant her father was in.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/rossi-gina-1901-1.jpg",
+          "caption": "Portrait",
+          "date": "1922",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bellini-aldo-1898",
+      "firstName": "Aldo",
+      "surname": "BELLINI",
+      "sex": "M",
+      "family": "BELLINI",
+      "occupation": "Baker",
+      "birth": {
+        "date": "1898-01-15",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1898, no. 161",
+          "image": "72"
+        }
+      },
+      "death": {
+        "date": "1960-05-24",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1960, no. 56",
+          "image": "57"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/bellini-aldo-1898-2.jpg",
+          "caption": "Portrait",
+          "date": "1927",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "verdi-ada-1904",
+      "firstName": "Ada",
+      "surname": "VERDI",
+      "sex": "F",
+      "family": "VERDI",
+      "birth": {
+        "date": "1904-11-11",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1904, no. 130",
+          "image": "41"
+        }
+      },
+      "death": {
+        "date": "1986-02-09",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1986, no. 175",
+          "image": "86"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/verdi-ada-1904-1.jpg",
+          "caption": "Portrait",
+          "date": "1927",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "santoro-luca-1864",
+      "firstName": "Luca",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "occupation": "Fisherman",
+      "birth": {
+        "date": "1864-03-30",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1864, no. 78",
+          "image": "79"
+        }
+      },
+      "death": {
+        "date": "1929-12-20",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1929, no. 3",
+          "image": "4"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/santoro-luca-1864-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "neri-ines-1870",
+      "firstName": "Ines",
+      "surname": "NERI",
+      "sex": "F",
+      "family": "NERI",
+      "birth": {
+        "date": "1870-05-06",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1870, no. 101",
+          "image": "12"
+        }
+      },
+      "death": {
+        "date": "1947-07-14",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1947, no. 176",
+          "image": "87"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/neri-ines-1870-1.jpg",
+          "caption": "Portrait",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "santoro-giacomo-1831",
+      "firstName": "Giacomo",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "occupation": "Fisherman",
+      "birth": {
+        "date": "1831-09-14",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1831, no. 2",
+          "image": "3"
+        }
+      },
+      "death": {
+        "date": "1899-04-06",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1899, no. 172",
+          "image": "83"
+        }
+      },
+      "stories": [
+        {
+          "title": "The boat painted twice",
+          "date": "1868",
+          "text": "Giacomo repainted his boat green, but his neighbours no longer recognised it and would not help him haul it in. The next day it was blue again.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "census",
+          "date": "1881",
+          "place": "camogli",
+          "note": "With his wife and their children.",
+          "record": {
+            "source": "Fictional archives, Camogli, census 1881, no. 6",
+            "image": "7"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-giacomo-1831-1.jpg",
+          "caption": "Portrait",
+          "date": "~1865",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "olivari-maddalena-1838",
+      "firstName": "Maddalena",
+      "surname": "OLIVARI",
+      "sex": "F",
+      "family": "OLIVARI",
+      "birth": {
+        "date": "1838-07-22",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1838, no. 117",
+          "image": "28"
+        }
+      },
+      "death": {
+        "date": "1910-12-29",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1910, no. 107",
+          "image": "18"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/olivari-maddalena-1838-1.jpg",
+          "caption": "Portrait",
+          "date": "~1880",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "santoro-bartolomeo-1799",
+      "firstName": "Bartolomeo",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "occupation": "Fisherman",
+      "birth": {
+        "date": "1799-02-10",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1799, no. 86",
+          "image": "87"
+        }
+      },
+      "death": {
+        "date": "1866-11-03",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1866, no. 76",
+          "image": "77"
+        }
+      },
+      "stories": [
+        {
+          "title": "The sea by heart",
+          "date": "1834",
+          "text": "Bartolomeo could not read charts. He knew the coast by its smells: pine, then the bread oven, then home.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Antenati, the Italian state archives portal (real record linked as an example, unrelated to this invented family)",
+          "url": "https://antenati.cultura.gov.it/"
+        }
+      ]
+    },
+    {
+      "id": "neri-agostino-1840",
+      "firstName": "Agostino",
+      "surname": "NERI",
+      "sex": "M",
+      "family": "NERI",
+      "occupation": "Sailmaker",
+      "birth": {
+        "date": "1840-05-18",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1840, no. 91",
+          "image": "2"
+        }
+      },
+      "death": {
+        "date": "1908-03-12",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1908, no. 81",
+          "image": "82"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/neri-agostino-1840-1.jpg",
+          "caption": "Portrait",
+          "date": "~1870",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "schiaffino-caterina-1847",
+      "firstName": "Caterina",
+      "surname": "SCHIAFFINO",
+      "sex": "F",
+      "family": "SCHIAFFINO",
+      "occupation": "Lacemaker",
+      "birth": {
+        "date": "1847-10-01",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1847, no. 89",
+          "image": "90"
+        }
+      },
+      "death": {
+        "date": "1925-06-20",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1925, no. 79",
+          "image": "80"
+        }
+      },
+      "stories": [
+        {
+          "title": "Camogli lace",
+          "date": "1890",
+          "text": "Caterina made her lace on the doorstep. She taught the craft to her granddaughter, who bore the same first name.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/schiaffino-caterina-1847-1.jpg",
+          "caption": "Portrait",
+          "date": "~1868",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "rossi-pietro-1868",
+      "firstName": "Pietro",
+      "surname": "ROSSI",
+      "sex": "M",
+      "family": "ROSSI",
+      "occupation": "Sailor",
+      "birth": {
+        "date": "1868-08-08",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1868, no. 82",
+          "image": "83"
+        }
+      },
+      "death": {
+        "date": "1940-01-27",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1940, no. 72",
+          "image": "73"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/rossi-pietro-1868-1.jpg",
+          "caption": "Portrait",
+          "date": "~1897",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "mortola-angela-1875",
+      "firstName": "Angela",
+      "surname": "MORTOLA",
+      "sex": "F",
+      "family": "MORTOLA",
+      "birth": {
+        "date": "1875-11-30",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1875, no. 33",
+          "image": "34"
+        }
+      },
+      "death": {
+        "date": "1952-05-09",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1952, no. 23",
+          "image": "24"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/mortola-angela-1875-1.jpg",
+          "caption": "Portrait",
+          "date": "~1897",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bellini-giovanni-1866",
+      "firstName": "Giovanni",
+      "surname": "BELLINI",
+      "sex": "M",
+      "family": "BELLINI",
+      "occupation": "Baker",
+      "birth": {
+        "date": "1866-04-25",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1866, no. 155",
+          "image": "66"
+        }
+      },
+      "death": {
+        "date": "1931-10-14",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1931, no. 145",
+          "image": "56"
+        }
+      },
+      "stories": [
+        {
+          "title": "The oven never goes out",
+          "date": "1905",
+          "text": "Giovanni's oven did not cool down for twenty years. Neighbours brought their Sunday dishes to it, each with its own mark in the dough.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/bellini-giovanni-1866-1.jpg",
+          "caption": "Portrait",
+          "date": "~1905",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "parodi-teresa-1872",
+      "firstName": "Teresa",
+      "surname": "PARODI",
+      "sex": "F",
+      "family": "PARODI",
+      "birth": {
+        "date": "1872-02-16",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1872, no. 81",
+          "image": "82"
+        }
+      },
+      "death": {
+        "date": "1945-07-03",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1945, no. 71",
+          "image": "72"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/parodi-teresa-1872-1.jpg",
+          "caption": "Portrait",
+          "date": "~1894",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bellini-domenico-1835",
+      "firstName": "Domenico",
+      "surname": "BELLINI",
+      "sex": "M",
+      "family": "BELLINI",
+      "occupation": "Miller",
+      "birth": {
+        "date": "1835-12-05",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1835, no. 18",
+          "image": "19"
+        }
+      },
+      "death": {
+        "date": "1901-08-19",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1901, no. 8",
+          "image": "9"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/bellini-domenico-1835-1.jpg",
+          "caption": "Portrait",
+          "date": "~1880",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "verdi-cesare-1871",
+      "firstName": "Cesare",
+      "surname": "VERDI",
+      "sex": "M",
+      "family": "VERDI",
+      "occupation": "Printer",
+      "birth": {
+        "date": "1871-06-06",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1871, no. 112",
+          "image": "23"
+        }
+      },
+      "death": {
+        "date": "1944-10-22",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1944, no. 102",
+          "image": "13"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/verdi-cesare-1871-1.jpg",
+          "caption": "Portrait",
+          "date": "~1905",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "canepa-luigia-1879",
+      "firstName": "Luigia",
+      "surname": "CANEPA",
+      "sex": "F",
+      "family": "CANEPA",
+      "occupation": "Dressmaker",
+      "birth": {
+        "date": "1879-03-13",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1879, no. 176",
+          "image": "87"
+        }
+      },
+      "death": {
+        "date": "1958-01-31",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1958, no. 166",
+          "image": "77"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/canepa-luigia-1879-1.jpg",
+          "caption": "Portrait",
+          "date": "~1900",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "marchetti-dominique-1893",
+      "firstName": "Dominique",
+      "surname": "MARCHETTI",
+      "sex": "M",
+      "family": "MARCHETTI",
+      "occupation": "Shepherd",
+      "birth": {
+        "date": "1893-08-04",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, births 1893, no. 43",
+          "image": "44"
+        }
+      },
+      "death": {
+        "date": "1965-09-16",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 1965, no. 33",
+          "image": "34"
+        }
+      },
+      "stories": [
+        {
+          "title": "One hundred and twenty-two ewes",
+          "date": "1926",
+          "text": "Dominique knew his one hundred and twenty-two ewes by name. When one was missing he went out calling for her, even at night.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/marchetti-dominique-1893-1.jpg",
+          "caption": "Portrait",
+          "date": "~1920",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "orsoni-annonciade-1899",
+      "firstName": "Annonciade",
+      "surname": "ORSONI",
+      "sex": "F",
+      "family": "ORSONI",
+      "birth": {
+        "date": "1899-03-25",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, births 1899, no. 63",
+          "image": "64"
+        }
+      },
+      "death": {
+        "date": "1983-02-21",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 1983, no. 53",
+          "image": "54"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/orsoni-annonciade-1899-1.jpg",
+          "caption": "Portrait",
+          "date": "~1925",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "marchetti-antoine-1860",
+      "firstName": "Antoine",
+      "surname": "MARCHETTI",
+      "sex": "M",
+      "family": "MARCHETTI",
+      "occupation": "Shepherd",
+      "birth": {
+        "date": "1860-01-17",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, births 1860, no. 56",
+          "image": "57"
+        }
+      },
+      "death": {
+        "date": "1933-12-08",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 1933, no. 46",
+          "image": "47"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/marchetti-antoine-1860-1.jpg",
+          "caption": "Portrait",
+          "date": "~1890",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "poggi-lucie-1866",
+      "firstName": "Lucie",
+      "surname": "POGGI",
+      "sex": "F",
+      "family": "POGGI",
+      "birth": {
+        "date": "1866-06-29",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, births 1866, no. 75",
+          "image": "76"
+        }
+      },
+      "death": {
+        "date": "1941-04-11",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 1941, no. 65",
+          "image": "66"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/poggi-lucie-1866-1.jpg",
+          "caption": "Portrait",
+          "date": "~1888",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "marchetti-simon-1826",
+      "firstName": "Simon",
+      "surname": "MARCHETTI",
+      "sex": "M",
+      "family": "MARCHETTI",
+      "occupation": "Shepherd",
+      "birth": {
+        "date": "1826-10-28",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, births 1826, no. 68",
+          "image": "69"
+        }
+      },
+      "death": {
+        "date": "1894-02-15",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 1894, no. 58",
+          "image": "59"
+        }
+      }
+    },
+    {
+      "id": "fontana-toussaint-1901",
+      "firstName": "Toussaint",
+      "surname": "FONTANA",
+      "sex": "M",
+      "family": "FONTANA",
+      "occupation": "Fisherman",
+      "birth": {
+        "date": "1901-11-01",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, births 1901, no. 86",
+          "image": "87"
+        }
+      },
+      "death": {
+        "date": "1977-07-19",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, deaths 1977, no. 76",
+          "image": "77"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/fontana-toussaint-1901-2.jpg",
+          "caption": "Portrait",
+          "date": "1930",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "leca-josephe-1908",
+      "firstName": "Josèphe",
+      "surname": "LECA",
+      "sex": "F",
+      "family": "LECA",
+      "occupation": "Dressmaker",
+      "birth": {
+        "date": "1908-03-19",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, births 1908, no. 133",
+          "image": "44"
+        }
+      },
+      "death": {
+        "date": "1995-10-05",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, deaths 1995, no. 123",
+          "image": "34"
+        }
+      },
+      "stories": [
+        {
+          "title": "The dance in Calvi",
+          "date": "1929",
+          "text": "At the dance, Toussaint danced so badly that Josèphe suggested they sit down and talk. They talked until morning.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/leca-josephe-1908-1.jpg",
+          "caption": "Portrait",
+          "date": "1930",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "fontana-pascal-1870",
+      "firstName": "Pascal",
+      "surname": "FONTANA",
+      "sex": "M",
+      "family": "FONTANA",
+      "occupation": "Fisherman",
+      "birth": {
+        "date": "1870-04-17",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, births 1870, no. 137",
+          "image": "48"
+        }
+      },
+      "death": {
+        "date": "1944-08-30",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, deaths 1944, no. 127",
+          "image": "38"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/fontana-pascal-1870-2.jpg",
+          "caption": "Portrait",
+          "date": "1898",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "savelli-felicite-1876",
+      "firstName": "Félicité",
+      "surname": "SAVELLI",
+      "sex": "F",
+      "family": "SAVELLI",
+      "birth": {
+        "date": "1876-09-08",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, births 1876, no. 31",
+          "image": "32"
+        }
+      },
+      "death": {
+        "date": "1955-12-24",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, deaths 1955, no. 21",
+          "image": "22"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/savelli-felicite-1876-1.jpg",
+          "caption": "Portrait",
+          "date": "1898",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "leca-noel-1877",
+      "firstName": "Noël",
+      "surname": "LECA",
+      "sex": "M",
+      "family": "LECA",
+      "occupation": "Mason",
+      "birth": {
+        "date": "1877-12-25",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, births 1877, no. 118",
+          "image": "29"
+        }
+      },
+      "death": {
+        "date": "1951-03-06",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, deaths 1951, no. 108",
+          "image": "19"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/leca-noel-1877-1.jpg",
+          "caption": "Portrait",
+          "date": "~1905",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "guerini-therese-1883",
+      "firstName": "Thérèse",
+      "surname": "GUERINI",
+      "sex": "F",
+      "family": "GUERINI",
+      "birth": {
+        "date": "1883-10-15",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, births 1883, no. 127",
+          "image": "38"
+        }
+      },
+      "death": {
+        "date": "1968-06-02",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, deaths 1968, no. 117",
+          "image": "28"
+        }
+      }
+    },
+    {
+      "id": "santoro-caterina-1894",
+      "firstName": "Caterina",
+      "surname": "SANTORO",
+      "sex": "F",
+      "family": "SANTORO",
+      "occupation": "Lacemaker",
+      "birth": {
+        "date": "1894-01-09",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1894, no. 145",
+          "image": "56"
+        }
+      },
+      "death": {
+        "date": "1975-11-17",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1975, no. 135",
+          "image": "46"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/santoro-caterina-1894-1.jpg",
+          "caption": "Portrait",
+          "date": "~1920",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/santoro-caterina-1894-2.jpg",
+          "caption": "Picking fruit",
+          "date": "~1920",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "santoro-battista-1899",
+      "firstName": "Battista",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "birth": {
+        "date": "1899-07-28",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1899, no. 81",
+          "image": "82"
+        }
+      },
+      "death": {
+        "date": "1917-10-25",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1917, no. 71",
+          "image": "72"
+        }
+      },
+      "events": [
+        {
+          "type": "military",
+          "date": "1917",
+          "place": "genes",
+          "note": "Died in the military hospital.",
+          "record": {
+            "source": "Fictional archives, Genoa, military register 1917, no. 80",
+            "image": "81"
+          }
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-battista-1899-1.jpg",
+          "caption": "Portrait",
+          "date": "~1917",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "santoro-norina-1923",
+      "firstName": "Norina",
+      "surname": "SANTORO",
+      "sex": "F",
+      "family": "SANTORO",
+      "occupation": "Schoolteacher",
+      "birth": {
+        "date": "1923-03-18",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1923, no. 96",
+          "image": "7"
+        }
+      },
+      "death": {
+        "date": "2012-08-26",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 2012, no. 86",
+          "image": "87"
+        }
+      },
+      "events": [
+        {
+          "type": "emigration",
+          "date": "1946",
+          "place": "genes",
+          "note": "Settles there after her marriage."
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-norina-1923-1.jpg",
+          "caption": "Portrait",
+          "date": "1946",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "dapelo-enrico-1918",
+      "firstName": "Enrico",
+      "surname": "DAPELO",
+      "sex": "M",
+      "family": "DAPELO",
+      "occupation": "Ship's engineer",
+      "birth": {
+        "date": "1918-05-02",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1918, no. 68",
+          "image": "69"
+        }
+      },
+      "death": {
+        "date": "1990-04-23",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 1990, no. 58",
+          "image": "59"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/dapelo-enrico-1918-2.jpg",
+          "caption": "Portrait",
+          "date": "1946",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "santoro-tommaso-1929",
+      "firstName": "Tommaso",
+      "surname": "SANTORO",
+      "sex": "M",
+      "family": "SANTORO",
+      "occupation": "Sailor",
+      "birth": {
+        "date": "1929-12-13",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, births 1929, no. 13",
+          "image": "14"
+        }
+      },
+      "death": {
+        "date": "1951-02-04",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, deaths 1951, no. 3",
+          "image": "4"
+        }
+      },
+      "stories": [
+        {
+          "title": "Tommaso's beret",
+          "date": "1951",
+          "text": "Tommaso was lost at sea one stormy evening. His mother Gina left his beret hanging by the door for the rest of her life.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "dapelo-franca",
+      "firstName": "Franca",
+      "surname": "DAPELO",
+      "sex": "F",
+      "family": "DAPELO",
+      "occupation": "Teacher",
+      "living": true,
+      "birth": {
+        "date": "1949",
+        "place": "genes"
+      },
+      "photos": [
+        {
+          "file": "img/people/dapelo-franca-1.jpg",
+          "caption": "At the wheel",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "ravera-sergio",
+      "firstName": "Sergio",
+      "surname": "RAVERA",
+      "sex": "M",
+      "family": "RAVERA",
+      "living": true,
+      "birth": {
+        "date": "1946",
+        "place": "genes"
+      },
+      "photos": [
+        {
+          "file": "img/people/ravera-sergio-1.jpg",
+          "caption": "Portrait",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/ravera-sergio-2.jpg",
+          "caption": "Travelling",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "ravera-giulia",
+      "firstName": "Giulia",
+      "surname": "RAVERA",
+      "sex": "F",
+      "family": "RAVERA",
+      "occupation": "Architect",
+      "living": true,
+      "birth": {
+        "date": "1978",
+        "place": "genes"
+      },
+      "photos": [
+        {
+          "file": "img/people/ravera-giulia-1.jpg",
+          "caption": "Portrait",
+          "date": "2017",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "ravera-matteo",
+      "firstName": "Matteo",
+      "surname": "RAVERA",
+      "sex": "M",
+      "family": "RAVERA",
+      "occupation": "Biologist",
+      "living": true,
+      "birth": {
+        "date": "1982",
+        "place": "genes"
+      },
+      "photos": [
+        {
+          "file": "img/people/ravera-matteo-2.jpg",
+          "caption": "Portrait",
+          "date": "2011",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "viola-sara",
+      "firstName": "Sara",
+      "surname": "VIOLA",
+      "sex": "F",
+      "family": "VIOLA",
+      "living": true,
+      "birth": {
+        "date": "1984",
+        "place": "genes"
+      },
+      "photos": [
+        {
+          "file": "img/people/viola-sara-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "ravera-pietro",
+      "firstName": "Pietro",
+      "surname": "RAVERA",
+      "sex": "M",
+      "family": "RAVERA",
+      "living": true,
+      "birth": {
+        "date": "2013",
+        "place": "genes"
+      }
+    },
+    {
+      "id": "ravera-anna",
+      "firstName": "Anna",
+      "surname": "RAVERA",
+      "sex": "F",
+      "family": "RAVERA",
+      "living": true,
+      "birth": {
+        "date": "2016",
+        "place": "genes"
+      }
+    },
+    {
+      "id": "bellini-silvio-1933",
+      "firstName": "Silvio",
+      "surname": "BELLINI",
+      "sex": "M",
+      "family": "BELLINI",
+      "occupation": "Baker",
+      "birth": {
+        "date": "1933-06-11",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1933, no. 43",
+          "image": "44"
+        }
+      },
+      "death": {
+        "date": "2010-05-20",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 2010, no. 33",
+          "image": "34"
+        }
+      },
+      "stories": [
+        {
+          "title": "Midnight focaccia",
+          "date": "1961",
+          "text": "Silvio sold his focaccia at midnight through the bakehouse window. Marisa kept the takings in a biscuit tin.",
+          "source": "Story made up for this example"
+        }
+      ]
+    },
+    {
+      "id": "ghio-marisa-1937",
+      "firstName": "Marisa",
+      "surname": "GHIO",
+      "sex": "F",
+      "family": "GHIO",
+      "occupation": "Baker",
+      "birth": {
+        "date": "1937-09-30",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, births 1937, no. 130",
+          "image": "41"
+        }
+      },
+      "death": {
+        "date": "2021-03-15",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, deaths 2021, no. 120",
+          "image": "31"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/ghio-marisa-1937-1.jpg",
+          "caption": "Portrait",
+          "date": "1959",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "bellini-roberto",
+      "firstName": "Roberto",
+      "surname": "BELLINI",
+      "sex": "M",
+      "family": "BELLINI",
+      "occupation": "Baker",
+      "living": true,
+      "birth": {
+        "date": "1962",
+        "place": "genes"
+      }
+    },
+    {
+      "id": "corvetto-silvana",
+      "firstName": "Silvana",
+      "surname": "CORVETTO",
+      "sex": "F",
+      "family": "CORVETTO",
+      "living": true,
+      "birth": {
+        "date": "1965",
+        "place": "genes"
+      }
+    },
+    {
+      "id": "bellini-chiara",
+      "firstName": "Chiara",
+      "surname": "BELLINI",
+      "sex": "F",
+      "family": "BELLINI",
+      "occupation": "Pastry chef",
+      "living": true,
+      "birth": {
+        "date": "1992",
+        "place": "genes"
+      },
+      "photos": [
+        {
+          "file": "img/people/bellini-chiara-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "bellini-davide",
+      "firstName": "Davide",
+      "surname": "BELLINI",
+      "sex": "M",
+      "family": "BELLINI",
+      "occupation": "Photographer",
+      "living": true,
+      "birth": {
+        "date": "1995",
+        "place": "genes"
+      },
+      "photos": [
+        {
+          "file": "img/people/bellini-davide-1.jpg",
+          "caption": "Portrait",
+          "date": "2017",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "santoro-nadia",
+      "firstName": "Nadia",
+      "surname": "SANTORO",
+      "sex": "F",
+      "family": "SANTORO",
+      "occupation": "Nurse",
+      "living": true,
+      "birth": {
+        "date": "1960",
+        "place": "nice"
+      }
+    },
+    {
+      "id": "blanchet-philippe",
+      "firstName": "Philippe",
+      "surname": "BLANCHET",
+      "sex": "M",
+      "family": "BLANCHET",
+      "living": true,
+      "birth": {
+        "date": "1958",
+        "place": "nice"
+      }
+    },
+    {
+      "id": "blanchet-romain",
+      "firstName": "Romain",
+      "surname": "BLANCHET",
+      "sex": "M",
+      "family": "BLANCHET",
+      "occupation": "Sailing instructor",
+      "living": true,
+      "birth": {
+        "date": "1988",
+        "place": "nice"
+      },
+      "photos": [
+        {
+          "file": "img/people/blanchet-romain-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "blanchet-lea",
+      "firstName": "Léa",
+      "surname": "BLANCHET",
+      "sex": "F",
+      "family": "BLANCHET",
+      "occupation": "Graphic designer",
+      "living": true,
+      "birth": {
+        "date": "1991",
+        "place": "nice"
+      },
+      "photos": [
+        {
+          "file": "img/people/blanchet-lea-1.jpg",
+          "caption": "Portrait",
+          "date": "2017",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "marchetti-francois",
+      "firstName": "François",
+      "surname": "MARCHETTI",
+      "sex": "M",
+      "family": "MARCHETTI",
+      "occupation": "Livestock farmer",
+      "living": true,
+      "birth": {
+        "date": "1963",
+        "place": "bastia"
+      },
+      "photos": [
+        {
+          "file": "img/people/marchetti-francois-1.jpg",
+          "caption": "Portrait",
+          "date": "2015",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "luciani-sandra",
+      "firstName": "Sandra",
+      "surname": "LUCIANI",
+      "sex": "F",
+      "family": "LUCIANI",
+      "living": true,
+      "birth": {
+        "date": "1966",
+        "place": "bastia"
+      }
+    },
+    {
+      "id": "marchetti-julien",
+      "firstName": "Julien",
+      "surname": "MARCHETTI",
+      "sex": "M",
+      "family": "MARCHETTI",
+      "occupation": "Livestock farmer",
+      "living": true,
+      "birth": {
+        "date": "1990",
+        "place": "bastia"
+      },
+      "photos": [
+        {
+          "file": "img/people/marchetti-julien-1.jpg",
+          "caption": "Portrait",
+          "date": "2016",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "marchetti-ghjulia",
+      "firstName": "Ghjulia",
+      "surname": "MARCHETTI",
+      "sex": "F",
+      "family": "MARCHETTI",
+      "living": true,
+      "birth": {
+        "date": "1994",
+        "place": "bastia"
+      },
+      "photos": [
+        {
+          "file": "img/people/marchetti-ghjulia-1.jpg",
+          "caption": "Portrait",
+          "date": "2017",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ],
+      "photoConsent": true
+    },
+    {
+      "id": "marchetti-angele-1930",
+      "firstName": "Angèle",
+      "surname": "MARCHETTI",
+      "sex": "F",
+      "family": "MARCHETTI",
+      "occupation": "Grocer",
+      "birth": {
+        "date": "1930-04-01",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, births 1930, no. 134",
+          "image": "45"
+        }
+      },
+      "death": {
+        "date": "2016-09-12",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 2016, no. 124",
+          "image": "35"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/marchetti-angele-1930-1.jpg",
+          "caption": "Portrait",
+          "date": "~1954",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/casalta-paul-1925-1.jpg",
+          "caption": "As a couple",
+          "date": "~1954",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "casalta-paul-1925",
+      "firstName": "Paul",
+      "surname": "CASALTA",
+      "sex": "M",
+      "family": "CASALTA",
+      "occupation": "Postman",
+      "birth": {
+        "date": "1925-01-22",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, births 1925, no. 110",
+          "image": "21"
+        }
+      },
+      "death": {
+        "date": "1998-06-24",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, deaths 1998, no. 100",
+          "image": "11"
+        }
+      },
+      "stories": [
+        {
+          "title": "The postman who read letters aloud",
+          "date": "1957",
+          "text": "Paul read letters aloud to the older villagers whose sight had gone. He skipped the bad news and came back later to tell them, sitting down.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "photos": [
+        {
+          "file": "img/people/casalta-paul-1925-2.jpg",
+          "caption": "Portrait",
+          "date": "~1954",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        },
+        {
+          "file": "img/people/casalta-paul-1925-1.jpg",
+          "caption": "As a couple",
+          "date": "~1954",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "casalta-jean",
+      "firstName": "Jean",
+      "surname": "CASALTA",
+      "sex": "M",
+      "family": "CASALTA",
+      "occupation": "Choirmaster",
+      "living": true,
+      "birth": {
+        "date": "1955",
+        "place": "bastia"
+      }
+    }
+  ],
+  "unions": [
+    {
+      "id": "u-valmont-camille--santoro-elena",
+      "partners": [
+        "valmont-camille",
+        "santoro-elena"
+      ],
+      "marriage": {
+        "date": "2010-07-10",
+        "place": "nice",
+        "record": {
+          "source": "Fictional archives, Nice, marriages 2010, no. 13",
+          "image": "14"
+        }
+      },
+      "children": [],
+      "photos": [
+        {
+          "file": "img/people/valmont-camille-1.jpg",
+          "caption": "Wedding",
+          "date": "2010-07-10",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-santoro-paolo--riou-maelle",
+      "partners": [
+        "santoro-paolo",
+        "riou-maelle"
+      ],
+      "marriage": {
+        "date": "2019-08-24",
+        "place": "quimper"
+      },
+      "children": [],
+      "photos": [
+        {
+          "file": "img/people/santoro-paolo-1.jpg",
+          "caption": "Wedding",
+          "date": "2019-08-24",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-santoro-andre--marchetti-lucie",
+      "partners": [
+        "santoro-andre",
+        "marchetti-lucie"
+      ],
+      "marriage": {
+        "date": "1985-06-29",
+        "place": "bastia"
+      },
+      "children": [
+        "santoro-elena",
+        "santoro-paolo"
+      ]
+    },
+    {
+      "id": "u-santoro-carlo-1925--bellini-rosa-1930",
+      "partners": [
+        "santoro-carlo-1925",
+        "bellini-rosa-1930"
+      ],
+      "marriage": {
+        "date": "1954-04-17",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, marriages 1954, no. 109",
+          "image": "20"
+        }
+      },
+      "children": [
+        "santoro-andre",
+        "santoro-nadia"
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-carlo-1925-1.jpg",
+          "caption": "Wedding",
+          "date": "1954-04-17",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-marchetti-ange-1927--fontana-lila-1934",
+      "partners": [
+        "marchetti-ange-1927",
+        "fontana-lila-1934"
+      ],
+      "marriage": {
+        "date": "1958-09-27",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, marriages 1958, no. 143",
+          "image": "54"
+        }
+      },
+      "children": [
+        "marchetti-lucie",
+        "marchetti-francois"
+      ]
+    },
+    {
+      "id": "u-santoro-nino-1896--rossi-gina-1901",
+      "partners": [
+        "santoro-nino-1896",
+        "rossi-gina-1901"
+      ],
+      "marriage": {
+        "date": "1922-05-13",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, marriages 1922, no. 154",
+          "image": "65"
+        }
+      },
+      "children": [
+        "santoro-norina-1923",
+        "santoro-carlo-1925",
+        "santoro-tommaso-1929"
+      ],
+      "photos": [
+        {
+          "file": "img/people/santoro-nino-1896-1.jpg",
+          "caption": "Wedding",
+          "date": "1922-05-13",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-bellini-aldo-1898--verdi-ada-1904",
+      "partners": [
+        "bellini-aldo-1898",
+        "verdi-ada-1904"
+      ],
+      "marriage": {
+        "date": "1927-10-22",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, marriages 1927, no. 167",
+          "image": "78"
+        }
+      },
+      "children": [
+        "bellini-rosa-1930",
+        "bellini-silvio-1933"
+      ],
+      "photos": [
+        {
+          "file": "img/people/bellini-aldo-1898-1.jpg",
+          "caption": "Wedding",
+          "date": "1927-10-22",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-santoro-luca-1864--neri-ines-1870",
+      "partners": [
+        "santoro-luca-1864",
+        "neri-ines-1870"
+      ],
+      "marriage": {
+        "date": "1892-02-06",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, marriages 1892, no. 85",
+          "image": "86"
+        }
+      },
+      "children": [
+        "santoro-caterina-1894",
+        "santoro-nino-1896",
+        "santoro-battista-1899"
+      ]
+    },
+    {
+      "id": "u-santoro-giacomo-1831--olivari-maddalena-1838",
+      "partners": [
+        "santoro-giacomo-1831",
+        "olivari-maddalena-1838"
+      ],
+      "children": [
+        "santoro-luca-1864"
+      ],
+      "marriage": {
+        "date": "1860-02-11",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, marriages 1860, no. 103",
+          "image": "14"
+        }
+      }
+    },
+    {
+      "id": "u-santoro-bartolomeo-1799",
+      "partners": [
+        "santoro-bartolomeo-1799"
+      ],
+      "children": [
+        "santoro-giacomo-1831"
+      ]
+    },
+    {
+      "id": "u-neri-agostino-1840--schiaffino-caterina-1847",
+      "partners": [
+        "neri-agostino-1840",
+        "schiaffino-caterina-1847"
+      ],
+      "children": [
+        "neri-ines-1870"
+      ],
+      "marriage": {
+        "date": "1868-10-17",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, marriages 1868, no. 104",
+          "image": "15"
+        }
+      }
+    },
+    {
+      "id": "u-rossi-pietro-1868--mortola-angela-1875",
+      "partners": [
+        "rossi-pietro-1868",
+        "mortola-angela-1875"
+      ],
+      "children": [
+        "rossi-gina-1901"
+      ],
+      "marriage": {
+        "date": "1897-01-23",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, marriages 1897, no. 159",
+          "image": "70"
+        }
+      }
+    },
+    {
+      "id": "u-bellini-giovanni-1866--parodi-teresa-1872",
+      "partners": [
+        "bellini-giovanni-1866",
+        "parodi-teresa-1872"
+      ],
+      "children": [
+        "bellini-aldo-1898"
+      ],
+      "marriage": {
+        "date": "1894-06-02",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, marriages 1894, no. 40",
+          "image": "41"
+        }
+      }
+    },
+    {
+      "id": "u-bellini-domenico-1835",
+      "partners": [
+        "bellini-domenico-1835"
+      ],
+      "children": [
+        "bellini-giovanni-1866"
+      ]
+    },
+    {
+      "id": "u-verdi-cesare-1871--canepa-luigia-1879",
+      "partners": [
+        "verdi-cesare-1871",
+        "canepa-luigia-1879"
+      ],
+      "children": [
+        "verdi-ada-1904"
+      ],
+      "marriage": {
+        "date": "1901-09-28",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, marriages 1901, no. 122",
+          "image": "33"
+        }
+      }
+    },
+    {
+      "id": "u-marchetti-dominique-1893--orsoni-annonciade-1899",
+      "partners": [
+        "marchetti-dominique-1893",
+        "orsoni-annonciade-1899"
+      ],
+      "children": [
+        "marchetti-ange-1927",
+        "marchetti-angele-1930"
+      ],
+      "marriage": {
+        "date": "1922-08-19",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, marriages 1922, no. 150",
+          "image": "61"
+        }
+      }
+    },
+    {
+      "id": "u-marchetti-antoine-1860--poggi-lucie-1866",
+      "partners": [
+        "marchetti-antoine-1860",
+        "poggi-lucie-1866"
+      ],
+      "children": [
+        "marchetti-dominique-1893"
+      ],
+      "marriage": {
+        "date": "1888-05-26",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, marriages 1888, no. 115",
+          "image": "26"
+        }
+      }
+    },
+    {
+      "id": "u-marchetti-simon-1826",
+      "partners": [
+        "marchetti-simon-1826"
+      ],
+      "children": [
+        "marchetti-antoine-1860"
+      ]
+    },
+    {
+      "id": "u-fontana-toussaint-1901--leca-josephe-1908",
+      "partners": [
+        "fontana-toussaint-1901",
+        "leca-josephe-1908"
+      ],
+      "children": [
+        "fontana-lila-1934"
+      ],
+      "marriage": {
+        "date": "1930-10-04",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, marriages 1930, no. 83",
+          "image": "84"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/fontana-toussaint-1901-1.jpg",
+          "caption": "Wedding",
+          "date": "1930-10-04",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-fontana-pascal-1870--savelli-felicite-1876",
+      "partners": [
+        "fontana-pascal-1870",
+        "savelli-felicite-1876"
+      ],
+      "children": [
+        "fontana-toussaint-1901"
+      ],
+      "marriage": {
+        "date": "1898-04-23",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, marriages 1898, no. 122",
+          "image": "33"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/fontana-pascal-1870-1.jpg",
+          "caption": "Wedding",
+          "date": "1898-04-23",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-leca-noel-1877--guerini-therese-1883",
+      "partners": [
+        "leca-noel-1877",
+        "guerini-therese-1883"
+      ],
+      "children": [
+        "leca-josephe-1908"
+      ],
+      "marriage": {
+        "date": "1905-09-02",
+        "place": "calvi",
+        "record": {
+          "source": "Fictional archives, Calvi, marriages 1905, no. 49",
+          "image": "50"
+        }
+      }
+    },
+    {
+      "id": "u-dapelo-enrico-1918--santoro-norina-1923",
+      "partners": [
+        "dapelo-enrico-1918",
+        "santoro-norina-1923"
+      ],
+      "children": [
+        "dapelo-franca"
+      ],
+      "marriage": {
+        "date": "1946-06-29",
+        "place": "camogli",
+        "record": {
+          "source": "Fictional archives, Camogli, marriages 1946, no. 58",
+          "image": "59"
+        }
+      },
+      "photos": [
+        {
+          "file": "img/people/dapelo-enrico-1918-1.jpg",
+          "caption": "Wedding",
+          "date": "1946-06-29",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-ravera-sergio--dapelo-franca",
+      "partners": [
+        "ravera-sergio",
+        "dapelo-franca"
+      ],
+      "children": [
+        "ravera-giulia",
+        "ravera-matteo"
+      ],
+      "marriage": {
+        "date": "1974-05-11",
+        "place": "genes"
+      }
+    },
+    {
+      "id": "u-ravera-matteo--viola-sara",
+      "partners": [
+        "ravera-matteo",
+        "viola-sara"
+      ],
+      "children": [
+        "ravera-pietro",
+        "ravera-anna"
+      ],
+      "marriage": {
+        "date": "2011-09-17",
+        "place": "camogli"
+      },
+      "photos": [
+        {
+          "file": "img/people/ravera-matteo-1.jpg",
+          "caption": "Wedding",
+          "date": "2011-09-17",
+          "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
+        }
+      ]
+    },
+    {
+      "id": "u-bellini-silvio-1933--ghio-marisa-1937",
+      "partners": [
+        "bellini-silvio-1933",
+        "ghio-marisa-1937"
+      ],
+      "children": [
+        "bellini-roberto"
+      ],
+      "marriage": {
+        "date": "1959-04-04",
+        "place": "genes",
+        "record": {
+          "source": "Fictional archives, Genoa, marriages 1959, no. 7",
+          "image": "8"
+        }
+      }
+    },
+    {
+      "id": "u-bellini-roberto--corvetto-silvana",
+      "partners": [
+        "bellini-roberto",
+        "corvetto-silvana"
+      ],
+      "children": [
+        "bellini-chiara",
+        "bellini-davide"
+      ],
+      "marriage": {
+        "date": "1989-10-21",
+        "place": "genes"
+      }
+    },
+    {
+      "id": "u-blanchet-philippe--santoro-nadia",
+      "partners": [
+        "blanchet-philippe",
+        "santoro-nadia"
+      ],
+      "children": [
+        "blanchet-romain",
+        "blanchet-lea"
+      ],
+      "marriage": {
+        "date": "1986-07-12",
+        "place": "nice"
+      }
+    },
+    {
+      "id": "u-marchetti-francois--luciani-sandra",
+      "partners": [
+        "marchetti-francois",
+        "luciani-sandra"
+      ],
+      "children": [
+        "marchetti-julien",
+        "marchetti-ghjulia"
+      ],
+      "marriage": {
+        "date": "1988-08-06",
+        "place": "bastia"
+      }
+    },
+    {
+      "id": "u-casalta-paul-1925--marchetti-angele-1930",
+      "partners": [
+        "casalta-paul-1925",
+        "marchetti-angele-1930"
+      ],
+      "children": [
+        "casalta-jean"
+      ],
+      "marriage": {
+        "date": "1953-09-05",
+        "place": "bastia",
+        "record": {
+          "source": "Fictional archives, Bastia, marriages 1953, no. 78",
+          "image": "79"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+/* Choice of language (js/language-choice.js): flag button in the headers, and its list. The colours follow the page:
+   --l-edge and --l-hover are set by each header; the list is always light. */
+.language{--l-edge:rgba(244,241,234,.6);--l-hover:#f4f1ea;--l-hover-text:#0f1720;position:relative;flex:none}
+.language button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.language-button{display:flex;align-items:center;gap:8px;height:42px;padding:0 13px;border-radius:999px;border:1px solid var(--l-edge);background:transparent;font-weight:700!important;font-size:14px!important;line-height:1;white-space:nowrap}
+.language-button:hover,.language-button[aria-expanded=true]{background:var(--l-hover);color:var(--l-hover-text)}
+.language-button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.flagOf{flex:none;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(24,33,43,.22)}
+.language-arrow{transition:transform .16s}[aria-expanded=true] .language-arrow{transform:rotate(180deg)}
+#languages{position:absolute;z-index:1200;top:calc(100% + 8px);right:0;margin:0;padding:6px;list-style:none;min-width:172px;border-radius:14px;background:#fff;color:#18212b;box-shadow:0 10px 34px rgba(15,23,32,.32)}
+#languages[hidden]{display:none}
+#languages button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:9px;background:none;font-weight:600;font-size:15px;text-align:left}
+#languages button:hover{background:#eef0ee}#languages button[aria-current]{background:#e4e8e4;font-weight:800}
+#languages button:focus-visible{outline:2px solid #18212b;outline-offset:-2px}
+/* Tree toolbar: on the left, next to the home button; the list opens to the right */
+.bar .language{--l-edge:var(--stroke);--l-hover:#fff;--l-hover-text:var(--ink)}
+.bar .language-button{height:40px;font-size:13px!important}
+.bar .language-button:hover{border-color:var(--ink)}
+.bar #languages{right:auto;left:0}
+/* Home and slideshow: on the right, against the "Slideshow" or "Full screen" button */
+.headEl .language{margin-left:auto}.headEl .language + .full{margin-left:0}
+@media (min-width:761px){.headEl .help{margin-left:auto}.others:not([hidden]) + .help,.headEl .help + .language{margin-left:0}}   /* "Other trees", "Help", the language: the first one pushes the group to the right */
+.rest .language{opacity:0}
+/* Phone: the flag only */
+@media (max-width:760px){
+  .language-button{width:42px;padding:0;justify-content:center}.language-button span,.language-arrow{display:none}
+  .bar .language-button{width:36px;border-color:transparent}
+  /* Home: the title, the flag and the slideshow fit on one line from 320 px */
+  .headEl:has(#title){gap:6px}.headEl:has(#title) #title{font-size:clamp(13.5px,4.3vw,27px)}.headEl:has(#title) :is(.language-button,.slideshow){width:40px;height:40px}
+  .headEl:has(#title) #title.long{font-size:min(5.9vw - 7.1px,4.3vw,27px)}   /* "Santoro, Bellini, Marchetti, Fontana" */
+  .headEl .full{flex:none}
+}
+@media (min-width:761px) and (max-width:859px){.headEl:has(#title.long){right:12px;gap:8px}#title.long{font-size:20px}}
+/* German home page on a phone: "Ein anderer Name" and "Nur umsehen" fit beside the title */
+@media (max-width:480px){:root[lang=de] .links{gap:10px}:root[lang=de] .link{font-size:12px}:root[lang=de] .band h2{font-size:22px}:root[lang=de] .enter h3{font-size:14.5px}}
+/* Slideshow on a small phone: "Story 1 of 30" is enough */
+@media (max-width:480px){#season{display:none}}
+/* Phone: the three views without their icons, so that "Map" does not touch the magnifier */
+@media (max-width:480px){.seg button svg{display:none}}
+/* Profile: tabs as wide as their word, which can be longer than in English ("Geschichte") */
+:root:not([lang=fr]) .tabList button{flex:1 1 auto;padding:0 5px}
+@media (prefers-reduced-motion:reduce){.language-arrow{transition:none}}

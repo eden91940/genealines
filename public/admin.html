@@ -1,44 +1,44 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Invitations</title>
-<!-- Page de gestion, servie à l'adresse /admin. Elle ne contient aucune donnée : tout vient de serveur/acces.js, après la clé. -->
+<!-- Admin page, served at /admin. It holds no data: everything comes from server/access.js, after the key. -->
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root{--fond:#eef0ee;--encre:#18212b;--doux:#5b6570;--rouge:#8c2f39}
+:root{--backdrop:#eef0ee;--ink:#18212b;--gentle:#5b6570;--red:#8c2f39}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;padding:32px max(20px,calc(50vw - 400px)) 64px;background:var(--fond);color:var(--encre);font:16px/1.45 Overpass,system-ui,sans-serif}
+body{margin:0;padding:32px max(20px,calc(50vw - 400px)) 64px;background:var(--backdrop);color:var(--ink);font:16px/1.45 Overpass,system-ui,sans-serif}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}h1{margin:0;font-size:32px;letter-spacing:-.02em}h2{margin:36px 0 10px;font-size:20px}
-a{color:inherit;text-underline-offset:4px}p{margin:8px 0;color:var(--doux)}
+a{color:inherit;text-underline-offset:4px}p{margin:8px 0;color:var(--gentle)}
 form{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}label{flex:1 1 260px;display:grid;gap:5px;font-weight:700}
 input{width:100%;height:46px;padding:0 14px;border:1px solid #8b959d;border-radius:12px;background:#fff;font:inherit}
-button{min-height:44px;padding:0 16px;border:1px solid #8b959d;border-radius:999px;background:#fff;color:inherit;font:inherit;font-weight:700;cursor:pointer}button:hover{border-color:var(--encre)}
-label.qui{display:grid;gap:4px;max-width:420px;margin-top:8px;font-size:14px;font-weight:700}label.qui input{height:42px;font-weight:400;font-size:16px}
-form button{align-self:end;height:46px;background:var(--encre);color:#fff}.rouge{color:var(--rouge)}
+button{min-height:44px;padding:0 16px;border:1px solid #8b959d;border-radius:999px;background:#fff;color:inherit;font:inherit;font-weight:700;cursor:pointer}button:hover{border-color:var(--ink)}
+label.who{display:grid;gap:4px;max-width:420px;margin-top:8px;font-size:14px;font-weight:700}label.who input{height:42px;font-weight:400;font-size:16px}
+form button{align-self:end;height:46px;background:var(--ink);color:#fff}.red{color:var(--red)}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;border-radius:14px;background:#fff}
-li div{flex:1 1 280px;min-width:0;overflow-wrap:anywhere}li b{display:block;font-size:17px}li small{display:block;font-size:14px;color:var(--doux)}
+li div{flex:1 1 280px;min-width:0;overflow-wrap:anywhere}li b{display:block;font-size:17px}li small{display:block;font-size:14px;color:var(--gentle)}
 fieldset{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;border:0}legend{padding:0;font-weight:700}fieldset label{flex:none;display:flex;align-items:center;gap:8px;min-height:36px;font-weight:400}fieldset input{width:20px;height:20px;padding:0}form fieldset{flex:1 1 100%}
-li.neuf{outline:2px solid var(--encre)}li.coupee{background:none;border:1px solid #c3cac5}
+li.fresh{outline:2px solid var(--ink)}li.revokedAt{background:none;border:1px solid #c3cac5}
 dialog{width:min(420px,calc(100vw - 24px));padding:20px 14px 16px;border:0;border-radius:16px;color:inherit;box-shadow:0 10px 36px rgba(24,33,43,.3)}dialog::backdrop{background:rgba(24,33,43,.35)}
-dialog h2{margin:0 10px 4px}dialog p{margin:0 10px 10px;overflow-wrap:anywhere}dialog a{display:flex;align-items:center;min-height:46px;padding:0 10px;border-radius:9px;font-weight:700;text-decoration:none}dialog a:hover{background:var(--fond)}
+dialog h2{margin:0 10px 4px}dialog p{margin:0 10px 10px;overflow-wrap:anywhere}dialog a{display:flex;align-items:center;min-height:46px;padding:0 10px;border-radius:9px;font-weight:700;text-decoration:none}dialog a:hover{background:var(--backdrop)}
 dialog div{display:flex;flex-wrap:wrap;gap:8px;margin:10px 10px 0}
-#etat{min-height:1.45em;font-weight:600;color:var(--encre)}:focus-visible{outline:3px solid #2f5d8c;outline-offset:2px}
+#state{min-height:1.45em;font-weight:600;color:var(--ink)}:focus-visible{outline:3px solid #2f5d8c;outline-offset:2px}
 </style>
 </head>
 <body>
-<header><h1>Invitations</h1><a href="/">Voir les arbres</a></header>
-<p id="etat" role="status"></p>
-<form id="cle" hidden><label>Clé de gestion<input type="password" name="cle" required autocomplete="current-password"></label><button>Ouvrir</button></form>
+<header><h1>Invitations</h1><a href="/">See the trees</a></header>
+<p id="state" role="status"></p>
+<form id="key" hidden><label>Admin key<input type="password" name="key" required autocomplete="current-password"></label><button>Open</button></form>
 <main hidden>
-  <datalist id="personnes"></datalist>
-  <form id="creer"><label>Pour qui ?<input name="nom" required maxlength="200" placeholder="Une personne ou un foyer"></label><button>Créer l'invitation</button><div id="creer-arbres"></div></form>
-  <section id="s-demandes"><h2>Demandes d'accès</h2><p>Accepter crée l'invitation et ouvre un message Gmail déjà rempli. Il ne reste qu'à l'envoyer.</p><ul id="demandes"></ul></section>
-  <h2>Actives</h2><ul id="actives"></ul>
-  <section id="s-coupees"><h2>Coupées</h2><ul id="coupees"></ul></section>
+  <datalist id="people"></datalist>
+  <form id="create"><label>For whom?<input name="name" required maxlength="200" placeholder="A person or a household"></label><button>Create the invitation</button><div id="create-trees"></div></form>
+  <section id="s-requests"><h2>Access requests</h2><p>Accepting creates the invitation and opens a Gmail message already filled in. You only have to send it.</p><ul id="requests"></ul></section>
+  <h2>Active</h2><ul id="activeOnes"></ul>
+  <section id="s-revoked"><h2>Revoked</h2><ul id="revokedList"></ul></section>
 </main>
-<script type="module" src="/js/gestion.js"></script>
+<script type="module" src="/js/admin.js"></script>
 </body>
 </html>

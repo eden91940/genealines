@@ -3,7 +3,7 @@
 //   npx wrangler deploy --config wrangler.demo.jsonc
 {
   "name": "genealines-demo",
-  "main": "serveur/acces.js",
+  "main": "server/access.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,

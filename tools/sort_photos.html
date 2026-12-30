@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Photo sorting</title>
+<style>
+:root{color-scheme:light dark;--f:light-dark(#faf8f4,#1c1b19);--c:light-dark(#fff,#282623);--t:light-dark(#26231e,#eee9e0);--d:light-dark(#6b6459,#aaa297);--b:light-dark(#d9d2c5,#48443d);--a:light-dark(#1d6652,#7accb2);--at:light-dark(#fff,#10241d);--w:light-dark(#8a4b00,#f0b464)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--f);color:var(--t);font:16px/1.45 system-ui}
+button,input,textarea{font:inherit;color:inherit}
+button{background:var(--c);border:1px solid var(--b);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.p{background:var(--a);border-color:var(--a);color:var(--at);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--a);outline-offset:1px}
+input:not([type=checkbox],[type=range]),textarea{width:100%;background:var(--c);border:1px solid var(--b);border-radius:8px;padding:8px 10px}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--b)}
+h1{font-size:18px;margin:0}
+#pts{display:flex;gap:4px;flex-wrap:wrap}
+#pts button{min-width:34px;padding:4px 6px}
+#pts .approved{background:var(--a);color:var(--at)}#pts .discarded{text-decoration:line-through;color:var(--d)}
+#pts [aria-current]{box-shadow:0 0 0 3px var(--w)}
+#state{margin-left:auto;color:var(--d);font-size:14px}#state.alert{background:#b3261e;color:#fff;font-size:17px;font-weight:600;padding:6px 12px;border-radius:8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;padding:14px 16px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+#canvasEl{display:block;width:100%;background:#111;border-radius:8px;touch-action:none}
+.l{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.l input[type=range]{flex:1;min-width:140px}
+#frames button[aria-pressed=true]{border-color:var(--a);box-shadow:0 0 0 1px var(--a);font-weight:600}
+label.c{display:block;margin:10px 0 0}label.c>span{display:block;font-size:14px;color:var(--d)}
+label.k{display:flex;gap:8px;align-items:flex-start;margin:10px 0}
+#preview{display:block;max-width:100%;max-height:220px;margin:0 auto;border-radius:6px}
+#res{list-style:none;margin:4px 0 0;padding:0}#res button{width:100%;text-align:left;border-radius:6px;margin-top:3px}
+.chipItem{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--a);border-radius:99px;padding:2px 4px 2px 12px}
+.chipItem button{border:0;background:none;padding:2px 8px}
+small,.d{color:var(--d);font-size:14px}.w{color:var(--w)}
+#msg{color:var(--w);margin:6px 0}#msg:empty{display:none}
+#actions{position:sticky;bottom:0;background:var(--f);border-top:1px solid var(--b);padding:2px 0}
+</style>
+<header><h1 id="title">Photo sorting</h1><nav id="pts" aria-label="Photos"></nav><span id="state" role="status"></span></header>
+<main>
+<section>
+ <canvas id="canvasEl" aria-label="Photo and cropping frame"></canvas>
+ <div class="l"><button id="g">↺ Quarter turn</button><button id="d">↻ Quarter turn</button>
+ <label class="l" style="flex:1;margin:0">Straighten <input id="end" type="range" min="-15" max="15" step="0.1"><output id="endV"></output></label></div>
+ <p id="hint" class="d"></p>
+</section>
+<section>
+ <div class="l" id="frames" role="group" aria-label="Frames of this photo"></div>
+ <div class="l"><button id="more">＋ Another frame</button><button id="less">Remove this frame</button></div>
+ <canvas id="preview" aria-label="Preview of the result"></canvas>
+ <label class="k"><input type="checkbox" id="grey"><span>Black and white (removes the tint of the lighting)</span></label>
+ <div id="chipSet" class="l"></div>
+ <label class="c"><span>Who is in this frame?</span><input id="q" autocomplete="off" placeholder="First name, surname…"></label>
+ <ul id="res"></ul><div id="quick" class="l"></div>
+ <label class="k" id="lm"><input type="checkbox" id="marriage"><span>Photo of a couple: file it with their marriage</span></label>
+ <div id="consents"></div>
+ <label class="c"><span>Caption</span><textarea id="caption" rows="2"></textarea></label>
+ <label class="c"><span>Date (1985, 20/01/1985, about 1950…)</span><input id="date"></label>
+ <label class="c"><span>Where the photo comes from</span><input id="source" placeholder="Album of…"></label>
+ <label class="k"><input type="checkbox" id="main"><span>Main photo of the profile</span></label>
+ <label class="c"><span>Note for Claude (the whole photo)</span><textarea id="note" rows="2" placeholder="Person missing from the tree, doubt…"></textarea></label>
+ <div id="actions"><p id="msg" role="alert"></p>
+ <div class="l"><button id="prev" aria-label="Previous">←</button><button id="discard">Discard</button><button id="approve" class="p">Approve and continue</button><button id="following">Skip →</button></div></div>
+ <small>A frame without a name is not used. If another living person is recognisable in it, their consent is needed too, or a tighter frame.</small>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i),canvasEl=$('canvasEl'),X=canvasEl.getContext('2d');
+let T,G,U,n=0,k=0,img=new Image,s=1,gesture=null;
+const P=()=>T.photos[n],C=()=>P().frames[k],pers=i=>G.find(g=>g.id===i);
+const flat=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const nameOf=g=>`${g.firstName||'?'} ${g.surname}`,yrs=g=>g.birthOf||g.dead?` (${g.birthOf.replace(/-.*/,'')||'?'}${g.dead?' – '+g.dead.replace(/-.*/,''):''})`:'';
+const turned=(x,y,deg)=>{const a=deg*Math.PI/180;return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]};
+const end=r=>r-Math.round(r/90)*90;
+const el=(t,txt,o={})=>Object.assign(document.createElement(t),{textContent:txt},o);
+
+let timer;
+function keepItem(){$('state').textContent='Saving…';clearTimeout(timer);timer=setTimeout(send,300)}
+// Answer always read, and "keepalive" only when leaving the page: otherwise Chrome blocks what is sent beyond 64 KB pending
+async function send(end){timer=0;try{const r=await fetch('/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(T),keepalive:end===true});await r.text();if(!r.ok)throw 0;$('state').textContent=summary();$('state').className=''}
+ catch{$('state').textContent='⚠ Not saved: do not close this page, tell Claude';$('state').className='alert';if(!timer)timer=setTimeout(send,3000)}}
+const summary=()=>`${T.photos.filter(p=>p.status).length} of ${T.photos.length} handled, saved`;
+
+function draw(){
+ const c=C(),p=P(),a=c.rot*Math.PI/180,bw=Math.abs(p.w*Math.cos(a))+Math.abs(p.h*Math.sin(a)),bh=Math.abs(p.w*Math.sin(a))+Math.abs(p.h*Math.cos(a));
+ const L=canvasEl.parentElement.clientWidth,H=Math.max(320,innerHeight-190),r=devicePixelRatio||1;s=Math.min(L/bw,H/bh);
+ const hc=Math.round(bh*s);canvasEl.style.height=hc+'px';canvasEl.width=L*r;canvasEl.height=hc*r;
+ X.setTransform(r,0,0,r,L/2*r,hc/2*r);
+ if(img.naturalWidth){X.save();X.rotate(a);X.drawImage(img,-p.w*s/2,-p.h*s/2,p.w*s,p.h*s);X.restore()}
+ X.strokeStyle='#fff9';X.lineWidth=1.5;X.setLineDash([5,4]);
+ p.frames.forEach((o,i)=>{if(i===k)return;X.beginPath();[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([i,j],m)=>{const[x,y]=turned(o.cx+i*o.w/2,o.cy+j*o.h/2,c.rot-o.rot);m?X.lineTo(x*s,y*s):X.moveTo(x*s,y*s)});X.closePath();X.stroke()});
+ X.setLineDash([]);
+ const x=(c.cx-c.w/2)*s,y=(c.cy-c.h/2)*s,w=c.w*s,h=c.h*s;
+ X.fillStyle='#0008';X.beginPath();X.rect(-L/2,-hc/2,L,hc);X.rect(x,y,w,h);X.fill('evenodd');
+ X.strokeStyle='#ffd257';X.lineWidth=2;X.strokeRect(x,y,w,h);X.fillStyle='#ffd257';
+ for(const i of[0,.5,1])for(const j of[0,.5,1])if(i!==.5||j!==.5)X.fillRect(x+w*i-5,y+h*j-5,10,10);
+ const A=$('preview'),z=Math.min(340/c.w,220/c.h);A.width=c.w*z*r;A.height=c.h*z*r;A.style.width=c.w*z+'px';
+ const Y=A.getContext('2d');Y.fillStyle='#fff';Y.fillRect(0,0,A.width,A.height);Y.setTransform(z*r,0,0,z*r,A.width/2-c.cx*z*r,A.height/2-c.cy*z*r);Y.rotate(a);Y.filter=c.grey?'grayscale(1)':'none';
+ if(img.naturalWidth)Y.drawImage(img,-p.w/2,-p.h/2,p.w,p.h);
+ $('end').value=end(c.rot);$('endV').textContent=end(c.rot).toFixed(1).replace('.',',')+'°'}
+
+const point=e=>{const b=canvasEl.getBoundingClientRect();return[(e.clientX-b.left-b.width/2)/s,(e.clientY-b.top-b.height/2)/s]};
+function zone([x,y]){const c=C(),t=14/s,dx=x-c.cx,dy=y-c.cy,w=c.w/2,h=c.h/2;
+ if(Math.abs(dx)>w+t||Math.abs(dy)>h+t)return null;
+ const i=Math.abs(dx-w)<t?1:Math.abs(dx+w)<t?-1:0,j=Math.abs(dy-h)<t?1:Math.abs(dy+h)<t?-1:0;return[i,j]}
+canvasEl.onpointerdown=e=>{const p=point(e),z=zone(p);if(!z)return;canvasEl.setPointerCapture(e.pointerId);gesture={p,z,c:{...C()}}};
+canvasEl.onpointermove=e=>{const q=point(e);if(!gesture){const z=zone(q);canvasEl.style.cursor=!z?'default':!z[0]&&!z[1]?'move':!z[1]?'ew-resize':!z[0]?'ns-resize':z[0]===z[1]?'nwse-resize':'nesw-resize';return}
+ const c=C(),o=gesture.c,[i,j]=gesture.z,dx=q[0]-gesture.p[0],dy=q[1]-gesture.p[1],m=60;
+ if(!i&&!j){c.cx=o.cx+dx;c.cy=o.cy+dy}
+ if(i){c.w=Math.max(m,o.w+i*dx);c.cx=o.cx+i*(c.w-o.w)/2}
+ if(j){c.h=Math.max(m,o.h+j*dy);c.cy=o.cy+j*(c.h-o.h)/2}draw()};
+canvasEl.onpointerup=canvasEl.onpointercancel=()=>{if(gesture){gesture=null;keepItem()}};
+
+function rotateIt(deg,quarter){const c=C();[c.cx,c.cy]=turned(c.cx,c.cy,deg);c.rot+=deg;if(quarter)[c.w,c.h]=[c.h,c.w];c.rot=((c.rot+180)%360+360)%360-180;draw();keepItem()}
+$('g').onclick=()=>rotateIt(-90,1);$('d').onclick=()=>rotateIt(90,1);
+$('end').oninput=e=>rotateIt(e.target.value-end(C().rot));
+
+const union=c=>c.people.length===2&&U.some(u=>c.people.every(i=>u.includes(i)));
+function profile(){
+ const p=P(),c=C();$('title').textContent=`Photo ${n+1} of ${T.photos.length}`;$('hint').textContent=p.hint||'';
+ $('pts').replaceChildren(...T.photos.map((q,i)=>{const b=el('button',i+1,{className:q.status||'',onclick:()=>goTo(i)});if(i===n)b.setAttribute('aria-current','true');b.setAttribute('aria-label',`Photo ${i+1}${q.status==='approved'?', approved':q.status==='discarded'?', discarded':''}`);return b}));
+ $('frames').replaceChildren(...p.frames.map((o,i)=>{const b=el('button',(o.people.length?'✓ ':'')+o.name,{onclick:()=>{k=i;profile()}});b.setAttribute('aria-pressed',i===k);return b}));
+ $('less').disabled=p.frames.length<2;
+ $('chipSet').replaceChildren(...c.people.map(i=>{const g=pers(i),s=el('span',g?nameOf(g):i,{className:'chipItem'}),b=el('button','✕',{onclick:()=>{c.people=c.people.filter(x=>x!==i);adjust()}});b.setAttribute('aria-label','Remove '+(g?nameOf(g):i));s.append(b);return s}));
+ const already=[...new Set(p.frames.flatMap(o=>o.people))].filter(i=>!c.people.includes(i));
+ $('quick').replaceChildren(...already.map(i=>el('button','＋ '+nameOf(pers(i)),{onclick:()=>add(i)})));
+ $('lm').hidden=!union(c);$('lm').style.display=union(c)?'':'none';$('marriage').checked=!!c.marriage;
+ $('consents').replaceChildren(...c.people.map(pers).filter(g=>g&&g.living&&!g.agree).map(g=>{const l=el('label','',{className:'k w'}),i=el('input','',{type:'checkbox',checked:T.consents.includes(g.id),onchange:()=>{T.consents=T.consents.filter(x=>x!==g.id);if(i.checked)T.consents.push(g.id);keepItem()}});l.append(i,el('span',`${nameOf(g)} is living: I have their consent to show their photos to the guests of the site`));return l}));
+ for(const f of['caption','date','source'])$(f).value=c[f]||'';
+ $('caption').placeholder=c.people.length?'Without a caption: '+c.people.map(i=>pers(i)?.firstName).join(', '):'';
+ $('main').checked=!!c.main;$('grey').checked=!!c.grey;$('note').value=p.note||'';$('q').value='';$('res').replaceChildren();$('msg').textContent='';draw()}
+function adjust(){const c=C();c.marriage=union(c);profile();keepItem()}
+function add(i){C().people.push(i);adjust();$('q').focus()}
+function find(){const words=flat($('q').value).split(/\s+/).filter(Boolean);if(!words.length)return[];
+ return G.filter(g=>!C().people.includes(g.id)).map(g=>{const u=flat(`${g.firstName} ${g.others} ${g.surname} ${g.birthOf.slice(0,5)}`).split(/[\s-]+/);return[words.every(m=>u.some(x=>x.startsWith(m)))?(flat(g.firstName).startsWith(words[0])?2:1)+(g.living||g.birthOf>'187'?1:0):0,g]}).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).slice(0,8).map(x=>x[1])}
+$('q').oninput=()=>{const r=find();$('res').replaceChildren(...r.map(g=>{const l=el('li',''),b=el('button',nameOf(g)+yrs(g),{onclick:()=>add(g.id)});b.append(el('small',g.photos?`  ${g.photos} photo${g.photos>1?'s':''}`:'  no photo'));l.append(b);return l}));if(!r.length&&$('q').value.trim())$('res').append(el('li','Nobody of that name in the tree: say so in the note for Claude.',{className:'d'}))};
+$('q').onkeydown=e=>{if(e.key==='Enter'){const r=find();if(r.length)add(r[0].id)}};
+
+$('caption').oninput=e=>{C().caption=e.target.value;keepItem()};
+// Date and origin apply to all the frames of the same print, except on an album page
+for(const f of['date','source'])$(f).oninput=e=>{const v=C()[f]||'';for(const o of P().album?[C()]:P().frames)if(o===C()||(o[f]||'')===v)o[f]=e.target.value;keepItem()};
+$('note').oninput=e=>{P().note=e.target.value;keepItem()};
+$('grey').onchange=e=>{C().grey=e.target.checked;draw();keepItem()};$('main').onchange=e=>{C().main=e.target.checked;keepItem()};$('marriage').onchange=e=>{C().marriage=e.target.checked;keepItem()};
+$('more').onclick=()=>{const c=C(),p=P();p.frames.push({name:'Frame '+(p.frames.length+1),rot:c.rot,cx:c.cx,cy:c.cy,w:c.w/2,h:c.h/2,people:[],grey:c.grey,date:p.album?'':c.date,source:c.source});k=p.frames.length-1;profile();keepItem()};
+$('less').onclick=()=>{P().frames.splice(k,1);k=Math.max(0,k-1);profile();keepItem()};
+
+function isoDate(t){t=t.trim();if(!t)return'';let m,pre='';
+ if(m=t.match(/^(about|around|circa|c\.|ca\.?|vers|env\.?|environ|~|before|avant|<|after|après|apres|>)\s*(.*)$/i)){pre=/^(before|avant|<)/i.test(m[1])?'<':/^(aft|apr|>)/i.test(m[1])?'>':'~';t=m[2]}
+ if(m=t.match(/^(\d{1,2})[\/. ](\d{1,2})[\/. ](\d{4})$/))t=`${m[3]}-${m[2].padStart(2,0)}-${m[1].padStart(2,0)}`;
+ else if(m=t.match(/^(\d{1,2})[\/. ](\d{4})$/))t=`${m[2]}-${m[1].padStart(2,0)}`;
+ return/^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.test(t)?pre+t:null}
+function error(i,t){k=i;profile();$('msg').textContent=t}
+$('approve').onclick=()=>{const p=P(),util=p.frames.filter(c=>c.people.length);
+ if(!util.length&&!(p.note||'').trim())return $('msg').textContent='Choose at least one person, write a note, or discard the photo.';
+ for(const c of util){const i=p.frames.indexOf(c),d=isoDate(c.date||'');if(d===null)return error(i,'Date not understood. Examples: 1985, 20/01/1985, about 1950.');c.date=d;
+  const m=c.people.map(pers).find(g=>g&&g.living&&!g.agree&&!T.consents.includes(g.id));if(m)return error(i,`Tick the consent of ${nameOf(m)}, or remove their name.`)}
+ p.status='approved';nextPart()};
+$('discard').onclick=()=>{P().status='discarded';nextPart()};
+function nextPart(){keepItem();const i=T.photos.findIndex((p,i)=>i>n&&!p.status),j=i<0?T.photos.findIndex(p=>!p.status):i;if(j<0){profile();$('msg').textContent='All done. Tell Claude "finished": it will place the photos on the profiles.'}else goTo(j)}
+$('prev').onclick=()=>goTo(n-1);$('following').onclick=()=>goTo(n+1);
+function goTo(i){n=(i+T.photos.length)%T.photos.length;k=0;const nv=new Image;img=nv;nv.onload=()=>{if(img===nv)draw()};nv.src='/image/'+n;profile();scrollTo(0,0)}
+addEventListener('resize',()=>T&&draw());addEventListener('pagehide',()=>{if(T&&timer){clearTimeout(timer);send(true)}});addEventListener('beforeunload',e=>{if($('state').className)e.preventDefault()});
+fetch('/content').then(r=>r.json()).then(d=>{T=d.state;T.consents??=[];G=d.people;U=d.unions;$('state').textContent=summary();goTo(Math.max(0,T.photos.findIndex(p=>!p.status)))});
+</script></html>

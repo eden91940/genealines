@@ -1,0 +1,112 @@
+/* Slideshow: same language as the home page (story, night map, light band). Colour = family, shape = sex.
+   Designed for 1920 × 1080 seen from the sofa (--u = 1 px on that screen, proportional elsewhere), then phone upright and on its side. */
+:root{--night:#0f1720;--snow:#f4f1ea;--grey:#b3bdc5;--backdrop:#eef0ee;--ink:#18212b;--gentle:#5b6570;--k:#8c2f39;--m:400px;
+  --u:clamp(.5px,min(100vh/1080,100vw/1920),2.4px);--head:max(64px,92*var(--u));--band:max(116px,150*var(--u));--edge:calc(52*var(--u))}
+/* On touch, no grey browser rectangle around the buttons: their own hover colour is enough */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.leaflet-container a{-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--night);color:var(--snow);font-family:Overpass,system-ui,sans-serif}
+::selection{background:#e8cd85;color:var(--night)}
+button,a{font:inherit;color:inherit;text-decoration:none}button{border:0;background:none;padding:0;cursor:pointer}
+h1,p,ol{margin:0;padding:0}ol{list-style:none}svg{flex:none}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #e8cd85;outline-offset:3px;border-radius:8px}
+.ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.word{white-space:nowrap}
+
+/* Backdrop: night map, veil behind the story, snowflakes in season */
+#map,.veil,.snow{position:fixed;inset:0}.veil,.snow{pointer-events:none}
+#map{z-index:0;background:var(--night)}.veil{z-index:1}.snow{z-index:2;overflow:hidden}
+.leaflet-tile-pane{filter:grayscale(1) invert(1) brightness(.9) contrast(1.05)}
+.veil{background:linear-gradient(90deg,var(--night) 32%,rgba(15,23,32,.75) 44%,rgba(15,23,32,0) 60%),linear-gradient(180deg,var(--night) 2%,rgba(15,23,32,0) 14%)}
+.snow i{position:absolute;top:-2vh;left:var(--x);width:var(--t);height:var(--t);border-radius:50%;background:var(--snow);opacity:var(--o);animation:grave var(--d) linear var(--r) infinite}
+@keyframes grave{to{transform:translate(50px,104vh)}}
+.place i{position:absolute;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--k);border:3px solid var(--snow)}
+.place b{position:absolute;font-weight:800;color:var(--snow);white-space:nowrap;text-shadow:0 0 5px var(--night),0 0 5px var(--night),0 0 5px var(--night);transition:opacity .3s}
+.flight .place b{opacity:0}
+
+/* Header: that of the tree, in its night version */
+.headEl,#slides,.band,.qr,.osm{position:fixed;z-index:3}
+.headEl{top:0;left:0;right:0;height:var(--head);padding:0 var(--edge);display:flex;align-items:center;gap:14px;transition:opacity .5s}
+.home,.views a,.full{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:max(42px,50*var(--u));padding:0 max(14px,18*var(--u));border-radius:999px;font-weight:800;font-size:max(14px,18*var(--u));white-space:nowrap;transition:background-color .16s,color .16s}
+.home{margin-left:-14px}.full{margin:0 -14px 0 auto}
+.home:hover,.full:hover{background:var(--snow);color:var(--night)}
+.info{padding-left:16px;border-left:1px solid rgba(244,241,234,.3);line-height:1.25}
+/* The families, the subject of the site: large, each underlined in the colour of its line; they stay when idle */
+.families{font-size:max(19px,32*var(--u));font-weight:800;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+.nf{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--nf) 72%,#fff);text-decoration-thickness:.16em;text-underline-offset:.2em;text-decoration-skip-ink:none}
+.state{font-size:max(12.5px,16*var(--u));color:var(--grey);white-space:nowrap}.state b{margin-right:.4em;font-weight:700;color:var(--snow);font-variant-numeric:tabular-nums}
+
+/* Story */
+#slides{left:var(--edge);width:min(43vw,850*var(--u));top:calc(var(--head) + 10*var(--u));bottom:calc(var(--band) + 20*var(--u));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#slides h1{font-size:calc(84*var(--u));font-weight:800;letter-spacing:-.025em;line-height:1.03;text-wrap:balance}
+/* Photo of the person, left of the title; the title gets smaller to leave it room */
+.with-photo{display:flex;align-items:center;gap:calc(34*var(--u))}
+.photo{flex:none;width:calc(230*var(--u));height:calc(288*var(--u));object-fit:cover;object-position:50% 25%;border-radius:calc(12*var(--u));border:calc(4*var(--u)) solid var(--snow);background:var(--grey)}
+#slides .with-photo h1{font-size:calc(60*var(--u));line-height:1.06}
+.who{margin-top:calc(24*var(--u));font-size:calc(28*var(--u));line-height:1.4;color:var(--grey)}
+.who a{color:var(--snow);margin-right:.35em;white-space:nowrap}.who svg{width:.95em;height:.95em;vertical-align:-.12em;margin-right:.4em}
+.who b{font-weight:800;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}.who a:hover b{text-decoration-thickness:3px}
+.text,.stages{margin-top:calc(22*var(--u));font-size:calc(31*var(--u));line-height:1.46;text-wrap:pretty}.text.long{font-size:calc(26*var(--u))}
+.stages{display:grid;gap:.5em;line-height:1.3}.stages span{display:inline-block;min-width:4.6em;color:var(--grey);font-variant-numeric:tabular-nums}.stages b{margin-right:.3em}
+.nextPart{flex:none;height:36px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* Band: playback, family line, way into the tree */
+.band{left:0;right:0;bottom:0;height:var(--band);padding:4px var(--edge) 0;display:flex;align-items:center;gap:calc(44*var(--u));background:var(--backdrop);color:var(--ink);transition:background-color .6s,color .6s}
+.progress{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(15,23,32,.16)}.progress i{display:block;height:100%;background:var(--k);transform-origin:0 0;transform:scaleX(0)}
+.cmd{display:flex;gap:8px;flex:none}
+.cmd button{width:max(44px,54*var(--u));aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;transition:background-color .16s,color .16s}
+.cmd .pause,.cmd button:hover{background:var(--ink);color:#fff}
+.i-read,.en-pause .i-pause{display:none}.en-pause .i-read{display:block}
+.line{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));flex:1;min-width:0}
+.strokeOf{position:absolute;top:calc(max(14px,18*var(--u)) - 3px);left:calc(50%/var(--n,5));right:calc(50%/var(--n,5));height:6px;border-radius:9px;background:var(--k)}
+.station{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:0 3px;font-size:max(13.5px,18*var(--u));line-height:1.15}
+.station svg{width:max(28px,36*var(--u));height:max(28px,36*var(--u));padding:max(4px,5*var(--u));margin-bottom:2px}
+.station b{font-weight:600}.station small{font-size:.86em;color:var(--gentle);font-variant-numeric:tabular-nums;transition:color .6s}
+.station.here svg{padding:0}.station.here b{font-weight:800}button.station:not(.here):hover b{text-decoration:underline;text-underline-offset:3px}.station.here{cursor:default}
+.views{display:grid;grid-template-columns:repeat(3,auto);gap:6px;flex:none}
+.views span{grid-column:1/-1;font-size:max(13px,16*var(--u));color:var(--gentle);white-space:nowrap}
+.views a{background:#fff;height:max(42px,48*var(--u))}.views a:hover{background:var(--ink);color:#fff}
+
+/* QR code and map notice, above the band */
+.qr{right:var(--edge);bottom:calc(var(--band) + 34px);width:calc(180*var(--u));padding:calc(13*var(--u));background:var(--snow);color:var(--night);border-radius:calc(14*var(--u));text-align:center}
+.qr.cache{display:none}.qr svg{display:block;width:100%;height:auto}
+.qr p{margin-top:calc(8*var(--u));font-size:max(11px,15*var(--u));font-weight:800;line-height:1.2}.qr small{display:block;margin-top:3px;font-size:max(10px,12*var(--u));font-weight:600;color:#4c5660;overflow-wrap:anywhere}
+.osm{right:var(--edge);bottom:calc(var(--band) + 9px);font-size:max(11px,13*var(--u));color:var(--grey);text-shadow:0 0 5px var(--night)}
+
+/* When idle (television): the band goes dark, the story stays */
+.rest{cursor:none}.rest .headEl{pointer-events:none}.rest .full{opacity:0}.rest .home,.rest .state{display:none}.rest .info{padding:0;border:0}.rest .cmd,.rest .views{display:none}
+.rest .band{background:var(--night);color:var(--snow)}.rest .station small{color:var(--grey)}.rest .progress{background:rgba(244,241,234,.16)}.rest .progress i{filter:brightness(1.35)}
+
+@media (min-width:761px) and (max-width:1240px){.views a .ic{display:none}.views a{padding:0 11px}}
+/* Phone on its side, very low window */
+@media (min-width:761px) and (max-height:560px){
+  :root{--head:50px;--band:88px;--edge:24px}
+  .qr{display:none}#slides{top:50px;bottom:92px;width:48vw}#slides h1,#slides .with-photo h1{font-size:24px}.with-photo{gap:14px}.photo{width:64px;height:80px;border-width:2px;border-radius:8px}.who{font-size:14.5px;margin-top:6px}
+  .text,.text.long,.stages{font-size:15px;line-height:1.38;margin-top:6px}.stages{gap:1px}
+  .text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}.unfolded .text{display:block;overflow-y:auto;min-height:0}
+  .nextPart{height:30px}.band{gap:18px}
+  .views{gap:3px 5px}.views span{line-height:16px}.views a{height:40px;padding:0 10px;gap:5px;font-size:13.5px}.views a .ic{display:block;width:16px;height:16px}
+}
+/* Phone */
+@media (max-width:760px){
+  :root{--u:1px;--head:calc(80px + env(safe-area-inset-top));--band:calc(142px + env(safe-area-inset-bottom))}
+  .veil{background:linear-gradient(180deg,rgba(15,23,32,.92) 0,rgba(15,23,32,.8) 60px,rgba(15,23,32,0) 120px,rgba(15,23,32,0) calc(var(--m) - 90px),rgba(15,23,32,.9) calc(var(--m) - 8px),var(--night) calc(var(--m) + 50px))}
+  .qr{display:none}.osm{top:var(--head);bottom:auto;left:16px;right:auto;font-size:10.5px}
+  .headEl{padding:0 10px;gap:6px}.home,.full{width:42px;height:42px;padding:0;margin-left:0;margin-right:0}.full{margin-left:auto}.home span,.full span{display:none}
+  /* The families on their own line, at full width */
+  .headEl{align-items:flex-start;padding-top:env(safe-area-inset-top)}.info{position:static;border:0;padding:0;line-height:42px}.state{font-size:13px}
+  .families{position:absolute;left:16px;right:16px;top:calc(40px + env(safe-area-inset-top));font-size:clamp(17px,5.5vw,34px);text-shadow:0 0 8px var(--night),0 0 8px var(--night)}
+  #slides{left:16px;right:16px;width:auto;top:auto;bottom:calc(var(--band) + 12px);display:block}
+  #slides h1{font-size:clamp(25px,7.6vw,30px);line-height:1.06}#slides .with-photo h1{font-size:clamp(21px,6.2vw,26px)}.with-photo{gap:14px}.photo{width:88px;height:110px;border-width:2px;border-radius:9px}.who{font-size:15px;margin-top:6px;line-height:1.35}
+  .text,.text.long{font-size:16.5px;line-height:1.42;margin-top:10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.stages{font-size:15.5px;margin-top:12px}
+  .unfolded .text{display:block;max-height:calc(100dvh - 384px);min-height:8em;overflow-y:auto}
+  /* Two tight rows: the family line, then playback on the left and "See Lucien in" above its three buttons */
+  .band{padding:11px 12px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:auto minmax(0,1fr);align-content:space-between;align-items:end;gap:0 clamp(8px,3.4vw,16px)}
+  .line{grid-column:1/-1;grid-row:1}.station{font-size:13.5px}.station svg{width:28px;height:28px;padding:4px}.strokeOf{top:11px}
+  .cmd{gap:clamp(2px,1.2vw,5px)}.cmd button{width:clamp(36px,10.6vw,42px)}
+  .views{gap:2px clamp(3px,1.2vw,6px);width:100%;max-width:340px;justify-self:end}.views span{font-size:12.5px;line-height:15px;overflow:hidden;text-overflow:ellipsis}
+  .views a{padding:0 2px;height:40px;gap:clamp(3px,1.1vw,6px);font-size:clamp(11.5px,3.5vw,14px)}.views .ic{width:clamp(13px,4vw,17px);height:clamp(13px,4vw,17px)}
+}
+@media (max-width:359px){.band{padding-inline:8px}}
+@media (max-width:760px) and (max-height:700px){.text,.text.long{-webkit-line-clamp:3}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}*{transition:none!important}}

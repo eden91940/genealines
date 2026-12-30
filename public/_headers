@@ -1,11 +1,11 @@
-# Cloudflare Pages : toujours revalider données et code, pour voir les mises à jour tout de suite.
-/arbres/*
+# Cloudflare Pages: data and code are always checked again, so that updates show at once.
+/trees/*
   Cache-Control: no-cache
 /js/*
   Cache-Control: no-cache
 /css/*
   Cache-Control: no-cache
-# Sécurité : pas d'affichage dans la page d'un autre site, types de fichiers respectés ; pas d'indexation (site familial).
+# Security: not shown inside another site's page, file types respected; not indexed (family site).
 /*
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff

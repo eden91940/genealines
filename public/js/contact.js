@@ -1,92 +1,92 @@
-// Écrire à l'administrateur de l'arbre : lien « mailto: » à l'objet et au corps préremplis (fiches, page d'accueil).
-// L'adresse vient de meta.contact (famille.json) ; absente ou mal formée, il n'y a pas de lien (chaîne vide).
-// arbre : ses quatre noms de famille (meta.titre) ; sujet : ce dont on parle (« Lucien Valmont ») ; id et adresse : pour retrouver la fiche ; de : prénom et nom du visiteur, s'il est connu.
-import { langue, trad } from './langue.js';
-import { esc } from './texte.js';
-export function lienContact(contact, { arbre = '', sujet = '', id = '', adresse = '', de = '' } = {}) {
+// Writing to the administrator of the tree: "mailto:" link with subject and body already filled in (profiles, home page).
+// The address comes from meta.contact (data file); if missing or malformed, there is no link (empty string).
+// tree: its family names (meta.title); subject: what it is about ("Lucien Valmont"); id and address: to find the profile again; from: first name and surname of the visitor, if known.
+import { language, tr } from './language.js';
+import { esc } from './text.js';
+export function contactLink(contact, { tree = '', subject = '', id = '', address = '', from = '' } = {}) {
   if (!/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(contact || '')) return '';
-  const suite = sujet || trad('un souvenir à partager'), objet = arbre ? trad('Arbre généalogique {0} : {1}', arbre, suite) : trad('Arbre généalogique : {0}', suite);
-  const corps = [trad('Bonjour,'), '', ...(arbre ? [trad('Arbre généalogique : {0}', arbre)] : []), sujet ? trad('À propos de : {0}', sujet) : `${trad('À propos de (personne, famille ou lieu) :')} `, '',
-    trad('(Remplir seulement ce qui convient.)'), '',
-    trad('Souvenir ou anecdote :'), '', '',
-    trad('Correction (ce qui est faux ou manque, et d\'où vient l\'information) :'), '', '',
-    trad('Information ou photo à retirer :'), '', '',
-    trad('Photo ou document : à joindre à ce message. Qui, où, quand :'), '', '',
-    trad('De la part de : {0}', de),
-    ...(adresse || id ? ['', '--', ...(adresse ? [trad('Fiche : {0}', adresse)] : []), ...(id ? [trad('Identifiant : {0}', id)] : [])] : [])].join('\r\n');
-  return `mailto:${encodeURIComponent(contact).replace('%40', '@')}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps)}`;
+  const nextPart = subject || tr('a memory to share'), subjectLine = tree ? tr('{0} family tree: {1}', tree, nextPart) : tr('Family tree: {0}', nextPart);
+  const body = [tr('Hello,'), '', ...(tree ? [tr('Family tree: {0}', tree)] : []), subject ? tr('About: {0}', subject) : `${tr('About (person, family or place):')} `, '',
+    tr('(Fill in only what applies.)'), '',
+    tr('Memory or story:'), '', '',
+    tr('Correction (what is wrong or missing, and where the information comes from):'), '', '',
+    tr('Information or photo to remove:'), '', '',
+    tr('Photo or document: attach to this message. Who, where, when:'), '', '',
+    tr('From: {0}', from),
+    ...(address || id ? ['', '--', ...(address ? [tr('Profile: {0}', address)] : []), ...(id ? [tr('Identifier: {0}', id)] : [])] : [])].join('\r\n');
+  return `mailto:${encodeURIComponent(contact).replace('%40', '@')}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(body)}`;
 }
 
-// Sur ordinateur, « mailto: » mène souvent à un choix d'application sans effet : un petit menu propose les messageries web, déjà préremplies.
-// Au doigt (téléphone, tablette), le lien ouvre directement l'application de messagerie.
-export function messageries(mailto) {
+// On a computer, "mailto:" often leads to a useless choice of application: a small menu offers the web mail services, already filled in.
+// With a finger (phone, tablet), the link opens the mail application directly.
+export function mailServices(mailto) {
   const [, a, su, body] = mailto.match(/^mailto:([^?]*)\?subject=([^&]*)&body=(.*)$/) || []; if (!a) return null;
   const to = encodeURIComponent(decodeURIComponent(a));
   return {
     contact: decodeURIComponent(a), message: decodeURIComponent(body),
-    web: surLeWeb(to, su, body),
+    web: onTheWeb(to, su, body),
   };
 }
-// Adresses de rédaction des messageries web ; destinataire, objet et corps déjà encodés
-const surLeWeb = (to, su, body) => [
+// Compose addresses of the web mail services; recipient, subject and body already encoded
+const onTheWeb = (to, su, body) => [
   ['Gmail', `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&su=${su}&body=${body}`],
   ['Outlook, Hotmail', `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${su}&body=${body}`],
   ['Yahoo Mail', `https://compose.mail.yahoo.com/?to=${to}&subject=${su}&body=${body}`],
 ];
-// Page de gestion : l'invitation à envoyer. contact : ce que le demandeur a écrit (e-mail, téléphone, les deux), ou rien ; lien : son accès ; signature : prénom de l'administrateur ; arbres : les titres des arbres ouverts (« Valmont, Aubrac, Keller, Delorme »).
-export function invitation(contact, lien, arbres = [], signature = '') {
+// Admin page: the invitation to send. contact: what the person asking wrote (email, phone, both), or nothing; link: their access; signature: first name of the administrator; trees: the titles of the open trees ("Valmont, Aubrac, Keller, Delorme").
+export function invitation(contact, link, trees = [], signature = '') {
   const c = contact || '', email = (c.match(/[^\s@<>,;:?&()"]+@[^\s@<>,;:?&()"/]+\.[a-z]{2,}/i) || [''])[0];
-  const chiffres = ((c.replace(email, ' ').match(/(?:\+|\b)\d[\d\s.()-]{6,}\d/) || [''])[0]).replace(/\(0\)/, '').replace(/[^\d+]/g, '');
-  const tel = chiffres.replace(/^\+|^00/, '').replace(/^0(?=\d{9}$)/, '33');   // forme internationale ; un 0 au début : numéro français
-  // Un arbre : ses familles dans la phrase ; plusieurs : une ligne par arbre
-  const nl = '\r\n', familles = t => new Intl.ListFormat(langue, { type: 'conjunction' }).format(t.split(', '));
-  const acces = arbres.length > 1 ? [trad('Voici ton accès aux arbres généalogiques des familles'), ...arbres.map(t => `- ${t}`), '', trad('Ton lien :')].join(nl)
-    : arbres.length ? trad('Voici ton accès à l\'arbre généalogique des familles {0} :', familles(arbres[0])) : trad('Voici ton accès à l\'arbre généalogique :');
-  const message = [trad('Bonjour,'), '', acces, lien, '', trad('Ouvre ce lien sur ton téléphone ou ton ordinateur. L\'appareil sera ensuite reconnu, sans rien à retaper.'),
-    trad('Ce lien est personnel, merci de ne pas le partager.'), ...(signature ? ['', signature] : [])].join(nl);
-  const to = encodeURIComponent(email), su = encodeURIComponent((arbres.length > 1 ? trad('Ton accès aux arbres généalogiques {0}', arbres.join(' / ')) : trad('Ton accès à l\'arbre généalogique {0}', arbres.join(''))).trim()), body = encodeURIComponent(message), court = encodeURIComponent(message.replace(/\r/g, ''));
+  const digits = ((c.replace(email, ' ').match(/(?:\+|\b)\d[\d\s.()-]{6,}\d/) || [''])[0]).replace(/\(0\)/, '').replace(/[^\d+]/g, '');
+  const phone = digits.replace(/^\+|^00/, '').replace(/^0(?=\d{9}$)/, '33');   // international form; a leading 0: French number
+  // One tree: its families in the sentence; several: one line per tree
+  const nl = '\r\n', families = t => new Intl.ListFormat(language, { type: 'conjunction' }).format(t.split(', '));
+  const access = trees.length > 1 ? [tr('Here is your access to the family trees of these families'), ...trees.map(t => `- ${t}`), '', tr('Your link:')].join(nl)
+    : trees.length ? tr('Here is your access to the family tree of the {0} families:', families(trees[0])) : tr('Here is your access to the family tree:');
+  const message = [tr('Hello,'), '', access, link, '', tr('Open this link on your phone or computer. The device will then be recognised, with nothing to type again.'),
+    tr('This link is personal, please do not share it.'), ...(signature ? ['', signature] : [])].join(nl);
+  const to = encodeURIComponent(email), su = encodeURIComponent((trees.length > 1 ? tr('Your access to the family trees {0}', trees.join(' / ')) : tr('Your access to the family tree {0}', trees.join(''))).trim()), body = encodeURIComponent(message), short = encodeURIComponent(message.replace(/\r/g, ''));
   return {
-    email, tel, message, web: surLeWeb(to, su, body),
+    email, phone, message, web: onTheWeb(to, su, body),
     mailto: `mailto:${to.replace('%40', '@')}?subject=${su}&body=${body}`,
-    sms: tel && `sms:+${tel}?body=${court}`, whatsapp: tel && `https://wa.me/${tel}?text=${court}`,
+    sms: phone && `sms:+${phone}?body=${short}`, whatsapp: phone && `https://wa.me/${phone}?text=${short}`,
   };
 }
-// data-sur, sur le lien : ce dont parle le menu (« Lucien », « la famille Keller ») ; sans lui, « la famille »
-// admin : à qui l'on écrit (meta.contactNom, sinon l'adresse)
-export const destinataire = D => D.meta.contactNom || D.meta.contact || '';
-export function brancherContact(admin) {
+// data-on, on the link: what the menu is about ("Lucien", "the Keller family"); without it, "the family"
+// admin: who is written to (meta.contactName, otherwise the address)
+export const recipient = D => D.meta.contactName || D.meta.contact || '';
+export function wireContact(admin) {
   document.addEventListener('click', e => {
-    const lien = e.target.closest?.('a[href^="mailto:"]');
-    if (!lien || lien.closest('.messageries') || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    const m = messageries(lien.getAttribute('href')); if (!m) return;
-    e.preventDefault(); ouvrirMenu(lien, m, admin);
+    const link = e.target.closest?.('a[href^="mailto:"]');
+    if (!link || link.closest('.mailServices') || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    const m = mailServices(link.getAttribute('href')); if (!m) return;
+    e.preventDefault(); openMenu(link, m, admin);
   });
 }
-// Presse-papiers ; s'il est refusé par le navigateur, l'ancienne méthode (texte sélectionné dans le menu, puis copié)
-export async function copier(texte, d) {
-  try { await navigator.clipboard.writeText(texte); return true; } catch { /* refusé : on essaie autrement */ }
-  const z = document.createElement('textarea'); z.value = texte; z.style.cssText = 'position:absolute;opacity:0;height:1px'; d.append(z); z.select();
+// Clipboard; if the browser refuses it, the old method (text selected in the menu, then copied)
+export async function copyText(text, d) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* refused: try another way */ }
+  const z = document.createElement('textarea'); z.value = text; z.style.cssText = 'position:absolute;opacity:0;height:1px'; d.append(z); z.select();
   const ok = document.execCommand('copy'); z.remove(); return ok;
 }
-function ouvrirMenu(lien, m, admin) {
-  const d = document.createElement('dialog'); d.className = 'messageries'; d.setAttribute('aria-labelledby', 'msg-titre');
-  d.innerHTML = `<h2 id="msg-titre">${trad('Tu en sais plus sur {0} ?', esc(lien.dataset.sur || trad('la famille')))}</h2>
-    <p>${trad('Une anecdote, une photo, une précision à apporter. Envoie-les à {0} avec…', esc(admin))}</p>
+function openMenu(link, m, admin) {
+  const d = document.createElement('dialog'); d.className = 'mailServices'; d.setAttribute('aria-labelledby', 'msg-title');
+  d.innerHTML = `<h2 id="msg-title">${tr('Do you know more about {0}?', esc(link.dataset.on || tr('the family')))}</h2>
+    <p>${tr('A story, a photo, a detail to add? Send them to {0} with…', esc(admin))}</p>
     ${m.web.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join('')}
-    <a href="${esc(lien.getAttribute('href'))}">${trad('Application de l\'ordinateur')}</a>
-    <div><p>${trad('Une autre messagerie ? Copie, puis colle dans un nouveau message.')}</p><b>${esc(m.contact)}</b>
-    <button type="button" data-copie="contact">${trad('Copier l\'adresse')}</button><button type="button" data-copie="message">${trad('Copier le message')}</button></div>`;
+    <a href="${esc(link.getAttribute('href'))}">${tr('App on this computer')}</a>
+    <div><p>${tr('Another mail service? Copy, then paste into a new message.')}</p><b>${esc(m.contact)}</b>
+    <button type="button" data-copy="contact">${tr('Copy the address')}</button><button type="button" data-copy="message">${tr('Copy the message')}</button></div>`;
   d.addEventListener('click', async e => {
-    const b = e.target.closest('[data-copie]');
-    if (b) { const t = b.textContent; b.textContent = await copier(m[b.dataset.copie], d) ? trad('Copié') : trad('Copie impossible'); b.focus(); setTimeout(() => b.textContent = t, 1600); return; }
-    const c = d.getBoundingClientRect(), dehors = e.target === d && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom);
-    if (dehors || e.target.closest('a')) d.close();   // clic à côté, ou messagerie choisie
+    const b = e.target.closest('[data-copy]');
+    if (b) { const t = b.textContent; b.textContent = await copyText(m[b.dataset.copy], d) ? tr('Copied') : tr('Could not copy'); b.focus(); setTimeout(() => b.textContent = t, 1600); return; }
+    const c = d.getBoundingClientRect(), out = e.target === d && (e.clientX < c.left || e.clientX > c.right || e.clientY < c.top || e.clientY > c.bottom);
+    if (out || e.target.closest('a')) d.close();   // click beside it, or service chosen
   });
-  d.addEventListener('keydown', e => e.stopPropagation());   // Échap ferme le menu, pas la fiche ; les flèches ne changent pas de récit
-  d.addEventListener('close', () => { d.remove(); lien.focus(); });
+  d.addEventListener('keydown', e => e.stopPropagation());   // Escape closes the menu, not the profile; the arrows do not change story
+  d.addEventListener('close', () => { d.remove(); link.focus(); });
   document.body.append(d); d.showModal();
-  // Au-dessus du lien, sans sortir de l'écran
-  const r = lien.getBoundingClientRect(), borne = (v, max) => Math.max(8, Math.min(v, max - 8));
-  d.style.left = `${borne(r.right - d.offsetWidth, innerWidth - d.offsetWidth)}px`;
-  d.style.top = `${borne(r.top - d.offsetHeight - 8, innerHeight - d.offsetHeight)}px`;
+  // Above the link, without leaving the screen
+  const r = link.getBoundingClientRect(), clampTo = (v, max) => Math.max(8, Math.min(v, max - 8));
+  d.style.left = `${clampTo(r.right - d.offsetWidth, innerWidth - d.offsetWidth)}px`;
+  d.style.top = `${clampTo(r.top - d.offsetHeight - 8, innerHeight - d.offsetHeight)}px`;
 }
