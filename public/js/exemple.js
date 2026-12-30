@@ -1,4 +1,4 @@
-// La petite famille de l'aide (aide.html), tirée de l'arbre affiché : un couple, ses parents, et les parents de l'un d'eux.
+// La petite famille de l'aide (help.html), tirée de l'arbre affiché : un couple, ses parents, et les parents de l'un d'eux.
 // Huit personnes décédées au plus, jamais un vivant ; de préférence des prénoms courts (tout tient sur un téléphone), des lieux
 // sur la carte et des ancêtres proches de la racine. Test : node outils/tester_exemple.mjs
 const COURT = 9;

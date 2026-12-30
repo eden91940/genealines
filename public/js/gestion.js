@@ -1,4 +1,4 @@
-// Page de gestion (/admin, gestion.html). Aucune donnée ici : tout vient de serveur/acces.js, après la clé.
+// Page de gestion (/admin, admin.html). Aucune donnée ici : tout vient de serveur/acces.js, après la clé.
 import { langue, trad, tradN } from './langue.js';
 const $ = s => document.querySelector(s), dire = t => { $('#etat').textContent = t; };
 const jour = t => t ? new Date(t).toLocaleDateString(langue, { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -20,7 +20,7 @@ function ligne(titre, details, boutons, classe) {
   const li = el('li', '', classe), d = el('div'); d.append(el('b', titre), ...details.filter(Boolean).map(t => el('small', t))); li.append(d, ...boutons); return li;
 }
 async function copier(i) {
-  const lien = `${location.origin}/entrer#${i.code}`;
+  const lien = `${location.origin}/enter#${i.code}`;
   try { await navigator.clipboard.writeText(lien); dire(trad('Lien copié pour {0}.', i.nom)); } catch { prompt(trad('Copie ce lien :'), lien); }
 }
 // Arbres ouverts : une case par arbre ; choisis() rend les arbres cochés
@@ -61,7 +61,7 @@ function champQui(id, change) {
 const HORS_LISTE = trad('Choisis un nom de la liste, ou vide le champ.');
 // L'invitation à envoyer, message prérempli. Le contact n'est gardé que le temps de la page : il est effacé de la base dès l'acceptation.
 const contacts = new Map();
-const message = async i => (await import('/js/contact.js')).invitation(contacts.get(i.id), `${location.origin}/entrer#${i.code}`, ARBRES.filter(a => i.arbres.includes(a.id)).map(a => a.titre), ADMIN);
+const message = async i => (await import('/js/contact.js')).invitation(contacts.get(i.id), `${location.origin}/enter#${i.code}`, ARBRES.filter(a => i.arbres.includes(a.id)).map(a => a.titre), ADMIN);
 async function envoyer(i) {
   let m, v; try { m = await import('/js/contact.js'); v = await message(i); } catch { return copier(i); }
   const contact = contacts.get(i.id), doigt = !matchMedia('(hover:hover) and (pointer:fine)').matches;

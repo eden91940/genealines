@@ -1,4 +1,4 @@
-// Page d'entrée (entree.html). Visible sans invitation, comme les deux modules qu'elle emploie : aucun nom de personne ici.
+// Page d'entrée (entry.html). Visible sans invitation, comme les deux modules qu'elle emploie : aucun nom de personne ici.
 import { LANGUES, garderChoix, langueVoulue, lieuxDe, textesEntree } from './langues.js';
 import { decor } from './paysages.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -110,12 +110,12 @@ async function envoyer(form, adresse, corps) {
   return false;
 }
 // Un lien vers une fiche y mène après le code
-function visiter(arbres) { if (location.pathname === '/entrer' || (arbre && !arbres.includes(arbre))) location.replace('/'); else location.reload(); }
+function visiter(arbres) { if (location.pathname === '/enter' || (arbre && !arbres.includes(arbre))) location.replace('/'); else location.reload(); }
 async function ouvrir() {
   const d = await envoyer($('#f-code'), '/acces/entrer', { code: $('#code').value }); if (!d) return;
   if (d.connu) return visiter(d.arbres);                                  // appareil déjà entré avec ce code : pas de deuxième accueil
   etat.entree = d; $('#voir').onclick = () => visiter(d.arbres);
-  $('#guidee').onclick = () => location.assign(`/${d.arbres.includes(arbre) ? arbre : d.arbres[0]}/arbre.html?visite`); montrer('bienvenue');
+  $('#guidee').onclick = () => location.assign(`/${d.arbres.includes(arbre) ? arbre : d.arbres[0]}/tree?tour`); montrer('bienvenue');
 }
 $('#f-code').addEventListener('submit', e => { e.preventDefault(); ouvrir(); });
 $('#f-demande').addEventListener('submit', async e => {
@@ -125,10 +125,10 @@ $('#f-demande').addEventListener('submit', async e => {
   const r = d.site ? {} : await envoyer(f, '/acces/demander', { prenom: d.prenom, nom: d.nom, qui: d.qui, contact: d.contact, lien: LIENS[etat.lien] || '', arbres: [...etat.choisis], remplace: etat.jeton }); if (!r) return;
   etat.jeton = r.jeton || ''; montrer('merci');
 });
-// Lien d'invitation /entrer#CODE : le code quitte aussitôt l'adresse, puis ouvre le site
+// Lien d'invitation /enter#CODE : le code quitte aussitôt l'adresse, puis ouvre le site
 function lien() {
-  if (location.pathname !== '/entrer' || location.hash.length < 2) return;
-  $('#code').value = decodeURIComponent(location.hash.slice(1)); history.replaceState(null, '', '/entrer'); voirCode(true); ouvrir();
+  if (location.pathname !== '/enter' || location.hash.length < 2) return;
+  $('#code').value = decodeURIComponent(location.hash.slice(1)); history.replaceState(null, '', '/enter'); voirCode(true); ouvrir();
 }
 lien(); addEventListener('hashchange', lien);
 // Déjà invité : ses arbres sont marqués, et on peut revenir à celui d'où il vient (js/correspondance.js), sinon au sien

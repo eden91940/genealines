@@ -9,7 +9,7 @@ Photos are added from your computer, in the project folder. Guests cannot upload
 
 ## One photo
 
-Install Pillow once: `python -m pip install Pillow`. Find the person's id at the end of their page's address, after `/personne/`. Then:
+Install Pillow once: `python -m pip install Pillow`. Find the person's id at the end of their page's address, after `/person/`. Then:
 
 ```
 python outils/ajouter_photo.py "prive/photos/lucien.jpg" valmont-lucien-1922 --legende "Lucien in his workshop" --date "~1950" --source "Family album"

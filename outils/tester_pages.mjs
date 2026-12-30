@@ -4,11 +4,13 @@ import { readFileSync } from 'node:fs';
 import { familleExemple } from '../public/js/exemple.js';
 import { ARBRES } from '../serveur/arbres.js';
 import { dodo, lancer, ouvrirOnglet } from './chrome.mjs';
-const BASE = process.argv[2] || 'http://localhost:8791', PAGES = [['/', 'nav a'], ['/entree.html', '#liens button'], ['/gestion.html', '#cle']];
+const BASE = process.argv[2] || 'http://localhost:8791', PAGES = [['/', 'nav a'], ['/entry.html', '#liens button'], ['/admin.html', '#cle']];
 for (const a of Object.keys(ARBRES)) {
-  const D = JSON.parse(readFileSync(new URL(`../public/arbres/${a}/famille-${a}.json`, import.meta.url), 'utf8')), { meta } = D, fiche = `personne/${meta.racine}`;
-  PAGES.push([`/${a}/`, '#recit h1, #bande h2'], [`/${a}/arbre.html#plan/${fiche}`, '#volet.ouvert h2'], [`/${a}/arbre.html#couples/${fiche}`, '.vc-t'], [`/${a}/arbre.html#carte`, '.leaflet-marker-icon'],
-    [`/${a}/diaporama.html`, '#diapo h1'], [`/${a}/aide.html`, '.choix button'], ...(familleExemple(D) ? [[`/${a}/aide.html#fiche`, '.parties button']] : []), [`/${a}/arbre.html?lang=de#plan`, '#plan path']);
+  const D = JSON.parse(readFileSync(new URL(`../public/arbres/${a}/famille-${a}.json`, import.meta.url), 'utf8')), { meta } = D, fiche = `person/${meta.racine}`;
+  PAGES.push([`/${a}/`, '#recit h1, #bande h2'], [`/${a}/tree#chart/${fiche}`, '#volet.ouvert h2'], [`/${a}/tree#couples/${fiche}`, '.vc-t'], [`/${a}/tree#map`, '.leaflet-marker-icon'],
+    [`/${a}/slideshow`, '#diapo h1'], [`/${a}/help`, '.choix button'], ...(familleExemple(D) ? [[`/${a}/help#profile`, '.parties button']] : []), [`/${a}/tree?lang=de#chart`, '#plan path'],
+    // Adresses d'avant la 1.3.0
+    [`/${a}/arbre.html#plan/personne/${meta.racine}`, '#volet.ouvert h2'], [`/${a}/arbre.html#carte`, '.leaflet-marker-icon']);
 }
 let ko = 0; const { port, fin } = await lancer();
 async function visiter([chemin, repere]) {

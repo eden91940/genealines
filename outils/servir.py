@@ -20,6 +20,9 @@ PREMIER = re.search(r"PREMIER = '([^']+)'", (SERVEUR / 'arbres.js').read_text('u
 # Même politique de sécurité qu'en ligne : un fichier ou un service qu'elle bloque se voit dès l'essai local
 CSP = '; '.join(re.findall(r'^  "([^"]+)",', (SERVEUR / 'securite.js').read_text('utf-8'), re.M))
 
+# Adresses en français d'avant la 1.3.0, comme dans serveur/acces.js
+ANCIENNES = {'arbre': 'tree', 'diaporama': 'slideshow', 'aide': 'help', 'noel': 'slideshow', 'veillee': 'slideshow'}
+
 
 class Site(SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
@@ -46,11 +49,18 @@ class Site(SimpleHTTPRequestHandler):
             return
         m = re.fullmatch(r'/([a-z0-9-]+)(?:/(.*))?', c)
         if c == '/':
-            self.path = '/choix.html'
+            self.path = '/choose.html'
         elif m and m[1] in ARBRES:
             if m[2] is None:
                 self.send_response(302)
                 self.send_header('Location', c + '/')
+                self.end_headers()
+                return
+            ancienne = ANCIENNES.get(m[2].removesuffix('.html'))
+            if ancienne:
+                q = urlsplit(self.path).query
+                self.send_response(302)
+                self.send_header('Location', f'/{m[1]}/{ancienne}' + (f'?{q}' if q else ''))
                 self.end_headers()
                 return
             if m[2] == 'data/famille.json':
@@ -59,7 +69,7 @@ class Site(SimpleHTTPRequestHandler):
                 self.path = f'/arbres/{m[1]}/' + m[2].removeprefix('data/')
             else:
                 self.path = '/' + m[2]
-            if self.path in ('/arbre', '/diaporama', '/aide'):
+            if self.path in ('/tree', '/slideshow', '/help'):
                 self.path += '.html'
         super().do_GET()
 

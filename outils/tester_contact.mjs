@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { invitation, lienContact, messageries } from '../public/js/contact.js';
 const lire = l => { const u = new URL(l); return { a: decodeURIComponent(u.pathname), objet: decodeURIComponent(l.match(/subject=([^&]*)/)[1]), corps: decodeURIComponent(l.match(/body=(.*)$/)[1]) }; };
 for (const x of [undefined, '', 'pas une adresse', 'a@b', 'a@b.fr?cc=x@y.fr']) assert.equal(lienContact(x, {}), '', `adresse refusée : ${x}`);
-const l = lienContact('admin@exemple.fr', { sujet: 'Zoé & Basile Aubrac', id: 'aubrac-zoe-1900', adresse: 'https://exemple.fr/arbre.html#plan/personne/aubrac-zoe-1900', de: 'Anne Essai' });
+const l = lienContact('admin@exemple.fr', { sujet: 'Zoé & Basile Aubrac', id: 'aubrac-zoe-1900', adresse: 'https://exemple.fr/tree#chart/person/aubrac-zoe-1900', de: 'Anne Essai' });
 assert.ok(!/[\s#]/.test(l) && (l.match(/&/g) || []).length === 1, 'accents, espaces, « & » et « # » encodés');
 const m = lire(l);
 assert.equal(m.a, 'admin@exemple.fr'); assert.equal(m.objet, 'Arbre généalogique : Zoé & Basile Aubrac');
-for (const t of ['À propos de : Zoé & Basile Aubrac', 'Souvenir', 'Correction', 'Information ou photo à retirer', 'Photo ou document', 'De la part de : Anne Essai', '#plan/personne/aubrac-zoe-1900', 'Identifiant : aubrac-zoe-1900']) assert.ok(m.corps.includes(t), t);
+for (const t of ['À propos de : Zoé & Basile Aubrac', 'Souvenir', 'Correction', 'Information ou photo à retirer', 'Photo ou document', 'De la part de : Anne Essai', '#chart/person/aubrac-zoe-1900', 'Identifiant : aubrac-zoe-1900']) assert.ok(m.corps.includes(t), t);
 assert.ok(!/[^\r]\n/.test(m.corps), 'fins de ligne CRLF');
 const seul = lire(lienContact('admin@exemple.fr'));
 assert.ok(!seul.corps.includes('Fiche :') && !seul.corps.includes('undefined')); assert.ok(seul.objet.includes('souvenir'));
@@ -17,7 +17,7 @@ for (const [n, u] of w.web) { const q = new URL(u).searchParams;
   assert.equal(q.get('to'), 'admin@exemple.fr', n); assert.equal(q.get('su') ?? q.get('subject'), m.objet, n); assert.equal(q.get('body'), m.corps, n); }
 assert.equal(new URL(messageries(lienContact('a.b+arbre@exemple.fr')).web[0][1]).searchParams.get('to'), 'a.b+arbre@exemple.fr');
 // Invitation à envoyer (page de gestion)
-const acces = 'https://exemple.fr/entrer#ABCD-EFGH';
+const acces = 'https://exemple.fr/enter#ABCD-EFGH';
 for (const [c, email, tel] of [['alice@exemple.fr', 'alice@exemple.fr', ''], ['06 12 34 56 78', '', '33612345678'], ['+33 (0)6.12.34.56.78', '', '33612345678'], ['0043 512 123456', '', '43512123456'],
   ['Mail : l.o+a@exemple.fr / 06-12-34-56-78', 'l.o+a@exemple.fr', '33612345678'], ['alice1234567890@exemple.fr', 'alice1234567890@exemple.fr', ''], ['par ma sœur', '', ''], [undefined, '', '']]) {
   const i = invitation(c, acces); assert.equal(i.email, email, c); assert.equal(i.tel, tel, c);

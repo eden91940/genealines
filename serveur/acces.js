@@ -217,7 +217,7 @@ async function api(req, env, url, ctx) {
 // Fichier demandé dans un arbre → fichier du site. Liste fermée : tout autre chemin est inconnu, « /arbres/… » compris.
 // Pages sans « .html » : sinon le serveur de fichiers renverrait vers une adresse sans l'arbre.
 function chemin(arbre, reste) {
-  const page = reste.match(/^(?:index|arbre|diaporama|aide)?(?:\.html)?$/) && reste.replace(/\.html$/, '');
+  const page = reste.match(/^(?:index|tree|slideshow|help)?(?:\.html)?$/) && reste.replace(/\.html$/, '');
   if (page === '' || page === 'index') return '/';
   if (page) return '/' + page;
   if (reste === 'data/famille.json') return `/arbres/${arbre}/famille-${arbre}.json`;
@@ -226,13 +226,15 @@ function chemin(arbre, reste) {
   if (/^(?:js\/[a-z0-9-]+\.js|css\/[a-z0-9-]+\.css|langues\/[a-z]{2}\.json|favicon\.svg|apple-touch-icon\.png)$/.test(reste)) return '/' + reste;
   return null;
 }
-const ANCIENNES = /^(?:noel|veillee)(?:\.html)?$/;          // adresses d'avant du diaporama
+// Adresses en français d'avant la 1.3.0 : les liens déjà envoyés mènent à la nouvelle page
+const ANCIENNES = { arbre: 'tree', diaporama: 'slideshow', aide: 'help', noel: 'slideshow', veillee: 'slideshow' };
+const nouvelle = c => { const p = c?.replace(/\.html$/, ''); return p && Object.hasOwn(ANCIENNES, p) ? ANCIENNES[p] : null; };
 const versPage = (url, vers, plus) => habiller(new Response(null, { status: 302, headers: { Location: new URL(vers, url).href } }), plus);
 
 const html = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Page d'entrée : les arbres à demander y sont écrits. À l'adresse d'un arbre, lui seul, à son nom : les autres n'y sont pas nommés.
 async function entree(env, url, arbre, statut, index) {
-  const r = await fichier(env, url, '/entree'), a = ARBRES[arbre];
+  const r = await fichier(env, url, '/entry'), a = ARBRES[arbre];
   if (!r.ok) return habiller(r, { statut });
   const cartes = JSON.stringify((a ? [arbre] : Object.keys(ARBRES)).map(carte)).replace(/</g, '\\u003c');
   let t = (await r.text()).replace(/(<script type="application\/json" id="arbres">).*?(?=<\/script>)/, (_, d) => d + cartes);
@@ -252,8 +254,10 @@ async function repondre(req, env, ctx) {
   // Jamais en clair : le code et la clé seraient lisibles en route, et le navigateur refuserait le cookie
   if (url.protocol === 'http:' && !['localhost', '127.0.0.1'].includes(url.hostname)) { url.protocol = 'https:'; return Response.redirect(url.href, 308); }
   if (c.startsWith('/acces/')) return api(req, env, url, ctx);
-  if (c === '/entrer') return entree(env, url, null, 200, false);
-  if (c === '/admin') return habiller(await fichier(env, url, '/gestion'));
+  // Le navigateur garde le code (#…) des invitations déjà envoyées
+  if (c === '/entrer') return versPage(url, `/enter${url.search}`);
+  if (c === '/enter') return entree(env, url, null, 200, false);
+  if (c === '/admin') return habiller(await fichier(env, url, '/admin'));
   if (c === '/favicon.svg' || c === '/apple-touch-icon.png') return habiller(await fichier(env, url, c), { cache: 'public, max-age=86400' });
   if (OUVERTS.has(c) || TEXTES.test(c)) return habiller(await fichier(env, url, c), { cache: 'no-cache' });
 
@@ -277,15 +281,15 @@ async function repondre(req, env, ctx) {
   }
   if (!['GET', 'HEAD'].includes(req.method)) return refus('Adresse inconnue.', 404);
   if (arbre) {
-    if (ANCIENNES.test(reste)) return versPage(url, `/${arbre}/diaporama.html${url.search}`, prive);
+    if (nouvelle(reste)) return versPage(url, `/${arbre}/${nouvelle(reste)}${url.search}`, prive);
     if (reste === undefined) return versPage(url, `/${arbre}/`, prive);
     const f = chemin(arbre, reste);
     return f ? habiller(await env.ASSETS.fetch(new Request(new URL(f, url), req)), prive) : habiller(new Response('Page inconnue.', { status: 404 }), prive);
   }
-  if (ANCIENNES.test(c.slice(1))) return versPage(url, `/${PREMIER}/diaporama.html${url.search}`, prive);
-  // Le navigateur garde la fin de l'adresse (#plan/personne/…) en suivant le renvoi : les liens d'avant marchent toujours
-  if (c === '/') return ouverts.length === 1 ? versPage(url, `/${ouverts[0]}/`, prive) : habiller(await fichier(env, url, '/choix'), prive);
-  if (/^\/(?:index|arbre|diaporama|aide)(?:\.html)?$/.test(c)) return versPage(url, `/${PREMIER}${c.replace(/^\/index(\.html)?$/, '/')}`, prive);
+  if (nouvelle(c.slice(1))) return versPage(url, `/${PREMIER}/${nouvelle(c.slice(1))}${url.search}`, prive);
+  // Le navigateur garde la fin de l'adresse (#chart/person/…) en suivant le renvoi : les liens d'avant marchent toujours
+  if (c === '/') return ouverts.length === 1 ? versPage(url, `/${ouverts[0]}/`, prive) : habiller(await fichier(env, url, '/choose'), prive);
+  if (/^\/(?:index|tree|slideshow|help)(?:\.html)?$/.test(c)) return versPage(url, `/${PREMIER}${c.replace(/^\/index(\.html)?$/, '/')}`, prive);
   if (/^\/js\/[a-z0-9-]+\.js$/.test(c)) return habiller(await env.ASSETS.fetch(req), prive);   // code sans donnée : page de gestion
   return habiller(new Response('Page inconnue.', { status: 404 }), prive);
 }

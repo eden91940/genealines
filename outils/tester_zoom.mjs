@@ -7,7 +7,8 @@ import { PREMIER } from '../serveur/arbres.js';
 const BASE = process.argv[2] || `http://localhost:8791/${PREMIER}/`;
 // Une personne décédée qui a une photo (deux si possible) et des ancêtres affichés, la plus proche de la racine
 const D = JSON.parse(readFileSync(new URL(`../public/arbres/${new URL(BASE).pathname.split('/')[1]}/famille-${new URL(BASE).pathname.split('/')[1]}.json`, import.meta.url), 'utf8'));
-const PERSONNE = 'personne/' + (() => { const P = new Map(D.personnes.map(p => [p.id, p])), file = [D.meta.racine];
+const ADRESSE = { plan: 'chart', couples: 'couples', carte: 'map' };
+const PERSONNE = 'person/' + (() => { const P = new Map(D.personnes.map(p => [p.id, p])), file = [D.meta.racine];
   for (const id of file) file.push(...(D.unions.find(u => u.enfants?.includes(id))?.conjoints || []));
   for (const n of [2, 1]) { const id = file.find(id => P.get(id)?.photos?.length >= n && !P.get(id).vivant); if (id) return id; }
   console.log('Aucun ancêtre avec photo dans cet arbre : rien à essayer.'); process.exit(0); })();
@@ -51,7 +52,7 @@ const un = x => Math.abs(x - 1) < .02;
 
 // Trois parties indépendantes, en même temps, chacune dans son Chrome
 const PARTIES = [async port => {
-  const o = await onglet(port, { adresse: 'plan/' + PERSONNE });
+  const o = await onglet(port, { adresse: 'chart/' + PERSONNE });
   await o.ouvrir(); const k0 = await o.plan();
   await o.pince(650, 380, 2);
   verifie('pavé sur la photo : la page ne grossit pas', un(await o.page()), await o.page());
@@ -81,7 +82,7 @@ const PARTIES = [async port => {
   verifie('Ctrl + molette sur le plan : un cran reste mesuré', r > 1.05 && r < 1.5, r);
 }, async port => {
   for (const [vue, mesure] of [['plan', 'plan'], ['couples', 'arbre'], ['carte', 'carte']]) {
-    const o = await onglet(port, { adresse: vue + '/' + PERSONNE });
+    const o = await onglet(port, { adresse: ADRESSE[vue] + '/' + PERSONNE });
     await o.pince(1150, 500, 2); const z = await o.page(), avant = await o[mesure]();
     verifie(`${vue} : pavé sur la fiche, la page grossit`, z > 1.3, z);
     await o.pince(300, 300, .2);
@@ -90,7 +91,7 @@ const PARTIES = [async port => {
     await o.pince(300, 300, 1.6); verifie(`${vue} : ensuite le pavé zoome la vue, pas la page`, un(await o.page()) && await o[mesure]() !== avant, await o.page());
   }
 }, async port => {
-  let o = await onglet(port, { mobile: true, adresse: 'plan/' + PERSONNE });
+  let o = await onglet(port, { mobile: true, adresse: 'chart/' + PERSONNE });
   await o.ouvrir(); await o.pince(195, 380, 2);
   verifie('téléphone, deux doigts : la page ne grossit pas', un(await o.page()), await o.page());
   verifie('téléphone, deux doigts : la photo grossit', await o.photo() > 1.3, await o.photo());
@@ -102,7 +103,7 @@ const PARTIES = [async port => {
   await o.taper(195, 380, 2); verifie('téléphone, double appui : taille de départ', un(await o.photo()), await o.photo());
   await o.taper(195, 800); verifie('téléphone, appui à côté : la photo se ferme', await o.photo() === null, await o.photo());
   for (const vue of ['plan', 'couples', 'carte']) {
-    o = await onglet(port, { mobile: true, adresse: vue + '/' + PERSONNE });
+    o = await onglet(port, { mobile: true, adresse: ADRESSE[vue] + '/' + PERSONNE });
     await o.pince(195, 700, 2); const z = await o.page();
     verifie(`téléphone, ${vue} : deux doigts sur la fiche, la page grossit`, z > 1.3, z);
     await o.pince(195, 200, .2);

@@ -698,12 +698,14 @@ let voletId = null;
 //     En vue Couples, l'étape retient aussi le centre de l'arbre (c) et les branches dépliées (o ; d : toutes) : recentrer est une étape.
 // selAvant : la dernière sélection fermée, pour y recentrer le plan
 let selAvant = null, selActu = null, restauration = false, attenteNote = null, noteRemplace = false;
-const TYPES_SEL = { p: 'personne', f: 'famille', u: 'mariage', l: 'lieu' }, CODE_SEL = Object.fromEntries(Object.entries(TYPES_SEL).map(([k, v]) => [v, k]));
+// Adresses en anglais ; celles d'avant la 1.3.0 (#plan/personne/…, #carte) sont toujours comprises
+const TYPES_SEL = { p: 'person', f: 'family', u: 'marriage', l: 'place' }, CODE_SEL = { ...Object.fromEntries(Object.entries(TYPES_SEL).map(([k, v]) => [v, k])), personne: 'p', famille: 'f', mariage: 'u', lieu: 'l' };
+const VUES_ADR = { plan: 'chart', couples: 'couples', carte: 'map' }, VUE_DE = { chart: 'plan', couples: 'couples', map: 'carte', plan: 'plan', carte: 'carte' };
 const etatActu = () => ({ v: modeVue, s: selActu, ...(modeVue === 'couples' ? etatC() : {}) });
-const adresse = e => '#' + [e.v, ...(e.s ? [TYPES_SEL[e.s.t], encodeURIComponent(e.s.id)] : [])].join('/');
+const adresse = e => '#' + [VUES_ADR[e.v], ...(e.s ? [TYPES_SEL[e.s.t], encodeURIComponent(e.s.id)] : [])].join('/');
 function lireAdresse(h) {
-  const [v, t, id] = h.replace(/^#/, '').split('/'); if (!['plan', 'couples', 'carte'].includes(v)) return null;
-  const s = CODE_SEL[t] && id ? { t: CODE_SEL[t], id: decodeURIComponent(id) } : null;
+  const [vue, t, id] = h.replace(/^#/, '').split('/'); if (!Object.hasOwn(VUE_DE, vue)) return null;
+  const v = VUE_DE[vue], s = Object.hasOwn(CODE_SEL, t) && id ? { t: CODE_SEL[t], id: decodeURIComponent(id) } : null;
   return { v, s };
 }
 // Plusieurs changements d'une même action ne font qu'une étape : on note une fois l'action terminée.
@@ -2373,7 +2375,7 @@ function refermer(cle) {
 function oublierCaches() { const vus = new Set(disposer(centre).nodes.map(n => n.id)); for (const x of [...ouverts]) if (!vus.has(x.slice(2))) ouverts.delete(x); }
 
 // --- Branchements avec le reste du site ---
-// Centrer l'arbre sur une personne (onglet Couples, « Revenir à toi », adresse #couples/personne/…)
+// Centrer l'arbre sur une personne (onglet Couples, « Revenir à toi », adresse #couples/person/…)
 rendreCouples = id => {
   if (!P.has(id)) id = ancre;
   if (!zoneC.clientWidth) { centre = couplesFocus = centreUtile(id); return; }
@@ -2762,8 +2764,8 @@ visite = creerVisite({
   mesurer: () => dispatchEvent(new Event('resize')),
   fin: () => { if (!moi) ouvrirAccueil(); },
 });
-// L'aide, l'accueil et la page de bienvenue ouvrent la visite par « arbre.html?visite » ; l'adresse l'oublie, pour ne pas la rejouer
-{ const u = new URL(location.href), demandee = u.searchParams.has('visite');
-  if (demandee) { u.searchParams.delete('visite'); history.replaceState(history.state, '', u); visite.lancer(); }
+// L'aide, l'accueil et la page de bienvenue ouvrent la visite par « tree?tour » ; l'adresse l'oublie, pour ne pas la rejouer
+{ const u = new URL(location.href), demandee = u.searchParams.has('tour') || u.searchParams.has('visite');
+  if (demandee) { u.searchParams.delete('tour'); u.searchParams.delete('visite'); history.replaceState(history.state, '', u); visite.lancer(); }
   else if (!moi && !lireAdresse(location.hash)) ouvrirAccueil(); else visite.proposer(); }
 arriver();

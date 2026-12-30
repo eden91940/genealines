@@ -39,7 +39,7 @@ let ancre = D.meta.racine; { const m = await trouverMoi(D); if (P.has(m?.id)) an
 const lien = id => { const t = PARENTE.lien(ancre, id, { tu: false })?.phrase || ''; return min1(t); };
 
 const glyphe = (p, fond, trait) => `<svg viewBox="-8 -8 16 16" aria-hidden="true"><path d="${tracer(p.sexe)}" fill="${fond}" stroke="${trait}" stroke-width="3"/></svg>`;
-const fiche = (id, vue = 'plan') => `arbre.html#${vue}/personne/${encodeURIComponent(id)}`;
+const fiche = (id, vue = 'chart') => `tree#${vue}/person/${encodeURIComponent(id)}`;
 
 const TYPES = { naissance: trad('Naissance'), bapteme: trad('Baptême'), mariage: trad('Mariage'), deces: trad('Mort'), inhumation: trad('Inhumation'), residence: trad('Résidence'), recensement: trad('Recensement'), emigration: trad('Émigration'), militaire: trad('Armée'), profession: trad('Métier') };
 const ORDRE = { naissance: 0, bapteme: 1, deces: 8, inhumation: 9 };

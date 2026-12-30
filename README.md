@@ -12,9 +12,9 @@ You can put it online for free, open to invited guests only. **[Ideas and pull r
 
 | Chart: the metro map | Couples: the classic tree |
 |---|---|
-| [![A family drawn as metro lines, with one person's page open](screenshots/chart.webp)](https://genealines.pages.dev/valmont-keller/arbre.html?lang=en#plan/personne/valmont-lucien-1922) | [![Ancestors, spouses, brothers and sisters, generation by generation](screenshots/couples.webp)](https://genealines.pages.dev/valmont-keller/arbre.html?lang=en#couples/personne/valmont-camille) |
+| [![A family drawn as metro lines, with one person's page open](screenshots/chart.webp)](https://genealines.pages.dev/valmont-keller/tree?lang=en#chart/person/valmont-lucien-1922) | [![Ancestors, spouses, brothers and sisters, generation by generation](screenshots/couples.webp)](https://genealines.pages.dev/valmont-keller/tree?lang=en#couples/person/valmont-camille) |
 | **Map** | **Home page** |
-| [![Places where the family lived, and the moves between them](screenshots/map.webp)](https://genealines.pages.dev/valmont-keller/arbre.html?lang=en#carte) | [![A family story on a night map](screenshots/home.webp)](https://genealines.pages.dev/valmont-keller/?lang=en) |
+| [![Places where the family lived, and the moves between them](screenshots/map.webp)](https://genealines.pages.dev/valmont-keller/tree?lang=en#map) | [![A family story on a night map](screenshots/home.webp)](https://genealines.pages.dev/valmont-keller/?lang=en) |
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/eden91940/genealines)
 
@@ -32,7 +32,7 @@ The four trees included here are **entirely invented**: about 290 people who nev
 ([credits](PHOTO-CREDITS.md)).
 
 Each tree starts from one person whose page is filled in completely: stories, dated facts, a journey on the map, details and sources. Start with
-[Naomi Hayes](https://genealines.pages.dev/hayes-lindgren/arbre.html?lang=en#plan/personne/hayes-naomi), whose family came to Chicago from Mississippi, Sweden and Ireland.
+[Naomi Hayes](https://genealines.pages.dev/hayes-lindgren/tree?lang=en#chart/person/hayes-naomi), whose family came to Chicago from Mississippi, Sweden and Ireland.
 **Some sources open real registers** (US censuses, passenger lists, parish books) to show what a source link looks like. Those records have **nothing to do** with the invented people
 they appear next to, and the page says so on each link.
 

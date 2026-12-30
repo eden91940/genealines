@@ -48,7 +48,7 @@ function site(plus = {}) {
 
 test('sans invitation, tout est fermé sauf la page d\'entrée', async () => {
   const s = site();
-  for (const c of ['/', '/arbre', '/arbre.html', '/diaporama.html', '/data/famille.json', '/data//famille.json', '/DATA/famille.json', '/%64ata/famille.json', '/js/site.js', '/entrer/../data/famille.json', '/favicon.svg/x', '/acces', '/gestion'])
+  for (const c of ['/', '/tree', '/tree.html', '/slideshow.html', '/data/famille.json', '/data//famille.json', '/DATA/famille.json', '/%64ata/famille.json', '/js/site.js', '/enter/../data/famille.json', '/favicon.svg/x', '/acces', '/gestion'])
     for (const methode of ['GET', 'HEAD']) {
       const r = await s.aller(c, { methode });
       assert.ok(!(await r.text()).includes('FICHIER /' + c.replace(/^\//, '')) || c === '/', c);
@@ -56,9 +56,9 @@ test('sans invitation, tout est fermé sauf la page d\'entrée', async () => {
       assert.match(r.headers.get('Cache-Control'), /no-store/, c);
     }
   const r = await s.aller('/');
-  assert.equal(await r.text(), 'FICHIER /entree'); assert.equal(r.status, 200);
+  assert.equal(await r.text(), 'FICHIER /entry'); assert.equal(r.status, 200);
   assert.equal(r.headers.get('X-Robots-Tag'), 'noindex', 'elle nomme tous les arbres, dont ceux à ne pas indexer');
-  assert.equal((await s.aller('/arbre')).headers.get('X-Robots-Tag'), 'noindex');
+  assert.equal((await s.aller('/tree')).headers.get('X-Robots-Tag'), 'noindex');
   assert.equal((await s.aller('/favicon.svg')).status, 200);
   assert.equal(await (await s.aller('/js/paysages.js')).text(), 'FICHIER /js/paysages.js', 'dessins de la page d\'entrée');
   for (const f of ['entree', 'gestion']) assert.equal(await (await s.aller(`/js/${f}.js`)).text(), `FICHIER /js/${f}.js`, 'code des pages ouvertes');
@@ -82,7 +82,7 @@ test('une invitation ouvre le site, même tapée autrement', async () => {
 test('codes et cookies faux sont refusés', async () => {
   const s = site(); await s.inviter();
   for (const code of ['', 'ABCD-EFGH-JKMN', null, 12, {}, "' OR 1=1 --"]) assert.equal((await s.aller('/acces/entrer', { corps: { code } })).status, 403);
-  for (const cookie of ['acces=', 'acces=faux', 'acces_admin=faux', 'acces=%E0%A4%A']) assert.equal((await s.aller('/arbre', { cookie })).status, 403);
+  for (const cookie of ['acces=', 'acces=faux', 'acces_admin=faux', 'acces=%E0%A4%A']) assert.equal((await s.aller('/tree', { cookie })).status, 403);
 });
 
 test('le même appareil n\'est compté qu\'une fois, un autre l\'est', async () => {
@@ -98,9 +98,9 @@ test('couper ferme tout de suite, sans toucher aux autres', async () => {
   const s = site(), x = await s.inviter('X'), y = await s.inviter('Y'), a = await s.admin();
   const cx = s.cookieDe(await s.aller('/acces/entrer', { corps: { code: x.code } })), cy = s.cookieDe(await s.aller('/acces/entrer', { corps: { code: y.code } }));
   await s.aller('/acces/admin/couper', { cookie: a, corps: { id: x.id } });
-  assert.equal((await s.aller('/arbre', { cookie: cx })).status, 403);
+  assert.equal((await s.aller('/tree', { cookie: cx })).status, 403);
   assert.equal((await s.aller('/acces/entrer', { corps: { code: x.code } })).status, 403);
-  assert.equal((await s.aller(`/${M}/arbre`, { cookie: cy })).status, 200);
+  assert.equal((await s.aller(`/${M}/tree`, { cookie: cy })).status, 200);
 });
 
 test('une page et ses fichiers : une seule lecture de la base ; un accès coupé se ferme aussitôt', async () => {
@@ -113,20 +113,30 @@ test('une page et ses fichiers : une seule lecture de la base ; un accès coupé
   lectures = 0; for (let n = 0; n < 3; n++) await s.aller(`/${PREMIER}/`, { cookie: c }); assert.equal(lectures, 3, 'un refus n\'est jamais gardé');
 });
 
+test('les adresses en français mènent aux nouvelles, sans rien ouvrir de plus', async () => {
+  const s = site(), c = await s.entrer([PREMIER]), autre = Object.keys(ARBRES).find(a => a !== PREMIER);
+  for (const [vieux, neuf] of [['arbre', 'tree'], ['diaporama', 'slideshow'], ['aide', 'help']]) for (const ext of ['', '.html']) for (const [de, vers] of [['', `/${PREMIER}`], [`/${PREMIER}`, `/${PREMIER}`]]) {
+    const r = await s.aller(`${de}/${vieux}${ext}?lang=it`, { cookie: c }); assert.equal(r.status, 302); assert.equal(r.headers.get('Location'), `${O}${vers}/${neuf}?lang=it`);
+    assert.equal((await s.aller(`/${autre}/${vieux}${ext}`, { cookie: c })).status, 403);
+  }
+  const r = await s.aller('/entrer'); assert.equal(r.status, 302); assert.equal(r.headers.get('Location'), `${O}/enter`);
+  assert.equal((await s.aller(`/${PREMIER}/constructor`, { cookie: c })).status, 404);
+});
+
 test('les anciennes adresses du diaporama y mènent', async () => {
   const s = site(), c = await s.entrer([PREMIER]);
   for (const x of ['/noel.html', '/veillee', `/${PREMIER}/noel.html`, `/${PREMIER}/veillee`]) {
-    const r = await s.aller(`${x}?lang=it`, { cookie: c }); assert.equal(r.status, 302, x); assert.equal(r.headers.get('Location'), `${O}/${PREMIER}/diaporama.html?lang=it`, x);
+    const r = await s.aller(`${x}?lang=it`, { cookie: c }); assert.equal(r.status, 302, x); assert.equal(r.headers.get('Location'), `${O}/${PREMIER}/slideshow?lang=it`, x);
   }
 });
 
 test('un appareil sans visite depuis un an est oublié ; une visite prolonge', async () => {
   const s = site(), { code } = await s.inviter(), c = s.cookieDe(await s.aller('/acces/entrer', { corps: { code } }));
   const vieillir = j => { s.DB.db.prepare('UPDATE appareils SET vu = ?').run(Date.now() - j * 864e5); s.autreInstance(); };
-  vieillir(300); const r = await s.aller(`/${M}/arbre`, { cookie: c });
+  vieillir(300); const r = await s.aller(`/${M}/tree`, { cookie: c });
   assert.equal(r.status, 200); assert.equal(s.cookieDe(r), c);
-  assert.equal(s.cookieDe(await s.aller('/arbre', { cookie: c })), undefined);
-  vieillir(366); assert.equal((await s.aller('/arbre', { cookie: c })).status, 403);
+  assert.equal(s.cookieDe(await s.aller('/tree', { cookie: c })), undefined);
+  vieillir(366); assert.equal((await s.aller('/tree', { cookie: c })).status, 403);
 });
 
 test('la gestion exige la clé ; un invité n\'y entre pas', async () => {
@@ -136,7 +146,7 @@ test('la gestion exige la clé ; un invité n\'y entre pas', async () => {
     for (const a of ['creer', 'couper', 'accepter', 'supprimer']) assert.equal((await s.aller('/acces/admin/' + a, { cookie, corps: { id: 1, nom: 'x' } })).status, 403);
   }
   for (const cle of ['', 'faux', null]) assert.equal((await s.aller('/acces/admin/cle', { corps: { cle } })).status, 403);
-  assert.equal((await s.aller(`/${M}/arbre`, { cookie: await s.admin() })).status, 200);
+  assert.equal((await s.aller(`/${M}/tree`, { cookie: await s.admin() })).status, 200);
 });
 
 test('clé absente ou trop courte : gestion fermée', async () => {
@@ -205,8 +215,8 @@ test('base en panne : le site reste fermé', async () => {
 
 test('adresse non chiffrée : renvoi vers https, sauf en essai local', async () => {
   const s = site(), aller = u => worker.fetch(new Request(u), s.env);
-  const r = await aller('http://arbre.test/arbre?x=1');
-  assert.equal(r.status, 308); assert.equal(r.headers.get('Location'), 'https://arbre.test/arbre?x=1');
+  const r = await aller('http://arbre.test/tree?x=1');
+  assert.equal(r.status, 308); assert.equal(r.headers.get('Location'), 'https://arbre.test/tree?x=1');
   assert.equal((await aller('http://localhost:8794/')).status, 200);
   assert.match((await aller('https://arbre.test/')).headers.get('Strict-Transport-Security'), /max-age=\d{8}/);
 });
@@ -235,7 +245,7 @@ test('alerte : un e-mail par demande, sans nom ni contact, jamais bloquant', asy
 test('chaque arbre sert le code commun et ses propres données', async () => {
   const s = site(), c = await s.entrer([M, T]), lire = async u => (await s.aller(u, { cookie: c })).text();
   for (const a of [M, T]) {
-    for (const [u, f] of [['', '/'], ['index.html', '/'], ['arbre.html', '/arbre'], ['arbre', '/arbre'], ['diaporama.html', '/diaporama'], ['aide.html', '/aide'], ['js/site.js', '/js/site.js'], ['css/site.css', '/css/site.css'],
+    for (const [u, f] of [['', '/'], ['index.html', '/'], ['tree.html', '/tree'], ['tree', '/tree'], ['slideshow.html', '/slideshow'], ['help.html', '/help'], ['js/site.js', '/js/site.js'], ['css/site.css', '/css/site.css'],
       ['data/famille.json', `/arbres/${a}/famille-${a}.json`], ['img/personnes/x-1.jpg', `/arbres/${a}/img/personnes/x-1.jpg`],
       ['langues/en.json', '/langues/en.json'], ['data/traductions/de.json', `/arbres/${a}/traductions/de.json`]]) assert.equal(await lire(`/${a}/${u}`), 'FICHIER ' + f, u);
     assert.equal((await s.aller('/' + a, { cookie: c })).headers.get('Location'), `${O}/${a}/`);
@@ -246,9 +256,9 @@ test('une invitation n\'ouvre que ses arbres, par aucun détour', async () => {
   const s = site();
   for (const [mien, autre] of [[M, T], [T, M]]) {
     const c = await s.entrer([mien]);
-    assert.equal((await s.aller(`/${mien}/arbre.html`, { cookie: c })).status, 200);
+    assert.equal((await s.aller(`/${mien}/tree.html`, { cookie: c })).status, 200);
     const f = `arbres/${autre}/famille-${autre}.json`;
-    for (const u of [`/${autre}`, `/${autre}/`, `/${autre}/arbre.html`, `/${autre}/data/famille.json`, `/${autre}/data/traductions/en.json`, `/arbres/${autre}/traductions/en.json`, `/${mien}/data/traductions/../../../${autre}/traductions/en.json`, `/${autre}/img/personnes/x-1.jpg`, `/${f}`, `//${f}`, `/%61rbres/${autre}/famille-${autre}.json`, `/ARBRES/${autre}/famille-${autre}.json`,
+    for (const u of [`/${autre}`, `/${autre}/`, `/${autre}/tree.html`, `/${autre}/data/famille.json`, `/${autre}/data/traductions/en.json`, `/arbres/${autre}/traductions/en.json`, `/${mien}/data/traductions/../../../${autre}/traductions/en.json`, `/${autre}/img/personnes/x-1.jpg`, `/${f}`, `//${f}`, `/%61rbres/${autre}/famille-${autre}.json`, `/ARBRES/${autre}/famille-${autre}.json`,
       `/${mien}/${f}`, `/${mien}/../${f}`, `/${mien}/%2e%2e/${f}`, `/${mien}//${f}`, `/${mien}/js/../${f}`, `/${mien}/js/..%2f${f}`, `/${mien}/img/personnes/..%2f..%2f..%2f${autre}/famille-${autre}.json`, `/js/..%2f${f}`, `/js/../${f}`]) {
       const r = await s.aller(u, { cookie: c }); assert.ok([403, 404].includes(r.status), `${u} : ${r.status}`);
       assert.ok(!(await r.text()).includes('FICHIER /arbres'), u);
@@ -258,8 +268,8 @@ test('une invitation n\'ouvre que ses arbres, par aucun détour', async () => {
 
 test('racine : droit à l\'arbre s\'il est seul, sinon le choix ; anciens liens gardés', async () => {
   const s = site(), un = await s.entrer([T]), deux = await s.entrer([M, T]), vers = async (u, cookie) => (await s.aller(u, { cookie })).headers.get('Location');
-  assert.equal(await vers('/', un), `${O}/${T}/`); assert.equal(await (await s.aller('/', { cookie: deux })).text(), 'FICHIER /choix');
-  assert.equal(await vers('/arbre.html', deux), `${O}/${M}/arbre.html`); assert.equal(await vers('/index.html', deux), `${O}/${M}/`);
+  assert.equal(await vers('/', un), `${O}/${T}/`); assert.equal(await (await s.aller('/', { cookie: deux })).text(), 'FICHIER /choose');
+  assert.equal(await vers('/tree.html', deux), `${O}/${M}/tree.html`); assert.equal(await vers('/index.html', deux), `${O}/${M}/`);
   const l = async cookie => (await (await s.aller('/acces/arbres', { cookie })).json()).arbres?.map(a => a.id);
   assert.deepEqual(await l(un), [T]); assert.deepEqual(await l(deux), [M, T]); assert.deepEqual(await l(await s.admin()), Object.keys(ARBRES));
   assert.equal((await s.aller('/acces/arbres')).status, 403);
@@ -298,12 +308,12 @@ test('personne désignée par l\'invitation : dite à ses appareils seulement, l
 });
 
 test('page d\'entrée au nom de l\'arbre', async () => {
-  const s = site(); s.env.ASSETS.fetch = async () => new Response(readFileSync(new URL('../public/entree.html', import.meta.url), 'utf8'), { headers: { 'X-Robots-Tag': 'noindex' } });
+  const s = site(); s.env.ASSETS.fetch = async () => new Response(readFileSync(new URL('../public/entry.html', import.meta.url), 'utf8'), { headers: { 'X-Robots-Tag': 'noindex' } });
   const [r, m, t] = [await s.aller('/'), await s.aller(`/${M}/`), await s.aller(`/${T}/`)], [hr, hm, ht] = [await r.text(), await m.text(), await t.text()];
   assert.deepEqual([r.status, m.status, t.status], [200, 200, 403]); assert.equal(r.headers.get('X-Robots-Tag'), 'noindex');
   assert.equal(m.headers.get('X-Robots-Tag'), null); assert.equal(t.headers.get('X-Robots-Tag'), 'noindex');
   const ids = h => JSON.parse(h.match(/id="arbres">(.*?)<\/script>/)[1]).map(c => c.id); assert.deepEqual([hr, hm, ht].map(ids), [Object.keys(ARBRES), [M], [T]]);
-  assert.deepEqual(ids(await (await s.aller('/entrer')).text()), Object.keys(ARBRES)); assert.doesNotMatch(hm, /Zêta|Lambda/);
+  assert.deepEqual(ids(await (await s.aller('/enter')).text()), Object.keys(ARBRES)); assert.doesNotMatch(hm, /Zêta|Lambda/);
   assert.ok(!hr.includes(ADMIN), 'aucun prénom de personne vivante avant le code');
   assert.match(hm, /<title>[^<]*Alpha, Bêta/); assert.match(hm, /<h1[^>]*>.*Delta<\/span><\/h1>/);
   assert.match(ht, /<h1[^>]*>.*Zêta<\/span>.*Iota<\/span><\/h1>/); assert.doesNotMatch(ht, /Gamma/);
@@ -332,7 +342,7 @@ test('base d\'avant : les invitations gardent leur accès, au premier arbre seul
     + "INSERT INTO invitations (nom, code, cree) VALUES ('Nora', 'ABCDEFGHJKMN', 1); INSERT INTO demandes (nom, lien, contact, cree) VALUES ('Ancienne', '', '0600000000', 1)");
   assert.deepEqual((await (await s.aller('/acces/admin', { cookie: await s.admin() })).json()).demandes.map(d => [d.nom, d.arbres]), [['Ancienne', [M]]]);
   const c = s.cookieDe(await s.aller('/acces/entrer', { corps: { code: 'ABCD-EFGH-JKMN' } }));
-  assert.equal((await s.aller(`/${M}/arbre`, { cookie: c })).status, 200); assert.equal((await s.aller(`/${T}/`, { cookie: c })).status, 403);
+  assert.equal((await s.aller(`/${M}/tree`, { cookie: c })).status, 200); assert.equal((await s.aller(`/${T}/`, { cookie: c })).status, 403);
 });
 
 test('page d\'entrée : chaque arbre a son paysage et ses lieux dans chaque langue ; ses modules et ses textes sont ouverts', async () => {
@@ -369,7 +379,7 @@ test('chaque arbre déclaré a son fichier, au même titre', () => {
   const dossier = new URL('../public/arbres/', import.meta.url);
   assert.deepEqual(readdirSync(dossier).sort(), Object.keys(SITE).sort()); assert.ok(PREMIER in SITE);
   for (const [a, x] of Object.entries(SITE)) {
-    assert.match(a, /^[a-z0-9-]+$/); assert.ok(!['acces', 'admin', 'entrer', 'arbres', 'js', 'css', 'arbre', 'diaporama', 'aide', 'index', 'choix'].includes(a));
+    assert.match(a, /^[a-z0-9-]+$/); assert.ok(!['acces', 'admin', 'entrer', 'arbres', 'js', 'css', 'arbre', 'diaporama', 'aide', 'index', 'choix', 'enter', 'tree', 'slideshow', 'help', 'choose', 'entry'].includes(a));
     const { meta } = JSON.parse(readFileSync(new URL(`${a}/famille-${a}.json`, dossier), 'utf8')); assert.equal(meta.titre, x.titre);
     for (const [autre, { familles }] of Object.entries(meta.autresArbres || {})) assert.deepEqual(Object.entries(familles).map(([n, f]) => [n, f.couleur]), SITE[autre].noms.map(([n, c]) => [n.toUpperCase(), c]), `${a} : noms et couleurs de ${autre}`);
   }

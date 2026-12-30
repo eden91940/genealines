@@ -32,7 +32,7 @@ test('bibliothèques et feuilles de style : permises, et vérifiées par leur em
 
 test('chaque page précharge tous ses modules, et eux seuls', () => {
   const suivre = (f, vus = new Set()) => { if (!vus.has(f)) { vus.add(f); for (const [, g] of lire(`public/js/${f}`).matchAll(/from '\.\/([\w-]+\.js)'/g)) suivre(g, vus); } return vus; };
-  for (const p of ['index', 'arbre', 'diaporama', 'aide']) { const h = lire(`public/${p}.html`);
+  for (const p of ['index', 'tree', 'slideshow', 'help']) { const h = lire(`public/${p}.html`);
     const entree = h.match(/<script type="module" src="js\/([\w-]+\.js)">/)[1], pre = [...h.matchAll(/modulepreload" href="js\/([\w-]+\.js)"/g)].map(m => m[1]);
     assert.deepEqual(pre.sort(), [...suivre(entree)].sort(), p); }
 });

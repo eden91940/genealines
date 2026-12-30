@@ -1,5 +1,5 @@
 // Visite guidée de l'arbre : cinq arrêts, sur les vrais boutons. Un cercle montre où toucher ; « Montre-moi » le fait à la place.
-// Proposée une fois par appareil, sous l'arbre, sans rien cacher ; ensuite par l'aide (arbre.html?visite). Style : css/visite.css.
+// Proposée une fois par appareil, sous l'arbre, sans rien cacher ; ensuite par l'aide (tree?tour). Style : css/visite.css.
 // a : ce que l'arbre prête (js/site.js), sans que la visite connaisse son fonctionnement.
 import { trad } from './langue.js';
 import { esc } from './texte.js';
@@ -54,7 +54,7 @@ export function creerVisite(a) {
     const ligne = Array.from({ length: ARRETS }, (_, k) => `${k ? '<u></u>' : ''}<i class="${k < P.arret ? 'g-fait' : k === P.arret ? 'g-la' : ''}"></i>`).join('');
     poser('visite', `<div class="g-haut"><div class="g-ligne" role="img" aria-label="${trad('Arrêt {0} sur {1}', Math.min(P.arret + 1, ARRETS), ARRETS)}">${ligne}</div>${fin ? '' : `<button type="button" class="g-lien" data-g="fin">${trad('Passer')}</button>`}</div>
       <div aria-live="polite"><h2>${esc(P.t())}</h2><p>${P.p}</p></div>
-      <div class="g-suites">${fin ? `<button type="button" class="g-go" data-g="fin">${trad('Explorer l\'arbre')}</button><a class="g-lien" href="aide.html">${trad('Aide')}</a>`
+      <div class="g-suites">${fin ? `<button type="button" class="g-go" data-g="fin">${trad('Explorer l\'arbre')}</button><a class="g-lien" href="help">${trad('Aide')}</a>`
         : `<button type="button" class="g-go" data-g="suite">${P.cible ? trad('Montre-moi') : trad('Suivant')}</button>${i ? `<button type="button" class="g-lien" data-g="avant">${trad('Retour')}</button>` : ''}`}</div>`);
     P.avant(); boucle = requestAnimationFrame(suivre);
   }

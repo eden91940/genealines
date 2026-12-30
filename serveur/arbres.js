@@ -34,7 +34,7 @@ export const ARBRES = {
 };
 // The admin's first name, shown to guests once their code is accepted
 export const ADMIN = 'Camille';
-// Tree used by addresses without one (/arbre.html), and by the tools by default
+// Tree used by addresses without one (/tree), and by the tools by default
 export const PREMIER = 'valmont-keller';
 // Renamed trees (old name: new name): an invitation saved under the old name opens the new one
 export const RENOMMES = {};

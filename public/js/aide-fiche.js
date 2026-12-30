@@ -51,7 +51,7 @@ export async function afficherFiche(pan, D, F, { rythme, esc, ic, I, cap, annee,
       <div class="pans" aria-hidden="true">${ONGLETS.map(k => `<div data-p="${k}">${PAN[k]}</div>`).join('')}</div>
       <div class="pie">${z('vues', `<span>${ic(I.couples, 16)}${trad('Couples')}</span><span>${ic(I.carte, 16)}${trad('Carte')}</span>`)}${z('ecrire', ic(I.enveloppe, 18))}</div>
     </div>
-    <div class="legende"><h2><i class="num"></i><span></span></h2><p></p><button type="button" class="go suite" data-suite>${trad('Suivant')}</button><a class="go" href="arbre.html#plan/personne/${encodeURIComponent(p.id)}">${trad('Ouvrir cette fiche')}</a></div>`;
+    <div class="legende"><h2><i class="num"></i><span></span></h2><p></p><button type="button" class="go suite" data-suite>${trad('Suivant')}</button><a class="go" href="tree#chart/person/${encodeURIComponent(p.id)}">${trad('Ouvrir cette fiche')}</a></div>`;
   let i = 0, minuteur = 0; const modele = pan.querySelector('.modele'), suivre = () => pan.querySelector('.modele .ici')?.scrollIntoView({ block: 'nearest' });
   // Au premier geste, l'enchaînement s'arrête ; les explications sont alors lues par les lecteurs d'écran
   const arreter = () => { clearInterval(minuteur); pan.querySelector('.legende p').setAttribute('aria-live', 'polite'); };

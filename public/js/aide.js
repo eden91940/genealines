@@ -22,11 +22,11 @@ const I = {
 };
 // Nom, adresse, ce qu'on y voit, comment le lire, bouton, signes
 const VUES = {
-  plan: { nom: trad('Plan'), h: '#plan', quoi: trad('Toute la famille d\'un coup'), lire: trad('Une couleur par famille, toi tout en bas.'), ouvrir: trad('Ouvrir le Plan'),
+  plan: { nom: trad('Plan'), h: '#chart', quoi: trad('Toute la famille d\'un coup'), lire: trad('Une couleur par famille, toi tout en bas.'), ouvrir: trad('Ouvrir le Plan'),
     signes: [['f', trad('femme')], ['h', trad('homme')], ['t', trad('frères et sœurs')], ['e', trad('année estimée')], ['q', trad('à vérifier'), '?']] },
   couples: { nom: trad('Couples'), h: '#couples', quoi: trad('Qui est l\'enfant de qui'), lire: trad('Les parents en haut, les enfants en bas.'), ouvrir: trad('Ouvrir les Couples'),
     signes: [['f', trad('femme')], ['h', trad('homme')], ['p', trad('personnes à afficher'), '+12'], ['q', trad('à vérifier'), '?']] },
-  carte: { nom: trad('Carte'), h: '#carte', quoi: trad('Où ils ont vécu'), lire: trad('Un trait va des parents à leurs enfants.'), ouvrir: trad('Ouvrir la Carte'),
+  carte: { nom: trad('Carte'), h: '#map', quoi: trad('Où ils ont vécu'), lire: trad('Un trait va des parents à leurs enfants.'), ouvrir: trad('Ouvrir la Carte'),
     signes: [['c', trad('événements au même endroit'), '4'], ['l', trad('trajet d\'une famille')], ['m', trad('mariage'), '⚭']] },
 };
 const RYTHME = 2200;         // ms par étape, dans « Je voudrais… »
@@ -137,7 +137,7 @@ function vues(v = 'plan') {
   const s = F ? scene($('.scene', pan), t => { $('.dit', pan).textContent = t; }) : { vue(x) { this.v = x; } };
   const montrer = k => { s.vue(k); const x = VUES[k]; $('.dit', pan).textContent = x.lire;
     $('.signes', pan).innerHTML = x.signes.map(([c, t, m = '']) => `<li><i class="s-${c}" aria-hidden="true">${m}</i>${t}</li>`).join('');
-    const g = $('.go', pan); g.href = `arbre.html${x.h}`; g.textContent = x.ouvrir; for (const b of $$('[data-k]', pan)) b.setAttribute('aria-pressed', b.dataset.k === k); };
+    const g = $('.go', pan); g.href = `tree${x.h}`; g.textContent = x.ouvrir; for (const b of $$('[data-k]', pan)) b.setAttribute('aria-pressed', b.dataset.k === k); };
   $('.choix', pan).onclick = e => { const b = e.target.closest('[data-k]'); if (b) montrer(b.dataset.k); }; montrer(v);
 }
 // Téléphone : la réponse prend la place de la liste ; ordinateur : côte à côte
@@ -153,10 +153,11 @@ function faire() {
   $('.liste', pan).onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; pan.classList.add('reponse'); montrer(+b.dataset.t); if (innerWidth <= 860) $('h2', d).focus({ preventScroll: true }); };
   montrer(0);
 }
+const ADRESSES = { faire: 'howto', fiche: 'profile' };
 function onglet(o) {
   clearInterval(minuteur); obs?.disconnect(); pan.onclick = null; pan.className = o; pan.setAttribute('aria-labelledby', `o-${o}`); pan.scrollTop = 0;
   for (const b of $$('[data-o]')) { b.setAttribute('aria-selected', b.dataset.o === o); b.tabIndex = b.dataset.o === o ? 0 : -1; }
-  history.replaceState(null, '', o === 'vues' ? location.pathname + location.search : `#${o}`); if (o === 'vues') vues(); else if (o === 'faire') faire(); else afficherFiche(pan, D, F, { rythme: calme.matches ? 0 : RYTHME_FICHE, esc, ic, I, cap, couleur, fam, annee: e => { const x = lireDate(e); return x ? (QUAL[x.q] || '') + x.y : ''; } });
+  history.replaceState(null, '', o === 'vues' ? location.pathname + location.search : `#${ADRESSES[o]}`); if (o === 'vues') vues(); else if (o === 'faire') faire(); else afficherFiche(pan, D, F, { rythme: calme.matches ? 0 : RYTHME_FICHE, esc, ic, I, cap, couleur, fam, annee: e => { const x = lireDate(e); return x ? (QUAL[x.q] || '') + x.y : ''; } });
 }
 $('.onglets').onclick = e => { const b = e.target.closest('[data-o]'); if (b) onglet(b.dataset.o); };
 $('.onglets').onkeydown = e => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; const l = $$('[data-o]').filter(b => !b.hidden).map(b => b.dataset.o), o = l[(l.indexOf($('[data-o][aria-selected=true]').dataset.o) + (e.key === 'ArrowRight' ? 1 : -1) + l.length) % l.length]; onglet(o); $(`#o-${o}`).focus(); };
@@ -174,4 +175,5 @@ fetch('/acces/version').then(r => r.ok ? r.json() : null).then(v => {
   const quand = v?.date && `${esc(new Date(v.date).toLocaleString(langue, { dateStyle: 'medium', timeStyle: 'short' }))}${v.id ? ` (${esc(v.id)})` : ''}`;
   if (quand) dire(site ? trad('{0} du {1}', site, quand) : trad('Site du {0}', quand));
 }).catch(() => { /* hors ligne : la version de Genealines reste */ });
-onglet(location.hash === '#faire' ? 'faire' : F && location.hash === '#fiche' ? 'fiche' : 'vues');
+// #faire et #fiche : adresses d'avant la 1.3.0
+onglet(/^#(howto|faire)$/.test(location.hash) ? 'faire' : F && /^#(profile|fiche)$/.test(location.hash) ? 'fiche' : 'vues');

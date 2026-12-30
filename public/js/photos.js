@@ -23,7 +23,7 @@ export function placerVignette(lignes, W, H, m = 5, ecart = 5) {
 }
 
 // Visionneuse : la photo en grand, sa légende, sa date et sa source. ← → pour passer de l'une à l'autre, Échap pour fermer.
-// Molette, pavé, deux doigts ou double-clic : la photo seule grossit, puis se déplace ; la page et le plan derrière ne bougent pas (d3, chargé par arbre.html).
+// Molette, pavé, deux doigts ou double-clic : la photo seule grossit, puis se déplace ; la page et le plan derrière ne bougent pas (d3, chargé par tree.html).
 // textes(photo) → { titre, sous } en texte simple
 export function ouvrirVisionneuse(photos, depart, textes) {
   let i = depart;

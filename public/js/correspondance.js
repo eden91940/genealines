@@ -1,7 +1,7 @@
 // Correspondance : une personne présente dans deux arbres (« autreArbre » dans les données, même id des deux côtés) mène de l'un à l'autre.
 //   lienArbre(p)   le passage de sa fiche ; pilule(p) son texte sur le plan ; icone(p) le bouton rond de sa tuile (Couples) ; partir(p) l'écran de correspondance, puis l'autre arbre
-// L'écran part d'ici et finit dans l'autre page : arbre.html le repose avant tout affichage (sessionStorage « arbre.correspondance »).
-// Si l'invitation n'ouvre pas l'autre arbre, le serveur répond par sa page d'entrée (entree.html), qui propose d'y revenir.
+// L'écran part d'ici et finit dans l'autre page : tree.html le repose avant tout affichage (sessionStorage « arbre.correspondance »).
+// Si l'invitation n'ouvre pas l'autre arbre, le serveur répond par sa page d'entrée (entry.html), qui propose d'y revenir.
 import { trad } from './langue.js';
 import { cap, esc, nom } from './texte.js';
 import { ARBRE } from './arbre.js';
@@ -17,7 +17,7 @@ export function creerCorrespondance(D) {
   const infos = p => { const familles = p?.autreArbre && D.meta.autresArbres?.[p.autreArbre]?.familles; if (!familles) return null;
     const titre = Object.keys(familles).map(cap).join(', ');
     return { arbre: p.autreArbre, titre, noms: titreFamilles({ meta: { titre, familles } }), couleur: Object.values(familles)[0]?.couleur,
-      adresse: `/${p.autreArbre}/arbre.html#plan/personne/${encodeURIComponent(p.id)}` }; };
+      adresse: `/${p.autreArbre}/tree#chart/person/${encodeURIComponent(p.id)}` }; };
   // Arbres ouverts à ce visiteur : les autres portent un cadenas. Sans réponse, pas de cadenas : le serveur décide de toute façon.
   let ouverts = null; const ferme = a => !!ouverts && !ouverts.includes(a);
   const marquer = e => { const f = ferme(e.dataset.arbre); e.classList.toggle('ferme', f); const s = e.querySelector('small'); if (s) s.textContent = f ? trad('Autre arbre, sur invitation') : trad('Correspondance'); };
@@ -35,7 +35,7 @@ export function creerCorrespondance(D) {
     const html = `<p class="corr-mot">${trad('Correspondance')}</p>
       <svg class="corr-plan" viewBox="0 0 320 96" aria-hidden="true"><path class="de" pathLength="1" style="--c:${esc(ici)}" d="M-1700 28H160"/><path class="a" pathLength="1" style="--c:${esc(x.couleur)}" d="M160 68H2020"/><rect x="146" y="14" width="28" height="68" rx="14"/></svg>
       <p class="corr-gare">${esc(nom(p))}</p><p class="corr-vers">${trad('Vers l\'arbre {0}', x.noms)}</p>`;
-    try { sessionStorage.setItem(CLE, JSON.stringify({ vers: x.arbre, html, t: Date.now() })); sessionStorage.setItem(RETOUR, `/${ARBRE}/arbre.html${location.hash}`); } catch { /* navigation privée : l'autre page s'ouvre sans la fin de l'écran */ }
+    try { sessionStorage.setItem(CLE, JSON.stringify({ vers: x.arbre, html, t: Date.now() })); sessionStorage.setItem(RETOUR, `/${ARBRE}/tree${location.hash}`); } catch { /* navigation privée : l'autre page s'ouvre sans la fin de l'écran */ }
     const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
     const e = document.createElement('div'); e.className = 'corr'; e.setAttribute('role', 'status'); e.innerHTML = html; document.body.append(e);
     setTimeout(() => { location.href = x.adresse; }, calme ? 500 : DUREE);
@@ -46,7 +46,7 @@ export function creerCorrespondance(D) {
   addEventListener('pageshow', e => { if (e.persisted) document.querySelector('.corr')?.remove(); });
   return { lienArbre, pilule, icone, partir, brancher };
 }
-// Fin du trajet : l'écran posé par arbre.html s'efface sur l'arbre dessiné
+// Fin du trajet : l'écran posé par tree.html s'efface sur l'arbre dessiné
 export function arriver() {
   const e = document.querySelector('.corr.arrivee'); if (!e) return;
   setTimeout(() => { e.classList.add('part'); setTimeout(() => e.remove(), 500); }, 350);

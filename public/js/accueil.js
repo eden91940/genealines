@@ -25,7 +25,7 @@ const icone = d => `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" 
 const VUES = [
   ['', trad('Plan'), trad('les lignées'), '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>'],
   ['#couples', trad('Couples'), trad('qui a épousé qui'), '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],
-  ['#carte', trad('Carte'), trad('les lieux de vie'), '<path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/>'],
+  ['#map', trad('Carte'), trad('les lieux de vie'), '<path d="M9 4 3 6.5v13L9 17l6 3 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v13"/>'],
 ];
 
 // --- Personne choisie ---
@@ -85,7 +85,7 @@ function afficherRecit(n) {
   document.documentElement.style.setProperty('--k', couleur(fam(p)));
   document.body.classList.remove('deplie');
   $('#recit').innerHTML = `<h1><span>${insecable(a.titre || trad('Anecdote'))}</span></h1>
-    <p class="qui-r"><a href="arbre.html#plan/personne/${encodeURIComponent(p.id)}" title="${trad('Ouvrir sa fiche dans l\'arbre')}">${glyphe(p, 17, true)}<b>${esc(nom(p))}</b></a> <span>${insecable([quand, min1(lien)].filter(Boolean).join(', '))}</span></p>
+    <p class="qui-r"><a href="tree#chart/person/${encodeURIComponent(p.id)}" title="${trad('Ouvrir sa fiche dans l\'arbre')}">${glyphe(p, 17, true)}<b>${esc(nom(p))}</b></a> <span>${insecable([quand, min1(lien)].filter(Boolean).join(', '))}</span></p>
     <p class="texte">${esc(a.texte || '')}</p>
     <button type="button" class="suite" data-suite aria-expanded="false">${trad('Lire la suite')}</button>`;
   mesurer();
@@ -107,17 +107,17 @@ function afficherBande(question = !choisie()) {
   const c = choisie(), z = $('#bande'), ecrire = question ? '' : lienContact(D.meta.contact, { arbre: D.meta.titre, de: moi.tu ? nom(c) : '' });
   z.className = question ? 'bande question' : 'bande choisi';
   z.innerHTML = question ? `
-    <h2>${trad('Qui es-tu ?')}</h2><a class="visite" href="arbre.html?visite">${trad('Première visite ?')}</a>
+    <h2>${trad('Qui es-tu ?')}</h2><a class="visite" href="tree?tour">${trad('Première visite ?')}</a>
     <div class="recherche" hidden>
       <label>${icone('<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/>')}<input type="search" placeholder="${trad('Prénom ou nom')}" autocomplete="off" aria-label="${trad('Chercher une personne de l\'arbre')}"></label>
       <button type="button" class="lien" data-annuler>${trad('Annuler')}</button><ul></ul>
     </div>
     <div class="generations">${generationsProches(D).map(([t, ids]) => `<div class="generation" role="group" aria-label="${t}">${ids.map(prenom).join('')}</div>`).join('')}
-      <div class="liens"><button type="button" class="lien" data-chercher>${trad('Un autre nom')}</button><a class="lien" href="arbre.html" data-visite>${trad('Juste visiter')}</a></div></div>`
+      <div class="liens"><button type="button" class="lien" data-chercher>${trad('Un autre nom')}</button><a class="lien" href="tree" data-visite>${trad('Juste visiter')}</a></div></div>`
     : `<h2>${glyphe(c, 27)}<span>${esc(moi.tu ? PARENTE.prenom(c.id) : nom(c))}</span></h2>
     <div class="liens"><button type="button" class="lien" data-changer>${moi.tu ? trad('Ce n\'est pas toi ?') : trad('Changer de personne')}</button>${ecrire ? `<a class="lien" href="${esc(ecrire)}" title="${trad('Écrire à propos de l\'arbre : un souvenir, une correction, une photo')}">${trad('Partager un souvenir')}</a>` : ''}</div>
-    <nav class="entrer" aria-labelledby="entrer-titre"><div class="entrer-tete"><h3 id="entrer-titre">${trad('Comment voir l\'arbre ?')}</h3><a class="lien" href="aide.html">${trad('Comparer')}</a></div>
-      <div class="vers">${VUES.map(([h, t, quoi, d]) => `<a href="arbre.html${h}">${icone(d)}<span><b>${t}</b> <small>${quoi}</small></span>${icone('<path class="fleche" d="M4 12h16M13 5l7 7-7 7"/>')}</a>`).join('')}</div></nav>`;
+    <nav class="entrer" aria-labelledby="entrer-titre"><div class="entrer-tete"><h3 id="entrer-titre">${trad('Comment voir l\'arbre ?')}</h3><a class="lien" href="help">${trad('Comparer')}</a></div>
+      <div class="vers">${VUES.map(([h, t, quoi, d]) => `<a href="tree${h}">${icone(d)}<span><b>${t}</b> <small>${quoi}</small></span>${icone('<path class="fleche" d="M4 12h16M13 5l7 7-7 7"/>')}</a>`).join('')}</div></nav>`;
 }
 function choisir(id) {
   garder({ id, tu: !!P.get(id).vivant }); afficherBande(false); afficherRecit(i);

@@ -1,4 +1,4 @@
-// Paysages des arbres, partagés par la page d'entrée (entree.html) et le choix de l'arbre (choix.html).
+// Paysages des arbres, partagés par la page d'entrée (entry.html) et le choix de l'arbre (choose.html).
 // Visible sans invitation (serveur/acces.js) : aucun nom de personne ici.
 // Paysages : [ciel, dessin]. Alpes et vignes ; mer ; collines ; Sardaigne (nuraghe, brebis et figuier de Barbarie devant la mer) ; ville américaine (gratte-ciel, château d'eau, métro aérien).
 const dessin = d => `<svg class="decor" viewBox="0 0 400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${d}</svg>`;

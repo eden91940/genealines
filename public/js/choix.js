@@ -1,4 +1,4 @@
-// Choix de l'arbre (choix.html), à la racine du site. Langue et textes : js/langues.js ; cette page est hors de tout arbre.
+// Choix de l'arbre (choose.html), à la racine du site. Langue et textes : js/langues.js ; cette page est hors de tout arbre.
 import { LANGUES, garderChoix, langueVoulue, lieuxDe, textesEntree } from './langues.js';
 import { decor } from './paysages.js';
 
@@ -24,8 +24,8 @@ function porte(a) {
 try {
   const r = await fetch('/acces/arbres'); if (!r.ok) throw r;
   const { arbres, premier } = await r.json(), h = location.hash;
-  // Lien partagé avant qu'il y ait plusieurs arbres : /#plan/personne/…
-  if (/^#(plan|couples|carte|\/noel|\/veillee|\/diaporama)(\/|$)/.test(h) && arbres.some(a => a.id === premier)) location.replace(`/${premier}/${h}`);
+  // Lien partagé avant qu'il y ait plusieurs arbres : /#chart/person/…
+  if (/^#(chart|couples|map|plan|carte|\/noel|\/veillee|\/diaporama)(\/|$)/.test(h) && arbres.some(a => a.id === premier)) location.replace(`/${premier}/${h}`);
   else nav.append(...arbres.map(porte));
 } catch { panne = true; }
 parler();

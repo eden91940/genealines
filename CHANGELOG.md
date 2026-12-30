@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 1.3.0 (2026-12-30)
+
+- Addresses in English: `/tree`, `/slideshow`, `/help`, `/enter`, and `#chart/person/…`, `#couples/…`, `#map`. The French ones still work: links and invitations already sent open the right page.
+- The pages in `public/` have English file names.
+
 ## 1.2.0 (2026-12-30)
 
 - `NOM` in `public/js/version-site.js`: your site's name, shown before its number on the help page.
