@@ -19,7 +19,6 @@
 .t-line .f-d{display:block}
 #sheet .t-line a,#sheet .fact .f-t a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1px solid var(--stroke)}
 .t-words p{font-weight:600;font-size:13px}
-.t-words .f-sep{margin:0 2px}
 /* In a profile: the occupation, then how many people share it */
 .t-link{border:0;border-bottom:1px solid var(--stroke);background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .t-link:hover{border-bottom-color:var(--ink)}

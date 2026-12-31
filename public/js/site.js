@@ -1,6 +1,6 @@
 // Starting point of the site. Data: data/family.json of the tree shown (js/tree.js, format described in DATA.md).
 import { dayMonth, language, min1, tr, trN } from './language.js';
-import { QUAL, cap, esc, fam, name, hue } from './text.js';
+import { QUAL, SEP, cap, esc, fam, name, hue } from './text.js';
 import { setUpLanguageChoice } from './language-choice.js';
 import { setUpBackdrop } from './basemap.js';
 import { loadTree, saveMe, findMe } from './tree.js';
@@ -654,9 +654,9 @@ function openFamily(f) {
   const birthplaces = d3.groups(members.map(s => birthPlace(s.id)).filter(Boolean), l => l).sort((x, y) => y[1].length - x[1].length).slice(0, 3);
   const placeLink = l => geo(l) ? `<a class="link-place" href="#" data-place="${l}" title="${tr('See {0} on the map', esc(D.places[l].name))}">${esc(D.places[l].name)}</a>` : esc(D.places[l].name);
   const country1 = d3.groups(members.map(s => birthPlace(s.id)).filter(l => l && D.places[l].country), l => countriesOf(l)).sort((x, y) => y[1].length - x[1].length)[0]?.[0];
-  const rel = `<div class="f-rel"><i aria-hidden="true" style="background:${c}"></i><span>${tr('Family')}${country1 ? `<span class="f-sep">·</span>${badge(country1)}${esc(countryName(country1))}` : ''}</span></div>`;
+  const rel = `<div class="f-rel"><i aria-hidden="true" style="background:${c}"></i><span>${tr('Family')}</span>${country1 ? `<span class="f-where">${badge(country1)}${esc(countryName(country1))}</span>` : ''}</div>`;
   const landmarks = `<div class="f-landmarks"><div class="f-rep2">${landmark1(tr('Ancestors'), md(members.length), allies.length ? tr('+ {0} through related families', allies.length) : tr('on the line'))}${landmark1(tr('Period'), per, per ? trN(nGen, '{0} generation', '{0} generations', nGen) : '')}</div>
-    ${birthplaces.length ? `<div class="f-occupations"><small>${birthplaces.length > 1 ? tr('Birthplaces') : tr('Birthplace')}</small><p>${birthplaces.map(([l, xs]) => `${placeLink(l)} <span class="date">${xs.length}</span>`).join('<span class="f-sep">·</span>')}</p></div>` : ''}</div>`;
+    ${birthplaces.length ? `<div class="f-occupations"><small>${birthplaces.length > 1 ? tr('Birthplaces') : tr('Birthplace')}</small><p class="f-spaced">${birthplaces.map(([l, xs]) => `<span>${placeLink(l)} <span class="date">${xs.length}</span></span>`).join(' ')}</p></div>` : ''}</div>`;
   // One line per ancestor: year of birth on the left, name, dates and place of birth
   const lineA = s => { const p = s.p, ln = birthPlace(s.id);
     return `<li class="fact"><span class="f-yr">${yearOrDash(p)}</span><div><p class="f-t"><a href="#" data-id="${s.id}">${esc(name(p))}</a></p><span class="f-d">${lifeOrLiving(p, ln)}</span></div></li>`; };
@@ -837,7 +837,7 @@ function personProfile(p, evs, c) {
   const rel = `<div class="f-rel"><i class="${shapeC(p)}" aria-hidden="true"></i><span>${esc(r?.phrase || tr('{0} line', cap(fam(p))))}</span></div>`;
   const sosa = so && so > 1 ? `<span class="f-sosa" role="note" aria-label="${tr('Ancestor no. {0}', so)}" title="${tr('Ancestor no. {0}. Ahnentafel number: {1} is no. 1; the father of no. n is 2n, the mother 2n + 1.', so, esc(rn))}"><span class="long">${tr('Ancestor')} </span><span class="short">${tr('Anc.')} </span>${tr('no. ')}<b>${so}</b></span>` : '';
   const others = !livingOne && p.middleNames ? ` <span class="others">${esc(p.middleNames)}</span>` : '';
-  const alias = [p.marriedName ? tr('Name used: {0}', esc(p.marriedName)) : '', p.nickname ? `${agree(p, tr('Known as#m'), tr('Known as#f'), tr('Known as#m'))} ${tr('“{0}”', esc(p.nickname))}` : ''].filter(Boolean).join(' · ');
+  const alias = [p.marriedName ? tr('Name used: {0}', esc(p.marriedName)) : '', p.nickname ? `${agree(p, tr('Known as#m'), tr('Known as#f'), tr('Known as#m'))} ${tr('“{0}”', esc(p.nickname))}` : ''].filter(Boolean).join(SEP);
   const bornAt = evt(p.birth) ? p.birth : evt(p.baptism) ? p.baptism : null;
   const rep = landmark1;
   const markerBirth = bornAt ? rep(bornAt === p.baptism ? tr('Baptism') : tr('Birth'), md(yearQ(bornAt)), esc(PLACE(bornAt.place)))
@@ -854,7 +854,7 @@ function personProfile(p, evs, c) {
   const fact = (type, title, e, lines = [], union) => { if (!e || !(e.date || e.place || e.note || e.record)) return;
     const l = e.place && D.places[e.place], lg = lines.filter(([, v]) => v);
     if (e.note) lg.push(['', e.note]);
-    facts.push({ type, union, e, yr: yearQ(e), place: e.place, title, html: `${l ? (geo(e.place) ? `<span class="f-sep">·</span><a href="#" data-place="${e.place}" title="${tr('See {0} on the map, within the journey', esc(l.name))}">${esc(l.name)}</a>` : `<span class="f-sep">·</span>${esc(l.name)}`) : e.place ? `<span class="f-sep">·</span>${esc(PLACE(e.place))}` : ''}${p.living ? '' : markHtml(e)}`,
+    facts.push({ type, union, e, yr: yearQ(e), place: e.place, title, html: `${l ? (geo(e.place) ? `, <a href="#" data-place="${e.place}" title="${tr('See {0} on the map, within the journey', esc(l.name))}">${esc(l.name)}</a>` : `, ${esc(l.name)}`) : e.place ? `, ${esc(PLACE(e.place))}` : ''}${p.living ? '' : markHtml(e)}`,
       subText: `${(e.date || '').length > 5 ? `<span class="f-d">${date(e)}</span>` : ''}${whereHtml(e.place, true)}`,
       lines: lg.map(([k, v]) => `<p class="f-line">${k ? `<span>${k}${tr(': ')}</span>` : ''}${esc(v)}</p>`).join('') + sourceHtml(e.record) }); };
   if (!livingOne) {
@@ -1139,7 +1139,7 @@ function search() {
     return `<li class="${i ? '' : 'sel'}">${glyph(p.sex, color(fam(p)), 13)}<b>${name(p)}</b><small>${info}${S.has(p.id) ? '' : tr(', collapsed')}</small></li>`;
   }).join('');
 }
-const SEP = '<span class="f-sep">·</span>', PLACE_ICON = `<svg class="ico-place" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-label="${tr('Place')}"><circle cx="8" cy="8" r="5.5"/></svg>`;
+const PLACE_ICON = `<svg class="ico-place" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-label="${tr('Place')}"><circle cx="8" cy="8" r="5.5"/></svg>`;
 function pick(t) { res.hidden = true; q.value = ''; q.blur(); closeFamily(); if (t.trade) TRADES.open(t.trade.key); else if (t.place) openPlace(t.place.id); else openPerson(t.p.id); }
 q.addEventListener('input', search);
 q.addEventListener('keydown', e => {
@@ -1368,7 +1368,7 @@ function openUnion(uid) {
   const ageAt = p => { const a = (p.birth?.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/), b = (m.date || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     return a && b ? b[1] - a[1] - (+b[2] < +a[2] || (+b[2] === +a[2] && +b[3] < +a[3]) ? 1 : 0) : null; };
   // Header
-  const rel = `<div class="f-rel">${cs.map(x => `<i class="${shapeC(x)}" aria-hidden="true" style="background:${color(fam(x))}"></i>`).join('')}<span>${what}${livingOne ? ` ${tr('of living people')}` : ''}${enf.length ? `<span class="f-sep">·</span>${trN(enf.length, '{0} child', '{0} children', enf.length)}` : ''}</span></div>`;
+  const rel = `<div class="f-rel">${cs.map(x => `<i class="${shapeC(x)}" aria-hidden="true" style="background:${color(fam(x))}"></i>`).join('')}<span>${what}${livingOne ? ` ${tr('of living people')}` : ''}${enf.length ? `${SEP}${trN(enf.length, '{0} child', '{0} children', enf.length)}` : ''}</span></div>`;
   const names = cs.map(x => esc(name(x))).join(`<span class="f-and">${AND}</span>`) || what;
   const end = !livingOne && (u.divorce || u.separation) ? `<div class="f-occupations"><small>${u.divorce ? tr('Divorce') : tr('Separation')}</small><p>${u.divorce ? [date(u.divorce), esc(PLACE(u.divorce.place))].filter(Boolean).join(', ') || tr('date unknown') : esc(u.separation.note || tr('yes'))}</p></div>` : '';
   const landmarks = livingOne ? `<p class="f-living">${tr('Union of living people: neither date nor place is published.')}</p>`
@@ -1577,13 +1577,13 @@ function openPlace(l) {
   const peopleCount = new Set(evs.map(e => e.p.id)).size, yrs = evs.map(e => e.year).filter(Number.isFinite);
   const a0 = d3.min(yrs), a1 = d3.max(yrs);
   const region = [place.region, countryName(place.country)].filter(Boolean).join(', ');
-  const rel = `<div class="f-rel"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg><span>${tr('Place')}${region ? '<span class="f-sep">·</span>' : ''}${place.country ? badge(place.country) : ''}${esc(region)}</span></div>`;
+  const rel = `<div class="f-rel"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/></svg><span>${tr('Place')}</span>${region ? `<span class="f-where">${badge(place.country)}${esc(region)}</span>` : ''}</div>`;
   const landmarks = `<div class="f-landmarks"><div class="f-rep2">${landmark1(tr('People'), md(peopleCount), trN(groups.length, '{0} family', '{0} families', groups.length))}${landmark1(tr('Period'), a0 ? md(a0 === a1 ? a0 : `${a0}–${a1}`) : '', trN(evs.length, '{0} event', '{0} events', evs.length))}</div>${place.detail && place.detail !== place.region ? `<div class="f-occupations"><small>${tr('Detail')}</small><p>${esc(place.detail)}</p></div>` : ''}</div>`;
   // People, by family (the largest first), each with what happened here
   const pPers = groups.map(([fa, list]) => `<section><h3 style="color:${color(fa)}">${esc(cap(fa))}</h3><ul class="place-list">${d3.groups(list, e => e.p.id).sort((a, b) => (d3.min(a[1], e => e.year) ?? 0) - (d3.min(b[1], e => e.year) ?? 0)).map(([pid, es]) => `<li><button data-id="${pid}">${glyph(es[0].p.sex, color(fa), 12)}<b>${esc(name(es[0].p))}</b><span>${es.sort((a, b) => (a.year ?? 0) - (b.year ?? 0)).map(e => `${(TYPES[e.type] || e.type).toLowerCase()}${e.year ? ' ' + md(e.year) : ''}`).join(', ')}</span></button></li>`).join('')}</ul></section>`).join('');
   // Timeline: all the events of the place in order of time
   const sorted = [...evs].sort((a, b) => (a.year ?? 1e5) - (b.year ?? 1e5));
-  const pChrono = sorted.length ? `<ol class="facts">${sorted.map(e => `<li class="fact"><span class="f-yr">${e.year ? md(e.year) : '—'}</span><div><p class="f-t"><b>${TYPES[e.type] || e.type}</b><span class="f-sep">·</span><a href="#" data-id="${e.p.id}">${esc(name(e.p))}</a>${e.withRest && P.get(e.withRest) ? ` ${tr('and')} <a href="#" data-id="${e.withRest}">${esc(name(P.get(e.withRest)))}</a>` : ''}</p>${(e.date || '').length > 5 ? `<span class="f-d">${date(e)}</span>` : ''}</div></li>`).join('')}</ol>` : '';
+  const pChrono = sorted.length ? `<ol class="facts">${sorted.map(e => `<li class="fact"><span class="f-yr">${e.year ? md(e.year) : '—'}</span><div><p class="f-t"><b>${TYPES[e.type] || e.type}</b>${SEP}<a href="#" data-id="${e.p.id}">${esc(name(e.p))}</a>${e.withRest && P.get(e.withRest) ? ` ${tr('and')} <a href="#" data-id="${e.withRest}">${esc(name(P.get(e.withRest)))}</a>` : ''}</p>${(e.date || '').length > 5 ? `<span class="f-d">${date(e)}</span>` : ''}</div></li>`).join('')}</ol>` : '';
   const nb = { people: peopleCount, chrono: evs.length };
   const og = tabList('place', { people: tr('People'), chrono: tr('Timeline') }, nb);
   const headEl = `<div class="ident-profile" style="--k:#18212b">${rel}

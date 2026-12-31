@@ -37,7 +37,7 @@ export async function showProfile(pan, D, F, { pace, esc, ic, I, cap, year, colo
   const facts = [[tr('Birth'), bornAt], [tr('Marriage'), u.u.marriage], [tr('Death'), p.death]].filter(([, e]) => year(e));
   const PAN = {
     story: `<strong>${esc(p.stories?.[0]?.title || tr('Research notes'))}</strong>${strokes}`,
-    facts: facts.map(([t, e]) => `<span class="ft"><small>${esc(year(e))}</small><span><b>${t}</b>${place(e) ? ` ·\u00a0 <u>${esc(place(e))}</u>` : ''}</span></span>`).join(''),
+    facts: facts.map(([t, e]) => `<span class="ft"><small>${esc(year(e))}</small><span><b>${t}</b>${place(e) ? `, <u>${esc(place(e))}</u>` : ''}</span></span>`).join(''),
     family: nearest.map(x => `<span class="pu">${G(x)}${esc(name(x))}</span>`).join(''),
     sources: facts.slice(0, 2).map(([t]) => `<span class="so"><b>${t}</b><span class="tr"></span><u>${tr('view')}</u></span>`).join(''),
   };

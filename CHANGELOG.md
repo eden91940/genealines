@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.3.2 (2026-12-31)
+
+- Profiles: the dots between two texts have the same space on both sides. They are gone where they were not needed: before a flag, between birthplaces, and between an event and its place, now separated by a comma.
+- Family, place, marriage and person profiles: the coloured shape, the flag and the text at the top are level with one another.
+
 ## 2.3.1 (2026-12-31)
 
 - Clearer labels. English: "Reset" (Couples), "Fit to view", "Farming". French: "Simple visite", and "Désactiver" for an invitation.

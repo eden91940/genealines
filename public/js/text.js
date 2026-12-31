@@ -10,6 +10,8 @@ export const nonBreaking = t => esc(t).replace(/[^\s]+-[^\s]+/g, m => m.length <
 
 // Family name, in capitals in the data: "DI MONTE" → "Di Monte", "D'ARCO" → "D'Arco"
 export const cap = t => (t || '').toLowerCase().replace(/(^|[\s'’(-])(\p{L})/gu, (_, before, letter) => before + letter.toUpperCase());
+// Dot between two texts, drawn in CSS: the "·" of the Overpass font has no width, and sticks to the next word
+export const SEP = '<span class="f-sep">·</span>';
 export const fam = p => p.family || p.surname || '';
 export const name = p => `${p.firstName || ''} ${cap(p.surname)}`.trim();
 

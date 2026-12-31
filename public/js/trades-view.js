@@ -1,7 +1,7 @@
 // The occupations of the tree, one of the subjects of js/stats-view.js: a panel lists them, choosing one lights up its people (Lines and Map). Counts and names: js/trades.js.
 // createTradesView(site): site gives what this module borrows from js/site.js and js/stats-view.js (choice.reach: whose occupations; back: the arrow).
 import { tr, trN } from './language.js';
-import { esc, fam, name } from './text.js';
+import { SEP, esc, fam, name } from './text.js';
 import { noAccent } from './search.js';
 import { census, occupations, parts, read, tradeName } from './trades.js';
 
@@ -10,7 +10,6 @@ export const GROUP_NAMES = {
   land: tr('Farming'), vines: tr('Vines and wine'), herds: tr('Livestock'), craft: tr('Workshops and building sites'), trade: tr('Shops and inns'), home: tr('Household'),
   transport: tr('Rail, road and sea'), factory: tr('Mines and factories'), state: tr('State, army and church'), learning: tr('Learning, care and the arts'), property: tr('Landowners and burghers'), other: tr('Other occupations'),
 };
-const SEP = ' <span class="f-sep">·</span> ';
 export const ALL = 'all';   // id of the whole list in the address: #chart/occupation/all
 
 export function createTradesView(site) {
@@ -56,11 +55,11 @@ export function createTradesView(site) {
     const men = t.people.filter(x => x.p.sex === 'M').length, who = [men && trN(men, '{0} man', '{0} men', men), t.women && trN(t.women, '{0} woman', '{0} women', t.women)].filter(Boolean).join(', ');
     const born = new Map(); for (const x of t.people) { const l = site.birthPlace(x.p.id); if (l) born.set(l, (born.get(l) || 0) + 1); }
     const top = [...born].sort((a, b) => b[1] - a[1]).slice(0, 3);
-    const block = (title, xs) => `<div class="f-occupations t-words"><small>${title}</small><p>${xs.join(SEP)}</p></div>`;
+    const block = (title, html) => `<div class="f-occupations t-words"><small>${title}</small>${html}</div>`;
     const headEl = `<div class="ident-profile" style="--k:var(--ink)"><div class="f-rel"></div>
       <div class="f-roomy"><div class="f-name"><h2>${tile(t)}</h2></div><div class="f-landmarks"><div class="f-rep2">${marker(tr('People'), md(t.n), who)}${marker(tr('Period'), md(period(t)), '')}</div>
-        ${t.words.length > 1 ? block(tr('Words of the records'), t.words.slice(0, 6).map(esc)) : ''}
-        ${t.n > 1 && top.length ? block(tr('Where were they born?'), top.map(([l, n]) => `${esc(D.places[l].name)} ${md(n)}`)) : ''}</div></div>
+        ${t.words.length > 1 ? block(tr('Words of the records'), `<p>${t.words.slice(0, 6).map(esc).join(SEP)}</p>`) : ''}
+        ${t.n > 1 && top.length ? block(tr('Where were they born?'), `<p class="f-spaced">${top.map(([l, n]) => `<span>${esc(D.places[l].name)} ${md(n)}</span>`).join(' ')}</p>`) : ''}</div></div>
       <div class="f-tight" aria-hidden="true"><b>${tile(t)}</b>${md(t.n)}</div>`;
     const row = x => `<li class="fact"><span class="f-yr">${x.year ? `<span class="date${x.read ? '' : ' estimated'}">${yearOf(x)}</span>` : '—'}</span><div><p class="f-t">${dot(x.p, 12)} <a href="#" data-id="${x.p.id}">${esc(name(x.p))}</a></p><span class="f-d">${esc(x.text)}</span></div></li>`;
     const line = t.line.map(id => { const p = P.get(id); return `<li style="--c:${color(fam(p))}">${dot(p, 16, true)}<div><a href="#" data-id="${id}">${esc(name(p))}</a><span class="f-d">${site.life(p)}</span></div></li>`; }).join('');

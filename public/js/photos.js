@@ -1,5 +1,6 @@
 import { tr } from './language.js';
 import { isHidden } from './living.js';
+import { SEP, esc } from './text.js';
 import { wheelStep } from './zoom.js';
 // Photos of a person ("photos" in the data file), shared by the profiles and the slideshow.
 // A living person: only if they gave their consent ("photoConsent") and if the tree does not hide the living; only files from the img/people folder are accepted.
@@ -34,7 +35,7 @@ export function openViewer(photos, startId, texts) {
     <button type="button" class="v-close" aria-label="${tr('Close the photo')}">${chevron('M6 6l12 12M18 6L6 18')}</button>`;
   const im = d.querySelector('img'), box = d3.select(d);
   const reveal = () => { const t = texts(photos[i]); box.call(zoom.transform, d3.zoomIdentity); im.src = photos[i].file; im.alt = t.title;
-    d.querySelector('b').textContent = t.title; d.querySelector('figcaption span').textContent = [t.subText, n > 1 ? tr('{0} of {1}#count', i + 1, n) : ''].filter(Boolean).join(' · '); };
+    d.querySelector('b').textContent = t.title; d.querySelector('figcaption span').innerHTML = [esc(t.subText), n > 1 ? tr('{0} of {1}#count', i + 1, n) : ''].filter(Boolean).join(SEP); };
   // On each axis: the photo keeps its original place as long as it fits on screen, then covers it from edge to edge
   const align = (t, k, o, size, W) => { const l = k * size; return (l > W ? Math.max(W - l, Math.min(0, t + k * o)) : W > size ? o * (W - l) / (W - size) : 0) - k * o; };
   const zoom = d3.zoom().scaleExtent([1, 6]).clickDistance(5).wheelDelta(wheelStep)
