@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.2.1 (2026-12-31)
+
+- Stats: more first names are counted together across languages.
+
 ## 2.2.0 (2026-12-31)
 
 - The Occupations button becomes **Stats**, with five subjects: ages, first names, occupations, families and travels. Each figure leads to the people behind it, for the whole family or for the ancestors only.

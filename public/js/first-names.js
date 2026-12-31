@@ -27,10 +27,10 @@ nicholas nicolas nicolo nicolaus niccolo nikolaus nicola/M
 george georges georg giorgio
 elizabeth elisabeth elisabetta elisabetha elisa
 henry henri heinrich enrico
-vincenzo vincente
+vincent vincenzo vincente
 william guillaume guglielmo wilhelm
 paul paolo
-pauline paolina paulette paula
+pauline paola paolina paulette paula
 jerome girolamo gerolamo
 theresa therese teresa theresia theres
 madeleine magdalena magdelaine magdeleine maddalena
@@ -40,7 +40,7 @@ benedict benedetto benoit benito benedikt
 sebastian sebastien sebastiano bastien
 rosalie rosalia
 rose rosa
-laurence/M lorenz lawrence
+laurence/M laurent lorenzo lorenz lawrence
 laura laure
 gertrude gertrud gertraud geltrude
 charles carlo karl carl
@@ -55,8 +55,10 @@ dominica dominique/F domenica
 leonard leonhard leonardo
 leonarda leonarde
 bartholomew barthelemy bartholomaus bartolomeo
-raymond raimund
-cajetan gaetano
+martin martino
+pascal pasquale
+raymond raimondo raimund
+cajetan gaetan gaetano
 gaspard gaspare caspar kaspar jasper
 balthazar balthasar baldassare
 mark marc marco markus
