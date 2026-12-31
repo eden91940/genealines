@@ -385,6 +385,25 @@ test('entry page: each tree has its landscape and its places in every language; 
   for (const c of ['/languages/en.json.txt', '/languages/../trees/x.json', '/js/site.js', '/js/contact.js']) assert.equal((await s.goTo(c)).status, 403, c);
 });
 
+test('showcase: only the demo is presented to search engines, and only its public trees', async () => {
+  const [free, isClosed] = Object.keys(TREES), was = Object.entries(TREES).map(([a, t]) => [a, t.public]); for (const t of Object.values(TREES)) delete t.public; TREES[free].public = true;
+  const w = (await import('../server/access.js?showcase')).default, page = async r => new Response('<html><head>\n<title>Family tree</title>\n<meta name="description" content="x">\n</head></html>', { headers: { 'Content-Type': 'text/html', ETag: '"1"', 'X-Robots-Tag': 'noindex' } });
+  const goTo = (c, SHOWCASE) => w.fetch(new Request(O + c, { headers: { 'If-None-Match': '"1"' } }), { ASSETS: { fetch: page }, ...(SHOWCASE && { SHOWCASE }) }), D = 'https://demo.example';
+  try {
+    const r = await goTo(`/${free}/`, D), t = await r.text();
+    assert.equal(r.headers.get('X-Robots-Tag'), null); assert.equal(r.headers.get('ETag'), null);
+    assert.equal(t.match(/<title>/g).length, 1); assert.equal(t.match(/name="description"/g).length, 1);
+    for (const x of [`<link rel="canonical" href="${D}/${free}/">`, `<meta property="og:title" content="${TREES[free].title}`, '<meta property="og:image" content="https://']) assert.ok(t.includes(x), x);
+    // Shared links to a person: presented too, but not listed one by one
+    const p = await goTo(`/${free}/tree`, D); assert.equal(p.headers.get('X-Robots-Tag'), 'noindex'); assert.match(await p.text(), /og:image/);
+    assert.ok(!(await (await goTo(`/${free}/data/family.json`, D)).text()).includes('og:'), 'data untouched');
+    const closed = await goTo(`/${isClosed}/`, D); assert.equal(closed.status, 403); assert.equal(closed.headers.get('X-Robots-Tag'), 'noindex'); assert.ok(!(await closed.text()).includes('og:'));
+    // Any other site: as before
+    const o = await goTo(`/${free}/`); assert.equal(o.headers.get('X-Robots-Tag'), 'noindex'); assert.ok(!(await o.text()).includes('og:'));
+    assert.equal((await (await goTo('/access/trees')).json()).showcase, false); assert.equal((await (await goTo('/access/trees', D)).json()).showcase, true);
+  } finally { for (const [a, p] of was) if (p === undefined) delete TREES[a].public; else TREES[a].public = p; }
+});
+
 test('public tree: open without an invitation, and only that one', async () => {
   // PUBLIC_TREES is read when the module loads: a second one is loaded, with a public tree
   const [free, isClosed] = Object.keys(TREES); TREES[free].public = true;

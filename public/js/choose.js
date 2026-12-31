@@ -3,12 +3,13 @@ import { LANGUAGES, saveChoice, wantedLanguage, placesOf, entryTexts } from './l
 import { scenery } from './landscapes.js';
 
 const $ = s => document.querySelector(s), nav = $('nav'), choice = $('select');
-let language = wantedLanguage(new URLSearchParams(location.search).get('lang')), TEXTS = await entryTexts(language), failure = false; const places = [];
+let language = wantedLanguage(new URLSearchParams(location.search).get('lang')), TEXTS = await entryTexts(language), failure = false, showcase = false; const places = [];
 choice.append(...Object.entries(LANGUAGES).map(([l, { name }]) => new Option(name, l)));
 const tr = t => (TEXTS[t] ?? t).replace(/ \?/g, '\u00a0?');
 function speak() {
-  document.documentElement.lang = choice.value = language; document.title = $('.toolbar span').textContent = tr('Family trees'); $('h1').textContent = tr('Which tree would you like to see?');
+  document.documentElement.lang = choice.value = language; $('.toolbar span').textContent = tr('Family trees'); document.title = showcase ? 'Genealines' : tr('Family trees'); $('h1').textContent = tr('Which tree would you like to see?');
   nav.setAttribute('aria-label', tr('Trees')); choice.setAttribute('aria-label', tr('Language'));
+  $('section p').textContent = tr('Genealines is an open-source base for your own family tree website. The families below are invented: look around, then build yours.'); $('section a').textContent = tr('Get it on GitHub');
   for (const [e, a] of places) e.textContent = placesOf(a, language);
   $('[role=status]').textContent = failure ? tr('No response from the site. Reload the page.') : '';
 }
@@ -23,7 +24,7 @@ function door(a) {
 }
 try {
   const r = await fetch('/access/trees'); if (!r.ok) throw r;
-  const { trees, first } = await r.json(), h = location.hash;
+  const { trees, first, ...more } = await r.json(), h = location.hash; showcase = !!more.showcase; $('section').hidden = !showcase;
   // Link shared before there were several trees: /#chart/person/…
   if (/^#(chart|couples|map|plan|carte|\/noel|\/veillee|\/diaporama)(\/|$)/.test(h) && trees.some(a => a.id === first)) location.replace(`/${first}/${h}`);
   else nav.append(...trees.map(door));

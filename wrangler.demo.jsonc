@@ -7,6 +7,8 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": false,
   "preview_urls": false,
+  // Only this demo: found by search engines, a title and an image for shared links, a word about the project on the choice page
+  "vars": { "SHOWCASE": "https://genealines.pages.dev" },
   "version_metadata": { "binding": "VERSION" },
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true }
 }

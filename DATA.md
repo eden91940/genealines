@@ -6,7 +6,7 @@ One file per tree: `public/trees/<tree>/family-<tree>.json`, in UTF-8. This guid
 > Only `id`, `firstName` and `surname` are required. Invent nothing: mark an uncertain date with `~`, and explain doubts in `note`.
 
 **Write the content in the language you like**, and say which one in `meta.language`; see [Translations](#translations).
-A tree made before version 2.0.0 has French field names: [convert it](README.md#from-version-1-to-2).
+A tree made before version 2.0.0 has French field names: [convert it](UPGRADING.md).
 
 Check the file after every change:
 
@@ -107,6 +107,7 @@ All names, places and records below are invented.
 | `photoConsent` | `true` once a living person, or a child's parents, agreed to their photos being shown |
 | `heir`, `house` | For a house, farm or shop handed down: `true` and its name |
 | `otherTree` | This person is also in another tree, **under the same `id`**. Set it on both sides |
+| `gedcom` | Number of this person in the GEDCOM file, written by the import so that a later one finds them again. Leave it as it is |
 | `sources` | General sources: `[{ "title": "…", "url": "…" }]`. In the example trees, these links open real registers unrelated to the invented people, and say so (`CONTRIBUTING.md`, "Example trees") |
 | `photos` | Filled in by the tool, see [PHOTOS.md](PHOTOS.md) |
 

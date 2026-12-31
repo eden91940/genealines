@@ -177,7 +177,7 @@ def main(path, detail=False, filter=''):
         return 1
 
     if 'personnes' in data:
-        print('ERROR: this file has the French field names used before version 2.0.0. Convert it: node tools/convert_tree.mjs (README.md, "From version 1 to 2").')
+        print('ERROR: this file has the French field names used before version 2.0.0. Convert it: node tools/convert_tree.mjs (UPGRADING.md).')
         return 1
 
     places = data.get('places', {})

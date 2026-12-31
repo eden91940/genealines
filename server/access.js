@@ -206,7 +206,7 @@ async function api(req, env, url, ctx) {
   if (req.method === 'GET' && c === '/access/version') return json({ id: env.VERSION?.id?.slice(0, 8) || null, date: env.VERSION?.timestamp || null });
   if (req.method === 'GET' && c === '/access/trees') {      // the trees open to this visitor: choice page, home page
     const a = await isAdmin(req, env) ? { trees: Object.keys(TREES), people: [] } : await device(req, env);
-    return a || PUBLIC_TREES.length ? json({ trees: choice(withPublic(a?.trees || [])), people: a?.people || [], first: FIRST }) : refuse('Access restricted.');
+    return a || PUBLIC_TREES.length ? json({ trees: choice(withPublic(a?.trees || [])), people: a?.people || [], first: FIRST, showcase: !!env.SHOWCASE }) : refuse('Access restricted.');
   }
   if (req.method !== 'POST') return refuse('Unknown address.', 404);
   if (req.headers.get('Origin') !== url.origin) return refuse('Request refused.');
@@ -262,6 +262,20 @@ async function entry(env, url, tree, status, index) {
   return dress(new Response(t, { headers: h }), { status, index });
 }
 
+// The project's own demo (wrangler.demo.jsonc, SHOWCASE: its address): the only site made to be found. Its public pages carry a title and an image
+// for shared links, and search engines may list the choice page and the home page of each public tree. Without SHOWCASE, nothing changes.
+const SHOWCASE_TITLE = 'Genealines: your family tree as a metro map', SHOWCASE_IMAGE = 'https://github.com/eden91940/genealines/raw/main/screenshots/share.png';
+const SHOWCASE_TEXT = 'Open-source base for your own family tree website: metro map, couples and map views, photos, stories and sources. Try it with four invented families.';
+async function present(env, r, c, tree) {
+  if (!env.SHOWCASE || !r.ok || !/text\/html/.test(r.headers.get('Content-Type')) || tree && !PUBLIC_TREES.includes(tree)) return r;
+  const title = tree ? `${TREES[tree].title}: an invented family on Genealines` : SHOWCASE_TITLE, address = env.SHOWCASE + c;
+  const tags = [['og:type', 'website'], ['og:site_name', 'Genealines'], ['og:title', title], ['og:description', SHOWCASE_TEXT], ['og:url', address], ['og:image', SHOWCASE_IMAGE], ['og:image:width', '1200'], ['og:image:height', '630'], ['og:image:alt', SHOWCASE_TITLE]];
+  const head = `<title>${html(title)}</title>\n<meta name="description" content="${html(SHOWCASE_TEXT)}">\n<link rel="canonical" href="${html(address)}">\n<meta name="twitter:card" content="summary_large_image">\n${tags.map(([p, t]) => `<meta property="${p}" content="${html(t)}">`).join('\n')}\n`;
+  const t = (await r.text()).replace(/<title>.*?<\/title>\n?/, '').replace(/<meta name="description"[^>]*>\n?/, '').replace('</head>', () => head + '</head>');
+  const h = new Headers(r.headers); for (const n of ['Content-Length', 'ETag']) h.delete(n);
+  return new Response(t, { status: r.status, headers: h });
+}
+
 // The code of the two pages readable without an invitation (entry, admin): no data
 const OPEN_FILES = new Set(['/js/landscapes.js', '/js/languages.js', '/js/settings.js', '/js/entry.js', '/js/admin.js', '/js/language.js', '/js/translate.js']), TEXTS = /^\/languages\/[a-z]{2}\.json$/;
 async function respond(req, env, ctx) {
@@ -299,11 +313,13 @@ async function respond(req, env, ctx) {
     if (newPage(remaining)) return toPage(url, `/${tree}/${newPage(remaining)}${url.search}`, opts);
     if (remaining === undefined) return toPage(url, `/${tree}/`, opts);
     const f = path(tree, remaining);
+    // A page of the demo is rewritten: asked for in full, or the file server could answer "not modified" for the original
+    if (env.SHOWCASE && f && !/\.|^\/trees\//.test(f)) return dress(await present(env, await file(env, url, f), c, tree), { ...opts, index: f === '/' && PUBLIC_TREES.includes(tree) });
     return f ? dress(await env.ASSETS.fetch(new Request(new URL(f, url), req)), opts) : dress(new Response('Unknown page.', { status: 404 }), opts);
   }
   if (newPage(c.slice(1))) return toPage(url, `/${FIRST}/${newPage(c.slice(1))}${url.search}`, opts);
   // The browser keeps the end of the address (#chart/person/…) when following the redirect: earlier links still work
-  if (c === '/') return opened.length === 1 ? toPage(url, `/${opened[0]}/`, opts) : dress(await file(env, url, '/choose'), opts);
+  if (c === '/') return opened.length === 1 ? toPage(url, `/${opened[0]}/`, opts) : dress(await present(env, await file(env, url, '/choose'), c), { ...opts, index: !!env.SHOWCASE });
   if (/^\/(?:index|tree|slideshow|help)(?:\.html)?$/.test(c)) return toPage(url, `/${FIRST}${c.replace(/^\/index(\.html)?$/, '/')}`, opts);
   if (/^\/js\/[a-z0-9-]+\.js$/.test(c)) return dress(await env.ASSETS.fetch(req), opts);   // code without data: admin page
   return dress(new Response('Unknown page.', { status: 404 }), opts);

@@ -10,6 +10,8 @@ You can put it online for free, open to invited guests only. **[Ideas and pull r
 
 **[Try the live demo](https://genealines.pages.dev/)** · four invented families, no sign-up
 
+[![A tour of the demo: the metro map, one person's page, the couples view, then the map of places](screenshots/tour.webp)](https://genealines.pages.dev/hayes-lindgren/tree?lang=en#chart)
+
 | Lines: the metro map | Couples: the classic tree |
 |---|---|
 | [![A family drawn as metro lines, with one person's page open](screenshots/chart.webp)](https://genealines.pages.dev/valmont-keller/tree?lang=en#chart/person/valmont-lucien-1922) | [![Ancestors, spouses, brothers and sisters, generation by generation](screenshots/couples.webp)](https://genealines.pages.dev/valmont-keller/tree?lang=en#couples/person/valmont-camille) |
@@ -155,6 +157,8 @@ The agent will find its rules in [AGENTS.md](AGENTS.md): invent nothing, check f
    ```
    python tools/gedcom2json.py my-tree.ged -o public/trees/smith-jones/family-smith-jones.json
    ```
+   Dates, places, sources, occupations and couples are taken over; what has no field here is listed at the end. Anyone who may be alive is marked as living: read that list again.
+   Export again later and add `--merge` with the existing file to keep your stories, photos and ids.
    Add `--geocode` to look up coordinates; this sends the place names to OpenStreetMap.
 2. Describe the tree in `server/trees.js`, with the same title. Set `FIRST` (default tree) and `ADMIN` (your first name).
 3. Check it: `python tools/check.py public/trees/smith-jones/family-smith-jones.json`
@@ -175,25 +179,7 @@ Your trees, `server/trees.js`, `public/js/settings.js` (default language), `publ
 Look at the changes with `git diff`, then commit. If you edited other code files, the command stops and lists them.
 What changed is in the [changelog](CHANGELOG.md). The help page of your site shows both versions, at the bottom.
 
-### From version 1 to 2
-
-Until version 1.3, folders, files and data fields had French names. Version 2 renames them all. Your site keeps its addresses, its invitations and what each guest chose; the conversion loses no data. Commit your work, then:
-
-```
-curl -L --create-dirs -o tools/genealines.mjs https://github.com/eden91940/genealines/raw/main/tools/genealines.mjs
-node tools/genealines.mjs latest
-node tools/convert_tree.mjs --language fr
-```
-
-The last command reads `public/arbres/` and writes `public/trees/`. `--language` is the language your facts and stories are written in: `en`, `fr`, `it`, `de`, `es`. It stops if anything would be lost. Then, by hand:
-
-1. Copy your trees from `serveur/arbres.js` to `server/trees.js`, with the new field names shown there, your settings from `public/js/reglages.js` to `public/js/settings.js`,
-   and your site's name from `public/js/version-site.js` to `public/js/site-version.js`.
-2. In `wrangler.jsonc`: `"main": "server/access.js"`. `ALERTE_A` still works under its old name; new sites use `ALERT_TO`. Emails to the admin are in English, or in the language of `ALERT_LANGUAGE`.
-   If you keep no copy of the code, change its paths too, as [below](#without-a-copy-of-the-code).
-3. `npm test`, look at your site, then remove `public/arbres/`, `serveur/` and what is left of `outils/`.
-
-The invitations database is updated by itself at the first visit. The old tables stay there, unused, so you can still go back to version 1.
+Coming from version 1, whose files had French names? See [UPGRADING.md](UPGRADING.md).
 
 ### Without a copy of the code
 
@@ -250,6 +236,12 @@ Genealines is a young project, and help of any size is welcome: a new view, a la
 - [CONTRIBUTING.md](CONTRIBUTING.md) gives the few rules to follow, the tests and how to add a language. English is the default language. Use the invented trees, **never real family data**.
 - **With an AI agent?** It finds the same rules in [AGENTS.md](AGENTS.md). You remain the author: read and try the change before sending it.
 - Automatic checks run on every pull request; the maintainer reviews and merges.
+- Everyone follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+### Made with AI
+
+The code, the documentation and the invented families were written with an AI agent, Claude Code, directed by the maintainer. Commits say so. The tests run on every change, and access control has its own.
+The site itself uses no AI: nothing about your family is sent to one, unless you choose to work with an agent.
 
 [Reporting a security problem](SECURITY.md)
 

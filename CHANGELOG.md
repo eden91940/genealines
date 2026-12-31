@@ -2,6 +2,18 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.5.0 (2026-12-31)
+
+- **GEDCOM import**, largely rewritten. It stopped when someone had no birth date, or gave ids that `check.py` refused.
+- **Living people in an import**: someone born "about 1990", or without any date, was not marked as living. Anyone without a known death who may have been born less than 100 years ago now is; for a person without dates, their relatives tell.
+  **If you imported a GEDCOM file before this version**, run `check.py` and read its "add living" warnings, and look at the people without a birth date.
+- The import now takes over the sources of each fact, several occupations, censuses, divorces, marriage contracts, married names and Republican and Julian dates (converted, with the original in a note).
+  It reads UTF-16, ANSEL and the older character sets, and lists what it could not import.
+- `--merge` keeps ids, even when a name or a date was corrected in your software, and `photoConsent`.
+- The project's demo says what it is, has an image and a title for shared links, and can be found by search engines. **Your site does not change**: it stays out of search engines.
+- Documentation: `UPGRADING.md` (from version 1 to 2) and a code of conduct.
+- Nothing to change in your trees.
+
 ## 2.4.2 (2026-12-31)
 
 - Example trees in French, Italian and German: occupations agree with the person, a man or a woman ("Instituteur", "Institutrice").

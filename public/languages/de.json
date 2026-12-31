@@ -69,6 +69,8 @@
  "Unreadable request.": "Anfrage nicht lesbar.",
  "The site is temporarily unavailable. Try again in a few minutes.": "Die Seite ist vorübergehend nicht erreichbar. Versuch es in ein paar Minuten noch einmal.",
  "Which tree would you like to see?": "Welchen Stammbaum möchtest du sehen?",
+ "Genealines is an open-source base for your own family tree website. The families below are invented: look around, then build yours.": "Genealines ist eine Open-Source-Grundlage für deine eigene Stammbaum-Website. Die Familien hier sind erfunden: Sieh dich um und erstelle dann deinen Stammbaum.",
+ "Get it on GitHub": "Auf GitHub ansehen",
  "Trees": "Stammbäume",
  "No response from the site. Reload the page.": "Keine Antwort von der Seite. Lade die Seite neu.",
  "{0} family tree": "Stammbaum {0}",
