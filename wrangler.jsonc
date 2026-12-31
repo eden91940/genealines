@@ -17,7 +17,8 @@
   },
   // Optional: address warned of each access request (Resend, with the secret RESEND_KEY).
   // ALERT_LANGUAGE: language of that email (en, fr, it, de or es; English without it).
-  // "vars": { "ALERT_TO": "you@example.org", "ALERT_LANGUAGE": "en" },
+  // ALERT_NAME: name of your site, at the start of the subject (optional).
+  // "vars": { "ALERT_TO": "you@example.org", "ALERT_LANGUAGE": "en", "ALERT_NAME": "Our family tree" },
   "d1_databases": [
     // Invitations. Create it with "npx wrangler d1 create genealines-access", then copy its id here.
     { "binding": "DB", "database_name": "genealines-access", "database_id": "00000000-0000-0000-0000-000000000000" }

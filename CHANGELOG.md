@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.6.0 (2026-12-31)
+
+- **Email alert for an access request**: the subject and the text now give the first name and surname of the person asking, and the tree they want, instead of "someone".
+  The name therefore passes through Resend, as the tree already did; the person's address and link with the family still stay in `/admin`.
+  New optional variable `ALERT_NAME` in `wrangler.jsonc`: the name of your site, at the start of the subject.
+- Admin page: "Send" is now on every active invitation, even one already opened, and opens Gmail with the message filled in, as accepting a request does (on a phone, the mail application).
+  If the browser blocks Gmail, the message is copied. The recipient is to be filled in once the page has been reloaded: the address is erased on acceptance.
+- Nothing to change in your trees.
+
 ## 2.5.0 (2026-12-31)
 
 - **GEDCOM import**, largely rewritten. It stopped when someone had no birth date, or gave ids that `check.py` refused.

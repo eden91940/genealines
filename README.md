@@ -136,7 +136,8 @@ To redeploy on every push, connect your private repository in the Cloudflare das
 The example trees are marked `public: true`, so they open without an invitation. **Your own trees are closed unless you write that yourself.**
 
 **Email alerts** (optional): to hear about new access requests, set `ALERT_TO` in `wrangler.jsonc` and `npx wrangler secret put RESEND_KEY`
-with a free [Resend](https://resend.com) key.
+with a free [Resend](https://resend.com) key. The email gives the name of the person asking and the tree they want, so both pass through Resend;
+their address and their link with the family stay in `/admin`. `ALERT_NAME` puts the name of your site at the start of the subject.
 
 ### Other hosts
 

@@ -119,19 +119,22 @@ async function enter(req, env, { code }) {
 }
 
 const text = t => typeof t === 'string' ? t.trim() : '';
-// Email to the administrator for each request saved (Resend), without name or contact: they stay in /admin. A failure never gets in the way of the request.
-// Written in English, or in the language of ALERT_LANGUAGE (languages/<code>.json).
-async function sendAlert(env, url, trees) {
+// Email to the administrator for each request saved (Resend): who is asking, and for which tree. The contact and the link stay in /admin. A failure never gets in the way of the request.
+// Written in English, or in the language of ALERT_LANGUAGE (languages/<code>.json). ALERT_NAME: name of the site, at the start of the subject.
+async function sendAlert(env, url, trees, who) {
   const to = env.ALERT_TO || env.ALERTE_A;   // ALERTE_A: name before version 2.0.0
   if (!env.RESEND_KEY || !to) return;
   const l = env.ALERT_LANGUAGE, texts = /^[a-z]{2}$/.test(l || '') && l !== 'en' ? await file(env, url, `/languages/${l}.json`).then(r => r.json()).catch(() => ({})) : {};
-  const say = (t, x) => (texts[t] ?? t).replace('{0}', () => x), titles = trees.map(a => TREES[a].title);   // the family names of each tree
+  const say = (t, ...x) => (texts[t] ?? t).replace(/\{(\d)\}/g, (_, n) => x[n]), titles = trees.map(a => TREES[a].title);   // the family names of each tree
+  who = who.replace(/[\s\p{C}]+/gu, ' ').trim();   // the subject is a single line
+  const unknown = say('{0} is asking for access without knowing which tree.', who);
+  const subject = titles.length > 1 ? say('{0} is asking for access to the trees {1}', who, titles.join(' / ')) : titles.length ? say('{0} is asking for access to the tree {1}', who, titles[0]) : unknown.replace(/\.$/, '');
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${env.RESEND_KEY}`, 'Content-Type': 'application/json', 'User-Agent': 'genealines-alert/2.0' }, // User-Agent required by Resend
-      body: JSON.stringify({ from: `${say('Family trees')} <onboarding@resend.dev>`, to: [to], subject: say('New access request: {0}', titles.join(' / ') || '?'),
-        text: `${titles.length ? say('Someone is asking for access to:') + titles.map(t => `\n- ${t}`).join('') : say('Someone is asking for access without knowing which tree.')}\n\n${say('To see the request, accept it or delete it: {0}', url.origin + '/admin')}` }),
+      body: JSON.stringify({ from: `${say('Family trees')} <onboarding@resend.dev>`, to: [to], subject: env.ALERT_NAME ? `${env.ALERT_NAME} · ${subject}` : subject,
+        text: `${titles.length ? say('{0} is asking for access to:', who) + titles.map(t => `\n- ${t}`).join('') : unknown}\n\n${say('To see the request, accept it or delete it: {0}', url.origin + '/admin')}` }),
     });
     if (!r.ok) console.error('Alert not sent', r.status, await r.text());
   } catch (e) { console.error('Alert not sent', e); }
@@ -146,7 +149,7 @@ async function askAccess(env, d, url, ctx) {
   const r = await env.DB.prepare('INSERT INTO requests (name, firstName, link, contact, created, trees, token) SELECT ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM requests) < ?')
     .bind(`${firstName} ${name}`, firstName, [link, who && `Knows ${who}`].filter(Boolean).join('. '), contact, Date.now(), trees.join(' '), j, MAX_REQUESTS).run();
   if (!r.meta.changes) return refuse('Too many requests waiting: try again in a few days.', 429);
-  const sending = sendAlert(env, url, trees);
+  const sending = sendAlert(env, url, trees, `${firstName} ${name}`);
   if (ctx) ctx.waitUntil(sending); else await sending;          // the visitor does not wait for the email
   return json({ ok: true, token: j });
 }

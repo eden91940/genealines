@@ -64,9 +64,23 @@ const NOT_LISTED = tr('Choose a name from the list, or clear the field.');
 // The invitation to send, message filled in. The contact is kept only as long as the page: it is erased from the database on acceptance.
 const contacts = new Map();
 const message = async i => (await import('/js/contact.js')).invitation(contacts.get(i.id), `${location.origin}/enter#${i.code}`, TREES.filter(a => i.trees.includes(a.id)).map(a => a.title), ADMIN);
-async function send(i) {
-  let m, v; try { m = await import('/js/contact.js'); v = await message(i); } catch { return copyText(i); }
-  const contact = contacts.get(i.id), finger = !matchMedia('(hover:hover) and (pointer:fine)').matches;
+const onComputer = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
+// On a computer, the tab opens on the click itself (after waiting for the server, the browser would block it), then receives the Gmail message
+function gmailTab() {
+  const tab = onComputer() ? open('', '_blank') : null; if (tab) { tab.opener = null; tab.document.title = 'Gmail'; } return tab;
+}
+// Gmail, message filled in; tab blocked: the message is copied; copy refused, or no email but a phone number: the menu.
+// On a phone: the menu, and its own mail application over it
+async function send(i, tab, ready = tr('The message for {0} is ready in Gmail, you only have to send it.', i.name)) {
+  let m, v; try { m = await import('/js/contact.js'); v = await message(i); } catch { tab?.close(); return copyText(i); }
+  if (v.phone && !v.email) { tab?.close(); return menu(i, m, v); }
+  if (!onComputer()) { menu(i, m, v); location.href = v.mailto; return; }
+  const toFill = v.email ? '' : ' ' + tr('Fill in the recipient in the message.');
+  if (tab && !tab.closed) { tab.location.replace(v.web.find(([n]) => n === 'Gmail')[1]); say(ready + toFill); return; }
+  if (await m.copyText(v.message, document.body)) say(tr('Gmail could not open. The message for {0} is copied: paste it into a new email.', i.name)); else menu(i, m, v);
+}
+function menu(i, m, v) {
+  const contact = contacts.get(i.id), finger = !onComputer();
   const link = (t, href) => { const a = el('a', t); a.href = href; if (href.startsWith('https:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } a.addEventListener('click', () => d.close()); return a; };
   const d = el('dialog'), title = el('h2', tr('Send the invitation to {0}', i.name)), copy = button(tr('Copy the message'), async () => { copy.textContent = await m.copyText(v.message, d) ? tr('Copied') : tr('Could not copy'); });
   title.id = 'sending-title'; d.setAttribute('aria-labelledby', title.id);
@@ -79,15 +93,10 @@ async function send(i) {
 }
 async function accept(q, trees, person) {
   if (person === null) return say(NOT_LISTED);
-  // On a computer, the tab opens on the click itself (after waiting for the server, the browser would block it), then receives the Gmail message
-  const tab = matchMedia('(hover:hover) and (pointer:fine)').matches && /@/.test(q.contact) ? open('', '_blank') : null;
-  if (tab) { tab.opener = null; tab.document.title = 'Gmail'; }
+  const tab = /@/.test(q.contact) ? gmailTab() : null;
   const i = await run('accept', { id: q.id, trees, person }, tr('Invitation created for {0}. It still has to be sent.', q.name)); if (!i) { tab?.close(); return; }
   contacts.set(i.id, q.contact);
-  const v = await message(i).catch(() => null), gmail = v?.email && v.web.find(([n]) => n === 'Gmail')?.[1];
-  if (tab && !tab.closed && gmail) { tab.location.replace(gmail); say(tr('Invitation created for {0}. The message is ready in Gmail, you only have to send it.', q.name)); return; }
-  tab?.close(); send(i);
-  if (!tab && v?.email && !matchMedia('(hover:hover) and (pointer:fine)').matches) location.href = v.mailto;   // phone: its own mail application
+  await send(i, tab, tr('Invitation created for {0}. The message is ready in Gmail, you only have to send it.', q.name));
 }
 async function run(action, body, message) { const d = await call('/' + action, body); if (d) { await show(d.id); say(message); } return d; }
 async function show(fresh) {
@@ -109,7 +118,7 @@ async function show(fresh) {
     say(!person ? tr('{0} will choose their name on the home page.', i.name) : x && !x.trees.some(a => i.trees.includes(a)) ? tr('Saved, but {0} is not in any tree open to this invitation.', x.name) : tr('The home page will recognise {0}.', x?.name || person));
   };
   $('#activeOnes').replaceChildren(...act.map(i => { const f = boxes(i.trees, () => openIt(i, f)), who = whoField(i.person, () => setPerson(i, who)); return withRest(line(i.name, [visitsOf(i), tr('Code: {0}', i.code)], [
-    ...(i.devices ? [] : [button(tr('Send'), () => send(i))]),
+    button(tr('Send'), () => send(i, gmailTab())),
     button(tr('Copy the link'), () => copyText(i)),
     button(tr('Revoke'), () => confirm(tr('Revoke access for {0}? All their devices will be signed out.', i.name)) && run('revoke', { id: i.id }, tr('Access revoked for {0}.', i.name)), 'red')], i.id === fresh ? 'fresh' : ''), f, who); }));
   if (!act.length) $('#activeOnes').append(el('p', tr('No active invitation.')));

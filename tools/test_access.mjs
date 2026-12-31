@@ -221,7 +221,7 @@ test('unencrypted address: redirect to https, except in local tests', async () =
   assert.match((await goTo('https://tree.test/')).headers.get('Strict-Transport-Security'), /max-age=\d{8}/);
 });
 
-test('alert: one email per request, without name or contact, never blocking', async t => {
+test('alert: one email per request, with the name but not the contact, never blocking', async t => {
   const sent = []; let state = 200;
   t.mock.method(globalThis, 'fetch', async (u, o) => { sent.push({ u: String(u), ...o, body: JSON.parse(o.body) }); if (state === 0) throw new Error('network'); return new Response('{}', { status: state }); });
   t.mock.method(console, 'error', () => {});
@@ -230,14 +230,16 @@ test('alert: one email per request, without name or contact, never blocking', as
   assert.equal((await s.goTo('/access/request', request(1))).status, 200);
   assert.equal(sent.length, 1);
   const [e] = sent; assert.equal(e.u, 'https://api.resend.com/emails'); assert.equal(e.headers.Authorization, 'Bearer re_test'); assert.ok(e.headers['User-Agent'], 'required by Resend (403 otherwise)');
-  assert.equal(e.body.subject, 'New access request: Alpha, Bêta, Gamma, Delta'); assert.match(e.body.text, /^Someone is asking for access to:\n- Alpha, Bêta, Gamma, Delta\n\n/);
+  assert.equal(e.body.subject, 'Alice1 Trial is asking for access to the tree Alpha, Bêta, Gamma, Delta'); assert.match(e.body.text, /^Alice1 Trial is asking for access to:\n- Alpha, Bêta, Gamma, Delta\n\n/);
   assert.deepEqual(e.body.to, ['admin@example.org']); assert.ok(e.body.text.includes(O + '/admin'));
-  assert.doesNotMatch(JSON.stringify(e.body), /Alice|cousin|alice@/);
+  assert.doesNotMatch(JSON.stringify(e.body), /cousin|alice@/);
   await s.goTo('/access/request', request(2)); assert.equal(sent.length, 2, 'one alert per request, even close together');
   await s.goTo('/access/request', { body: { firstName: '', contact: '' } }); assert.equal(sent.length, 2, 'request refused: no alert');
   for (state of [500, 0]) assert.equal((await site(more).goTo('/access/request', request(4))).status, 200, 'sending failed: the request is kept');
   state = 200; const read = async trees => { await site(more).goTo('/access/request', request(6, trees)); return sent.at(-1).body; };
-  assert.match((await read([T, FIRST])).text, /access to:\n- Alpha, Bêta, Gamma, Delta\n- Epsilon, Zêta, Thêta, Iota\n/); assert.equal((await read([])).subject, 'New access request: ?');
+  assert.match((await read([T, FIRST])).text, /access to:\n- Alpha, Bêta, Gamma, Delta\n- Epsilon, Zêta, Thêta, Iota\n/); assert.equal((await read([])).subject, 'Alice6 Trial is asking for access without knowing which tree');
+  assert.equal((await read([T, FIRST])).subject, 'Alice6 Trial is asking for access to the trees Alpha, Bêta, Gamma, Delta / Epsilon, Zêta, Thêta, Iota');
+  await site({ ...more, ALERT_NAME: 'Our roots' }).goTo('/access/request', request('\r\nBcc: {1} $&')); assert.equal(sent.at(-1).body.subject, 'Our roots · Alice Bcc: {1} $& Trial is asking for access to the tree Alpha, Bêta, Gamma, Delta', 'one line, name kept as written');
   const before = sent.length; assert.equal((await site().goTo('/access/request', request(5))).status, 200); assert.equal(sent.length, before, 'without a key: nothing sent');
 });
 
@@ -374,7 +376,7 @@ test('alert in another language: ALERT_LANGUAGE', async t => {
   const s = site({ RESEND_KEY: 're_test', ALERT_TO: 'admin@example.org', ALERT_LANGUAGE: 'fr' });
   s.env.ASSETS.fetch = async r => new Response(readFileSync(new URL('../public' + new URL(r.url).pathname, import.meta.url)));
   assert.equal((await s.goTo('/access/request', { body: { firstName: 'Zoé', surname: 'Trial', contact: 'z@example.org', trees: [M] } })).status, 200);
-  assert.match(body.subject, /^Nouvelle demande d'accès : Alpha/); assert.match(body.text, /^Quelqu'un demande/);
+  assert.match(body.subject, /^Zoé Trial demande un accès à l'arbre Alpha/); assert.match(body.text, /^Zoé Trial demande un accès à :/);
 });
 
 test('entry page: each tree has its landscape and its places in every language; its modules and texts are open', async () => {
