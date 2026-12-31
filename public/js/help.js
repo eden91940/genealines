@@ -1,11 +1,12 @@
 // Help page: "The three views" (a small family of the tree goes from the Chart to Couples and to the Map), "Reading a profile"
-// (js/help-profile.js) and "I'd like to…" (six questions, three stages each). The guided tour itself takes place in the tree (js/tour.js).
+// (js/help-profile.js), "Stats" (js/help-stats.js) and "I'd like to…" (questions, three stages each). The guided tour itself takes place in the tree (js/tour.js).
 import { language, tr } from './language.js';
 import { QUAL, cap, colorOf, esc, fam } from './text.js';
 import { loadTree } from './tree.js';
 import { setUpBackdrop } from './basemap.js';
 import { exampleFamily } from './example.js';
 import { showProfile } from './help-profile.js';
+import { statsTasks } from './help-stats.js';
 import { estimateYears, readDate } from './years.js';
 import { REPO, VERSION } from './version.js';
 import * as here from './site-version.js';
@@ -29,7 +30,7 @@ const VIEWS = {
     signs: [['c', tr('events in the same place'), '4'], ['l', tr('a family\'s journey')], ['m', tr('marriage'), '⚭']] },
 };
 const PACE = 2200;         // ms per stage, in "I'd like to…"
-const PROFILE_PACE = 3200;   // ms per stage, in "Reading a profile": more text to read
+const PROFILE_PACE = 3200;   // ms per stage, in "Reading a profile" and "Stats": more text to read
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const color = colorOf(D);
 // A doubt stays a doubt: "c. 1850"; a bound ("before 1926") does not count as a year of death
@@ -121,6 +122,8 @@ const TASKS = [
     s: () => [z(`<strong>${tr('Who are you?')}</strong>${li(tr('You'), '', 'here')}${li('…')}${li('…')}`), toolbar('chart') + z(lines + '<span class="here station"></span>'), toolbar('chart') + z(lines + profile('link'))] },
   { q: tr('Where my family comes from'), e: [tr('Choose Map, at the top.'), tr('Tap “Trace a line back”.'), tr('Move from one step to the next.')],
     s: () => [toolbar('chart', 'map') + z(lines), toolbar('map') + z(world() + `<span class="r pb here">${tr('Trace a line back')}</span>`), toolbar('map') + z(world(route) + '<span class="r pb here">‹ &nbsp; ›</span>')] },
+  { q: tr('See figures about the family'), e: [tr('Tap Stats, at the bottom.'), tr('Choose: ages, first names, occupations, families or travels.'), tr('Tap a figure to see who is behind it.')],
+    s: () => { const row = (t, c = '') => `<div class="ba ${c}"><span>${t}</span><b>›</b></div>`; return [toolbar('chart') + z(lines + `<span class="r pb here">${tr('Stats')}</span>`), toolbar('chart') + z(row(tr('Ages'), 'here') + row(tr('First names')) + row(tr('Occupations')) + row(tr('Families')) + row(tr('Travels')), 'fig'), toolbar('chart') + z(`<strong>${tr('Ages')}</strong>${row(esc(nameA), 'here')}${row(`${esc(B?.name)} ${esc(cap(B?.p.surname || ''))}`)}`, 'fig')]; } },
   { q: tr('Send a photo or a correction'), e: [tr('Open the person\'s page.'), tr('Tap the envelope at the bottom.'), tr('Complete the message and send it.')],
     s: () => [toolbar('chart') + z(lines + profile('env1')), toolbar('chart') + z(lines + profile('env2')), z(li(nameA) + `<div class="li page">…</div><span class="r here">${tr('Send')}</span>`)] },
   { q: tr('Watch the stories on TV'), e: [tr('On the home page, tap Slideshow.'), tr('The stories play by themselves.'), tr('The arrows move to the next one.')],
@@ -140,23 +143,23 @@ function views(v = 'chart') {
   $('.choice', pan).onclick = e => { const b = e.target.closest('[data-k]'); if (b) reveal(b.dataset.k); }; reveal(v);
 }
 // Phone: the answer takes the place of the list; computer: side by side
-function run() {
-  pan.innerHTML = `<div class="listEl">${TASKS.map((t, i) => `<button type="button" data-t="${i}"><span>${t.q}</span>${ic('<path d="M9 5l7 7-7 7"/>', 18)}</button>`).join('')}</div><div class="demo"></div>`;
+function run(tasks = TASKS) {
+  pan.innerHTML = `<div class="listEl">${tasks.map((t, i) => `<button type="button" data-t="${i}"><span>${t.q}</span>${ic('<path d="M9 5l7 7-7 7"/>', 18)}</button>`).join('')}</div><div class="demo"></div>`;
   const d = $('.demo', pan);
   const reveal = i => { clearInterval(timer); for (const b of $$('[data-t]', pan)) b.setAttribute('aria-pressed', +b.dataset.t === i);
-    const T = TASKS[i], S = T.s(); let e = 0;
-    d.innerHTML = `<button type="button" class="link" data-list-el>${tr('All questions')}</button><h2 tabindex="-1">${T.q}</h2><ol class="stages">${T.e.map((x, k) => `<li><button type="button" data-e="${k}"><b>${k + 1}</b><span>${x}</span></button></li>`).join('')}</ol><div class="phone" aria-hidden="true"></div>`;
+    const T = tasks[i], S = T.s(); let e = 0;
+    d.innerHTML = `<button type="button" class="link" data-list-el>${T.to ? tr('All subjects') : tr('All questions')}</button><h2 tabindex="-1">${T.q}</h2><ol class="stages">${T.e.map((x, k) => `<li><button type="button" data-e="${k}"><b>${k + 1}</b><span>${x}</span></button></li>`).join('')}</ol>${T.to ? `<a class="go" href="tree#chart/${T.to === 'trades' ? 'occupation/all' : `stats/${T.to}`}">${tr('See it in the tree')}</a>` : ''}<div class="phone" aria-hidden="true"></div>`;
     const see = k => { e = k; $('.phone', d).innerHTML = S[e]; for (const b of $$('[data-e]', d)) if (+b.dataset.e === e) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }; see(0);
     d.onclick = x => { const b = x.target.closest('[data-e]'); if (b) { clearInterval(timer); see(+b.dataset.e); } else if (x.target.closest('[data-list-el]')) { clearInterval(timer); pan.classList.remove('reply'); $(`[data-t="${i}"]`, pan).focus(); } };
-    if (!still.matches) timer = setInterval(() => see((e + 1) % 3), PACE); };
+    if (!still.matches) timer = setInterval(() => see((e + 1) % S.length), T.to ? PROFILE_PACE : PACE); };
   $('.listEl', pan).onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; pan.classList.add('reply'); reveal(+b.dataset.t); if (innerWidth <= 860) $('h2', d).focus({ preventScroll: true }); };
   reveal(0);
 }
-const ADDRESSES = { run: 'howto', profile: 'profile' };
+const ADDRESSES = { run: 'howto', profile: 'profile', stats: 'stats' };
 function tab(o) {
-  clearInterval(timer); obs?.disconnect(); pan.onclick = null; pan.className = o; pan.setAttribute('aria-labelledby', `o-${o}`); pan.scrollTop = 0;
+  clearInterval(timer); obs?.disconnect(); pan.onclick = null; pan.className = o === 'stats' ? 'run' : o; pan.setAttribute('aria-labelledby', `o-${o}`); pan.scrollTop = 0;
   for (const b of $$('[data-o]')) { b.setAttribute('aria-selected', b.dataset.o === o); b.tabIndex = b.dataset.o === o ? 0 : -1; }
-  history.replaceState(null, '', o === 'views' ? location.pathname + location.search : `#${ADDRESSES[o]}`); if (o === 'views') views(); else if (o === 'run') run(); else showProfile(pan, D, F, { pace: still.matches ? 0 : PROFILE_PACE, esc, ic, I, cap, color, fam, year: e => { const x = readDate(e); return x ? (QUAL[x.q] || '') + x.y : ''; } });
+  history.replaceState(null, '', o === 'views' ? location.pathname + location.search : `#${ADDRESSES[o]}`); if (o === 'views') views(); else if (o === 'run') run(); else if (o === 'stats') run(statsTasks(D, YEARS, { toolbar, z, lines })); else showProfile(pan, D, F, { pace: still.matches ? 0 : PROFILE_PACE, esc, ic, I, cap, color, fam, year: e => { const x = readDate(e); return x ? (QUAL[x.q] || '') + x.y : ''; } });
 }
 $('.tabList').onclick = e => { const b = e.target.closest('[data-o]'); if (b) tab(b.dataset.o); };
 $('.tabList').onkeydown = e => { if (!/^Arrow(Left|Right)$/.test(e.key)) return; const l = $$('[data-o]').filter(b => !b.hidden).map(b => b.dataset.o), o = l[(l.indexOf($('[data-o][aria-selected=true]').dataset.o) + (e.key === 'ArrowRight' ? 1 : -1) + l.length) % l.length]; tab(o); $(`#o-${o}`).focus(); };
@@ -175,4 +178,4 @@ fetch('/access/version').then(r => r.ok ? r.json() : null).then(v => {
   if (when) say(site ? tr('{0}, {1}', site, when) : tr('Site: {0}', when));
 }).catch(() => { /* offline: the version of Genealines stays */ });
 // #faire and #fiche: addresses from before 1.3.0
-tab(/^#(howto|faire)$/.test(location.hash) ? 'run' : F && /^#(profile|fiche)$/.test(location.hash) ? 'profile' : 'views');
+tab(/^#(howto|faire)$/.test(location.hash) ? 'run' : location.hash === '#stats' ? 'stats' : F && /^#(profile|fiche)$/.test(location.hash) ? 'profile' : 'views');

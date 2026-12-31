@@ -22,7 +22,7 @@ import { wheelStep, renderPage } from './zoom.js';
 import { createTour } from './tour.js';
 import { upperFirst } from './trades.js';
 import { ALL } from './trades-view.js';
-import { createStatsView } from './stats-view.js';
+import { HOME, createStatsView } from './stats-view.js';
 const D = await loadTree();
 const CORR = createInterchange(D);
 document.title = D.meta?.title || document.title;
@@ -2793,7 +2793,7 @@ function tourAncestors() {
 }
 tour = createTour({
   examples: tourAncestors, firstName: id => KINSHIP.firstName(id), view: () => viewMode, switchTo, profile: () => sheet.classList.contains('open'),
-  openIt: id => openPerson(id), close: closeSheet, seeAll: () => innerWidth > 760 ? frameTo(st) : centreChart(anchor), centreOn: centreChart,
+  openIt: id => openPerson(id), close: closeSheet, stats: () => isFigure(currentSel), openStats: () => STATS.open(HOME), seeAll: () => innerWidth > 760 ? frameTo(st) : centreChart(anchor), centreOn: centreChart,
   station: id => d3.selectAll('#chart .station').filter(d => d.id === id).select('.pt').node(),
   search: id => { document.body.classList.add('searches'); q.focus(); q.value = P.get(id).firstName; search(); if (!found.some(t => t.p?.id === id)) { q.value = name(P.get(id)); search(); } },
   foundName: id => P.get(id).firstName, endSearch: () => { q.value = ''; res.hidden = true; document.body.classList.remove('searches'); q.blur(); },

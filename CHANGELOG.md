@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.3.0 (2026-12-31)
+
+- Help: a "Stats" tab explains what each of the five subjects holds, with the figures of your own tree, and how to move around (`/help#stats`). "I'd like to…" has a new question about the family in figures.
+- Guided tour: a sixth stop, on the Stats button of the map.
+
 ## 2.2.1 (2026-12-31)
 
 - Stats: more first names are counted together across languages.

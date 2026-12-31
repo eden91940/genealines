@@ -1,9 +1,9 @@
-// Guided tour of the tree: five stops, on the real buttons. A circle shows where to tap; "Show me" does it instead.
+// Guided tour of the tree: six stops, on the real buttons. A circle shows where to tap; "Show me" does it instead.
 // Offered once per device, under the tree, without hiding anything; then from the help page (tree?tour). Style: css/tour.css.
 // a: what the tree lends (js/site.js), without the tour knowing how it works.
 import { tr } from './language.js';
 import { esc } from './text.js';
-const KEY = 'genealines.tour', STOPS = 5;
+const KEY = 'genealines.tour', STOPS = 6;
 let seenHere = false;                                           // private browsing: it is remembered for this page only
 const alreadySeen = () => { try { return seenHere || !!(localStorage.getItem(KEY) ?? localStorage.getItem('arbre.visite')); } catch { return seenHere; } };
 const remember = () => { seenHere = true; try { localStorage.setItem(KEY, '1'); } catch { /* private browsing */ } };
@@ -23,9 +23,11 @@ export function createTour(a) {
     { stop: 2, t: () => tr('Tap Couples'), p: tr('The same people, arranged differently.'), before() { on('chart'); closePanel(); }, target: () => button('couples'), done: () => a.view() === 'couples' },
     { stop: 2, t: () => tr('Tap Map'), p: tr('Here, parents are above their children.'), before() { on('couples'); closePanel(); }, target: () => button('map'), done: () => a.view() === 'map' },
     { stop: 3, t: () => tr('This is where they lived'), p: tr('Tap a number to see who was there.'), before() { on('map'); closePanel(); } },
-    { stop: 4, t: () => visible(magnifier) ? tr('Tap the magnifier') : tr('Click the search box'), p: tr('It finds a first name, a village or a year.'), before() { closePanel(); }, target: () => visible(magnifier) ? magnifier : q, done: () => document.activeElement === q },
-    { stop: 4, t: () => tr('Choose {0}', a.foundName(two)), p: tr('Tap the name in the list.'), before() { closePanel(); a.search(two); }, target: () => res.hidden ? null : res.children[a.foundRank(two)] || res.children[0], done: () => a.profile() },
-    { stop: 5, t: () => tr('Your turn'), p: tr('You can\'t break anything. Help is at the top.'), before() { a.endSearch(); if (!a.profile()) a.openIt(two); } },
+    { stop: 4, t: () => tr('Tap Stats'), p: tr('The family in figures.'), before() { on('map'); closePanel(); }, stats: true, target: () => document.getElementById('stats-map'), done: () => a.stats() },
+    { stop: 4, t: () => tr('Five subjects'), p: tr('Ages, first names, occupations, families, travels. Tap one: each figure leads to its people.'), before() { if (!a.stats()) a.openStats(); } },
+    { stop: 5, t: () => visible(magnifier) ? tr('Tap the magnifier') : tr('Click the search box'), p: tr('It finds a first name, a village or a year.'), before() { closePanel(); }, target: () => visible(magnifier) ? magnifier : q, done: () => document.activeElement === q },
+    { stop: 5, t: () => tr('Choose {0}', a.foundName(two)), p: tr('Tap the name in the list.'), before() { closePanel(); a.search(two); }, target: () => res.hidden ? null : res.children[a.foundRank(two)] || res.children[0], done: () => a.profile() },
+    { stop: 6, t: () => tr('Your turn'), p: tr('You can\'t break anything. Help is at the top.'), before() { a.endSearch(); if (!a.profile()) a.openIt(two); } },
   ];
   // Height taken at the bottom of the screen (banner, or tour on a phone): the tree and its buttons move up by as much
   function place() {
@@ -39,7 +41,7 @@ export function createTour(a) {
       box.addEventListener('mousedown', e => e.preventDefault()); }   // the search field keeps the cursor
     box.className = `guide ${cls}`; box.innerHTML = html; place();
   }
-  function withdraw() { cancelAnimationFrame(loop); box?.remove(); ringMark?.remove(); box = ringMark = null; i = -1; place(); }
+  function withdraw() { cancelAnimationFrame(loop); box?.remove(); ringMark?.remove(); box = ringMark = null; i = -1; document.body.classList.remove('guide-stats'); place(); }
   // The circle follows its target (the chart slides, the profile rises); a successful gesture leads to the next stage
   function follow() {
     const P = STEP[i]; if (!P) return;
@@ -56,6 +58,7 @@ export function createTour(a) {
       <div aria-live="polite"><h2>${esc(P.t())}</h2><p>${P.p}</p></div>
       <div class="g-parts">${end ? `<button type="button" class="g-go" data-g="end">${tr('Explore the tree')}</button><a class="g-link" href="help">${tr('Help')}</a>`
         : `<button type="button" class="g-go" data-g="nextPart">${P.target ? tr('Show me') : tr('Next')}</button>${i ? `<button type="button" class="g-link" data-g="before">${tr('Back')}</button>` : ''}`}</div>`);
+    document.body.classList.toggle('guide-stats', !!P.stats);   // phone: the only button of the tree shown at this stage
     P.before(); loop = requestAnimationFrame(follow);
   }
   function launch() {

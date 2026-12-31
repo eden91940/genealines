@@ -6,7 +6,7 @@ import { noAccent } from './search.js';
 import { census, occupations, parts, read, tradeName } from './trades.js';
 
 const ICON = t => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="19" height="13" rx="2.5"/><path d="M8.5 7.5V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2.5M2.5 13h19M12 11.5v3"/></svg>`;
-const GROUP_NAMES = {
+export const GROUP_NAMES = {
   land: tr('The land'), vines: tr('Vines and wine'), herds: tr('Livestock'), craft: tr('Workshops and building sites'), trade: tr('Shops and inns'), home: tr('Household'),
   transport: tr('Rail, road and sea'), factory: tr('Mines and factories'), state: tr('State, army and church'), learning: tr('Learning, care and the arts'), property: tr('Landowners and burghers'), other: tr('Other occupations'),
 };

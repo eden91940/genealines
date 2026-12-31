@@ -8,7 +8,7 @@ const BASE = process.argv[2] || 'http://localhost:8791', PAGES = [['/', 'nav a']
 for (const a of Object.keys(TREES)) {
   const D = JSON.parse(readFileSync(new URL(`../public/trees/${a}/family-${a}.json`, import.meta.url), 'utf8')), { meta } = D, profile = `person/${meta.root}`;
   PAGES.push([`/${a}/`, '#storyBox h1, #band h2'], [`/${a}/tree#chart/${profile}`, '#sheet.open h2'], [`/${a}/tree#couples/${profile}`, '.vc-t'], [`/${a}/tree#chart/occupation/all`, '#sheet.open .t-list button'], [`/${a}/tree#map/occupation/all`, '#sheet.open .t-list button'], [`/${a}/tree#chart/stats/home`, '#sheet.open .s-line'], [`/${a}/tree#couples/stats/ages`, '#sheet.open .s-gen'], [`/${a}/tree#map/stats/travels`, '#sheet.open .t-row'], [`/${a}/tree#map`, '.leaflet-marker-icon'],
-    [`/${a}/slideshow`, '#slides h1'], [`/${a}/help`, '.choice button'], ...(exampleFamily(D) ? [[`/${a}/help#profile`, '.parts button']] : []), [`/${a}/tree?lang=de#chart`, '#chart path'],
+    [`/${a}/slideshow`, '#slides h1'], [`/${a}/help`, '.choice button'], [`/${a}/help#stats`, '.phone .ba'], ...(exampleFamily(D) ? [[`/${a}/help#profile`, '.parts button']] : []), [`/${a}/tree?lang=de#chart`, '#chart path'],
     // Addresses from before 1.3.0
     [`/${a}/arbre.html#plan/personne/${meta.root}`, '#sheet.open h2'], [`/${a}/arbre.html#carte`, '.leaflet-marker-icon']);
 }
