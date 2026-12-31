@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.4.2 (2026-12-31)
+
+- Example trees in French, Italian and German: occupations agree with the person, a man or a woman ("Instituteur", "Institutrice").
+- Nothing to change in your trees.
+
 ## 2.4.1 (2026-12-31)
 
 - The four example trees are now translated into **Spanish**: stories, notes, occupations and sources.
