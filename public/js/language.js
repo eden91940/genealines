@@ -20,7 +20,8 @@ export function trN(n, one, several, ...args) {
 }
 // Sentence in the middle of another: lower case for the first word, except a German common noun ("Großvater", but "dein Großvater")
 export const min1 = s => !s || (language === 'de' && !/^(Dein|Der|Die|Das|Ein)(e|es|er|em|en)?\s/.test(s)) ? s : s.charAt(0).toLowerCase() + s.slice(1);
-export const dayMonth = (j, month) => language === 'de' ? `${j}. ${month}` : `${j} ${month}`;
+// "12 April 1890", "12. April 1890", "12 de abril de 1890"; without a day or a month, what is known
+export const dateInWords = (day, month, year) => [day && language === 'de' ? `${day}.` : day, month, year].filter(Boolean).join(language === 'es' ? ' de ' : ' ');
 const read = f => fetch(f, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(`${f}: ${r.status}`); return r.json(); });
 // A tree not translated yet is shown as written, with the interface in the chosen language
 export const translateFamily = async D => language === sourceLanguage(D) ? D : translateData(D, await read(`data/translations/${language}.json`).catch(() => ({})), language);

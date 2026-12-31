@@ -48,7 +48,7 @@ All names, places and records below are invented.
 | Field | Meaning |
 |---|---|
 | `title` | Title. Must be the same as in `server/trees.js` |
-| `language` | Language of the facts and stories: `en` (default), `fr`, `it` or `de`. Visitors who read another language get the [translations](#translations) |
+| `language` | Language of the facts and stories: `en` (default), `fr`, `it`, `de` or `es`. Visitors who read another language get the [translations](#translations) |
 | `root` | id of the person the tree starts from, usually someone of the youngest generation |
 | `hideLiving` | `true` or absent: facts about living people are hidden on the site (but still in the file). `false`: they are shown |
 | `country` | Optional, `FR` by default: two-letter code of the family's home country. Lines shows a country code only for places elsewhere |
@@ -154,12 +154,12 @@ This is the **only** place where parents and children are linked. A child belong
 
 The site shows a "?" when a note contains one of these exact phrases, so use them as they are, and only for real doubts:
 
-| English | French | Italian | German |
-|---|---|---|---|
-| to be checked | à vérifier | da verificare | zu überprüfen |
-| to be reread | à relire | da rileggere | neu zu lesen |
-| not proven | non prouvé | non provato | nicht bewiesen |
-| according to the tree | d'après l'arbre | secondo l'albero | laut dem Stammbaum |
+| English | French | Italian | German | Spanish |
+|---|---|---|---|---|
+| to be checked | à vérifier | da verificare | zu überprüfen | por comprobar |
+| to be reread | à relire | da rileggere | neu zu lesen | por releer |
+| not proven | non prouvé | non provato | nicht bewiesen | no probado |
+| according to the tree | d'après l'arbre | secondo l'albero | laut dem Stammbaum | según el árbol |
 
 "According to the tree of X, to be checked" means the fact was copied from an online tree: the page says so, without a "?".
 "Not proven" is always shown as a doubt.

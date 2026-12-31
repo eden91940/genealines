@@ -26,7 +26,7 @@ You can put it online for free, open to invited guests only. **[Ideas and pull r
 - **Slideshow** for the TV at family gatherings, guided tour, search by name, place or year.
 - **Private by default**: nobody opens a tree until the admin invites them. [How invitations work](#invitations-who-can-see-what)
 - **Several trees** on one site, linked by the people they share.
-- Interface in **English, French, Italian and German**. [Adding a language](CONTRIBUTING.md#adding-a-language) takes one file and a few lines.
+- Interface in **English, French, Italian, German and Spanish**. [Adding a language](CONTRIBUTING.md#adding-a-language) takes one file and a few lines.
 
 The four trees included here are **entirely invented**: about 290 people who never existed, in Europe and the United States. The photos are free-to-use pictures of strangers
 ([credits](PHOTO-CREDITS.md)).
@@ -185,7 +185,7 @@ node tools/genealines.mjs latest
 node tools/convert_tree.mjs --language fr
 ```
 
-The last command reads `public/arbres/` and writes `public/trees/`. `--language` is the language your facts and stories are written in: `en`, `fr`, `it`, `de`. It stops if anything would be lost. Then, by hand:
+The last command reads `public/arbres/` and writes `public/trees/`. `--language` is the language your facts and stories are written in: `en`, `fr`, `it`, `de`, `es`. It stops if anything would be lost. Then, by hand:
 
 1. Copy your trees from `serveur/arbres.js` to `server/trees.js`, with the new field names shown there, your settings from `public/js/reglages.js` to `public/js/settings.js`,
    and your site's name from `public/js/version-site.js` to `public/js/site-version.js`.

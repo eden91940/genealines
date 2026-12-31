@@ -112,6 +112,27 @@ const de_ = {
   groups: (n, you) => (you ? 'deine ' : '') + ['Eltern', 'Großeltern', 'Urgroßeltern'][n - 1], theirParents: 'die Eltern', you: 'du',
   short: t => t.replace(/ von .*$/, ''),
 };
-export const GRAMMARS = { fr, en, it, de: de_ };
+
+// --- Spanish: the possessive does not change ("tu", "su"); "pareja" is feminine for a man too; second-degree cousins are "primos segundos" ---
+const femEs = (n, sx) => /^(ex)?pareja$/.test(n) || fem(sx);
+const elEs = (n, sx, gen) => (femEs(n, sx) ? (gen ? 'de la ' : 'la ') : gen ? 'del ' : 'el ') + n;
+const conEs = r => (n, sx, gen) => `${gen ? 'de ' : ''}${r} ${n}`, tuEs = conEs('tu'), suEs = conEs('su');
+const es = {
+  linkName: table({
+    topY: [null, ['padre', 'madre', 'progenitor'], ['abuelo', 'abuela'], ['bisabuelo', 'bisabuela']],
+    bottom: [null, ['hijo', 'hija'], ['nieto', 'nieta'], ['bisnieto', 'bisnieta']],
+    uncles: [null, ['hermano', 'hermana'], ['tío', 'tía'], ['tío abuelo', 'tía abuela'], ['tío bisabuelo', 'tía bisabuela']],
+    nephews: [null, null, ['sobrino', 'sobrina'], ['sobrino nieto', 'sobrina nieta'], ['sobrino bisnieto', 'sobrina bisnieta']],
+    cousins: [null, null, ['primo hermano', 'prima hermana'], ['primo segundo', 'prima segunda']], half: n => (/^\S+a( |$)/.test(n) ? 'media ' : 'medio ') + n }),
+  union: words({ husbandOrWife: ['marido', 'esposa', 'cónyuge'], exHusbandOrWife: ['exmarido', 'exesposa', 'excónyuge'], partner: ['pareja', 'pareja'], exPartner: ['expareja', 'expareja'], exSpouse: ['expareja', 'expareja'] }),
+  the: elEs, your: tuEs, possessive: (n, sx) => suEs(n, sx), their: (n, sx) => suEs(n, sx), of: p => 'de ' + p,
+  by: (n, sx, you, firstName) => `, por parte de ${you ? 'tu' : 'su'} ${n} ${firstName}`,
+  far: (kindOf, sx, you, ofMe, n, gen) => { const x = gender(sx, ...{ ancestor: ['antepasado', 'antepasada'], descendant: ['descendiente', 'descendiente'], parent: ['pariente lejano', 'pariente lejana'] }[kindOf]);
+    return (you ? tuEs(x, sx, gen) : `${gen ? elEs(x, sx, true) : x} ${ofMe}`) + (n ? `, ${n} generaciones ${kindOf === 'descendant' ? 'más abajo' : 'atrás'}` : ''); },
+  vague: words({ ancestor: ['antepasado', 'antepasada'], descendant: ['descendiente', 'descendiente'], parent: ['pariente', 'pariente'] }),
+  groups: (n, you) => (you ? 'tus ' : '') + ['padres', 'abuelos', 'bisabuelos'][n - 1], theirParents: 'sus padres', you: 'tú',
+  short: t => t.replace(/ de .*$/, ''),
+};
+export const GRAMMARS = { fr, en, it, de: de_, es };
 // A language without a grammar uses the English one
 export const grammar = l => GRAMMARS[l] || en;

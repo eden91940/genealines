@@ -11,25 +11,25 @@ export const TREES = {
     title: 'Valmont, Aubrac, Keller, Delorme', family: 'Valmont Aubrac', indexed: false, public: true,
     description: 'Example family tree, entirely invented.',
     names: [['Valmont', '#8c2f39'], ['Aubrac', '#3f7d4e'], ['Keller', '#2f5d8c'], ['Delorme', '#b07d2b']],
-    places: { fr: 'Alsace, Bavière, Lyon', en: 'Alsace, Bavaria, Lyon', it: 'Alsazia, Baviera, Lione', de: 'Elsass, Bayern, Lyon' }, scenery: 'alps',
+    places: { fr: 'Alsace, Bavière, Lyon', en: 'Alsace, Bavaria, Lyon', it: 'Alsazia, Baviera, Lione', de: 'Elsass, Bayern, Lyon', es: 'Alsacia, Baviera, Lyon' }, scenery: 'alps',
   },
   'santoro-bellini': {
     title: 'Santoro, Bellini, Marchetti, Fontana', family: 'Santoro Bellini', indexed: false, public: true,
     description: 'Example family tree, entirely invented.',
     names: [['Santoro', '#3f7d4e'], ['Bellini', '#b07d2b'], ['Marchetti', '#2f5d8c'], ['Fontana', '#8c2f39']],
-    places: { fr: 'Ligurie, Corse, Nice', en: 'Liguria, Corsica, Nice', it: 'Liguria, Corsica, Nizza', de: 'Ligurien, Korsika, Nizza' }, scenery: 'sea',
+    places: { fr: 'Ligurie, Corse, Nice', en: 'Liguria, Corsica, Nice', it: 'Liguria, Corsica, Nizza', de: 'Ligurien, Korsika, Nizza', es: 'Liguria, Córcega, Niza' }, scenery: 'sea',
   },
   'riou-tanguy': {
     title: 'Riou, Tanguy, Kermarec, Lanval', family: 'Riou Tanguy', indexed: false, public: true,
     description: 'Example family tree, entirely invented.',
     names: [['Riou', '#2f5d8c'], ['Tanguy', '#8c2f39'], ['Kermarec', '#b07d2b'], ['Lanval', '#3f7d4e']],
-    places: { fr: 'Bretagne', en: 'Brittany', it: 'Bretagna', de: 'Bretagne' }, scenery: 'hills',
+    places: { fr: 'Bretagne', en: 'Brittany', it: 'Bretagna', de: 'Bretagne', es: 'Bretaña' }, scenery: 'hills',
   },
   'hayes-lindgren': {
     title: 'Hayes, Lindgren, Brennan, Booker', family: 'Hayes Lindgren', indexed: false, public: true,
     description: 'Example family tree, entirely invented.',
     names: [['Hayes', '#8c2f39'], ['Lindgren', '#2f5d8c'], ['Brennan', '#3f7d4e'], ['Booker', '#b07d2b']],
-    places: { fr: 'Mississippi, Minnesota, Chicago', en: 'Mississippi, Minnesota, Chicago', it: 'Mississippi, Minnesota, Chicago', de: 'Mississippi, Minnesota, Chicago' }, scenery: 'city',
+    places: { fr: 'Mississippi, Minnesota, Chicago', en: 'Mississippi, Minnesota, Chicago', it: 'Mississippi, Minnesota, Chicago', de: 'Mississippi, Minnesota, Chicago', es: 'Misisipi, Minnesota, Chicago' }, scenery: 'city',
   },
 };
 // The admin's first name, shown to guests once their code is accepted

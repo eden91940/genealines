@@ -16,7 +16,7 @@
     "run_worker_first": true
   },
   // Optional: address warned of each access request (Resend, with the secret RESEND_KEY).
-  // ALERT_LANGUAGE: language of that email (en, fr, it or de; English without it).
+  // ALERT_LANGUAGE: language of that email (en, fr, it, de or es; English without it).
   // "vars": { "ALERT_TO": "you@example.org", "ALERT_LANGUAGE": "en" },
   "d1_databases": [
     // Invitations. Create it with "npx wrangler d1 create genealines-access", then copy its id here.

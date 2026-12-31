@@ -10,7 +10,7 @@ import { wantedLanguage } from '../public/js/languages.js';
 import { FALLBACK } from '../public/js/settings.js';
 
 // First visit: the first browser language that the site knows, otherwise that of settings.js; ?lang= comes first
-for (const [browser, expected, requested = null] of [[['fr-CA', 'fr'], 'fr'], [['de-AT'], 'de'], [['es-ES', 'it', 'en'], 'it'], [['ja'], FALLBACK], [[], FALLBACK], [['fr'], 'de', 'de'], [['fr'], 'fr', 'xx']]) {
+for (const [browser, expected, requested = null] of [[['fr-CA', 'fr'], 'fr'], [['de-AT'], 'de'], [['pt-PT', 'it', 'en'], 'it'], [['es-MX', 'en'], 'es'], [['ja'], FALLBACK], [[], FALLBACK], [['fr'], 'de', 'de'], [['fr'], 'fr', 'xx']]) {
   Object.defineProperty(globalThis, 'navigator', { value: { languages: browser }, configurable: true });
   assert.equal(wantedLanguage(requested), expected, `browser ${browser}, address ${requested}`);
 }

@@ -20,7 +20,7 @@ A change that breaks one of these is declined, however good the rest:
 ## Pull requests
 
 1. **Look first** for an open issue or pull request on the subject. Open an issue before anything large: a new view, a change of data format, access control, a new external service.
-2. Fork the repository and create a branch from `main`, named after its subject: `fix/map-zoom`, `language/es`.
+2. Fork the repository and create a branch from `main`, named after its subject: `fix/map-zoom`, `language/pt`.
 3. **One topic per pull request.** No reformatting, renaming or tidying of code that the change does not need.
 4. Follow the style of the file you are in. A fix comes with a test that fails without it.
 5. Run `npm test` and `npm run conventions`, and `npm run test:browser` if a page changes. **Never remove or weaken a test to make it pass.**
@@ -91,12 +91,12 @@ Then run `python tools/check.py` on each tree you changed, `npm test`, and `npm 
 
 ## Adding a language
 
-For Spanish (`es`), for example:
+For Portuguese (`pt`), for example:
 
 1. Add a line to `LANGUAGES` in `public/js/languages.js`: its name and its flag, drawn as 24 × 16 SVG.
-2. List the text to translate, then save it as `{ "English text": "translation" }` in `public/languages/es.json`:
+2. List the text to translate, then save it as `{ "English text": "translation" }` in `public/languages/pt.json`:
    ```
-   node tools/translations.mjs --interface es
+   node tools/translations.mjs --interface pt
    ```
    Keep `{0}` and `{1}`. A `|` separates singular from plural. Anything after `#` in a key only explains the meaning; do not translate it.
 3. Family relationships ("your great-aunt's grandson") need their own grammar in `public/js/kinship-grammars.js`. English is used until it exists.
@@ -104,7 +104,7 @@ For Spanish (`es`), for example:
 5. Add the names of the occupations at the end of each line of `TRADES` in `public/js/trades-list.js`, and the language to `COLUMNS`. English is used until then.
    First names that are the same from one language to another (John, Jean, Giovanni) are in `public/js/first-names.js`: add those of the language there.
    If trees are written in that language, add its words to the patterns too.
-6. Translate the example trees and their places: `node tools/translations.mjs --to-translate es valmont-keller`, and `places` in `server/trees.js`.
+6. Translate the example trees and their places: `node tools/translations.mjs --to-translate pt valmont-keller`, and `places` in `server/trees.js`.
 7. Run `npm test`.
 
 Languages written from right to left would also need layout work.

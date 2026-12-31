@@ -2,6 +2,14 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.4.0 (2026-12-31)
+
+- The interface is now in **Spanish** too, with the words used in Spain: every label, the kinship phrases, the occupations, dates ("28 de diciembre de 1918"), help and guided tour.
+- A tree can be written in Spanish (`meta.language`: `es`); the phrases that express doubt are in `DATA.md`. Spanish first names are counted with the others (John, Juan).
+- The stories and notes of a tree show as written until you translate them: `node tools/translations.mjs --to-translate es <tree>`. The example trees are not translated into Spanish yet.
+- Map and timeline of a person: a French "à" and French quotation marks no longer appear in the other languages.
+- Nothing to change in your trees.
+
 ## 2.3.2 (2026-12-31)
 
 - Profiles: the dots between two texts have the same space on both sides. They are gone where they were not needed: before a flag, between birthplaces, and between an event and its place, now separated by a comma.

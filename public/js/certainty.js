@@ -8,21 +8,22 @@
 import { tr } from './language.js';
 import { isHidden } from './living.js';
 
-// The same phrases, word for word, in the four languages: a tree may be written in any of them, and its translations use them too.
+// The same phrases, word for word, in every language: a tree may be written in any of them, and its translations use them too.
 const GREETINGS = [
   /à vérifier|à relire|selon l'arbre|d'après l'arbre|non prouvé/, /to be checked|to be reread|according to the tree|not proven/,
-  /da verificare|da rileggere|secondo l'albero|non provat[oaie]/, /zu überprüfen|neu zu lesen|laut dem Stammbaum|nicht bewiesen/];
+  /da verificare|da rileggere|secondo l'albero|non provat[oaie]/, /zu überprüfen|neu zu lesen|laut dem Stammbaum|nicht bewiesen/,
+  /por comprobar|por releer|según el árbol|no probad[oa]s?/];
 const SIGNAL = new RegExp(GREETINGS.map(r => r.source).join('|'), 'i');
-const TREE = /\b(arbres?|(family )?trees?|alber[oi]|(\p{L}+-)?Stammb(aum|äume)\p{L}*)\b/iu, PROOF = /non prouvé|not proven|non provat[oaie]|nicht bewiesen/i;
-// Not the end of a sentence: "no. 14", "Nr. 14", "18. Jahrhundert", "13. November"
-const phrases = t => String(t).split(/(?<=[\p{Ll}0-9)»”“]\.)(?<!(?:^|[\s(])(?:nos?|nn?|Nrn?|pp?|ca?|bzw|geb|gest|verst|ecc|sig)\.)(?<!(?:^|[\s(])\d{1,2}\.(?=\s+(?:Jahrhundert|Jan|Feb|März|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)))\s+/u);
+const TREE = /(?<!\p{L})(arbres?|(family )?trees?|alber[oi]|árbol(es)?|(\p{L}+-)?Stammb(aum|äume)\p{L}*)\b/iu, PROOF = /non prouvé|not proven|non provat[oaie]|nicht bewiesen|no probad[oa]/i;
+// Not the end of a sentence: "no. 14", "Nr. 14", "núm. 14", "18. Jahrhundert", "13. November"
+const phrases = t => String(t).split(/(?<=[\p{Ll}0-9)»”“]\.)(?<!(?:^|[\s(])(?:nos?|nn?|Nrn?|pp?|ca?|bzw|geb|gest|verst|ecc|sig|núm|págs?|fol)\.)(?<!(?:^|[\s(])\d{1,2}\.(?=\s+(?:Jahrhundert|Jan|Feb|März|Apr|Mai|Jun|Jul|Aug|Sep|Okt|Nov|Dez)))\s+/u);
 
 // Text of a note → { level, text } (the sentence concerned), or null. A doubt comes before a loan from a tree.
 export function readNote(t) {
   if (!t) return null;
   const xs = phrases(t).filter(x => SIGNAL.test(x)).map(x => ({ level: TREE.test(x) && !PROOF.test(x) ? 'tree' : 'doubt', text: x.trim() }));
   // "… according to the tree of X. To be checked.": the lone sentence "To be checked." is about the one before
-  const usefulOnes = xs.filter((x, i) => !(i > 0 && /^(à vérifier|to be checked|da verificare|zu überprüfen)\s*\.?$/i.test(x.text)));
+  const usefulOnes = xs.filter((x, i) => !(i > 0 && /^(à vérifier|to be checked|da verificare|zu überprüfen|por comprobar)\s*\.?$/i.test(x.text)));
   return usefulOnes.find(x => x.level === 'doubt') || usefulOnes[0] || null;
 }
 

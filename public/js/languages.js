@@ -10,6 +10,7 @@ export const LANGUAGES = {
   fr: { name: 'Français', flagOf: bands(['#002654', '#fff', '#ce1126'], true) },
   it: { name: 'Italiano', flagOf: bands(['#009246', '#fff', '#ce2b37'], true) },
   de: { name: 'Deutsch', flagOf: bands(['#000', '#d00', '#ffce00']) },
+  es: { name: 'Español', flagOf: '<path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/>' },
 };
 export const isKnown = l => typeof l === 'string' && Object.hasOwn(LANGUAGES, l);
 export const KEY = 'genealines.language';

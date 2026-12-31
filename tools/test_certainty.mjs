@@ -1,6 +1,6 @@
 // Test of the reliability flags: node tools/test_certainty.mjs [-v] [file]
 // Checks the rules of public/js/certainty.js, then counts the "?" and the facts taken from online trees (-v: lists them).
-// Some phrases are in French on purpose: a tree may be written in any of the four languages.
+// Some phrases are in French on purpose: a tree may be written in any language of the site.
 import { readFileSync } from 'node:fs';
 import { FIRST } from '../server/trees.js';
 import { readNote, flagged, life } from '../public/js/certainty.js';
@@ -12,6 +12,9 @@ same('tree', lvl('D\'après l\'arbre de M. X (Geneanet), à vérifier sur l\'act
 same('isolated phrase', lvl('Remariages d\'après l\'arbre X : 1879. À vérifier.'), 'tree');
 same('filiation', lvl('Ascendance d\'après l\'arbre de X ; René est sans doute son père, non prouvé.'), 'doubt');
 same('doubt priority', lvl('Mort en 1912 d\'après l\'arbre de Martin. Prénom à relire.'), 'doubt');
+same('Spanish doubt', lvl('Lectura por releer; véase el n.º 14.'), 'doubt');
+same('Spanish tree', lvl('Según el árbol de X, por comprobar.'), 'tree');
+same('Spanish filiation', lvl('Hija de X según el árbol de Y, filiación no probada.'), 'doubt');
 same('living', flagged({ living: true, notes: 'à vérifier' }).length, 0);
 same('full life', life({ sex: 'F' }, '1830', '1890', 'Hall'), '1830 – 1890, born in Hall');
 same('no death', life({ sex: 'F' }, '1830', ''), 'born in 1830');

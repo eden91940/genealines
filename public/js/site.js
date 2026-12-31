@@ -1,5 +1,5 @@
 // Starting point of the site. Data: data/family.json of the tree shown (js/tree.js, format described in DATA.md).
-import { dayMonth, language, min1, tr, trN } from './language.js';
+import { dateInWords, language, min1, tr, trN } from './language.js';
 import { QUAL, SEP, cap, esc, fam, name, hue } from './text.js';
 import { setUpLanguageChoice } from './language-choice.js';
 import { setUpBackdrop } from './basemap.js';
@@ -699,7 +699,7 @@ function date(e) {
   if (!e?.date) return '';
   const m = e.date.match(/^([~<>]?)(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/); if (!m) return md(esc(e.date));
   const pre = { '~': `${tr('around')} `, '<': `${tr('before')} `, '>': `${tr('after')} ` }[m[1]] || '';
-  return md(pre + [m[4] ? dayMonth(+m[4], MONTHS[+m[3] - 1]) : m[3] ? MONTHS[+m[3] - 1] : '', m[2]].filter(Boolean).join(' '));
+  return md(pre + dateInWords(+m[4], m[3] && MONTHS[+m[3] - 1], m[2]));
 }
 // next: mark ("no record cited") on the line of the date, before the region/country line
 const evt = (e, next = '') => { const t = [date(e), PLACE(e?.place)].filter(Boolean).join(', '); return t ? t + next + whereHtml(e?.place) : t; };
@@ -1114,7 +1114,7 @@ const YEAR_FACTS = new Map();
 function factsOf(p) {
   if (isHidden(p)) return []; if (YEAR_FACTS.has(p.id)) return YEAR_FACTS.get(p.id);
   const out = [], add = (rank, title, e, storyBox) => { const d = readDate(e); if (!d || d.q === '<' || d.q === '>') return;
-    out.push({ year: d.y, rank, place: PLACE(e.place), txt: storyBox ? `« ${esc(title)} », ${md(yearQ(e))}` : `${title} ${d.q ? '' : `${tr('in')} `}${md(yearQ(e))}` }); };
+    out.push({ year: d.y, rank, place: PLACE(e.place), txt: storyBox ? `${tr('“{0}”', esc(title))}, ${md(yearQ(e))}` : `${title} ${d.q ? '' : `${tr('in')} `}${md(yearQ(e))}` }); };
   add(0, agree(p, tr('born#m'), tr('born#f'), tr('born#x')), p.birth); add(1, tr('baptism'), p.baptism);
   for (const u of D.unions) if (u.partners.includes(p.id) && !u.partners.some(x => isHidden(P.get(x)))) { add(2, tr('marriage'), u.marriage); add(5, tr('divorce'), u.divorce); }
   add(3, agree(p, tr('died#m'), tr('died#f'), tr('died#x')), p.death); add(4, tr('burial'), p.burial);
@@ -1348,7 +1348,7 @@ function unionMap(uid) {
   const pts = [], m = u.marriage;
   for (const id of u.partners) { const l = birthPlace(id), p = P.get(id); if (!l) continue; pts.push(LL(l));
     if (geo(m?.place) && l !== m.place) L.polyline(arc(LL(l), LL(m.place)), { color: color(fam(p)), weight: 4.5, opacity: 0.9, lineCap: 'round' }).addTo(layer);
-    L.marker(LL(l), { icon: pin(p, 'birth') }).bindTooltip(`${esc(name(p))}, ${agree(p, tr('born#m'), tr('born#f'), tr('born#x'))} à ${esc(D.places[l].name)}${birthPlace(id) && yr(p.birth) ? ` ${tr('in')} ` + md(yr(p.birth)) : ''}`, { direction: 'top', offset: [0, -12], permanent: true })
+    L.marker(LL(l), { icon: pin(p, 'birth') }).bindTooltip(`${esc(name(p))}, ${agree(p, tr('born#m'), tr('born#f'), tr('born#x'))} ${tr('in {0}#place', esc(D.places[l].name))}${birthPlace(id) && yr(p.birth) ? ` ${tr('in')} ` + md(yr(p.birth)) : ''}`, { direction: 'top', offset: [0, -12], permanent: true })
       .on('click', e => { L.DomEvent.stopPropagation(e); toggleSel('p', id, () => openPerson(id), e); }).addTo(layer); }
   if (geo(m?.place)) { pts.push(LL(m.place));
     L.marker(LL(m.place), { icon: L.divIcon({ className: '', html: '<div class="ring">⚭</div>', iconSize: [30, 30], iconAnchor: [15, 15] }), zIndexOffset: 1000 })
