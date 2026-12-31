@@ -50,7 +50,7 @@ export function createStatsView(site) {
       <div class="f-tight" aria-hidden="true"><b>${title}</b></div>${og ? og.tabs : ''}</div>`;
     const seen = light && light.some(p => site.onChart(p.id)), views = group?.union ? ['chart', 'couples', 'map'] : ['chart', 'map'];
     const foot = light && (() => `<nav class="views2" aria-label="${tr('See these people in another view')}"><span>${tr('See in')}</span>${views.map(v =>
-      `<button type="button" data-view="${v}"${v === 'chart' && !seen ? ` disabled title="${tr('Nobody to show in Lines')}"` : ''}>${viewIcon(v)}${v === site.view() ? tr('Reframe') : viewNames[v]}</button>`).join('')}</nav>`);
+      `<button type="button" data-view="${v}"${v === 'chart' && !seen ? ` disabled title="${tr('Nobody to show in Lines')}"` : ''}>${viewIcon(v)}${v === site.view() ? tr('Fit to view') : viewNames[v]}</button>`).join('')}</nav>`);
     site.highlight(light?.length ? new Set(light.map(p => p.id)) : null);
     site.openSheet(og ? tabs.map(t => og.pan(t[0], t[2])).join('') : body, { headEl, foot, kindOf: `stats-${id}` });
     const all = [...sheet.querySelectorAll('[role="tab"]')], step = () => { const t = all.find(b => b.getAttribute('aria-selected') === 'true')?.dataset.tab; return id + (t ? `~${t}` : ''); };

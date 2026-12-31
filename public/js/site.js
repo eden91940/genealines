@@ -564,7 +564,7 @@ function refreshMini(t) {
 mini.on('click', () => frameTo(st));
 // Default view (bottom button of the Map, double-click in an empty area of the chart): no more selection, the whole chart
 function defaultView() { if (viewMode === 'couples') { closeSheet(); renderCouples(anchor); return; } closeSheet(); closeFamily(); if (!mapMode) frameTo(st); }
-// "Start" button (Couples): both views go back to their initial state, seen from the root: no more selection, everything folded.
+// "Reset" button (Couples): both views go back to their initial state, seen from the root: no more selection, everything folded.
 // The person chosen on the home page stays chosen (kinship is always read from them).
 function startView() {
   closeSheet(); closeFamily(); selBefore = null;
@@ -673,7 +673,7 @@ function openFamily(f) {
     ${og.tabs}</div>`;
   // Foot: the branch on the chart (framed) or on the map (its network); the Couples view has no families
   const foot = () => `<nav class="views2" aria-label="${tr('See this family in another view')}"><span>${tr('See in')}</span>${['chart', 'map'].map(v =>
-    `<button type="button" data-family-view="${v}" title="${v === viewMode ? tr('Reframe the {0} view on the family', VIEW_NAMES[v]) : tr('See the family in the {0} view', VIEW_NAMES[v])}">${viewIcon(v)}${v === viewMode ? tr('Reframe') : VIEW_NAMES[v]}</button>`).join('')}${writeHtml('f', f, tr('{0} family', title), tr('the {0} family', title))}</nav>`;
+    `<button type="button" data-family-view="${v}" title="${v === viewMode ? tr('Fit the family in the {0} view', VIEW_NAMES[v]) : tr('See the family in the {0} view', VIEW_NAMES[v])}">${viewIcon(v)}${v === viewMode ? tr('Fit to view') : VIEW_NAMES[v]}</button>`).join('')}${writeHtml('f', f, tr('{0} family', title), tr('the {0} family', title))}</nav>`;
   openSheet(`${og.pan('story', pHist)}${og.pan('ancestors', pAnc)}${og.pan('origins', pOrig)}`, { headEl, foot, kindOf: 'family' });
   sheet.querySelectorAll('a[data-id]').forEach(a => a.onclick = (e) => { e.preventDefault(); openPerson(a.dataset.id); });
   sheetId = null; currentSel = { t: 'f', id: f }; noteDown();
@@ -1885,7 +1885,7 @@ function zoomBar(id = '', name = tr('Tree zoom'), tRecentre = tr('Frame four gen
     <button type="button" data-a="siblingGroups"></button>
     <span class="sep"></span>
     <button type="button" data-a="me"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="5.5" r="3"/><path d="M2.5 15c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6" stroke-linecap="round"/></svg><span class="txt me-txt"></span></button>
-    <button type="button" data-a="startId"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="txt startId-txt">${tr('Start')}</span></button>
+    <button type="button" data-a="startId"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="txt startId-txt">${tr('Reset')}</span></button>
   </div>`;
 }
 // Unfold / fold button: the icon shows what the click will do (arrows moving apart or together),
@@ -1896,7 +1896,7 @@ function unfoldState(toolbar, a, open, lib, title) {
   b.innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path${a === 'siblingGroups' ? ' transform="rotate(90 9 9)"' : ''} d="${open
     ? 'M9 1.5V7M6 4.5L9 7l3-2.5M9 16.5V11M6 13.5L9 11l3 2.5' : 'M9 7V1.5M6 4l3-2.5L12 4M9 11v5.5M6 14l3 2.5 3-2.5'}"/></svg><span class="txt">${open ? tr('Collapse') : lib}</span>`;
 }
-// Button of the person chosen on the home page: absent if it is the root and the bar has "Start" (Couples), which already leads back to it
+// Button of the person chosen on the home page: absent if it is the root and the bar has "Reset" (Couples), which already leads back to it
 function meState(toolbar, startTitle) {
   const b = toolbar.querySelector('[data-a="me"]'), t = informal ? tr('Back to you') : tr('Back to {0}', KINSHIP.firstName(anchor)), d = toolbar.querySelector('[data-a="startId"]');
   b.hidden = !!d && anchor === root; b.title = t; b.setAttribute('aria-label', t);

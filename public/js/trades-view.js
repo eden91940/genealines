@@ -7,7 +7,7 @@ import { census, occupations, parts, read, tradeName } from './trades.js';
 
 const ICON = t => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7.5" width="19" height="13" rx="2.5"/><path d="M8.5 7.5V5a1.5 1.5 0 0 1 1.5-1.5h4A1.5 1.5 0 0 1 15.5 5v2.5M2.5 13h19M12 11.5v3"/></svg>`;
 export const GROUP_NAMES = {
-  land: tr('The land'), vines: tr('Vines and wine'), herds: tr('Livestock'), craft: tr('Workshops and building sites'), trade: tr('Shops and inns'), home: tr('Household'),
+  land: tr('Farming'), vines: tr('Vines and wine'), herds: tr('Livestock'), craft: tr('Workshops and building sites'), trade: tr('Shops and inns'), home: tr('Household'),
   transport: tr('Rail, road and sea'), factory: tr('Mines and factories'), state: tr('State, army and church'), learning: tr('Learning, care and the arts'), property: tr('Landowners and burghers'), other: tr('Other occupations'),
 };
 const SEP = ' <span class="f-sep">·</span> ';
@@ -67,7 +67,7 @@ export function createTradesView(site) {
     const og = tabList('trade', { folk: tr('People'), line: tr('From parent to child') }, { folk: t.n, line: t.line.length });
     const onChart = t.people.some(x => site.onChart(x.p.id));
     const foot = () => `<nav class="views2" aria-label="${tr('See this occupation in another view')}"><span>${tr('See in')}</span>${['chart', 'map'].map(v =>
-      `<button type="button" data-view="${v}"${v === 'chart' && !onChart ? ` disabled title="${tr('Nobody to show in Lines')}"` : ''}>${viewIcon(v)}${v === site.view() ? tr('Reframe') : viewNames[v]}</button>`).join('')}</nav>`;
+      `<button type="button" data-view="${v}"${v === 'chart' && !onChart ? ` disabled title="${tr('Nobody to show in Lines')}"` : ''}>${viewIcon(v)}${v === site.view() ? tr('Fit to view') : viewNames[v]}</button>`).join('')}</nav>`;
     site.highlight(idsOf(t));
     site.openSheet(og.pan('folk', `<ol class="facts">${t.people.map(row).join('')}</ol>`)
       + og.pan('line', line && `<p class="t-intro">${tr('{0} generations in a row in this occupation.', t.line.length)}</p><ol class="t-line">${line}</ol>`), { headEl: `${headEl}${og.tabs}</div>`, foot, kindOf: 'trade' });
