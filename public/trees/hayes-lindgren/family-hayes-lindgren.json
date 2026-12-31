@@ -12,6 +12,24 @@
       "hayes-lorraine",
       "lindgren-maureen"
     ],
+    "otherTrees": {
+      "valmont-keller": {
+        "families": {
+          "VALMONT": {
+            "color": "#8c2f39"
+          },
+          "AUBRAC": {
+            "color": "#3f7d4e"
+          },
+          "KELLER": {
+            "color": "#2f5d8c"
+          },
+          "DELORME": {
+            "color": "#b07d2b"
+          }
+        }
+      }
+    },
     "families": {
       "HAYES": {
         "color": "#8c2f39",
@@ -74,6 +92,14 @@
       "region": "Mississippi",
       "lat": 33.5162,
       "lon": -90.1795
+    },
+    "lyon": {
+      "name": "Lyon",
+      "detail": "Rhône",
+      "country": "FR",
+      "region": "Rhône",
+      "lat": 45.764,
+      "lon": 4.8357
     },
     "memphis": {
       "name": "Memphis",
@@ -537,6 +563,12 @@
           "date": "2017",
           "text": "On her first night shift, Grace pinned on the watch Dorothy had worn during the snowstorm of 1967. It runs three minutes slow, so she counts pulses with it, never the time.",
           "source": "Story made up for this example"
+        },
+        {
+          "title": "Two answers to one A",
+          "date": "2023",
+          "text": "At the wedding, Camille played the organ and Julian the trumpet, and neither would give way over the A. Grace stopped in the middle of the aisle until they agreed.",
+          "source": "Story made up for this example"
         }
       ],
       "events": [
@@ -551,6 +583,12 @@
           "date": "2016",
           "place": "chicago",
           "note": "Joins the emergency department."
+        },
+        {
+          "type": "other",
+          "date": "2019",
+          "place": "lyon",
+          "note": "Joins Julian's tour for a week and meets Simon."
         },
         {
           "type": "other",
@@ -572,6 +610,59 @@
           "source": "Free-to-use photo, unrelated to this invented family. Author and origin: PHOTO-CREDITS.md"
         }
       ]
+    },
+    {
+      "id": "valmont-simon",
+      "firstName": "Simon",
+      "surname": "VALMONT",
+      "sex": "M",
+      "family": "VALMONT",
+      "occupation": "Brass instrument maker",
+      "living": true,
+      "birth": {
+        "date": "1992-03-24",
+        "place": "lyon"
+      },
+      "otherTree": "valmont-keller",
+      "stories": [
+        {
+          "title": "The garden hose trumpet",
+          "date": "2002",
+          "text": "At ten, Simon made a trumpet from a garden hose and a kitchen funnel. His brother Camille tuned it with scissors, one centimetre at a time.",
+          "source": "Story made up for this example"
+        },
+        {
+          "title": "The one-hour repair",
+          "date": "2019",
+          "text": "Julian Hayes's trumpet broke on tour in Lyon, and his sister Grace took it to Simon's workshop. It was an hour's work. Simon asked for a week, and for her to come and check on it every day.",
+          "source": "Story made up for this example"
+        }
+      ],
+      "events": [
+        {
+          "type": "other",
+          "date": "2010",
+          "place": "lyon",
+          "note": "Apprentice to a brass instrument maker."
+        },
+        {
+          "type": "occupation",
+          "date": "2016",
+          "place": "lyon",
+          "note": "Opens a workshop next door to Camille's."
+        },
+        {
+          "type": "emigration",
+          "date": "2022",
+          "place": "chicago",
+          "note": "Joins Grace, with forty kilos of tools."
+        }
+      ],
+      "details": {
+        "Languages": "French, English",
+        "Interests": "Jazz, brass polish, long letters to his brother",
+        "Distinguishing feature": "Taps every pipe to hear its note"
+      }
     },
     {
       "id": "hayes-marcus",
@@ -5357,6 +5448,22 @@
           "image": "79"
         }
       }
+    },
+    {
+      "id": "u-valmont-simon--hayes-grace",
+      "partners": [
+        "valmont-simon",
+        "hayes-grace"
+      ],
+      "marriage": {
+        "date": "2023-06-17",
+        "place": "lyon",
+        "record": {
+          "source": "Fictional archives, Lyon, marriages 2023, no. 61",
+          "image": "62"
+        }
+      },
+      "children": []
     }
   ]
 }

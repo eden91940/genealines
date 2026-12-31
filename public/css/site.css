@@ -250,7 +250,7 @@ body.mode-map #ctl-chart,body:not(.mode-map) #everything{display:none}
 .vc-um{position:absolute;box-sizing:border-box;width:max-content;display:flex;gap:5px;align-items:flex-start;font-size:10.5px;font-weight:700;line-height:1.25;color:var(--union);cursor:pointer;text-shadow:0 0 3px var(--backdrop),0 0 3px var(--backdrop),0 0 3px var(--backdrop)}
 .vc-um .date{font-size:10.5px;white-space:nowrap}
 .vc-um > span{min-width:0;overflow-wrap:normal;hyphens:none}
-.vc-um .flag{flex:none;width:15px;height:11px;margin-top:1px;border-radius:2px;background:var(--flag);box-shadow:0 0 0 1px rgba(24,33,43,.25)}
+.vc-um .flag{flex:none;width:15px;height:11px;margin-top:1px;border-radius:2px;background:var(--flag);background-size:cover;box-shadow:0 0 0 1px rgba(24,33,43,.25)}
 .lineage .vc-um:not(.h){opacity:.35}
 .vc-um:hover,.vc-node:hover + .vc-um{color:var(--ink)}
 .vc-um:hover > span{text-decoration:underline;text-underline-offset:2px}
@@ -311,7 +311,7 @@ body:not(.mode-couples) #sheet .centreOn-c{display:none}
 .date{font-family:var(--mono);font-size:.94em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #chart text.axe,#chart tspan.date{font-family:var(--mono);letter-spacing:-.02em}
 /* Countries and regions: flag badge, subtle code, origins bar */
-.badge{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--flag);box-shadow:0 0 0 1px rgba(24,33,43,.22);vertical-align:-1px;margin-right:5px;flex:none}
+.badge{display:inline-block;width:15px;height:10px;border-radius:2px;background:var(--flag);background-size:cover;box-shadow:0 0 0 1px rgba(24,33,43,.22);vertical-align:-1px;margin-right:5px;flex:none}
 .loc{display:block;font-size:12px;font-weight:400;color:var(--gentle);margin-top:1px}
 #chart tspan.code-country{font-family:var(--mono);font-size:9.5px;font-weight:700;fill:var(--gentle);letter-spacing:.04em}
 .code-country{font-family:var(--mono);font-size:.85em;font-weight:700;letter-spacing:.04em;opacity:.8}

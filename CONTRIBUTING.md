@@ -82,9 +82,12 @@ Stories have the source `Story made up for this example`. Invented records start
 - Not a register you use for your own family: it would say where you come from.
 - No getting around a CAPTCHA, an anti-robot page or terms of use, and no bulk requests to find links.
 
+**Every example tree leads to the others.** At least one couple belongs to two trees, and each person of the couple opens the tree of the other: Grace Hayes and Simon Valmont join Chicago and Lyon.
+Choose people who are easy to find, such as a brother or sister of the tree's author. A new example tree gets its bridge at the same time (`otherTree` and `meta.otherTrees`, see [DATA.md](DATA.md)), so that a visitor can go from any tree to any other.
+
 A person who appears in two trees (`otherTree`) has the same stories, journey, details and sources in both. Every new text is translated into every language (`node tools/translations.mjs --to-translate fr <tree>`).
 
-Then run `python tools/check.py` on each tree you changed, `npm test`, and `npm run conventions`, which checks the links, their wording and the shared people.
+Then run `python tools/check.py` on each tree you changed, `npm test`, and `npm run conventions`, which checks the links, their wording, the shared people and the bridges.
 
 ## Adding a language
 

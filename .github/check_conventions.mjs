@@ -43,10 +43,11 @@ for (const f of files.filter(f => /^\.github\/workflows\/.+\.ya?ml$/.test(f))) {
 }
 
 // Example trees: links to real registers that say they are examples, for everyone who has died; the same profile when a person is in two trees
-const EXAMPLE = ' (real record linked as an example, unrelated to this invented family)', seen = new Map();
+const EXAMPLE = ' (real record linked as an example, unrelated to this invented family)', seen = new Map(), bridges = new Map();
 for (const f of files.filter(f => /^public\/trees\/[^/]+\/family-[^/]+\.json$/.test(f))) {
   const tree = JSON.parse(read(f));
   if (!tree.meta?.fictional) continue;
+  bridges.set(f.split('/')[2], tree.people.map(p => p.otherTree).filter(Boolean));
   const links = o => !o || typeof o !== 'object' ? [] : [...(typeof o.url === 'string' ? [o] : []), ...Object.values(o).flatMap(links)];
   for (const l of links([tree.people, tree.unions])) {
     if (!l.url.startsWith('https://')) say(f, `${l.url}: https links only`);
@@ -59,6 +60,11 @@ for (const f of files.filter(f => /^public\/trees\/[^/]+\/family-[^/]+\.json$/.t
     seen.set(p.id, { f, record });
   }
 }
+
+// From one example tree, all the others can be reached
+const reached = new Set([...bridges.keys()].slice(0, 1));
+for (const t of reached) for (const o of bridges.get(t) || []) reached.add(o);
+for (const t of bridges.keys()) if (!reached.has(t)) say(`public/trees/${t}`, 'no bridge to the other example trees ("otherTree")');
 
 for (const e of errors) console.log(`ERROR ${e}`);
 console.log(`=> ${files.length} files, ${errors.length} convention(s) broken.${errors.length ? ' See CONTRIBUTING.md.' : ''}`);

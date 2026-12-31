@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.1.1 (2026-12-31)
+
+- Places in the United States show the American flag, with its stripes, instead of a blue and red dot. Every country mark is now a small rectangular flag.
+- Chart: a person who is also in another tree keeps their name and the button to that tree, even at the edge of the screen.
+- Example trees: the American tree is joined to the others by a couple, Grace Hayes and Simon Valmont. All the example trees can now be reached from one another.
+
 ## 2.1.0 (2026-12-30)
 
 - Occupations: a button on the chart and on the map lists the occupations of the tree, by number, by field, or handed down from parent to child. Choosing one lights up its people and leads to their profiles.

@@ -51,7 +51,7 @@ const COUNTRIES = {
   MC: { name: tr('Monaco'), flag: 'linear-gradient(#ce1126 50%,#fff 0)', c: '#a84a5e' },
   RU: { name: tr('Russia'), flag: 'linear-gradient(#fff 33.4%,#0039a6 0 66.6%,#d52b1e 0)', c: '#4a6fa5' },
   DZ: { name: tr('Algeria'), flag: 'linear-gradient(90deg,#006233 50%,#fff 0)', c: '#4d7c5a' },
-  US: { name: tr('United States'), flag: 'linear-gradient(90deg,#3c3b6e 45%,#b22234 0)', c: '#4f5d8a' },
+  US: { name: tr('United States'), flag: `url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 16%22%3E%3Cpath fill=%22%23fff%22 d=%22M0 0h24v16H0z%22/%3E%3Cpath stroke=%22%23b22234%22 stroke-width=%222.3%22 d=%22M0 1.14h24M0 5.71h24M0 10.29h24M0 14.86h24%22/%3E%3Cpath fill=%22%233c3b6e%22 d=%22M0 0h10.6v9.14H0z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M1.2 1.3h.9v.9h-.9zM3.6 1.3h.9v.9h-.9zM6 1.3h.9v.9h-.9zM8.4 1.3h.9v.9h-.9zM1.2 3.7h.9v.9h-.9zM3.6 3.7h.9v.9h-.9zM6 3.7h.9v.9h-.9zM8.4 3.7h.9v.9h-.9zM1.2 6.1h.9v.9h-.9zM3.6 6.1h.9v.9h-.9zM6 6.1h.9v.9h-.9zM8.4 6.1h.9v.9h-.9z%22/%3E%3C/svg%3E')`, c: '#4f5d8a' },
   CH: { name: tr('Switzerland'), flag: `url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22-16 -16 32 32%22%3E%3Cpath fill=%22%23da291c%22 d=%22M-60-40H60v80H-60z%22/%3E%3Cpath fill=%22%23fff%22 d=%22M-3-10h6v7h7v6h-7v7h-6v-7h-7v-6h7z%22/%3E%3C/svg%3E') center/cover`, c: '#b5473c' },
   GB: { flag: 'linear-gradient(90deg,#012169 33.4%,#fff 0 66.6%,#c8102e 0)', c: '#46588f' },
   IE: { flag: 'linear-gradient(90deg,#169b62 33.4%,#fff 0 66.6%,#ff883e 0)', c: '#3f8463' },
@@ -503,6 +503,8 @@ function labels(t) {
     if (s.direction < 0) cands.sort((c, d) => (d.a === 'end') - (c.a === 'end'));
     // Unfolded siblings: their "Collapse" button must always be there; more places, beyond the line and a little above or below
     if (pil && unfoldedIds.has(s.id)) for (const e of [10, U * t.k * 0.62 + 12]) for (const b of [-10, -24, 6, -40, 16, 30]) cands.push({ x: x + e, y: y + b, a: 'start' }, { x: x - e - w, y: y + b, a: 'end' });
+    // A crossing at the edge of the screen: under or above its node, shifted to stay in view
+    if (corr) { const x0 = Math.max(6, Math.min(x - w / 2, W2 - 6 - w)); for (const y0 of [y + 9, y - 12 - h, y + 20]) cands.push({ x: x0, y: y0, a: x0 < x - w / 2 ? 'end' : 'start' }); }
     for (const c of cands) { const r = { x: c.x, y: c.y, w, h }; if (free(r)) { R.push(r); out.push({ type: 'lab', s, r, a: c.a, l1, l2, pil, corr, dt }); break; } }
     if (out.at(-1)?.type === 'lab' && out.at(-1).s === s) break; }
   }

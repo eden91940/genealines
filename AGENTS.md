@@ -87,6 +87,7 @@ The trees marked `"fictional": true` are the demo. **Read "Example trees" in `CO
 - Fill in all the example trees equally, not only the one you are looking at.
 - Everyone who has died links to a real digitised register that fits their place and years. You opened it, and its title ends with
   `(real record linked as an example, unrelated to this invented family)`.
+- Every example tree is joined to another by a couple present in both (`otherTree`), so that visitors can go from tree to tree.
 - Copy nothing from these registers. Ask the user to get past a CAPTCHA, or choose another archive.
 - Translate every new text, then run `check.py`, `npm test` and `npm run conventions`.
 
