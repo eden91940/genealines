@@ -10,7 +10,7 @@ You can put it online for free, open to invited guests only. **[Ideas and pull r
 
 **[Try the live demo](https://genealines.pages.dev/)** · four invented families, no sign-up
 
-| Chart: the metro map | Couples: the classic tree |
+| Lines: the metro map | Couples: the classic tree |
 |---|---|
 | [![A family drawn as metro lines, with one person's page open](screenshots/chart.webp)](https://genealines.pages.dev/valmont-keller/tree?lang=en#chart/person/valmont-lucien-1922) | [![Ancestors, spouses, brothers and sisters, generation by generation](screenshots/couples.webp)](https://genealines.pages.dev/valmont-keller/tree?lang=en#couples/person/valmont-camille) |
 | **Map** | **Home page** |
@@ -18,10 +18,10 @@ You can put it online for free, open to invited guests only. **[Ideas and pull r
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/eden91940/genealines)
 
-- **Chart**, the metro map: the lines of descent through time, crossing at each marriage.
+- **Lines**, the metro map: the lines of descent through time, crossing at each marriage.
 - **Couples**, the classic tree: ancestors, spouses, brothers and sisters, generation by generation.
 - **Map**: where people lived, and their moves from place to place.
-- **Occupations**, on the chart and the map: how many farmers, weavers or teachers, who they were, and the trades handed down from parent to child.
+- **Occupations**, in Lines and on the map: how many farmers, weavers or teachers, who they were, and the trades handed down from parent to child.
 - **A page per person**: photos, stories, dated facts, sources, and how they are related to *you* ("your great-grandfather"). Parents, spouses and children are one click away.
 - **Slideshow** for the TV at family gatherings, guided tour, search by name, place or year.
 - **Private by default**: nobody opens a tree until the admin invites them. [How invitations work](#invitations-who-can-see-what)

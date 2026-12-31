@@ -21,7 +21,7 @@ const I = {
 };
 // Name, address, what it shows, how to read it, button, signs
 const VIEWS = {
-  chart: { name: tr('Chart'), h: '#chart', what: tr('The whole family at a glance'), read: tr('One colour per family, you at the bottom.'), openIt: tr('Open Chart'),
+  chart: { name: tr('Lines'), h: '#chart', what: tr('The whole family at a glance'), read: tr('One colour per family, you at the bottom.'), openIt: tr('Open Lines'),
     signs: [['f', tr('woman')], ['h', tr('man')], ['t', tr('brothers and sisters')], ['e', tr('estimated year')], ['q', tr('to be checked'), '?']] },
   couples: { name: tr('Couples'), h: '#couples', what: tr('Who is whose child'), read: tr('Parents above, children below.'), openIt: tr('Open Couples'),
     signs: [['f', tr('woman')], ['h', tr('man')], ['p', tr('people to show'), '+12'], ['q', tr('to be checked'), '?']] },

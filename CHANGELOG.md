@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.1.2 (2026-12-31)
+
+- The metro map view is now called "Lines" in English and "Linee" in Italian, instead of "Chart" and "Schema". It stays "Plan" in French and German.
+- Addresses do not change (`#chart/…`): links already sent still work.
+
 ## 2.1.1 (2026-12-31)
 
 - Places in the United States show the American flag, with its stripes, instead of a blue and red dot. Every country mark is now a small rectangular flag.

@@ -70,7 +70,7 @@ export function createTradesView(site) {
     const og = tabList('trade', { folk: tr('People'), line: tr('From parent to child') }, { folk: t.n, line: t.line.length });
     const onChart = t.people.some(x => site.onChart(x.p.id));
     const foot = () => `<nav class="views2" aria-label="${tr('See this occupation in another view')}"><span>${tr('See in')}</span>${['chart', 'map'].map(v =>
-      `<button type="button" data-view="${v}"${v === 'chart' && !onChart ? ` disabled title="${tr('Nobody on the chart')}"` : ''}>${viewIcon(v)}${v === site.view() ? tr('Reframe') : viewNames[v]}</button>`).join('')}</nav>`;
+      `<button type="button" data-view="${v}"${v === 'chart' && !onChart ? ` disabled title="${tr('Nobody to show in Lines')}"` : ''}>${viewIcon(v)}${v === site.view() ? tr('Reframe') : viewNames[v]}</button>`).join('')}</nav>`;
     site.highlight(idsOf(t));
     site.openSheet(og.pan('folk', `<ol class="facts">${t.people.map(row).join('')}</ol>`)
       + og.pan('line', line && `<p class="t-intro">${tr('{0} generations in a row in this occupation.', t.line.length)}</p><ol class="t-line">${line}</ol>`), { headEl: `${headEl}${og.tabs}</div>`, foot, kindOf: 'trade' });

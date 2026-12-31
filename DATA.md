@@ -51,7 +51,7 @@ All names, places and records below are invented.
 | `language` | Language of the facts and stories: `en` (default), `fr`, `it` or `de`. Visitors who read another language get the [translations](#translations) |
 | `root` | id of the person the tree starts from, usually someone of the youngest generation |
 | `hideLiving` | `true` or absent: facts about living people are hidden on the site (but still in the file). `false`: they are shown |
-| `country` | Optional, `FR` by default: two-letter code of the family's home country. The chart shows a country code only for places elsewhere |
+| `country` | Optional, `FR` by default: two-letter code of the family's home country. Lines shows a country code only for places elsewhere |
 | `contact`, `contactName` | Your email address and first name, for the "write to…" links. **Every visitor can read them.** Leave out to remove the links |
 | `families` | The main families: colour `#rrggbb` and a short description. Others get an automatic colour. `"subtle": true`: no label on the map view |
 | `unclesAunts`, `partners` | Optional ids to offer as well under "Who are you?" |

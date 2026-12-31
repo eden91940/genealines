@@ -891,7 +891,7 @@ function personProfile(p, evs, c) {
       ${!privateOpts && u.separation ? `<p class="f-line"><span>${tr('Separation:')} </span>${esc(u.separation.note || tr('yes'))}</p>` : ''}
       ${!privateOpts && u.note ? `<p class="f-line">${esc(u.note)}</p>` : ''}
       ${enf.length ? `<small class="role">${trN(enf.length, '{0} child', '{0} children', enf.length)}</small><div class="chips">${enf.map(chip).join('')}</div>` : ''}</section>`; }).join('');
-  const pSiblings = fr.length ? `<section><h3 class="h3-act"><span>${siblingsLabel(fr)}</span>${S.has(id) && hiddenOnes(id).length ? `<button class="link-union" id="b-sibs">${unfoldedIds.has(id) ? tr('collapse on the chart') : tr('expand on the chart')}</button>` : ''}</h3><div class="chips">${fr.map(chip).join('')}</div></section>` : '';
+  const pSiblings = fr.length ? `<section><h3 class="h3-act"><span>${siblingsLabel(fr)}</span>${S.has(id) && hiddenOnes(id).length ? `<button class="link-union" id="b-sibs">${unfoldedIds.has(id) ? tr('collapse in Lines') : tr('expand in Lines')}</button>` : ''}</h3><div class="chips">${fr.map(chip).join('')}</div></section>` : '';
   const path = id === anchor && informal ? '' : kinshipHtml(id);
   const pFamily = (path ? `<section><h3>${informal ? tr('Your relationship') : tr('Relationship')}</h3>${path}</section>` : '') + pUnions + pSiblings;
   // Sources: records of each fact, documents, sources of the stories (without duplicates)
@@ -944,7 +944,7 @@ function openPerson(id, zoomBy = true) {
   const c = color(fam(p)), livingOne = isHidden(p);
   const evs = eventsOf(id);
   const onChart = S.has(id) || FR.has(id) || !!chartHost(id);
-  const available = { chart: onChart ? '' : tr('Not on the chart: this person is neither an ancestor nor an ancestor\'s brother or sister'), couples: '', map: evs.length ? '' : (livingOne ? tr('Living person: no place published') : tr('No known place')) };
+  const available = { chart: onChart ? '' : tr('Not shown in Lines: this person is neither an ancestor nor an ancestor\'s brother or sister'), couples: '', map: evs.length ? '' : (livingOne ? tr('Living person: no place published') : tr('No known place')) };
   const f = personProfile(p, evs, c);
   openSheet(f.body, { headEl: f.headEl, foot: () => followHtml(id) + otherViews(available, writeHtml('p', id, name(p), KINSHIP.firstName(id))), kindOf: 'person' });
   sheet.querySelectorAll('a[data-id]').forEach(a => a.onclick = (e) => { e.preventDefault(); openPerson(a.dataset.id); });
@@ -1356,7 +1356,7 @@ function openUnion(uid) {
   const cs = u.partners.map(x => P.get(x)).filter(Boolean), livingOne = cs.some(isHidden), m = u.marriage || {};
   const wed = !!(u.marriage || u.divorce) || !(u.unmarried || u.separation), what = wed ? tr('Marriage') : tr('Union');
   const enf = (u.children || []).map(x => P.get(x)).filter(Boolean);
-  const available = { chart: cs.some(x => S.has(x.id)) ? '' : tr('Neither spouse is on the chart'), couples: '',
+  const available = { chart: cs.some(x => S.has(x.id)) ? '' : tr('Neither spouse is shown in Lines'), couples: '',
     map: !livingOne && (geo(m.place) || cs.some(x => birthPlace(x.id))) ? '' : tr('No known place for this marriage') };
   const placeLink = l => geo(l) ? `<a class="link-place" href="#" data-place="${l}" title="${tr('See {0} on the map', esc(PLACE(l)))}">${esc(PLACE(l))}</a>` : esc(PLACE(l));
   // Age at marriage, from two full dates (otherwise nothing: no invented age)
@@ -1591,7 +1591,7 @@ function openPlace(l) {
   sheetId = null; currentSel = { t: 'l', id: l }; noteDown();
 }
 let viewMode = 'chart', focusCouples = null;
-const VIEW_NAMES = { chart: tr('Chart'), couples: tr('Couples'), map: tr('Map') };
+const VIEW_NAMES = { chart: tr('Lines'), couples: tr('Couples'), map: tr('Map') };
 function refreshViews() {
   // Profiles with a header: their buttons depend on the view just opened
   if (profileFoot && sheet.classList.contains('profile')) { const h = profileFoot(); sheet.querySelectorAll('.foot').forEach(el => el.innerHTML = h); wireViews(); }
@@ -2585,7 +2585,7 @@ function headerInfo() {
     return a.n ? [`${plural(a.n, 'ancestor', 'ancestors')}${who}`, `${tr('over {0}', plural(a.generations, 'generation', 'generations'))}${a.from ? tr(', since {0}', a.from) : ''}`] : [`${tr('No known ancestor')}${who}`, ''];
   }
   const d = oldest(st.map(x => x.p));
-  return [trN(st.length, '{0} person on the chart', '{0} people on the chart', st.length), `${trN(new Set(st.map(x => x.f)).size, '{0} family', '{0} families', new Set(st.map(x => x.f)).size)}${d ? tr(', since {0}', yearPhrase(d)) : ''}`];
+  return [trN(st.length, '{0} person shown', '{0} people shown', st.length), `${trN(new Set(st.map(x => x.f)).size, '{0} family', '{0} families', new Set(st.map(x => x.f)).size)}${d ? tr(', since {0}', yearPhrase(d)) : ''}`];
 }
 let waitingInfo = null;
 function refreshInfo() {
@@ -2594,7 +2594,7 @@ function refreshInfo() {
 }
 refreshInfo();
 // --- Bar of the chart ---
-document.getElementById('mini').insertAdjacentHTML('beforebegin', zoomBar('ctl-chart', tr('Chart zoom'), tr('Bring the last opened profile back to the middle (or click an empty area)'), tr('See the whole chart (or double-click an empty area, which also closes the profile)')));
+document.getElementById('mini').insertAdjacentHTML('beforebegin', zoomBar('ctl-chart', tr('Zoom of the lines'), tr('Bring the last opened profile back to the middle (or click an empty area)'), tr('See all the lines (or double-click an empty area, which also closes the profile)')));
 document.querySelectorAll('#ctl-chart [data-a="startId"], #ctl-chart [data-a="unfold"]').forEach(b => b.remove());
 const ctlP = document.getElementById('ctl-chart');
 const openSiblings = () => st.every(s => hiddenOnes(s.id).every(x => FR.has(x)));
