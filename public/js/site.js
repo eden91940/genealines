@@ -21,7 +21,8 @@ import { openViewer, photosOf, unionPhotos, placeThumb } from './photos.js';
 import { wheelStep, renderPage } from './zoom.js';
 import { createTour } from './tour.js';
 import { upperFirst } from './trades.js';
-import { ALL, createTradesView } from './trades-view.js';
+import { ALL } from './trades-view.js';
+import { createStatsView } from './stats-view.js';
 const D = await loadTree();
 const CORR = createInterchange(D);
 document.title = D.meta?.title || document.title;
@@ -592,7 +593,7 @@ function frameTo(listEl, duration = 650, kMax = 4) {
 }
 
 // --- Family view (large tree -> small) ---
-// focusTrade: focusSet holds the people of an occupation (js/trades-view.js)
+// focusTrade: focusSet holds the people of an occupation or of another figure (js/trades-view.js, js/stats-view.js)
 let focusFam = null, focusSet = null, focusTrade = false;
 // Highlights a branch on the chart (its stations, the allied families leading to it, its children) and dims the rest
 function highlightBranch(f) {
@@ -629,8 +630,9 @@ function highlightPerson(id) {
 function clearBranch() {
   focusFam = null; focusSet = null; focusTrade = false; dim(null);
 }
-// People of an occupation, wherever they are in the tree (null: nobody)
+// People of an occupation or of another figure, wherever they are in the tree (null: nobody). Couples: the tree lights up nobody; Lines will, if it is opened next
 function highlightTrade(ids) {
+  if (viewMode === 'couples') afterPanelC?.();
   if (ids) { focusFam = null; focusSet = ids; focusTrade = true; dim(ids); } else clearBranch();
   labels(d3.zoomTransform(svg.node()));
 }
@@ -709,8 +711,9 @@ let sheetId = null;
 // selBefore: the last selection closed, to recentre the chart on it
 let selBefore = null, currentSel = null, restoring = false, waitingNote = null, noteReplaces = false;
 // English addresses; the French ones from before 1.3.0 (#plan/personne/…, #carte) are still understood
-const SEL_TYPES = { p: 'person', f: 'family', u: 'marriage', l: 'place', o: 'occupation' }, SEL_CODE = { ...Object.fromEntries(Object.entries(SEL_TYPES).map(([k, v]) => [v, k])), personne: 'p', famille: 'f', mariage: 'u', lieu: 'l' };
+const SEL_TYPES = { p: 'person', f: 'family', u: 'marriage', l: 'place', o: 'occupation', x: 'stats' }, SEL_CODE = { ...Object.fromEntries(Object.entries(SEL_TYPES).map(([k, v]) => [v, k])), personne: 'p', famille: 'f', mariage: 'u', lieu: 'l' };
 const VIEW_OF = { chart: 'chart', couples: 'couples', map: 'map', plan: 'chart', carte: 'map' };
+const isFigure = s => s?.t === 'o' || s?.t === 'x';
 const currentState = () => ({ v: viewMode, s: currentSel, ...(viewMode === 'couples' ? stateC() : {}) });
 const address = e => '#' + [e.v, ...(e.s ? [SEL_TYPES[e.s.t], encodeURIComponent(e.s.id)] : [])].join('/');
 function readAddress(h) {
@@ -726,13 +729,14 @@ function noteDown(swapIn = false) {
   if (swapIn) noteReplaces = true;
   if (waitingNote) return;
   waitingNote = setTimeout(() => { waitingNote = null; const repl = noteReplaces; noteReplaces = false;
-    const e = currentState(); if (JSON.stringify(e) === JSON.stringify(history.state)) return;
-    history[repl ? 'replaceState' : 'pushState'](e, '', address(e)); }, 0);
+    // b: the selection of the step before, for the arrow of js/stats-view.js
+    const e = currentState(), { b, ...now } = history.state || {}; if (JSON.stringify(e) === JSON.stringify(now)) return;
+    history[repl ? 'replaceState' : 'pushState']({ ...e, b: repl ? b : now.s }, '', address(e)); }, 0);
 }
 function restoreView(e) {
   restoring = true; clearTimeout(waitingNote); waitingNote = null; noteReplaces = false; clearTimeout(deselectOthers);
   try {
-    const s = e.s, exists = s && (s.t === 'p' ? P.has(s.id) : s.t === 'u' ? UNIONS.has(s.id) : s.t === 'l' ? !!D.places[s.id] : s.t === 'o' ? e.v !== 'couples' && TRADES.exists(s.id) : st.some(x => x.f === s.id));
+    const s = e.s, exists = s && (s.t === 'p' ? P.has(s.id) : s.t === 'u' ? UNIONS.has(s.id) : s.t === 'l' ? !!D.places[s.id] : s.t === 'o' ? TRADES.exists(s.id) : s.t === 'x' ? true : st.some(x => x.f === s.id));
     // Step of the Couples view: the tree takes back the centre it had (an address alone does not say it: default centre)
     const tree = e.v === 'couples' && P.has(e.c);
     if (!exists) { closeSheet(); closeFamily(); if (e.v !== viewMode) switchTo(e.v); if (tree) restoreViewC(e); else defaultView(); }
@@ -743,7 +747,8 @@ function restoreView(e) {
       if (s.t === 'p') { if (tree) openPerson(s.id, false); else if (viewMode === 'couples') openC(s.id); else openPerson(s.id); }
       else if (s.t === 'f') openFamily(s.id);
       else if (s.t === 'u') openUnion(s.id);
-      else if (s.t === 'o') TRADES.open(s.id);
+      else if (s.t === 'o') TRADES.open(s.id, true);
+      else if (s.t === 'x') STATS.open(s.id);
       else openPlace(s.id);
     }
   } finally { restoring = false; refreshInfo(); }
@@ -935,7 +940,7 @@ function aimCouple(ga) {
 }
 function openPerson(id, zoomBy = true) {
   const p = P.get(id); if (!p) return;
-  if (currentSel?.t === 'o' && currentSel.id !== ALL) TRADES.comesFrom(id, currentSel.id);
+  if (isFigure(currentSel)) STATS.comesFrom(id, currentSel);
   sheetId = id; currentSel = { t: 'p', id }; noteDown();
   // On the chart, selecting a folded brother or sister unfolds their siblings to show them
   if (viewMode === 'chart' && zoomBy) { const h = chartHost(id); if (h && !unfoldedIds.has(h)) { unfoldedIds.add(h); computeSiblings(); } }
@@ -949,7 +954,7 @@ function openPerson(id, zoomBy = true) {
   openSheet(f.body, { headEl: f.headEl, foot: () => followHtml(id) + otherViews(available, writeHtml('p', id, name(p), KINSHIP.firstName(id))), kindOf: 'person' });
   sheet.querySelectorAll('a[data-id]').forEach(a => a.onclick = (e) => { e.preventDefault(); openPerson(a.dataset.id); });
   CORR.wire(sheet, p);
-  TRADES.wireProfile(id);
+  STATS.wireProfile(id);
   wireUnionPhotos();
   sheet.querySelectorAll('[data-photo]').forEach(b => b.onclick = () => openViewer(photosOf(p), +b.dataset.photo, photoTexts(p)));
   const bf = document.getElementById('b-sibs'); if (bf) bf.onclick = () => { if (viewMode !== 'chart') switchTo('chart'); toggleSiblings(id); };
@@ -1076,7 +1081,7 @@ function wireHandle() {
   };
   h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
 }
-function closeSheet() { leaveLI(); if (viewMode === 'couples' && (sheetId || unionId)) afterPanelC?.(); if (currentSel && !'lo'.includes(currentSel.t)) selBefore = currentSel; currentSel = null; noteDown(); sheet.classList.remove('big'); sheetId = null; unionId = null; document.body.classList.remove('sel-own'); sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sheet-open'); d3.selectAll('#chart .station .pt').attr('fill', d => d.id === PIVOT ? '#18212b' : '#fff'); labels(d3.zoomTransform(svg.node()));
+function closeSheet() { leaveLI(); if (viewMode === 'couples' && (sheetId || unionId || isFigure(currentSel))) afterPanelC?.(); if (currentSel && !'lox'.includes(currentSel.t)) selBefore = currentSel; currentSel = null; noteDown(); sheet.classList.remove('big'); sheetId = null; unionId = null; document.body.classList.remove('sel-own'); sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sheet-open'); d3.selectAll('#chart .station .pt').attr('fill', d => d.id === PIVOT ? '#18212b' : '#fff'); labels(d3.zoomTransform(svg.node()));
   // Closing means deselecting: no more highlighted branch, the header goes back to the overview, the map to the network
   clearTimeout(deselectOthers); if (focusFam || focusSet) clearBranch(); if (mapMode && map) renderMap();
   tour?.offer(); }
@@ -1643,23 +1648,23 @@ function applySelection(v, before) {
   const u = unionId && UNIONS.get(unionId);
   if (v === 'couples') {
     const target = sheetId || (u && ([...u.partners, ...(u.children || [])].includes(focusCouples) ? focusCouples : u.partners.find(x => P.has(x)))) || focusCouples || anchor;
-    renderCouples(target);
+    renderCouples(target); if (STATS.union()) siblingsC(STATS.union());
   } else if (v === 'chart') {
     if (sheetId) {
       const h = chartHost(sheetId); if (h && !unfoldedIds.has(h)) { unfoldedIds.add(h); computeSiblings(); }
       openPerson(sheetId);
     } else if (u) { const ga = u.partners.map(x => S.get(x)).filter(Boolean); if (ga.length) aimCouple(ga); }
     else if (focusTrade) frameTrade();
-    else if (before === 'couples' && focusCouples && focusCouples !== anchor && focusCouples !== root) openPerson(focusCouples);
+    else if (before === 'couples' && !isFigure(currentSel) && focusCouples && focusCouples !== anchor && focusCouples !== root) openPerson(focusCouples);
     labels(d3.zoomTransform(svg.node()));
   } else if (v === 'map') {
-    if (!sheetId && !u && before === 'couples' && focusCouples && focusCouples !== anchor && focusCouples !== root) openPerson(focusCouples, false);
+    if (!sheetId && !u && before === 'couples' && !isFigure(currentSel) && focusCouples && focusCouples !== anchor && focusCouples !== root) openPerson(focusCouples, false);
     initMap(); setTimeout(() => { map.invalidateSize(); renderMap(); }, 0);
   }
   refreshViews();
 }
 function switchTo(v) {
-  if ((LI.active && v !== 'map') || (v === 'couples' && currentSel?.t === 'o')) closeSheet();
+  if (LI.active && v !== 'map') closeSheet();
   const before = viewMode; viewMode = v;
   if (v !== 'chart' && zoomTarget) { const c = zoomTarget; svg.interrupt(); svg.call(zoom.transform, c); }
   mapMode = v === 'map';
@@ -1906,7 +1911,7 @@ function meState(toolbar, startTitle) {
 // A click selects (profile + highlighted lineage); a double-click or "Centre the tree here" changes the centre.
 // On the left, each row carries its generation (Baby boomers, X, Y, Z…): a click brings the tree there.
 // Under the node of a couple: date, place, flag, which open the marriage like the node.
-let renderCouples, openC, selectionC, selectionUC, afterPanelC, refreshMeC, stateC, restoreViewC, startC;
+let renderCouples, openC, selectionC, selectionUC, siblingsC, afterPanelC, refreshMeC, stateC, restoreViewC, startC;
 {
 const zoneC = document.getElementById('couples');
 zoneC.innerHTML = `<div class="vc-view"><div class="vc-world"><svg class="vc-links" aria-hidden="true"></svg><div class="vc-tiles"></div></div><div class="vc-folk" role="group" aria-label="${tr('Generations')}"></div></div>
@@ -2410,15 +2415,31 @@ selectionC = id => {
   else { sel = id; drawPath(); }
   // The profile has just opened: on a phone it covers the bottom, the four generations are reframed above it
   const open = document.body.classList.contains('sheet-open') || sheet.classList.contains('open');
-  if (phone() && !sheetWas) setTimeout(() => frameTo(fourOf(id)), 30); else setTimeout(() => visible(id), 30);
+  if (phone() && !sheetWas) setTimeout(() => frameTo(fourOf(id)), 30); else if (performance.now() - frameA > 300) setTimeout(() => visible(id), 30);   // not while the tree is being framed
   sheetWas = true;
   return open;
 };
 // The profile closes: no more highlighted lineage; the tree stays where it is
 afterPanelC = () => {
   if (!LC) return;
-  sel = selU = null; sheetWas = false; drawPath(); clearBranch();
+  sel = selU = siblingsU = null; sheetWas = false; drawPath(); clearBranch();
 };
+// A group of siblings chosen in the figures (js/stats-view.js): the tree goes to one of the parents, framed on the couple and all their children
+let siblingsU = null;
+siblingsC = uid => {
+  const cs = UNIONS.get(uid).partners.filter(x => P.has(x)), id = cs.find(x => unionParents.has(x) && centrable(x)) || usefulCentre(cs[0]);
+  if (!LC || centre !== id) { opened.clear(); centre = focusCouples = id; openYoung(); }
+  sel = null; selU = siblingsU = uid; build(); reframeC();
+};
+// What the tree shows by default: the chosen group of siblings, otherwise four generations around the chosen person
+function reframeC() {
+  const l = selU && selU === siblingsU && LC.links.find(x => x.u.id === selU && x.kids.length); if (!l) return frameTo(fourOf(chosen()));
+  // The first names stay readable: if the children are too many for the screen, those around their parents
+  frameA = performance.now();
+  const b = box([...l.by, ...l.kids]), z = zone(), k = Math.max(fitted(b), Math.min(READABLE / G.fBottom, KMAX())), half = z.w / 2 / k;
+  const x = b.w * k > z.w + 1 ? Math.min(b.x + b.w - half, Math.max(b.x + half, middleX(l))) : b.x + b.w / 2;
+  goTo(zoomC.transform, d3.zoomIdentity.translate(z.x + z.w / 2 - k * x, z.y + z.h / 2 - k * (b.y + b.h / 2)).scale(k));
+}
 // Double-click on a tile: recognised by time and spot, not by element. The first click opens the profile,
 // the tree slides and its tiles are recreated: the second click often lands on another tile, or in an empty area.
 // Likewise in an empty area (d.empty): the first click closes the profile and the tree is reframed.
@@ -2475,7 +2496,7 @@ ctl.addEventListener('click', e => {
   const a = b.dataset.a;
   if (a === 'more') goTo(zoomC.scaleBy, 1.4);
   else if (a === 'less') goTo(zoomC.scaleBy, 1 / 1.4);
-  else if (a === 'recentre') frameTo(fourOf(chosen()));
+  else if (a === 'recentre') reframeC();
   else if (a === 'everything') frameTo(LC.nodes);
   else if (a === 'unfold') toggleAll();
   else if (a === 'siblingGroups') toggleAllSiblingsC();
@@ -2497,11 +2518,11 @@ new ResizeObserver(() => {
   toReframe ||= !LC || innerWidth !== windowBefore || performance.now() - frameA < 300; windowBefore = innerWidth;
   clearTimeout(waiting); waiting = setTimeout(() => {
     const reframe = toReframe; toReframe = false;
-    if (reframe) { build(); frameTo(fourOf(chosen())); return; }
+    if (reframe) { build(); reframeC(); return; }
     applyChange(); if (sheetId) visible(sheetId); else if (unionId) visibleUnion(unionId);
   }, 120);
 }).observe(zoneC);
-document.fonts?.ready.then(() => { if (viewMode === 'couples' && centre) { build(); frameTo(fourOf(chosen())); } });
+document.fonts?.ready.then(() => { if (viewMode === 'couples' && centre) { build(); reframeC(); } });
 // Keyboard: ↑ parents, ↓ children, ← → neighbours in the row, Enter centres the tree on the chosen person
 document.addEventListener('keydown', e => {
   if (viewMode !== 'couples' || !LC || e.altKey || e.ctrlKey || e.metaKey) return;
@@ -2590,7 +2611,7 @@ function headerInfo() {
 let waitingInfo = null;
 function refreshInfo() {
   clearTimeout(waitingInfo);
-  waitingInfo = setTimeout(() => { TRADES.refresh(); const z = document.getElementById('info'); if (!z) return; const [b, t] = headerInfo(), h = `<b>${esc(b)}</b>${t ? ` <span>${esc(t).replace(/, (?:since|depuis|dal|seit) .+$/, '<i>$&</i>')}</span>` : ''}`; if (z.innerHTML !== h) z.innerHTML = h; }, 0);
+  waitingInfo = setTimeout(() => { STATS.refresh(); const z = document.getElementById('info'); if (!z) return; const [b, t] = headerInfo(), h = `<b>${esc(b)}</b>${t ? ` <span>${esc(t).replace(/, (?:since|depuis|dal|seit) .+$/, '<i>$&</i>')}</span>` : ''}`; if (z.innerHTML !== h) z.innerHTML = h; }, 0);
 }
 refreshInfo();
 // --- Bar of the chart ---
@@ -2642,11 +2663,16 @@ ctlP.addEventListener('click', e => {
   else if (a === 'me') { closeSheet(); closeFamily(); focusCouples = anchor; selBefore = { t: 'p', id: anchor }; centreChart(anchor); }
 });
 refreshChartBar();
-// --- Occupations (js/trades-view.js) ---
-const TRADES = createTradesView({ D, P, YEARS, sheet, color, glyph, md, tabList, viewIcon, birthPlace, openSheet, openPerson, closeSheet, switchTo, marker: landmark1, viewNames: VIEW_NAMES, life: lifeOrLiving,
-  highlight: highlightTrade, frame: () => { if (viewMode === 'chart') frameTrade(); renderMap(); }, view: () => viewMode, anchor: () => anchor, ancestors: () => ancestorsOf(anchor, parentsOf),
-  onChart: id => S.has(id) || FR.has(id), reachWords: timelineWords, selection: () => currentSel?.t === 'o' && currentSel.id,
-  selected: key => { sheetId = null; currentSel = { t: 'o', id: key }; noteDown(); if (key === ALL) renderMap(); } });
+// --- Figures and occupations of the tree (js/stats-view.js, js/trades-view.js) ---
+const STATS = createStatsView({ D, P, YEARS, sheet, color, glyph, md, tabList, viewIcon, birthPlace, openSheet, closeSheet, marker: landmark1, viewNames: VIEW_NAMES, life: lifeOrLiving,
+  // Couples: the tree is centred on the person
+  openPerson: id => viewMode === 'couples' ? openC(id) : openPerson(id),
+  highlight: highlightTrade, redrawMap: renderMap, frame: union => { if (viewMode === 'chart') frameTrade(); else if (viewMode === 'couples' && union) siblingsC(union); renderMap(); },
+  view: () => viewMode, anchor: () => anchor, ancestors: () => ancestorsOf(anchor, parentsOf), onChart: id => S.has(id) || FR.has(id), reachWords: timelineWords,
+  selection: () => isFigure(currentSel) ? currentSel : null, previous: () => history.state?.b,
+  // swapIn: the step is completed, unless it is still waiting to be noted
+  selected: (t, id, swapIn = false) => { sheetId = null; currentSel = { t, id }; noteDown(swapIn && !waitingNote); } });
+const TRADES = STATS.trades;
 svg.call(zoom.transform, d3.zoomIdentity);
 // Starting frame: around the person chosen on the home page (their marker), otherwise the root
 placeMarker();

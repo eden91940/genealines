@@ -2,6 +2,15 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.2.0 (2026-12-31)
+
+- The Occupations button becomes **Stats**, with five subjects: ages, first names, occupations, families and travels. Each figure leads to the people behind it, for the whole family or for the ancestors only.
+- First names are counted together across languages (John, Jean, Giovanni), or as written if you prefer (`public/js/first-names.js`).
+- Stats is also in Couples. The tree does not move by itself there: choosing a group of siblings unfolds it, choosing a person centres the tree on them.
+- A round arrow, next to the cross, goes back one step, like the Back button of the browser. Every screen has its own address (`#chart/stats/ages`); addresses of occupations do not change.
+- Couples: with a profile open, the labels of the bar at the bottom shorten on medium screens, so that no button is hidden under the profile.
+- Nothing to change in your trees.
+
 ## 2.1.2 (2026-12-31)
 
 - The metro map view is now called "Lines" in English and "Linee" in Italian, instead of "Chart" and "Schema". It stays "Plan" in French and German.

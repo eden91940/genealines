@@ -280,11 +280,12 @@ body.mode-map #ctl-chart,body:not(.mode-map) #everything{display:none}
 .vc-ctl .sep{width:1px;height:24px;background:var(--stroke);margin:0 3px}
 .vc-ctl svg{flex:none}
 .vc-ctl [hidden]{display:none}
-@media (max-width:1100px){.vc-ctl .txt:not(.me-txt,.startId-txt,.trades-txt){display:none}}
+@media (max-width:1100px){.vc-ctl .txt:not(.me-txt,.startId-txt,.stats-txt){display:none}}
+@media (max-width:1480px){body.sheet-open #couples .vc-ctl .txt:not(.me-txt,.startId-txt,.stats-txt){display:none}}
 /* The same bar on the chart; with a profile open, the labels give way to the mini-map */
 #ctl-chart{position:fixed;z-index:4;--band:0px;--accent:#1f6e7a}
 @media (min-width:761px) and (max-width:940px){body.sheet-open #mini{bottom:108px}}
-@media (max-width:1320px){body.sheet-open #ctl-chart .txt:not(.me-txt,.startId-txt,.trades-txt){display:none}}
+@media (max-width:1320px){body.sheet-open #ctl-chart .txt:not(.me-txt,.startId-txt,.stats-txt){display:none}}
 /* Profile: button to change the centre of the tree */
 /* "Centre the tree on…": round icon left of the cross, same size, accent colour stroke */
 #sheet .centreOn-c{float:right;margin-right:6px;border:0;background:var(--backdrop);border-radius:999px;width:32px;height:32px;padding:0;display:grid;place-items:center;color:var(--accent,#1f6e7a);cursor:pointer;transition:background-color .15s,color .15s}
@@ -293,10 +294,10 @@ body:not(.mode-couples) #sheet .centreOn-c{display:none}
 @media (max-width:760px){
   #couples{--band:54px}
   .vc-folk button{padding:5px 4px 5px 6px}.vc-folk b{font-size:11px}
-  .vc-ctl{left:calc(50% + var(--band) / 2);transform:translateX(-50%);padding:3px}
-  .vc-ctl button{min-width:clamp(33px,9.6vw,42px);height:42px;padding:0}
-  /* Couples with the chosen person's button: eight buttons, a little narrower */
-  #couples .vc-ctl:has([data-a=me]:not([hidden])) button{min-width:clamp(29px,8.6vw,42px)}
+  .vc-ctl{left:calc(50% + var(--band) / 2);transform:translateX(-50%);padding:3px;gap:0}
+  .vc-ctl button{min-width:clamp(28px,9vw,42px);height:42px;padding:0}
+  /* Couples with the chosen person's button: nine buttons, a little narrower */
+  #couples .vc-ctl:has([data-a=me]:not([hidden])) button{min-width:clamp(25px,8vw,42px)}
   .vc-ctl .sep{margin:0 1px}
   .vc-ctl .txt.txt.txt{display:none}
   #mini{bottom:76px}
@@ -344,11 +345,11 @@ body:not(.mode-couples) #sheet .centreOn-c{display:none}
 /* Head of the timeline: "Your ancestors / Your family", the question, the known places. Classes set by fitHeader depending on the room */
 .timeline-headEl{display:flex;align-items:center;gap:14px;margin-bottom:8px;white-space:nowrap;overflow:hidden}
 .o-choice{display:flex;flex:none;padding:2px;border-radius:999px;background:#dce0dc}
-.timeline .o-choice button{position:relative;height:28px;padding:0 10px;border-radius:999px;color:#4f5963;font:800 12.5px Overpass,sans-serif;white-space:nowrap}
-.timeline .o-choice button:hover:not(:disabled){color:var(--ink)}
-.timeline .o-choice button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
-.timeline .o-choice button:focus-visible{outline-offset:-2px}
-.timeline .o-choice button:disabled{opacity:.5;cursor:default}
+.o-choice button{position:relative;height:28px;padding:0 10px;border:0;border-radius:999px;background:none;color:#4f5963;font:800 12.5px Overpass,sans-serif;white-space:nowrap;cursor:pointer}
+.o-choice button:hover:not(:disabled){color:var(--ink)}
+.o-choice button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.o-choice button:focus-visible{outline-offset:-2px}
+.o-choice button:disabled{opacity:.5;cursor:default}
 .o-choice .date{font-weight:400}
 .o-q{margin:0;font-size:15px;line-height:20px;font-weight:800}
 .o-q span{font-weight:400;font-size:13px}.o-q i{font-style:normal}
@@ -369,7 +370,7 @@ body.mode-map #origins:not([hidden]){display:block}
   /* Everything is in the bar: countries, percentage and regions, depending on the room (fitCells) */
   .o-detail,.line .o-choice .date{display:none}
   .timeline-headEl{justify-content:center;gap:10px;margin-bottom:6px;overflow:visible}
-  .timeline .o-choice button::before{content:"";position:absolute;inset:-8px 0}
+  .o-choice button::before{content:"";position:absolute;inset:-8px 0}
   .o-q{font-size:13px}
   .line .o-q{letter-spacing:-.01em}
   .tight{gap:7px}.tight .o-q{font-size:12px;letter-spacing:-.02em}

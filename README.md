@@ -21,7 +21,7 @@ You can put it online for free, open to invited guests only. **[Ideas and pull r
 - **Lines**, the metro map: the lines of descent through time, crossing at each marriage.
 - **Couples**, the classic tree: ancestors, spouses, brothers and sisters, generation by generation.
 - **Map**: where people lived, and their moves from place to place.
-- **Occupations**, in Lines and on the map: how many farmers, weavers or teachers, who they were, and the trades handed down from parent to child.
+- **Stats**, in the three views: ages, first names, occupations, families and travels. Who lived longest, which names and trades were handed down, how far people moved, and who is behind each figure.
 - **A page per person**: photos, stories, dated facts, sources, and how they are related to *you* ("your great-grandfather"). Parents, spouses and children are one click away.
 - **Slideshow** for the TV at family gatherings, guided tour, search by name, place or year.
 - **Private by default**: nobody opens a tree until the admin invites them. [How invitations work](#invitations-who-can-see-what)

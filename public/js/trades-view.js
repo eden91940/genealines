@@ -1,5 +1,5 @@
-// The occupations of the tree (Chart and Map): a panel lists them, choosing one lights up its people. Counts and names: js/trades.js.
-// createTradesView(site): site gives what this module borrows from js/site.js. The Couples view has no button: there, an occupation opens on the chart.
+// The occupations of the tree, one of the subjects of js/stats-view.js: a panel lists them, choosing one lights up its people (Lines and Map). Counts and names: js/trades.js.
+// createTradesView(site): site gives what this module borrows from js/site.js and js/stats-view.js (choice.reach: whose occupations; back: the arrow).
 import { tr, trN } from './language.js';
 import { esc, fam, name } from './text.js';
 import { noAccent } from './search.js';
@@ -15,9 +15,8 @@ export const ALL = 'all';   // id of the whole list in the address: #chart/occup
 
 export function createTradesView(site) {
   const { D, P, YEARS, sheet, color, glyph, md, marker, tabList, viewIcon, viewNames } = site;
-  // Reach: the whole family, or the ancestors of the chosen person (same words as the timeline of the map)
-  let reach = 'family', from = null; const kept = new Map();
-  const count = (r = reach) => { const k = r === 'family' ? r : site.anchor(); if (!kept.has(k)) kept.set(k, census(D, r === 'family' ? null : site.ancestors(), YEARS)); return kept.get(k); };
+  const { choice } = site, kept = new Map();
+  const count = (r = choice.reach) => { const k = r === 'family' ? r : site.anchor(); if (!kept.has(k)) kept.set(k, census(D, r === 'family' ? null : site.ancestors(), YEARS)); return kept.get(k); };
   const find = key => count().trades.find(t => t.key === key) || count('family').trades.find(t => t.key === key);
   const idsOf = t => new Set(t.people.map(x => x.p.id));
   const dot = (p, size, full) => glyph(p.sex, color(fam(p)), size, full);
@@ -35,16 +34,15 @@ export function createTradesView(site) {
     const handed = lines.map(t => { const ps = t.line.map(id => P.get(id));
       return `<li><button type="button" class="t-handed" data-trade="${esc(t.key)}" data-line><span class="t-beads" aria-hidden="true">${ps.map(p => dot(p, 13, true)).join('<i></i>')}</span><b>${tile(t)}, ${trN(ps.length, '{0} generation', '{0} generations', ps.length)}</b><span>${tr('From {0} to {1}', esc(name(ps[0])), esc(name(ps.at(-1))))}</span></button></li>`; }).join('');
     const og = tabList('trades', { number: tr('By number'), field: tr('By field'), handed: tr('Handed down') }, { number: r.trades.length, field: r.groups.length, handed: lines.length });
-    const dated = r.trades.flatMap(t => [t.from, t.to]).filter(Boolean).sort((a, b) => a.year - b.year), words = site.reachWords(), nAnc = count('ancestors').ids.size;
-    const choice = (k, t, n) => `<button type="button" data-reach="${k}" aria-pressed="${reach === k}"${n ? '' : ' disabled'}>${t} ${md(n)}</button>`;
+    const dated = r.trades.flatMap(t => [t.from, t.to]).filter(Boolean).sort((a, b) => a.year - b.year);
     const title = trN(r.trades.length, '{0} occupation', '{0} occupations', r.trades.length);
-    const headEl = `<div class="ident-profile" style="--k:var(--ink)"><div class="f-rel"><div class="o-choice" role="group" aria-label="${tr('Whose occupations')}">${choice('ancestors', words.anc, nAnc)}${choice('family', words.fam, count('family').ids.size)}</div></div>
+    const headEl = `<div class="ident-profile" style="--k:var(--ink)"><div class="f-rel">${site.reachHtml()}</div>
       <div class="f-roomy"><div class="f-name"><h2>${title}</h2></div><div class="f-landmarks"><div class="f-rep2">${marker(tr('People'), md(r.ids.size), tr('with a known occupation, out of {0}', r.total))}${marker(tr('Period'), md(dated.length ? period({ from: dated[0], to: dated.at(-1) }) : ''), '')}</div></div></div>
       <div class="f-tight" aria-hidden="true"><b>${title}</b></div>${og.tabs}</div>`;
     site.highlight(null);
     site.openSheet(og.pan('number', byNumber) + og.pan('field', byField) + og.pan('handed', `<ol class="t-list">${handed}</ol>`), { headEl, kindOf: 'trades' });
-    site.selected(ALL);
-    sheet.querySelectorAll('[data-reach]').forEach(b => b.onclick = () => { reach = b.dataset.reach; openList(); sheet.querySelector(`[data-reach="${reach}"]`).focus(); });
+    site.selected('o', ALL); site.redrawMap(); site.back(tr('Stats'));
+    sheet.querySelectorAll('[data-reach]').forEach(b => b.onclick = () => { choice.reach = b.dataset.reach; openList(); sheet.querySelector(`[data-reach="${choice.reach}"]`)?.focus(); });
     sheet.querySelectorAll('[data-trade]').forEach(b => { const t = find(b.dataset.trade);
       b.onclick = () => { open(t.key); if ('line' in b.dataset) sheet.querySelector('[data-tab="line"]').click(); };
       // Hover: a preview on the chart, without moving anything
@@ -55,12 +53,11 @@ export function createTradesView(site) {
 
   function open(key) {
     const t = find(key); if (!t) return;
-    if (site.view() === 'couples') site.switchTo('chart');
     const men = t.people.filter(x => x.p.sex === 'M').length, who = [men && trN(men, '{0} man', '{0} men', men), t.women && trN(t.women, '{0} woman', '{0} women', t.women)].filter(Boolean).join(', ');
     const born = new Map(); for (const x of t.people) { const l = site.birthPlace(x.p.id); if (l) born.set(l, (born.get(l) || 0) + 1); }
     const top = [...born].sort((a, b) => b[1] - a[1]).slice(0, 3);
     const block = (title, xs) => `<div class="f-occupations t-words"><small>${title}</small><p>${xs.join(SEP)}</p></div>`;
-    const headEl = `<div class="ident-profile" style="--k:var(--ink)"><div class="f-rel"><button type="button" class="t-back" data-all>‹ ${tr('All occupations')}</button></div>
+    const headEl = `<div class="ident-profile" style="--k:var(--ink)"><div class="f-rel"></div>
       <div class="f-roomy"><div class="f-name"><h2>${tile(t)}</h2></div><div class="f-landmarks"><div class="f-rep2">${marker(tr('People'), md(t.n), who)}${marker(tr('Period'), md(period(t)), '')}</div>
         ${t.words.length > 1 ? block(tr('Words of the records'), t.words.slice(0, 6).map(esc)) : ''}
         ${t.n > 1 && top.length ? block(tr('Where were they born?'), top.map(([l, n]) => `${esc(D.places[l].name)} ${md(n)}`)) : ''}</div></div>
@@ -75,8 +72,7 @@ export function createTradesView(site) {
     site.openSheet(og.pan('folk', `<ol class="facts">${t.people.map(row).join('')}</ol>`)
       + og.pan('line', line && `<p class="t-intro">${tr('{0} generations in a row in this occupation.', t.line.length)}</p><ol class="t-line">${line}</ol>`), { headEl: `${headEl}${og.tabs}</div>`, foot, kindOf: 'trade' });
     sheet.querySelectorAll('a[data-id]').forEach(a => a.onclick = e => { e.preventDefault(); site.openPerson(a.dataset.id); });
-    sheet.querySelector('[data-all]').onclick = openList;
-    site.selected(t.key); site.frame();
+    site.selected('o', t.key); site.frame(); site.back(tr('All occupations'), { t: 'o', id: ALL });
   }
 
   // --- Profile of a person: each occupation leads to those who shared it ---
@@ -91,12 +87,7 @@ export function createTradesView(site) {
       return { yr: s.yr, html: t ? link(t, s.text) : esc(s.text) };
     });
   }
-  function wireProfile(id) {
-    sheet.querySelectorAll('.t-link').forEach(b => b.onclick = () => { reach = 'family'; open(b.dataset.trade); });
-    if (from?.id !== id) { from = null; return; }
-    const b = document.createElement('button'); b.type = 'button'; b.className = 't-back'; b.textContent = `‹ ${find(from.key).name}`; b.onclick = () => open(from.key);
-    sheet.querySelector('.ident-profile').prepend(b);
-  }
+  const wireProfile = () => sheet.querySelectorAll('.t-link').forEach(b => b.onclick = () => { choice.reach = 'family'; open(b.dataset.trade); });
 
   // Search: the start of a word of the name, or of the words of the records
   function search(v) {
@@ -104,18 +95,9 @@ export function createTradesView(site) {
     return count('family').trades.filter(t => { const xs = noAccent([tradeName(t), tradeName(t, true), ...t.words].join(' ')).split(/[^\p{L}]+/u); return words.every(w => xs.some(x => x.startsWith(w))); }).slice(0, 3);
   }
 
-  // Ways in: at the end of the bar of the chart, and on the map. None if the tree gives no occupation.
-  const buttons = [];
-  if (count('family').trades.length) for (const [parent, id] of [[document.getElementById('ctl-chart'), ''], [document.body, 'trades-map']]) {
-    const b = document.createElement('button'); b.type = 'button'; b.id = id; if (!id) b.removeAttribute('id'); b.title = tr('The occupations of the family'); b.setAttribute('aria-label', b.title);
-    b.innerHTML = `${ICON(17)}<span class="txt trades-txt">${tr('Occupations')}</span>`;
-    b.onclick = () => { if (site.selection() === ALL) site.closeSheet(); else openList(); };
-    if (!id) parent.insertAdjacentHTML('beforeend', '<span class="sep"></span>'); parent.append(b); buttons.push(b);
-  }
   return {
-    open: key => key === ALL ? openList() : (reach = 'family', open(key)), exists: key => key === ALL ? buttons.length > 0 : !!find(key), find, stages, wireProfile, search, icon: ICON,
-    // The person opened from an occupation: their profile offers the way back
-    comesFrom: (id, key) => { from = { id, key }; },
-    refresh: () => buttons.forEach(b => b.classList.toggle('on', !!site.selection())),
+    // same: whose occupations stays as chosen (back to a step); otherwise an occupation opens for the whole family
+    open: (key, same) => { if (key === ALL) return openList(); if (!same) choice.reach = 'family'; open(key); },
+    exists: key => key === ALL || !!find(key), count, find, stages, wireProfile, search, icon: ICON,
   };
 }
