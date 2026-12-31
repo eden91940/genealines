@@ -168,7 +168,7 @@ The site shows a "?" when a note contains one of these exact phrases, so use the
 
 The interface is translated already. Your own text (stories, notes, occupations) is shown as written until you translate it, which is optional.
 
-`public/trees/<tree>/translations/<language>.json` contains `{ "original text": "translation" }`. Start with `{}` for each language offered except the tree's own.
+`public/trees/<tree>/translations/<language>.json` contains `{ "original text": "translation" }`. Start with `{}` for each language offered except the tree's own. For an occupation, `"Weaver": "Tejedor|Tejedora"` gives the word for a man, then for a woman.
 
 ```
 node tools/translations.mjs                                what is left, per tree and language

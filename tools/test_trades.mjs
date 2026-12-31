@@ -55,3 +55,7 @@ test('every occupation of the trees counts, and as many in translation', () => {
       assert.deepEqual(of(translateData(structuredClone(D), dict, l)), before, `${a}, ${l}`); }
   }
 });
+test('an occupation with two translations: a man, a woman', () => {
+  const people = ['M', 'F', undefined].map((sex, i) => ({ id: 'p' + i, sex, occupation: 'Weaver' }));
+  assert.deepEqual(translateData({ people }, { Weaver: 'Tejedor|Tejedora' }, 'es').people.map(p => p.occupation), ['Tejedor', 'Tejedora', 'Tejedor']);
+});

@@ -36,5 +36,8 @@ export function translateData(D, dict, language) {
   if (language === sourceLanguage(D)) return D;
   // The words of the record stay at hand: the occupations are counted from them (js/trades.js)
   for (const p of D.people || []) if (p.occupation) p.occupationSource = p.occupation;
-  return walk(D, x => dict[x] ?? regular(x, language) ?? x);
+  walk(D, x => dict[x] ?? regular(x, language) ?? x);
+  // An occupation can have two translations, "Tejedor|Tejedora": a man, a woman (as in js/trades-list.js)
+  for (const p of D.people || []) if (dict[p.occupationSource]?.includes('|')) { const [him, her] = p.occupation.split('|'); p.occupation = p.sex === 'F' ? her : him; }
+  return D;
 }

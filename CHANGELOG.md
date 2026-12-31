@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.4.1 (2026-12-31)
+
+- The four example trees are now translated into **Spanish**: stories, notes, occupations and sources.
+- Language menu: Spanish comes between French and Italian.
+- Translations of a tree: an occupation can have one word for a man and one for a woman, `"Weaver": "Tejedor|Tejedora"` (see `DATA.md`).
+- Nothing to change in your trees.
+
 ## 2.4.0 (2026-12-31)
 
 - The interface is now in **Spanish** too, with the words used in Spain: every label, the kinship phrases, the occupations, dates ("28 de diciembre de 1918"), help and guided tour.

@@ -8,9 +8,9 @@ const bands = (cs, standing) => cs.map((c, i) => standing ? `<path fill="${c}" d
 export const LANGUAGES = {
   en: { name: 'English', flagOf: '<path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.3" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="5.4" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3.2" d="M12 0v16M0 8h24"/>' },
   fr: { name: 'Français', flagOf: bands(['#002654', '#fff', '#ce1126'], true) },
+  es: { name: 'Español', flagOf: '<path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/>' },
   it: { name: 'Italiano', flagOf: bands(['#009246', '#fff', '#ce2b37'], true) },
   de: { name: 'Deutsch', flagOf: bands(['#000', '#d00', '#ffce00']) },
-  es: { name: 'Español', flagOf: '<path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/>' },
 };
 export const isKnown = l => typeof l === 'string' && Object.hasOwn(LANGUAGES, l);
 export const KEY = 'genealines.language';
