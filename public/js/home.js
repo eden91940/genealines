@@ -58,7 +58,7 @@ function drawMap() {
   const ls = placesOf(STORIES[i].p); layer.clearLayers(); map.invalidateSize({ pan: false });
   if (!ls.length) { map.setView([46, 6], 5, { animate: false }); return; }
   // The places stay in the part of the map that the story does not cover, with room for the names on the right
-  const hg = narrow() ? [34, 66] : [b.right - z.left + 40, 90], bd = narrow() ? [84, Math.max(20, z.bottom - b.top + 16)] : [140, 50];
+  const hg = narrow() ? [34, 66] : [b.right - z.left + 40, 90], bd = narrow() ? [84, Math.max(20, z.bottom - b.top + 30)] : [140, 50];
   const free = [z.width - hg[0] - bd[0], z.height - hg[1] - bd[1]];
   if (free[1] < 24) { hg[1] = 60; bd[1] = Math.max(20, z.height - 84); }
   map.fitBounds(ls.map(LL), { paddingTopLeft: hg, paddingBottomRight: bd, maxZoom: 8, animate: false });
@@ -66,7 +66,7 @@ function drawMap() {
   // A name is shown only if it fits whole, without touching another name or another point
   const pts = ls.map(l => map.latLngToContainerPoint(LL(l))), taken = pts.map(q => ({ x: q.x - 9, y: q.y - 9, w: 18, h: 18 }));
   // … nor the story, nor the top line
-  for (const e of ['.block', '.headEl', '.osm']) { const o = $(e).getBoundingClientRect(); taken.push({ x: o.left - z.left, y: o.top - z.top, w: o.width, h: o.height }); }
+  for (const e of document.querySelectorAll('.block, .headEl, .others, .help, .osm')) { const o = e.getBoundingClientRect(); taken.push({ x: o.left - z.left, y: o.top - z.top, w: o.width, h: o.height }); }
   ls.forEach((l, n) => {
     const q = pts[n], w = D.places[l].name.length * 7.6 + 8, h = 18;
     const place = [[13, -9], [-13 - w, -9], [-w / 2, -30], [-w / 2, 12]].find(([dx, dy]) => { const x = q.x + dx, y = q.y + dy;
@@ -90,10 +90,25 @@ function showStory(n) {
     <button type="button" class="nextPart" data-next-part aria-expanded="false">${tr('Read more')}</button>`;
   measure();
 }
-// "Read more" only if the text is really cut off
+// "Read more" only if the text is really cut off.
+// Phone: as many lines as the height allows (limit of .block in home.css), LINES at most;
+// one more if the story ends there, as it takes less room than the button.
+const LINES = 9;
 function measure() {
   const t = $('#storyBox .text'); if (!t) return;
-  if (!document.body.classList.contains('unfolded')) $('#storyBox .nextPart').hidden = t.scrollHeight <= t.clientHeight + 2;
+  if (!document.body.classList.contains('unfolded')) {
+    const more = $('#storyBox .nextPart'), block = $('.block'), cut = () => t.scrollHeight > t.clientHeight + 2;
+    t.style.webkitLineClamp = block.style.maxHeight = '';
+    if (narrow()) {
+      const line = parseFloat(getComputedStyle(t).lineHeight);
+      t.style.webkitLineClamp = 'none'; more.hidden = true;
+      if (cut() || t.scrollHeight > (LINES + 1) * line + 2) {
+        more.hidden = false;                                   // the button takes its room, the text fills the rest
+        if (t.clientHeight < line) block.style.maxHeight = 'calc(100% - 84px)';   // long title on a small phone: a little less map, but some text
+        t.style.webkitLineClamp = Math.max(1, Math.min(LINES, Math.floor((t.clientHeight + 1) / line)));
+      }
+    } else more.hidden = !cut();
+  }
   drawMap();
 }
 

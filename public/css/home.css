@@ -91,9 +91,11 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}svg{flex:none}[hidden]{displ
   /* Required notice (OpenStreetMap licence): in the bottom right corner of the visible map, above the story */
   .osm{right:16px;bottom:calc(var(--story,50%) + 10px);font-size:10.5px;text-shadow:0 0 6px var(--night)}
   .block{left:16px;right:14px;width:auto;top:auto;bottom:8px;max-height:calc(100% - clamp(84px,30%,200px));justify-content:flex-end;gap:0}
+  /* Folded story: a little more map kept; home.js fills the room left, 9 lines at most (3 without it) */
+  body:not(.unfolded) .block{max-height:calc(100% - max(84px,min(45%,130px),min(30%,200px)))}
   #storyBox h1{font-size:26px;line-height:1.06;padding-right:92px;min-height:34px;display:flex;align-items:center}
   .nav{position:absolute;right:0;top:-4px;gap:6px}.nav button{width:42px;height:42px}
-  .who-r{font-size:14.5px;margin-top:6px}
+  .who-r{font-size:14.5px;margin-top:6px}#storyBox h1,.who-r{flex:none}   /* only the text gives way */
   .text{font-size:15.5px;line-height:1.4;margin-top:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
   .unfolded .text{display:block}
   .band{padding:12px 16px calc(14px + env(safe-area-inset-bottom))}.band h2{font-size:25px}
@@ -110,9 +112,8 @@ h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}svg{flex:none}[hidden]{displ
 /* Low windows (phone on its side, small height): tighter story */
 @media (min-width:761px) and (max-height:680px){.block{top:66px;bottom:14px;gap:12px}#storyBox h1{font-size:32px}.who-r{margin-top:8px;font-size:15px}.text{font-size:16px;margin-top:8px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4}.unfolded .text{display:block}.headEl{top:14px}}
 @media (min-width:761px) and (max-height:520px){.block{top:42px;bottom:6px;gap:0;width:min(540px,50vw)}.headEl{top:4px}#title{font-size:18px}#count{display:none}.slideshow{height:36px}#storyBox h1{font-size:22px;padding-right:100px}.nav{position:absolute;right:0;top:0}.who-r{padding-right:96px}.nav button{width:40px;height:40px}.text{-webkit-line-clamp:2;font-size:14.5px}.band{padding-block:8px}.band h2{font-size:22px}.firstName{height:36px}.question{row-gap:4px}.tour{height:36px}.chosen{row-gap:4px}.enter{display:flex;align-items:center;gap:16px}.enter-headEl{margin:0}.enter h3{font-size:16px}.to{flex:1}.to a{height:44px}.to small{display:none}}
-@media (max-width:760px) and (max-height:640px){.text{-webkit-line-clamp:2}}
-/* Very small phone: one line of story, the rest behind "Read more", to keep the map visible */
-@media (max-width:760px) and (max-height:600px){#storyBox h1{font-size:20px;min-height:35px}.nav{top:-6px}.nav button{width:40px;height:40px}.who-r{font-size:13.5px;margin-top:2px}.text{-webkit-line-clamp:1;font-size:14.5px;margin-top:2px}.nextPart{height:28px;font-size:14px}.band{padding-top:8px}}
+/* Very small phone: tighter story, to keep the map visible */
+@media (max-width:760px) and (max-height:600px){#storyBox h1{font-size:20px;min-height:35px}.nav{top:-6px}.nav button{width:40px;height:40px}.who-r{font-size:13.5px;margin-top:2px}.text{font-size:14.5px;margin-top:2px}.nextPart{height:28px;font-size:14px}.band{padding-top:8px}}
 /* Small phone on its side: the question and its three cards on a single line */
 @media (min-width:560px) and (max-width:760px) and (max-height:520px){.chosen{row-gap:4px}.chosen .links{flex-direction:row;gap:14px}.enter{display:flex;align-items:center;gap:14px}.enter-headEl{margin:0}.enter h3{font-size:15px}.to{flex:1}.to a{grid-template-columns:auto 1fr auto;gap:0 8px;height:44px;padding:0 10px}.to span,.to svg:last-child{grid-area:auto}}
 @media (min-width:560px) and (max-width:620px) and (max-height:520px){.to a{grid-template-columns:auto 1fr}.to svg:last-child{display:none}}

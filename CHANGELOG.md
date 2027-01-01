@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.6.1 (2027-01-01)
+
+- Home page on a phone: a story now fills the height of the screen, up to 9 lines instead of 1 to 3, so "Read more" appears only for long stories or small screens. A two-line title is no longer squeezed by the text.
+- Small map of the home page: place names no longer cover "Help" and "Other trees".
+- Nothing to change in your trees.
+
 ## 2.6.0 (2026-12-31)
 
 - **Email alert for an access request**: the subject and the text now give the first name and surname of the person asking, and the tree they want, instead of "someone".
