@@ -1,8 +1,11 @@
-// Layout of the "Couples" view: who is shown, on which row, in which place. Module without dependencies,
+// Layout of the "Couples" view: who is shown, on which row, in which place. Depends only on cohorts.js,
 // shared by the site and by tools/test_layout.mjs (node).
 //
 // g = row (0 = centre, negative = ancestors), s = position across, in cells.
 // One link = one union: parents in row g, children shown in row g + 1.
+//
+// Rows by year of birth: children born a generation later than the others of their row go down to the row of their time, with a longer line
+// (lateChildren, js/cohorts.js): the drawing is made once by rank of descent, then again with these children lower.
 //
 // Pedigree collapse (cousins married: same ancestors by two paths): a branch is drawn only once.
 // - Ancestors: the shared couple is placed in the middle, above the brothers and sisters whose parents they are.
@@ -22,6 +25,8 @@
 // - So are the other partners of an ancestor (a parent's new partner), on the side away from the one the tree descends from.
 // - branches() chooses those that "All siblings" opens by itself (the cousins, nephews and nieces of recent generations).
 
+import { lateChildren } from './cohorts.js';
+
 const GAP = 1.25, SIBLING_GAP = 1.5, EDGE_GAP = 1.15, DESC_DEPTH = 2, BETWEEN = 4, EPS = 1e-6;
 
 // Line (line option: [centre, …, person of "Who are you?"], the path of js/kinship.js): all the people between the two.
@@ -31,8 +36,8 @@ const GAP = 1.25, SIBLING_GAP = 1.5, EDGE_GAP = 1.15, DESC_DEPTH = 2, BETWEEN = 
 // - If the tree of the centre cannot turn towards that edge (marriages between relatives), its shared branches are no longer joined (cross-references);
 //   if that is not enough, the line is drawn alone ("aloneF").
 
-// D: data; byAge(a, b): order of the children
-export function createLayout(D, byAge) {
+// D: data; byAge(a, b): order of the children; yearOf(id): { y, sure } or null, for the rows (without it, they follow the rank of descent alone)
+export function createLayout(D, byAge, yearOf = null) {
   const P = new Map(D.people.map(p => [p.id, p])), unionParents = new Map(), unionsOf = new Map();
   for (const u of D.unions) {
     for (const e of u.children || []) if (P.has(e)) unionParents.set(e, u);
@@ -77,22 +82,39 @@ export function createLayout(D, byAge) {
     return { ids, step, unions, i0, remaining: i0 < step.length };
   }
 
+  // The drawing by rank of descent, then with the late children on the row of their time, if it stays readable: otherwise, those that allow it
+  function layOut(c, options = {}) {
+    const L = drawTree(c, options); if (!yearOf) return L;
+    // Who stays just below their parents: the centre, what it descends from (and its partners, when they are relatives), and the children from whom the line goes up
+    const above = new Set([c, ...partnersOf(c)].flatMap(x => [x, ...ancestorsOf(x)]));
+    (L.line || []).forEach((x, i, t) => { if (unionParents.get(x)?.partners.includes(t[i + 1])) above.add(x); });
+    const down = lateChildren(L, yearOf, l => l.kids.some(k => above.has(k.id)));
+    if (!down.size) return L;
+    const people = M => M.nodes.map(n => n.id).sort().join(), all = people(L), crossed = L.nodes.filter(n => n.crossRef).length;
+    const trial = d => { const M = drawTree(c, { ...options, down: d }); return people(M) === all && !M.aloneF === !L.aloneF && M.nodes.filter(n => n.crossRef).length <= crossed && readable(M.nodes, M.links) ? M : null; };
+    let best = trial(down); if (best) return best;
+    const kept = new Map();
+    for (const [u, d] of down) { kept.set(u, d); const M = trial(kept); if (M) best = M; else kept.delete(u); }
+    return best || L;
+  }
+
   // Beyond the default depth, an open branch ("a:id" ancestors, "d:id" descendants) goes on
   // alreadyThere: the branch of c alone (its descendants), beside a tree where these people are already shown
-  function layOut(c, options = {}, alreadyThere = null) {
-    const { opened = new Set(), allUnfolded = false, siblingGroups = false, line = null, lane: V = null, junction = null } = options;
+  function drawTree(c, options = {}, alreadyThere = null) {
+    const { opened = new Set(), allUnfolded = false, siblingGroups = false, line = null, lane: V = null, junction = null, down = new Map() } = options;
+    const below = (u, g) => g + 1 + (down.get(u) || 0); // row of the children of u, whose parents are on row g
     if (line) {
-      const without = { opened, allUnfolded, siblingGroups };
-      if (line[0] !== c || line.length < 2) return layOut(c, without);
+      const without = { opened, allUnfolded, siblingGroups, down };
+      if (line[0] !== c || line.length < 2) return drawTree(c, without);
       // The whole path is already there: nothing to change, except the siblings at the junction if they are missing
-      const lane = drawLane(line), L = layOut(c, without);
+      const lane = drawLane(line), L = drawTree(c, without);
       if (linkedOne(L, line)) {
         const us = new Set(lane.step.flatMap((t, i) => t === 'b' && lane.step[i - 1] === 'h' ? [lane.unions[i - 1], lane.unions[i]] : []));
         const complete = M => [...us].every(u => unionChildren(u).every(e => M.nodes.some(n => n.id === e)));
         if (complete(L)) return { ...L, line };
-        const M = layOut(c, { ...without, junction: us }); return { ...(complete(M) && linkedOne(M, line) && readable(M.nodes, M.links) ? M : L), line };
+        const M = drawTree(c, { ...without, junction: us }); return { ...(complete(M) && linkedOne(M, line) && readable(M.nodes, M.links) ? M : L), line };
       }
-      for (const trial of ['joined', 'separatedF', 'aloneF']) { const aloneF = trial === 'aloneF', M = layOut(c, { ...without, lane: { ...lane, aloneF, separatedF: trial === 'separatedF' } }); if (aloneF || (M.ok && linkedOne(M, line))) return { ...M, line, aloneF }; }
+      for (const trial of ['joined', 'separatedF', 'aloneF']) { const aloneF = trial === 'aloneF', M = drawTree(c, { ...without, lane: { ...lane, aloneF, separatedF: trial === 'separatedF' } }); if (aloneF || (M.ok && linkedOne(M, line))) return { ...M, line, aloneF }; }
     }
     const exitLine = V && V.remaining ? V.i0 : -1; // rank, in the line, of the person from whom the rest leaves to the right
     const toExit = id => exitLine >= 0 && V.step[0] !== 'h' && V.ids.indexOf(id) <= exitLine ? V.unions[V.ids.indexOf(id)] : null;
@@ -175,7 +197,7 @@ export function createLayout(D, byAge) {
       const row = new Map();
       for (let moved = true, t = 0; moved && t < 50; t++) { moved = false;
         const lay = (id, g) => { if (g > (row.get(id) ?? -1)) { row.set(id, g); moved = true; } };
-        for (const [id, ch] of paths) lay(id, ch.length === 2 ? 0 : row.get(ch.at(-2)) + 1);
+        for (const [id, ch] of paths) lay(id, ch.length === 2 ? 0 : below(unionParents.get(id), row.get(ch.at(-2))));
         for (const { a, b } of listEl) { const g = Math.max(row.get(a), row.get(b)); lay(a, g); lay(b, g); }
       }
       // Shared partner: tile shared by two brothers or sisters, neighbours among their siblings (first husband or wife → partner, and second)
@@ -317,9 +339,9 @@ export function createLayout(D, byAge) {
       const fresh = (id, g, s) => { const there = nodes.some(n => n.id === id), n = add(id, g, s); n.line = true; if (there) n.copy = true; return n; };
       // At the junction, where the line goes down again: the other brothers and sisters, between the two who carry it.
       // More than BETWEEN, and the line ends with this descent: after it, on the right, so as not to stretch it off the screen
-      const siblings = l => { for (const e of unionChildren(l.u).sort(byAge)) if (!ids.includes(e) && !nodes.some(x => x.id === e)) {
+      const siblings = l => { const g = l.kids[0]?.g ?? below(l.u, l.by[0].g), end = () => Math.max(...Array.from({ length: g - l.by[0].g }, (_, k) => endPart(g - k))); for (const e of unionChildren(l.u).sort(byAge)) if (!ids.includes(e) && !nodes.some(x => x.id === e)) {
         const ms = mates(e, x => !ids.includes(x) && !nodes.some(n => n.id === x)), k = nodes.length;
-        const m = fresh(e, l.by[0].g + 1, Math.max(endPart(l.by[0].g + 1) + (ms.length ? GAP + 1 : EDGE_GAP), l.by.reduce((t, p) => t + p.s, 0) / l.by.length)); m.moreD = 1; l.kids.push(m);
+        const m = fresh(e, g, Math.max(end() + (ms.length ? GAP + 1 : EDGE_GAP), l.by.reduce((t, p) => t + p.s, 0) / l.by.length)); m.moreD = 1; l.kids.push(m);
         beside(m, ms); for (const n of nodes.slice(k)) n.line = n.siblings = true; } };
       let n = nodes.findLast(x => x.id === ids[i]);
       while (i < step.length) {
@@ -345,7 +367,7 @@ export function createLayout(D, byAge) {
           if (junction && l !== cameFrom) siblings(l);
           // The whole descent in one block: each under their parents, the partners in turn right and left
           const ns = [], ls = []; let s = 0, side = 1, topY = null;
-          for (let r = g + 1; step[i] === 'b'; r++) {
+          for (let r = below(u, g); step[i] === 'b'; r = below(unions[i], r)) {
             const m = { id: ids[++i], g: r, s }; ns.push(m); if (topY) topY.kids.push(m);
             if (step[i] !== 'b') break;
             const y = other(unions[i], m.id), e = y && { id: y, g: r, s: s + side }; if (e) ns.push(e);
@@ -367,7 +389,7 @@ export function createLayout(D, byAge) {
     function arrange(ids, g, side) {
       let before = EDGE_GAP;
       return ids.map(id => {
-        const opens = opened.has('d:' + id), ms = opens ? [] : mates(id, x => !shown.has(x) && !nodes.some(n => n.id === x)), wide = opens || ms.length > 0, b = opens ? layOut(id, { opened, allUnfolded }, new Set([...shown, ...nodes.map(n => n.id)])) : { nodes: [{ id, g: 0, s: 0, moreD: 1 }, ...ms.map(m => ({ id: m.id, g: 0, s: m.s }))], links: [] };
+        const opens = opened.has('d:' + id), ms = opens ? [] : mates(id, x => !shown.has(x) && !nodes.some(n => n.id === x)), wide = opens || ms.length > 0, b = opens ? drawTree(id, { opened, allUnfolded, down }, new Set([...shown, ...nodes.map(n => n.id)])) : { nodes: [{ id, g: 0, s: 0, moreD: 1 }, ...ms.map(m => ({ id: m.id, g: 0, s: m.s }))], links: [] };
         if (ms.length) b.links = ms.map((m, i) => ({ u: m.u, by: i ? [b.nodes[0], b.nodes[i + 1]] : [b.nodes[1], b.nodes[0]], kids: [] }));
         const here = extents(nodes, links), block = extents(b.nodes, b.links), gap = wide ? GAP : before; let s = -Infinity;
         for (const [r, [min, max]] of block) { const e = here.get(g + r); if (e) s = Math.max(s, (side > 0 ? e[1] - min : max - e[0]) + (r ? GAP : gap)); }

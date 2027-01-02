@@ -8,7 +8,12 @@ import assert from 'node:assert/strict';
 import { createLayout } from '../public/js/layout.js';
 import { CROSS_REFS, checkFamilies } from './specifics.mjs';
 import { createKinship } from '../public/js/kinship.js';
+import { cohortOf, medians } from '../public/js/cohorts.js';
+import { prepare } from '../public/js/living.js';
+import { estimateYears } from '../public/js/years.js';
 const year = id => +(id.match(/-(\d{4})$/)?.[1] || 9999), byAge = (a, b) => year(a) - year(b);
+// Years as the site gives them: read, estimated, otherwise that of the id for a living person
+const yearsOf = D => { const Y = estimateYears(D), P = new Map(D.people.map(p => [p.id, p])); return id => { const a = Y.get(id), y = a?.year ?? (+(id.match(/-(\d{4})$/)?.[1] || 0) || null); return y && { y, sure: a ? a.level !== 'estimated' : !!P.get(id)?.living }; }; };
 
 function verify(L, whereAt) {
   const ranks = Map.groupBy(L.nodes, n => n.g);
@@ -35,7 +40,7 @@ const link = (L, u) => L.links.filter(l => l.u.id === u);
 let n = 0; const layoutOf = {}, livingOf = {}, onlyTree = process.argv[2], [part, parts] = (process.argv[3] || '1/1').split('/').map(Number), trees = readdirSync('public/trees');
 assert(!onlyTree || trees.includes(onlyTree), `tree unknown : ${onlyTree}`);
 for (const a of trees) {
-  const D = JSON.parse(readFileSync(`public/trees/${a}/family-${a}.json`, 'utf8')), A = layoutOf[a] = createLayout(D, byAge);
+  const D = prepare(JSON.parse(readFileSync(`public/trees/${a}/family-${a}.json`, 'utf8'))), A = layoutOf[a] = createLayout(D, byAge, yearsOf(D));
   if ((onlyTree && a !== onlyTree) || part > 1) continue;
   // Couples of relatives: single tiles, each linked to their own parents as soon as these are shown
   const parents = D.unions.filter(u => u.partners.length === 2 && A.kinship(...u.partners));
@@ -121,12 +126,12 @@ console.log(`siblingGroups : ${JSON.stringify(count)}`);
 checkFamilies({ layoutOf, link });
 
 // Invented cases: "child: father mother" per line
-function tree(txt, living = false) {
+function tree(txt, living = false, years = null) {
   const unions = new Map(), pers = new Map();
   const pers1 = (id, sex) => { if (!pers.has(id)) pers.set(id, { id, sex, living }); else if (sex) pers.get(id).sex = sex; };
   for (const x of txt.trim().split('\n')) { const [e, ps] = x.trim().split(': '), [a, b] = ps.split(' '), k = `${a}-${b}`;
     pers1(a, 'M'); pers1(b, 'F'); pers1(e); if (!unions.has(k)) unions.set(k, { id: k, partners: [a, b], children: [] }); unions.get(k).children.push(e); }
-  return createLayout({ people: [...pers.values()], unions: [...unions.values()] }, () => 0);
+  return createLayout({ people: [...pers.values()], unions: [...unions.values()] }, () => 0, years);
 }
 const scenario = {
   // first cousins; the shared brothers and sisters are at the outer edges (father's father, mother's mother)
@@ -162,4 +167,20 @@ for (const living of [true, false]) {
   assert.deepEqual(duplicates(L), []); assert.equal(at.has('x') && at.has('y'), living);
   if (living) assert.deepEqual(['q', 'x', 'p', 'm', 'y', 'n'].sort((a, b) => at.get(a) - at.get(b)).join(''), 'qxpmyn');
 }
+// Rows by year of birth: "child: father mother" per line, years apart. x is a late child: closer to the row of the grandchildren than to that of the cousins
+{ const born = { X: 1940, Y: 1942, a: 1962, d: 1980, b: 1964, v: 1982, e: 1988, f: 1990, k: 1992, g: 2014, h: 2016, x: 2024, z: 2026 };
+  const txt = 'a: X Y\nd: X Y\ne: a b\nf: a b\nk: a b\ng: e w\nh: f t\nx: d v', years = id => born[id] ? { y: born[id], sure: true } : null;
+  const at = (A, c, o = { allUnfolded: true }) => { const L = A.layOut(c, o); verify(L, `late child, ${c}`); assert.deepEqual(duplicates(L), []); return [new Map(L.nodes.map(n => [n.id, n.g])), L]; };
+  const [before] = at(tree(txt), 'X'), [after, L] = at(tree(txt, false, years), 'X');
+  assert.equal(before.get('x'), before.get('e'), 'without years, the row is the rank of descent');
+  assert.equal(after.get('x'), after.get('g'), 'the late child is on the row of their own time'); assert.equal(after.get('e'), before.get('e'), 'the cousins do not move');
+  const m = medians(L.nodes, years); assert.equal(cohortOf(m.get(after.get('x')).y), cohortOf(2024), 'row of Generation Alpha');
+  // The same from a cousin, in an open branch of the parents' siblings, and on the line to "Who are you?"
+  const from = at(tree(txt, false, years), 'e', { siblingGroups: true, opened: new Set(['d:d']) })[0]; assert.equal(from.get('x'), from.get('g'), 'open branch');
+  const line = at(tree(txt, false, years), 'e', { line: ['e', 'a', 'X', 'd', 'x'] })[0]; assert.equal(line.get('x'), line.get('g'), 'line');
+  // No row of their time yet: it is created. Their own children follow. Brothers and sisters stay side by side, and a small gap moves nobody
+  born.g = born.h = 1999; assert.equal(at(tree('e: a b\nf: a b\na: X Y\nd: X Y\nk: a b\nx: d v', false, years), 'X')[0].get('x'), 3, 'row created');
+  born.x = 1975; born.d = 1950; assert.equal(at(tree(txt + '\nz: x u', false, years), 'X')[0].get('x'), 2, 'an early child stays');
+  born.g = born.h = 2014; born.x = 2012; born.d = 1980; born.z = 2040; const two = at(tree(txt + '\ny: d v\nz: x u', false, years), 'X')[0];
+  assert.equal(two.get('x'), two.get('y'), 'brothers and sisters together'); assert.equal(two.get('z'), two.get('x') + 1, 'their children follow'); }
 console.log(`=> ${n} layouts of the trees and ${Object.keys(scenario).length} invented cases: good.`);

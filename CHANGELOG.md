@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.8.1 (2027-01-02)
+
+- Couples view: each row carries the name of a generation, but people were placed by rank of descent alone. A child born in 2024 could therefore appear among "Generation Z".
+  Children born much later than the others of their row now go down to the row of their time, with a longer line; their own descendants follow them. Brothers and sisters always stay side by side, and the ancestors of the person in the centre, with their brothers and sisters, stay just above their child.
+- Nothing to change in your trees. Only years that are read or approximate move anyone: without a date of birth, a person stays on the row of their descent.
+
 ## 2.8.0 (2027-01-02)
 
 - Profile on a phone: a **long press anywhere on it** (about a third of a second) now lets you pull it up or down with your finger, to enlarge, reduce or close it. The handle at the top still works straight away.

@@ -12,6 +12,7 @@ import { counting, familiesTitle } from './families.js';
 import { createKinship, of as ofName, unionRole } from './kinship.js';
 import { ancestorsOf, elaborate, restart } from './spread.js';
 import { createLayout } from './layout.js';
+import { STARTS, cohortOf, medians as mediansBy } from './cohorts.js';
 import { pickLane } from './lanes.js';
 import { createLineage } from './lineage.js';
 import { noAccent, find, findAll } from './search.js';
@@ -1954,6 +1955,8 @@ const view = zoneC.querySelector('.vc-view'), world = zoneC.querySelector('.vc-w
 // Year to sort and name the generations: read or estimated (years.js), otherwise that of the id
 const yearOfId = id => +(id.match(/-(\d{4})$/)?.[1] || 0) || null;
 const year = id => YEARS.get(id)?.year ?? yearOfId(id);
+// For the rows: a year read first; failing that, estimated; a living person without a date counts by the year of their id
+const yearC = id => { const a = YEARS.get(id), y = a?.year ?? yearOfId(id); return y && { y, sure: a ? a.level !== 'estimated' : !!P.get(id).living }; };
 const byAge = (a, b) => (year(a) ?? 9999) - (year(b) ?? 9999);
 // Marriage shown under the node: never for a couple with a hidden member
 function unionInfo(u) {
@@ -1968,7 +1971,7 @@ function unionInfo(u) {
 const DOUBLE_MS = 450; let lastClick = null; // last click on a tile, to recognise a double-click
 const opened = new Set(); let allUnfolded = false, siblingGroups = false, centre = null, sel = null, LC = null, G = null, T = d3.zoomIdentity;
 let selU = null; // chosen marriage: its profile is open, the couple and their children are highlighted; never together with sel
-const { layOut: layOutC, branches: branchesC, unionParents, unionsOf, unionChildren, kinship: kinshipC, centrable } = createLayout(D, byAge);
+const { layOut: layOutC, branches: branchesC, unionParents, unionsOf, unionChildren, kinship: kinshipC, centrable } = createLayout(D, byAge, yearC);
 // The line between the person at the centre and that of "Who are you?" (the path of the profile) is always shown; when just visiting, no line
 const lineTo = id => me?.id === anchor && id !== anchor && KINSHIP.link(anchor, id)?.stages.map(e => e.id).reverse() || null;
 const layOut = id => layOutC(id, { opened, allUnfolded, siblingGroups, line: lineTo(id) });
@@ -2142,29 +2145,18 @@ function applyChange() {
   }
 }
 // Generation band: name of the cohort from the median year of birth of the row
-const COHORTS = [[2013, tr('Generation Alpha'), tr('Alpha'), tr('born since 2013')], [1997, tr('Generation Z'), tr('Gen Z'), tr('born 1997-2012')], [1981, tr('Generation Y'), tr('Gen Y'), tr('born 1981-1996')],
-  [1965, tr('Generation X'), tr('Gen X'), tr('born 1965-1980')], [1946, tr('Baby boomers'), tr('Boomers'), tr('born 1946-1964')], [1928, tr('Silent Generation'), tr('Silent'), tr('born 1928-1945')],
-  [1901, tr('Greatest Generation'), tr('Greatest Gen.'), tr('born 1901-1927')], [1883, tr('Lost Generation'), tr('Lost'), tr('born 1883-1900')]];
-// Median year of birth of each row: row → { y, is }
-function medians(nodes) {
-  const med = new Map();
-  for (const g of new Set(nodes.map(n => n.g))) {
-    const ids = nodes.filter(n => n.g === g).map(n => n.id);
-    // years read first; failing that, the estimated ones; a living person without a date counts by the year of their id
-    const readOnes = ids.map(id => YEARS.get(id)).filter(a => a && a.level !== 'estimated').map(a => a.year).concat(ids.filter(id => P.get(id).living && !YEARS.has(id)).map(yearOfId).filter(Boolean));
-    const ys = (readOnes.length ? readOnes : ids.map(id => YEARS.get(id)?.year).filter(Boolean)).sort((a, b) => a - b);
-    if (ys.length) med.set(g, { y: ys[ys.length >> 1], is: !readOnes.length });
-  }
-  return med;
-}
+const COHORTS = [[tr('Generation Alpha'), tr('Alpha'), tr('born since 2013')], [tr('Generation Z'), tr('Gen Z'), tr('born 1997-2012')], [tr('Generation Y'), tr('Gen Y'), tr('born 1981-1996')],
+  [tr('Generation X'), tr('Gen X'), tr('born 1965-1980')], [tr('Baby boomers'), tr('Boomers'), tr('born 1946-1964')], [tr('Silent Generation'), tr('Silent'), tr('born 1928-1945')],
+  [tr('Greatest Generation'), tr('Greatest Gen.'), tr('born 1901-1927')], [tr('Lost Generation'), tr('Lost'), tr('born 1883-1900')]]; // in the order of STARTS (js/cohorts.js)
+const medians = nodes => mediansBy(nodes, yearC);
 function cohorts() {
   const gs = [...new Set(LC.nodes.map(n => n.g))].sort((a, b) => a - b), med = medians(LC.nodes), knownList = [...med.keys()];
   return new Map(gs.map(g => {
     let m = med.get(g);
     if (!m && knownList.length) { const g0 = knownList.reduce((a, b) => Math.abs(b - g) < Math.abs(a - g) ? b : a); m = { y: med.get(g0).y + (g - g0) * 30, is: true }; }
     if (!m) return [g, null];
-    const c = COHORTS.find(x => m.y >= x[0]), r = Math.round(m.y / 10) * 10;
-    return [g, c ? { name: c[1], short: c[2], subText: (m.is ? '≈ ' : '') + c[3] } : { name: tr('Born around {0}', r), short: `≈ ${r}`, subText: m.is ? tr('estimated years') : '' }];
+    const c = COHORTS[cohortOf(m.y)], r = Math.round(m.y / 10) * 10;
+    return [g, c ? { name: c[0], short: c[1], subText: (m.is ? '≈ ' : '') + c[2] } : { name: tr('Born around {0}', r), short: `≈ ${r}`, subText: m.is ? tr('estimated years') : '' }];
   }));
 }
 // Created with the tree, then only moved: recreated at each movement, they would lose the click and the focus
@@ -2366,7 +2358,7 @@ function rebuild(id, next) {
 // "All siblings" also opens the children of generations Y, Z and Alpha: the cousins, nephews and nieces. A brother or sister opens
 // if the row of their children is of these generations, or if one of them was born since 1981; higher up, the branches are left to open one by one.
 // To be called when the centre or the siblings change; then each branch folds again with its "−".
-const YOUNG = 1981; // start of generation Y
+const YOUNG = STARTS[2]; // start of generation Y
 function young(c, already) {
   if (!siblingGroups) return [];
   let med = null;
