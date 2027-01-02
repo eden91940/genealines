@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.9.2 (2027-01-02)
+
+- Help page on a phone: the foot stays on one line. The date and the number of the deployment are only shown on a wider screen, and "Created by …" is as small as the rest.
+- Nothing to change in your trees.
+
 ## 2.9.1 (2027-01-02)
 
 - After an update of the site, a page shown again without being loaded (Back button from the help page, tab left open) kept running the old code. The tree and the home page now load again when they come back, if the site has changed since.

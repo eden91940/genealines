@@ -180,7 +180,7 @@ const site = here.NAME ? esc(`${here.NAME} ${here.SITE}`.trim()) : here.SITE ? t
 say(site);
 fetch('/access/version').then(r => r.ok ? r.json() : null).then(v => {
   const when = v?.date && `${esc(new Date(v.date).toLocaleString(language, { dateStyle: 'medium', timeStyle: 'short' }))}${v.id ? ` (${esc(v.id)})` : ''}`;
-  if (when) say(site ? tr('{0}, {1}', site, when) : tr('Site: {0}', when));
+  if (when) say(`<span class="when">${site ? tr('{0}, {1}', site, when) : tr('Site: {0}', when)}</span>${site ? `<span class="noWhen">${site}</span>` : ''}`);   // phone: without the deployment, to stay on one line
 }).catch(() => { /* offline: the version of Genealines stays */ });
 // #faire and #fiche: addresses from before 1.3.0
 tab(/^#(howto|faire)$/.test(location.hash) ? 'run' : location.hash === '#stats' ? 'stats' : F && /^#(profile|fiche)$/.test(location.hash) ? 'profile' : 'views');
