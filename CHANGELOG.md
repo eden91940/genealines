@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.7.0 (2027-01-02)
+
+- Couples view, **"All siblings"**: the partners of the brothers and sisters now appear beside them as soon as one of the two is living, even when the couple has no children or its branch stays folded.
+  Before, a partner only appeared once the branch was unfolded. Without this button, the tree is the same as before.
+- Nothing to change in your trees.
+
 ## 2.6.1 (2027-01-01)
 
 - Home page on a phone: a story now fills the height of the screen, up to 9 lines instead of 1 to 3, so "Read more" appears only for long stories or small screens. A two-line title is no longer squeezed by the text.

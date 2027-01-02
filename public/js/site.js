@@ -2467,7 +2467,7 @@ view.addEventListener('click', e => { if (viewMode !== 'couples' || e.target.clo
   if (closePanel) closeSheet(); });
 function refreshUnfold() {
   unfoldState(ctl, 'unfold', allUnfolded, tr('All generations'), allUnfolded ? tr('Collapse the generations') : tr('Show all known generations'));
-  unfoldState(ctl, 'siblingGroups', siblingGroups, tr('All siblings'), siblingGroups ? tr('Collapse brothers and sisters') : tr('Show the brothers and sisters of every ancestor, and the cousins of Generations Y, Z and Alpha'));
+  unfoldState(ctl, 'siblingGroups', siblingGroups, tr('All siblings'), siblingGroups ? tr('Collapse brothers and sisters') : tr('Show the brothers and sisters of every ancestor, the partners of the living, and the cousins of Generations Y, Z and Alpha'));
 }
 // Unfolds or folds the current tree, without changing its centre
 function toggleAll() {
@@ -2477,7 +2477,7 @@ function toggleAll() {
   frameTo(free && !allUnfolded ? fourOf(centre) : LC.nodes);
   noteDown(true); // unfolding in place completes the current step
 }
-// Brothers and sisters of each ancestor shown (uncles, aunts, great-uncles…), with the children of recent generations; kept when the centre changes
+// Brothers and sisters of each ancestor shown (uncles, aunts, great-uncles…), with the partners of the living and the children of recent generations; kept when the centre changes
 function toggleAllSiblingsC() {
   const free = !sheet.classList.contains('open');
   siblingGroups = !siblingGroups;

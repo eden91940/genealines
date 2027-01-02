@@ -18,6 +18,7 @@
 // Siblings (siblingGroups option): the brothers and sisters of each ancestor shown, on the side away from their partner.
 // - The branch of one of them opens ("d:id") on the edge of the tree, the only place where it crosses nothing: the couples leading to it
 //   turn towards that edge. There are only two edges: the branch opened last wins, the others are returned in refused.
+// - While their branch is closed, their partners are beside them if one of the two is living (mates): the first on the left, the next ones on the right.
 // - branches() chooses those that "All siblings" opens by itself (the cousins, nephews and nieces of recent generations).
 
 const GAP = 1.25, SIBLING_GAP = 1.5, EDGE_GAP = 1.15, DESC_DEPTH = 2, BETWEEN = 4, EPS = 1e-6;
@@ -98,10 +99,15 @@ export function createLayout(D, byAge) {
     const unionsL = id => { const u = toExit(id), l = sortedUnions(id); return u ? [...l.filter(x => x !== u), u] : l; };
     const exitSpouse = exitLine >= 0 && V.step[exitLine] === 'm' ? V.ids[exitLine + 1] : null;
     const outside = new Set(exitLine >= 0 ? V.ids.slice(exitLine + 1) : []); // placed by extend()
+    // Partners beside a sibling whose branch is closed, among those that free(partner) leaves: s, their place from the sibling
+    const mates = (id, free) => !siblingGroups ? [] : sortedUnions(id).map(u => ({ u, id: other(u, id) }))
+      .filter((m, i, l) => m.id && l.findIndex(x => x.id === m.id) === i && (P.get(id).living || P.get(m.id).living) && !outside.has(m.id) && free(m.id)).map((m, i) => ({ ...m, s: i || -1 }));
     const copy = id => id !== c && !!alreadyThere?.has(id), elsewhere = (u, id, e) => copy(e) && copy(other(u, id));
     const remaining = (key, r, prof) => allUnfolded ? Infinity : opened.has(key) ? Math.max(r, prof) : r;
     let nodes = [], links = [];
     const add = (id, g, s) => { const n = { k: nodes.length, id, g, s }; nodes.push(n); return n; };
+
+    const beside = (n, ms) => { for (const m of ms) links.push({ u: m.u, by: [n, add(m.id, n.g, n.s + m.s)].sort((a, b) => a.s - b.s), kids: [] }); };
 
     if (V?.aloneF) {
       const n = add(c, 0, 0), u = unionParents.get(c), ps = u && V.step[0] !== 'h' ? fatherMother(u) : [];
@@ -241,7 +247,8 @@ export function createLayout(D, byAge) {
       }
       let me, brothers = null;
       if (withBridge) {
-        const l = sortOut([...fr]).map((e, i) => { if (i) cur += .15; if (paths.has(e)) return desc(e, DESC_DEPTH); const n = add(e, 0, cur++); n.moreD = 1; return n; });
+        const l = sortOut([...fr]).map((e, i) => { if (i) cur += .15; if (paths.has(e)) return desc(e, DESC_DEPTH); const ms = mates(e, x => !paths.has(x) && !fr.includes(x) && !nodes.some(n => n.id === x) && !partnersOf(x).some(y => paths.has(y)));
+          if (ms.length) cur++; const n = add(e, 0, cur++); n.moreD = 1; beside(n, ms); cur += Math.max(0, ms.length - 1); return n; });
         me = l.find(n => n.id === c); brothers = l.filter(n => n !== me);
       } else me = desc(c, DESC_DEPTH);
       for (const n of nodes) if (n.crossRefU) { n.crossRef = made.get(n.crossRefU); n.direction = 'd'; delete n.crossRefU; if (!n.crossRef) delete n.direction; }
@@ -274,7 +281,8 @@ export function createLayout(D, byAge) {
     }
     if (a) {
       const n0 = a.start[0], d = me.s - n0.s, real = new Map([[n0, me]]); if (two) real.set(a.start[1], two);
-      for (const n of a.ns) if (!real.has(n)) { const v = add(n.id, n.g, n.s + d); if (n.brother) v.moreD = 1; real.set(n, v); }
+      for (const n of a.ns) if (!real.has(n) && !n.mate) { const v = add(n.id, n.g, n.s + d); if (n.brother) v.moreD = 1; real.set(n, v); }
+      for (const n of a.ns) if (n.mates) beside(real.get(n), n.mates);
       for (const n of a.ns) { const v = real.get(n); if (n.more) v.moreA = 1; if (n.crossRef) { v.crossRef = real.get(n.crossRef); v.direction = 'a'; } }
       const byUnion = new Map();
       for (const l of a.ls) { const m = { u: l.u, by: l.by.map(x => real.get(x)).sort((x, y) => x.s - y.s),
@@ -309,7 +317,9 @@ export function createLayout(D, byAge) {
       // At the junction, where the line goes down again: the other brothers and sisters, between the two who carry it.
       // More than BETWEEN, and the line ends with this descent: after it, on the right, so as not to stretch it off the screen
       const siblings = l => { for (const e of unionChildren(l.u).sort(byAge)) if (!ids.includes(e) && !nodes.some(x => x.id === e)) {
-        const m = fresh(e, l.by[0].g + 1, Math.max(endPart(l.by[0].g + 1) + EDGE_GAP, l.by.reduce((t, p) => t + p.s, 0) / l.by.length)); m.moreD = 1; m.siblings = true; l.kids.push(m); } };
+        const ms = mates(e, x => !ids.includes(x) && !nodes.some(n => n.id === x)), k = nodes.length;
+        const m = fresh(e, l.by[0].g + 1, Math.max(endPart(l.by[0].g + 1) + (ms.length ? GAP + 1 : EDGE_GAP), l.by.reduce((t, p) => t + p.s, 0) / l.by.length)); m.moreD = 1; l.kids.push(m);
+        beside(m, ms); for (const n of nodes.slice(k)) n.line = n.siblings = true; } };
       let n = nodes.findLast(x => x.id === ids[i]);
       while (i < step.length) {
         const u = unions[i], g = n.g;
@@ -356,10 +366,11 @@ export function createLayout(D, byAge) {
     function arrange(ids, g, side) {
       let before = EDGE_GAP;
       return ids.map(id => {
-        const opens = opened.has('d:' + id), b = opens ? layOut(id, { opened, allUnfolded }, new Set([...shown, ...nodes.map(n => n.id)])) : { nodes: [{ id, g: 0, s: 0, moreD: 1 }], links: [] };
-        const here = extents(nodes, links), block = extents(b.nodes, b.links), gap = opens ? GAP : before; let s = -Infinity;
+        const opens = opened.has('d:' + id), ms = opens ? [] : mates(id, x => !shown.has(x) && !nodes.some(n => n.id === x)), wide = opens || ms.length > 0, b = opens ? layOut(id, { opened, allUnfolded }, new Set([...shown, ...nodes.map(n => n.id)])) : { nodes: [{ id, g: 0, s: 0, moreD: 1 }, ...ms.map(m => ({ id: m.id, g: 0, s: m.s }))], links: [] };
+        if (ms.length) b.links = ms.map((m, i) => ({ u: m.u, by: i ? [b.nodes[0], b.nodes[i + 1]] : [b.nodes[1], b.nodes[0]], kids: [] }));
+        const here = extents(nodes, links), block = extents(b.nodes, b.links), gap = wide ? GAP : before; let s = -Infinity;
         for (const [r, [min, max]] of block) { const e = here.get(g + r); if (e) s = Math.max(s, (side > 0 ? e[1] - min : max - e[0]) + (r ? GAP : gap)); }
-        before = opens ? GAP : 1;
+        before = wide ? GAP : 1;
         const real = new Map(b.nodes.map(n => { const v = add(n.id, g + n.g, n.s + side * s); if (n.moreD) v.moreD = 1; if (n.id !== id && shown.has(n.id)) v.copy = true; return [n, v]; }));
         for (const n of b.nodes) if (n.crossRef) { real.get(n).crossRef = real.get(n.crossRef); real.get(n).direction = n.direction; }
         for (const n of b.nodes) if (n.id !== id && !real.get(n).copy && nodes.some(x => x.id === n.id && x !== real.get(n) && !b.nodes.some(y => real.get(y) === x))) real.get(n).copy = true;
@@ -402,6 +413,11 @@ export function createLayout(D, byAge) {
       const seenF = new Set([...nodes.map(n => n.id), ...fr, ...seen.keys()]), root = bottom || n0, refused = [], path = { '-1': [], 1: [] };
       for (const l of ls) { l.brothers = []; l.ids = [];
         if ((siblingGroups || junction?.has(l.u)) && !l.kids.includes(n0)) for (const e of unionChildren(l.u).sort(byAge)) if (!seenF.has(e) && !outside.has(e)) { seenF.add(e); l.ids.push(e); } }
+      const matesOf = new Map(ls.flatMap(l => l.ids).map(id => { const ms = mates(id, x => !seenF.has(x)); ms.forEach(m => seenF.add(m.id)); return [id, ms]; }));
+      // Siblings one after another, a little more room around those who have their partners beside them: { id, x, ms }, x from 0 to width
+      const inRow = ids => { let x = -1, room = 0;
+        const row = ids.map(id => { const ms = matesOf.get(id), r = ms.length ? GAP - 1 : 0, at = x + 1 + Math.max(room, r) + (ms.length ? 1 : 0); x = at + Math.max(0, ms.length - 1); room = r; return { id, x: at, ms }; });
+        return { row, width: x + room }; };
       // Joined siblings: on each side, the link of the chain leading to them turns towards the other (inside: 1 = to the right); where they meet, each stays on their own side (held)
       const chain = n => { const t = []; for (let x = n; x; x = x.bottom?.kids[0]) t.push(x); return t; }, strokes = [];
       for (const l of ls) for (let i = 1; i < l.kids.length; i++) {
@@ -438,6 +454,7 @@ export function createLayout(D, byAge) {
       }
       edges.sort((a, b) => b.g - a.g);
       const brother = (l, id, g, s) => { const n = { id, g, brother: true }; ns.push(n); l.brothers.push(n); alone(n, s); return n; };
+      const mate = (n, m) => { const v = { id: m.id, g: n.g, mate: true }; ns.push(v); alone(v, n.s + m.s); return v; };
       // Rigid blocks: each has its relative places; they are brought as close as possible, without overlapping on any row
       const alone = (n, x) => { n.s = x; n.block = { ns: [n] }; };
       const unite = (a, b, dx) => { if (a === b) return; for (const n of b.ns) { n.s += dx; n.block = a; a.ns.push(n); } };
@@ -456,9 +473,10 @@ export function createLayout(D, byAge) {
         }
         const m = l.by.reduce((t, x) => t + x.s, 0) / l.by.length;
         // Siblings of an ancestor: on the side away from their partner; between the first two when several branches leave from there
-        const nf = atEdge.has(l.kids[0]) ? 0 : l.ids.length, large = Math.max(0, nf + 1 - SIBLING_GAP), duo = l.kids.length > 1;
-        const x0 = m - ((l.kids.length - 1) * SIBLING_GAP + (duo ? large : 0)) / 2, direction = duo || !nf || order(l.kids[0].bottom).at(-1) === l.kids[0] ? 1 : -1, step = duo ? (SIBLING_GAP + large) / (nf + 1) : 1;
-        l.ids.slice(0, nf).forEach((id, i) => unite(p.block, brother(l, id, p.g + 1, x0 + direction * step * (direction < 0 ? nf - i : i + 1)).block, 0));
+        const { row, width } = inRow(atEdge.has(l.kids[0]) ? [] : l.ids), nf = row.length, large = Math.max(0, width + 2 - SIBLING_GAP), duo = l.kids.length > 1;
+        const x0 = m - ((l.kids.length - 1) * SIBLING_GAP + (duo ? large : 0)) / 2, direction = duo || !nf || order(l.kids[0].bottom).at(-1) === l.kids[0] ? 1 : -1, step = duo ? (SIBLING_GAP + large) / (width + 2) : 1;
+        for (const { id, x, ms } of row) { const n = brother(l, id, p.g + 1, x0 + direction * step * (direction < 0 ? width + 1 - x : x + 1)); n.mates = ms;
+          for (const m of ms) unite(p.block, mate(n, m).block, 0); unite(p.block, n.block, 0); }
         l.kids.forEach((k, i) => { alone(k, x0 + i * SIBLING_GAP + (i && large)); unite(p.block, k.block, 0);
           for (let g = p.g + 1; g < k.g; g++) { const t = { g, s: 0 }; alone(t, k.s); unite(p.block, t.block, 0); strokes.push(t); } });
       }
@@ -469,14 +487,14 @@ export function createLayout(D, byAge) {
       // Check with the siblings, those of the edges included
       const trial = ls.map(l => ({ by: l.by, kids: [...l.kids, ...l.brothers] })), allOf = [...ns];
       for (const { l, ids, g, side } of edges) { const rank = allOf.filter(n => n.g === g).map(n => n.s), s = side < 0 ? Math.min(...rank) : Math.max(...rank);
-        ids.forEach((id, i) => { const n = { id, g, s: s + side * (i + EDGE_GAP) }; allOf.push(n); trial[ls.indexOf(l)].kids.push(n); }); }
+        for (const { id, x, ms } of inRow(ids).row) { const n = { id, g, s: s + side * (x + EDGE_GAP) }; allOf.push(n, ...ms.map(m => ({ id: m.id, g, s: n.s + side * m.s }))); trial[ls.indexOf(l)].kids.push(n); } }
       return { ns, ls, start, gathered, edges, refused, blocked, ok: !gathered.length || (straight && readable(allOf, bottom ? [...trial, bottom.topY] : trial, true)) };
     }
   }
   // Brothers and sisters of the centre and its ancestors whose closed branch can open, among those that wants(tile) keeps.
   // From the furthest to the closest: in opened, the last ones come first; those that do not fit with the others are set aside.
   function branches(c, { opened = new Set(), allUnfolded = false } = {}, wants) {
-    const L = layOut(c, { opened, allUnfolded, siblingGroups: true }), parents = new Set(L.links.flatMap(l => l.by));
+    const L = layOut(c, { opened, allUnfolded, siblingGroups: true }), parents = new Set(L.links.filter(l => l.kids.length).flatMap(l => l.by));
     const ids = L.nodes.filter(n => n.id !== c && n.g <= 0 && n.moreD && L.parentLink.has(n.k) && !parents.has(n) && wants(n, L)).sort((a, b) => a.g - b.g).map(n => n.id);
     const refused = new Set(layOut(c, { opened: new Set([...ids.map(x => 'd:' + x), ...opened]), allUnfolded, siblingGroups: true }).refused);
     return ids.filter(x => !refused.has(x));

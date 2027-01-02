@@ -32,7 +32,7 @@ function verify(L, whereAt) {
 const duplicates = L => [...Map.groupBy(L.nodes, n => n.id)].filter(x => x[1].length > 1).map(x => x[0]);
 const link = (L, u) => L.links.filter(l => l.u.id === u);
 
-let n = 0; const layoutOf = {}, onlyTree = process.argv[2], [part, parts] = (process.argv[3] || '1/1').split('/').map(Number), trees = readdirSync('public/trees');
+let n = 0; const layoutOf = {}, livingOf = {}, onlyTree = process.argv[2], [part, parts] = (process.argv[3] || '1/1').split('/').map(Number), trees = readdirSync('public/trees');
 assert(!onlyTree || trees.includes(onlyTree), `tree unknown : ${onlyTree}`);
 for (const a of trees) {
   const D = JSON.parse(readFileSync(`public/trees/${a}/family-${a}.json`, 'utf8')), A = layoutOf[a] = createLayout(D, byAge);
@@ -63,14 +63,17 @@ for (const [a, A] of picked) { let no = 0;
 // --- Siblings of the ancestors: each person as centre, branches closed, then opened one by one and in pairs ---
 // A duplicate person is allowed only if their second place carries a cross-reference to the first
 const copies = (L, whereAt) => { for (const id of duplicates(L)) assert(L.nodes.filter(x => x.id === id && !x.crossRef).length <= 1, `${whereAt}: ${id} twice without a cross-reference`); };
-const count = { closedOnes: 0, openOnes: 0, refusedOnes: 0, crossRefs: 0 };
+const count = { closedOnes: 0, openOnes: 0, refusedOnes: 0, crossRefs: 0, partners: 0 };
 for (const [a, A] of picked) for (const p of JSON.parse(readFileSync(`public/trees/${a}/family-${a}.json`, 'utf8')).people) for (const allUnfolded of [false, true]) {
-  const whereAt = `${a}, ${p.id}, siblings${allUnfolded ? ', all unfolded' : ''}`, L = A.layOut(p.id, { allUnfolded, siblingGroups: true }), ids = new Set(L.nodes.map(n => n.id));
+  const whereAt = `${a}, ${p.id}, siblings${allUnfolded ? ', all unfolded' : ''}`, L = A.layOut(p.id, { allUnfolded, siblingGroups: true }), ids = new Set(L.nodes.map(n => n.id)), living = livingOf[a] ||= new Map(JSON.parse(readFileSync(`public/trees/${a}/family-${a}.json`, 'utf8')).people.map(p => [p.id, !!p.living]));
   verify(L, whereAt); assert.deepEqual(duplicates(L), [], `${whereAt} : people en double`); count.closedOnes++; count.crossRefs += L.nodes.some(n => n.crossRef && !CROSS_REFS.has(n.id));
   // All the brothers and sisters of each ancestor shown are there, and every "+" counts people who are really hidden
-  for (const l of L.links) if (l.by[0].g < 0) for (const e of A.unionChildren(l.u)) assert(ids.has(e), `${whereAt} : ${e} absent`);
+  for (const l of L.links) if (l.by[0].g < 0 && l.kids.length) for (const e of A.unionChildren(l.u)) assert(ids.has(e), `${whereAt} : ${e} absent`);
   for (const n of L.nodes) assert(!(n.moreD <= 0) && !(n.moreA <= 0), `${whereAt}: empty flap on ${n.id}`);
-  const col = L.nodes.filter(n => n.g <= 0 && n.moreD && L.parentLink.get(n.k) && !L.links.some(l => l.by.includes(n))).map(n => n.id);
+  // The partners of each brother or sister are there too, as soon as one of the two is living
+  for (const l of L.links) if (l.by[0].g < 0) for (const k of l.kids) if (!L.links.some(x => x.by.includes(k) && x.kids.length)) for (const u of A.unionsOf.get(k.id) || []) for (const x of u.partners)
+    if (x !== k.id && living.has(x) && (living.get(x) || living.get(k.id))) { assert(ids.has(x), `${whereAt}: ${x}, partner of ${k.id}, missing`); count.partners++; }
+  const col = L.nodes.filter(n => n.g <= 0 && n.moreD && L.parentLink.get(n.k) && !L.links.some(l => l.by.includes(n) && l.kids.length)).map(n => n.id);
   const step = Math.max(1, Math.floor(col.length / 3));
   for (let i = 0; i < col.length; i += step) for (const keys of [[col[i]], [col[(i + 1) % col.length], col[i]]]) {
     const M = A.layOut(p.id, { allUnfolded, siblingGroups: true, opened: new Set(keys.map(x => 'd:' + x)) }), whereM = `${whereAt}, open ${keys.join(' and ')}`;
