@@ -89,6 +89,9 @@ html,body{margin:0;height:100%;background:var(--backdrop);color:var(--ink);font-
   #sheet .handle:active{cursor:grabbing}
   #sheet .grip{position:absolute;left:50%;top:10px;width:40px;height:5px;margin-left:-20px;border-radius:3px;background:#cfd4cf}
   /* Buttons smaller than the handle (30 px), otherwise the profile header covers their bottom; ::after keeps a large tap area */
+  /* Long press anywhere: pulls the sheet (wireHandle, site.js), instead of selecting text or opening the menu of a link */
+  #sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#sheet :is(input,textarea){-webkit-user-select:text;user-select:text}
+  #sheet .grip{transition:background-color .15s,transform .15s}#sheet.held .grip{background:var(--ink);transform:scaleX(1.4)}
   #sheet .handle .close,#sheet .handle .centreOn-c{position:absolute;top:3px;width:26px;height:26px;margin:0}
   #sheet .handle .close{right:12px}
   #sheet .handle .centreOn-c{right:48px}

@@ -110,6 +110,20 @@ const SECTIONS = [async port => {
     await o.pinch(195, 200, .2);
     verified(`${view}: pinching in above the view brings the page back to its size`, one(await o.page()), await o.page());
   }
+  // Profile pulled from its text by a long press; a finger that moves at once scrolls
+  o = await tab(port, { mobile: true, address: 'chart/' + PERSON });
+  const state = () => o.js(`(() => { const s = document.querySelector('#sheet'), b = s.querySelector('.body'); return { open: s.classList.contains('open'), big: s.classList.contains('big'), held: s.classList.contains('held'), height: Math.round(s.getBoundingClientRect().height), scroll: Math.round(b?.scrollTop) }; })()`);
+  const swipe = async (y, dy, hold, x = 195) => { await o.finger('touchStart', x, y); await sleep(hold); for (let i = 1; i <= 15; i++) { await o.finger('touchMove', x, y + dy * i / 15); await sleep(16); } const during = await state(); await sleep(250); await o.finger('touchEnd'); await sleep(700); return [during, await state()]; };
+  let [d, s] = await swipe(700, -400, 450);
+  verified('phone, long press on the text then up: the profile follows the finger', d.held && d.height > 700 && !d.scroll, d);
+  verified('phone, long press then up: enlarged profile, text not scrolled', s.big && !s.held && !s.scroll, s);
+  await o.js(`document.querySelector('#sheet .body').insertAdjacentHTML('beforeend', '<div style="height:3000px"></div>')`);
+  [, s] = await swipe(700, -300, 0); verified('phone, quick finger on the text: it scrolls, the profile does not move', s.scroll > 150 && s.big, s);
+  const scrolled = s.scroll;
+  [, s] = await swipe(400, 350, 450); verified('phone, long press then down: back to half, text where it was', s.open && !s.big && s.scroll === scrolled, s);
+  const at = await o.js(`(() => { const r = document.querySelector('#sheet .foot button').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`), address = await o.js('location.hash');
+  [, s] = await swipe(at[1], -400, 450, at[0]); verified('phone, long press from a button: pulls without clicking', s.big && await o.js('location.hash') === address, s);
+  await swipe(400, 350, 450); [, s] = await swipe(600, 230, 450); verified('phone, long press then down from half: closed', !s.open, s);
 }];
 // PART=0, 1 or 2: a single part (photo on a computer, views on a computer, phone)
 await Promise.all(SECTIONS.filter((_, i) => !process.env.PART || +process.env.PART === i).map(async part => { const c = await launch(); try { await part(c.port); } catch (e) { ko++; console.log('ERROR', e.message); } finally { await c.end(); } }));

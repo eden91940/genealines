@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.8.0 (2027-01-02)
+
+- Profile on a phone: a **long press anywhere on it** (about a third of a second) now lets you pull it up or down with your finger, to enlarge, reduce or close it. The handle at the top still works straight away.
+  A finger that moves at once scrolls the text, as before, and a tap on a button or a link still opens it.
+- On a phone, a long press on a profile therefore no longer selects its text or opens the menu of a link.
+- Nothing to change in your trees.
+
 ## 2.7.1 (2027-01-02)
 
 - Couples view, "All siblings": the other partners of a parent or an ancestor now appear beside them too, as soon as one of the two is living. Centred on a child, the tree therefore shows their parent's new partner.

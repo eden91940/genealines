@@ -1049,37 +1049,69 @@ function wireProfile(kindOf) {
   profileObs.observe(sheet); profileObs.observe(inside);
   refreshHeader();
 }
-// Phone: the handle of the sheet is pulled with the thumb. Up: enlarged profile; down: half profile, then closed.
-function wireHandle() {
-  const h = sheet.querySelector('.handle');
-  let y0 = null, topY0 = 0, lastOne = [];
-  h.addEventListener('pointerdown', e => {
-    if (innerWidth > 760 || e.target.closest('button')) return;
-    y0 = e.clientY; topY0 = sheet.getBoundingClientRect().height; lastOne = [[e.timeStamp, e.clientY]];
-    sheet.classList.add('draws'); h.setPointerCapture(e.pointerId);
-  });
-  h.addEventListener('pointermove', e => {
-    if (y0 === null) return;
-    const max = innerHeight - HEIGHT() - 8, topY = Math.min(max, topY0 - (e.clientY - y0));
+// Phone: the sheet is pulled with the thumb. Up: enlarged profile; down: half profile, then closed.
+// By its handle straight away, or from anywhere after a long press: a finger that moves at once still scrolls the text.
+const isPhone = () => innerWidth <= 760;
+const pull = { y0: null, topY0: 0, lastOne: [],
+  start(y, t) { this.y0 = y; this.topY0 = sheet.getBoundingClientRect().height; this.lastOne = [[t, y]]; sheet.classList.add('draws'); },
+  move(y, t) {
+    if (this.y0 === null) return;
+    const max = innerHeight - HEIGHT() - 8, topY = Math.min(max, this.topY0 - (y - this.y0));
     // Lower than the minimal height: the profile slides off the screen (one sees that it is about to close)
     const mini = innerHeight * 0.2;
     if (topY >= mini) { sheet.style.height = topY + 'px'; sheet.style.transform = 'none'; }
     else { sheet.style.height = mini + 'px'; sheet.style.transform = `translateY(${mini - topY}px)`; }
-    lastOne.push([e.timeStamp, e.clientY]); if (lastOne.length > 5) lastOne.shift();
-  });
-  const end = e => {
-    if (y0 === null) return;
-    const dy = e.clientY - y0, topY = topY0 - dy; y0 = null;
-    const [t1, v1] = lastOne[0], lives = e.timeStamp > t1 ? (e.clientY - v1) / (e.timeStamp - t1) : 0; // px/ms, > 0 downwards
-    sheet.classList.remove('draws'); sheet.style.height = ''; sheet.style.transform = '';
+    this.lastOne.push([t, y]); if (this.lastOne.length > 5) this.lastOne.shift();
+  },
+  // Gesture interrupted by the phone: the profile goes back to where it was
+  cancel() { this.y0 = null; sheet.classList.remove('draws', 'held'); sheet.style.height = ''; sheet.style.transform = ''; },
+  end(y, t) {
+    if (this.y0 === null) return;
+    const dy = y - this.y0, topY = this.topY0 - dy, [t1, v1] = this.lastOne[0], lives = t > t1 ? (y - v1) / (t - t1) : 0; // px/ms, > 0 downwards
+    this.cancel();
     if (Math.abs(dy) < 6) return;   // plain tap
     const big = sheet.classList.contains('big');
     if (lives > 0.6) { if (big) sheet.classList.remove('big'); else closeSheet(); return; }
     if (lives < -0.6) { sheet.classList.add('big'); return; }
     if (topY < innerHeight * 0.3) closeSheet();
     else sheet.classList.toggle('big', topY > innerHeight * 0.7);
-  };
-  h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  } };
+function wireHandle() {
+  const h = sheet.querySelector('.handle');
+  h.addEventListener('pointerdown', e => {
+    if (!isPhone() || e.target.closest('button')) return;
+    pull.start(e.clientY, e.timeStamp); h.setPointerCapture(e.pointerId);
+  });
+  h.addEventListener('pointermove', e => pull.move(e.clientY, e.timeStamp));
+  h.addEventListener('pointerup', e => pull.end(e.clientY, e.timeStamp)); h.addEventListener('pointercancel', () => pull.cancel());
+}
+// Long press. Shorter than that of the phones (400 to 500 ms), which would open a menu or select text first.
+{
+  const HOLD_MS = 300, STILL_PX = 8;
+  let wait = 0, from = null, held = false, moved = false;
+  const giveUp = () => { clearTimeout(wait); from = null; };
+  sheet.addEventListener('touchstart', e => {
+    giveUp(); if (held && e.touches.length > 1) return;
+    if (held) pull.cancel(); held = moved = false;
+    if (!isPhone() || e.touches.length > 1 || sheet.classList.contains('tracked') || document.documentElement.classList.contains('page-magnified') || e.target.closest('.handle, input, textarea, select')) return;
+    const t = e.touches[0]; from = { x: t.clientX, y: t.clientY, lastY: t.clientY };
+    wait = setTimeout(() => { held = true; pull.start(from.lastY, performance.now()); sheet.classList.add('held'); navigator.vibrate?.(12); }, HOLD_MS);
+  }, { passive: true });
+  // Not passive: once the sheet is held, the text must not scroll under the finger
+  sheet.addEventListener('touchmove', e => {
+    const t = e.touches[0];
+    if (held) { if (e.cancelable) e.preventDefault(); moved ||= Math.abs(t.clientY - pull.y0) >= 6; pull.move(t.clientY, e.timeStamp); }
+    else if (from) { from.lastY = t.clientY; if (Math.hypot(t.clientX - from.x, t.clientY - from.y) > STILL_PX) giveUp(); }
+  }, { passive: false });
+  sheet.addEventListener('touchend', e => {
+    giveUp(); if (!held || e.touches.length) return;
+    held = false; if (moved && e.cancelable) e.preventDefault(); // pulled from a button or a link: it is not a click. Not pulled: a slow tap still is one
+    pull.end(e.changedTouches[0].clientY, e.timeStamp);
+  });
+  sheet.addEventListener('touchcancel', () => { giveUp(); if (held) { held = false; pull.cancel(); } });
+  // The text is scrolling, even on its own momentum: the finger is there to stop it
+  sheet.addEventListener('scroll', () => { if (!held) giveUp(); }, { capture: true, passive: true });
+  for (const t of ['contextmenu', 'dragstart']) sheet.addEventListener(t, e => { if (held) e.preventDefault(); });
 }
 function closeSheet() { leaveLI(); if (viewMode === 'couples' && (sheetId || unionId || isFigure(currentSel))) afterPanelC?.(); if (currentSel && !'lox'.includes(currentSel.t)) selBefore = currentSel; currentSel = null; noteDown(); sheet.classList.remove('big'); sheetId = null; unionId = null; document.body.classList.remove('sel-own'); sheet.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); document.body.classList.remove('sheet-open'); d3.selectAll('#chart .station .pt').attr('fill', d => d.id === PIVOT ? '#18212b' : '#fff'); labels(d3.zoomTransform(svg.node()));
   // Closing means deselecting: no more highlighted branch, the header goes back to the overview, the map to the network
