@@ -1087,12 +1087,12 @@ function shrinkSheet() {
   sheet.classList.remove('big'); if (LI.active) return;
   if (viewMode === 'chart') recentreChart(); else if (viewMode === 'couples') refitC?.(); else if (sheetId) frameJourney(); else renderMap();
 }
-// Double tap on the profile, outside its buttons and links: same thing
+// Double tap on the profile, outside its buttons and links: enlarged to the top, or back to its default height
 let lastTap = null;
 function tapped(e, x, y) {
   const d = lastTap; lastTap = null;
-  if (!sheet.classList.contains('big') || e.target.closest('a, button, summary, label, input, textarea, select, [data-photo], [data-id]')) return;
-  if (d && e.timeStamp - d.t < 350 && Math.hypot(x - d.x, y - d.y) < 40) { if (e.cancelable) e.preventDefault(); shrinkSheet(); } else lastTap = { t: e.timeStamp, x, y };
+  if (sheet.classList.contains('tracked') || e.target.closest('a, button, summary, label, input, textarea, select, [data-photo], [data-id]')) return;
+  if (d && e.timeStamp - d.t < 350 && Math.hypot(x - d.x, y - d.y) < 40) { if (e.cancelable) e.preventDefault(); if (sheet.classList.contains('big')) shrinkSheet(); else sheet.classList.add('big'); } else lastTap = { t: e.timeStamp, x, y };
 }
 function wireHandle() {
   const h = sheet.querySelector('.handle');
@@ -1108,7 +1108,7 @@ function wireHandle() {
 // Long press. Shorter than that of the phones (400 to 500 ms), which would open a menu or select text first.
 {
   // A thumb rolls a little as it presses: a slow drift is still a press, and the text must not take it for a scroll
-  const HOLD_MS = 250, STILL_PX = 8, DRIFT_PX = 20, DRIFT_SPEED = .06; // px, px, px/ms
+  const HOLD_MS = 200, STILL_PX = 8, DRIFT_PX = 20, DRIFT_SPEED = .06; // px, px, px/ms
   let wait = 0, from = null, held = false, moved = false;
   const giveUp = () => { clearTimeout(wait); from = null; };
   sheet.addEventListener('touchstart', e => {
@@ -1128,10 +1128,10 @@ function wireHandle() {
     }
   }, { passive: false });
   sheet.addEventListener('touchend', e => {
-    const t = e.changedTouches[0], tap = from && !held; giveUp(); if (tap) tapped(e, t.clientX, t.clientY);
-    if (!held || e.touches.length) return;
+    const t = e.changedTouches[0], tap = from && !moved; giveUp(); // a tap a little slow, already held, still counts in a double tap
+    if (!held || e.touches.length) { if (tap) tapped(e, t.clientX, t.clientY); return; }
     held = false; if (moved && e.cancelable) e.preventDefault(); // pulled from a button or a link: it is not a click. Not pulled: a slow tap still is one
-    pull.end(t.clientY, e.timeStamp);
+    pull.end(t.clientY, e.timeStamp); if (tap) tapped(e, t.clientX, t.clientY);
   });
   sheet.addEventListener('touchcancel', () => { giveUp(); if (held) { held = false; pull.cancel(); } });
   // The text is scrolling, even on its own momentum: the finger is there to stop it

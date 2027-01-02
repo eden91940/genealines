@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.10.1 (2027-01-02)
+
+- Profile on a phone: a double tap now also enlarges it to the top when it is at its default height, and the long press answers after a fifth of a second.
+- Nothing to change in your trees.
+
 ## 2.10.0 (2027-01-02)
 
 - Profile on a phone: it now takes half of the browser in the Couples view too, as in Lines and Map (it took 42%).

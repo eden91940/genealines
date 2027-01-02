@@ -142,6 +142,11 @@ const SECTIONS = [async port => {
     await o.tap(...spot); verified(`phone, ${view}: a single tap leaves the profile enlarged`, (await state()).big, true);
     await o.tap(...spot, 2); await sleep(900); s = await state();
     verified(`phone, ${view}: double tap, back to half, view framed as at the start`, s.open && !s.big && Math.abs(s.height - 422) < 2 && await o.js(measured) === framed, [s.height, framed, await o.js(measured)]);
+    // From half: a quick double tap enlarges; two slower taps (the sheet is already held) bring it back
+    const low = [spot[0], 800 - 130]; await o.js(`document.querySelector('#sheet .body').insertAdjacentHTML('afterbegin', '<div style="height:900px"></div>')`);
+    await o.tap(...low, 2); verified(`phone, ${view}: double tap from half, enlarged`, (await state()).big, true);
+    for (let i = 0; i < 2; i++) { await o.finger('touchStart', ...low); await sleep(230); await o.finger('touchEnd'); await sleep(40); }
+    await sleep(900); s = await state(); verified(`phone, ${view}: two slower taps, back to half`, s.open && !s.big && !s.held, s);
     if (process.env.CAPTURE) await o.capture(join(process.env.CAPTURE, `half-${view}.png`));
   }
   // Site updated while the page was in the background: it loads again when it comes back
