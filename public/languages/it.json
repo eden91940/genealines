@@ -719,6 +719,7 @@
  "Site {0}": "Sito {0}",
  "{0}, {1}": "{0} del {1}",
  "Site: {0}": "Sito del {0}",
+ "Created by {0}": "Creato da {0}",
  "Knows {0}": "Conosce {0}",
  "{0} is asking for access to:": "{0} chiede l'accesso a:",
  "{0} is asking for access without knowing which tree.": "{0} chiede l'accesso senza sapere a quale albero.",

@@ -719,6 +719,7 @@
  "Site {0}": "Sitio {0}",
  "{0}, {1}": "{0}, {1}",
  "Site: {0}": "Sitio: {0}",
+ "Created by {0}": "Creado por {0}",
  "Knows {0}": "Conoce a {0}",
  "{0} is asking for access to:": "{0} solicita acceso a:",
  "{0} is asking for access without knowing which tree.": "{0} solicita acceso sin saber a qué árbol.",

@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.9.0 (2027-01-02)
+
+- Help page: the foot can say **who made the site**, "Created by …", with an envelope. It opens the same message menu as the envelope of a profile, to the contact of the tree (`meta.contact`).
+  To show it, add `export const AUTHOR = 'Your name';` to `public/js/site-version.js`. Without it, nothing appears.
+- Nothing to change in your trees.
+
 ## 2.8.1 (2027-01-02)
 
 - Couples view: each row carries the name of a generation, but people were placed by rank of descent alone. A child born in 2024 could therefore appear among "Generation Z".

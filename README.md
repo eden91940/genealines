@@ -176,7 +176,7 @@ node tools/genealines.mjs latest     # install the latest, or give a number such
 npm test
 ```
 
-Your trees, `server/trees.js`, `public/js/settings.js` (default language), `public/js/site-version.js` (your site's own name and number, shown on the help page), icons, `wrangler.jsonc` and documents are never changed.
+Your trees, `server/trees.js`, `public/js/settings.js` (default language), `public/js/site-version.js` (your site's own name, number and author, shown on the help page), icons, `wrangler.jsonc` and documents are never changed.
 Look at the changes with `git diff`, then commit. If you edited other code files, the command stops and lists them.
 What changed is in the [changelog](CHANGELOG.md). The help page of your site shows both versions, at the bottom.
 

@@ -10,6 +10,7 @@ import { statsTasks } from './help-stats.js';
 import { estimateYears, readDate } from './years.js';
 import { REPO, VERSION } from './version.js';
 import * as here from './site-version.js';
+import { contactLink, recipient, wireContact } from './contact.js';
 const D = await loadTree(), F = exampleFamily(D, p => p.nickname && !/\s/.test(p.nickname) ? p.nickname : (p.firstName || '')), YEARS = estimateYears(D);
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ic = (d, t = 20) => `<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -169,8 +170,12 @@ $('.crossIcon').onclick = e => { if (e.ctrlKey || e.metaKey) return; e.preventDe
 addEventListener('keydown', e => { if (e.key === 'Escape') leaveView(); });
 document.title = `${tr('Help')} – ${D.meta.title || tr('Family tree')}`;
 if (!F) $('#o-profile').hidden = true;   // tree too small to give an example profile
-// Foot of the page: the name and number of this site if it has any (site-version.js) and its deployment (absent locally), then the version of Genealines that runs it
-const foot = $('.version'), say = site => { foot.innerHTML = `${site ? `<span>${site}</span>` : ''}<a href="${REPO}/releases/tag/v${VERSION}" target="_blank" rel="noopener">Genealines ${VERSION}</a>`; };
+// Foot of the page: the name and number of this site if it has any (site-version.js) and its deployment (absent locally), then the version of Genealines that runs it, then who made the site (site-version.js),
+// with the same envelope as a profile. AUTHOR may be missing: a site-version.js from before 2.9.0 is kept as it is.
+const mail = contactLink(D.meta.contact, { tree: D.meta.title }), made = here.AUTHOR ? tr('Created by {0}', `<b>${esc(here.AUTHOR)}</b>`) : '';
+const author = !made ? '' : mail ? `<a class="author" href="${esc(mail)}" title="${esc(tr('Write to {0}: a memory, a photo, a correction.', recipient(D)))}"><span>${made}</span>${ic(I.envelope, 17)}</a>` : `<span class="author"><span>${made}</span></span>`;
+wireContact(recipient(D));
+const foot = $('.version'), say = site => { foot.innerHTML = `${site ? `<span>${site}</span>` : ''}<a href="${REPO}/releases/tag/v${VERSION}" target="_blank" rel="noopener">Genealines ${VERSION}</a>${author}`; };
 const site = here.NAME ? esc(`${here.NAME} ${here.SITE}`.trim()) : here.SITE ? tr('Site {0}', esc(here.SITE)) : '';
 say(site);
 fetch('/access/version').then(r => r.ok ? r.json() : null).then(v => {
