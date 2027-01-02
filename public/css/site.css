@@ -305,9 +305,7 @@ body:not(.mode-couples) #sheet .centreOn-c{display:none}
   .vc-ctl .txt.txt.txt{display:none}
   #mini{bottom:76px}
   body.sheet-open #ctl-chart{bottom:calc(50dvh + 8px)}
-  /* The profile rises less in the Couples view: four generations stay readable above */
-  body.mode-couples #sheet:not(.big){height:42dvh}
-  body.mode-couples.sheet-open .vc-ctl{bottom:calc(42dvh + 8px)}
+  body.mode-couples.sheet-open .vc-ctl{bottom:calc(50dvh + 8px)}
 }
 @media (prefers-reduced-motion:reduce){.vc-t,.vc-ctl,.vc-node i{transition:none}}
 /* Dates and years: Overpass Mono, fixed width (digits line up from one line to the next) */

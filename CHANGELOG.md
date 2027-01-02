@@ -2,6 +2,13 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.10.0 (2027-01-02)
+
+- Profile on a phone: it now takes half of the browser in the Couples view too, as in Lines and Map (it took 42%).
+- **Double tap** on an enlarged profile, outside its buttons and links: it goes back to its default height. The view behind it, chart, couples or map, is framed again in the room it has, also when the profile is pulled down.
+- The long press answers after a quarter of a second, and the small bar at the top turns dark as soon as the profile is held, by the bar too.
+- Nothing to change in your trees.
+
 ## 2.9.2 (2027-01-02)
 
 - Help page on a phone: the foot stays on one line. The date and the number of the deployment are only shown on a wider screen, and "Created by …" is as small as the rest.

@@ -129,6 +129,21 @@ const SECTIONS = [async port => {
   await sleep(250); await o.finger('touchEnd'); await sleep(700); s = await state();
   verified('phone, long press with a thumb that drifts: held, then pulled', d.held && d.scroll === scrolled && s.open && !s.big, [d, s]);
   [, s] = await swipe(600, 230, 450); verified('phone, long press then down from half: closed', !s.open, s);
+  // In each view: half of the screen by default; the bar darkens when it is held; a double tap on the enlarged profile brings back half and frames the view again
+  for (const [view, measured] of [['chart', `d3.zoomTransform(document.querySelector('#chart')).toString()`], ['couples', `d3.zoomTransform(document.querySelector('.vc-view')).toString()`], ['map', `document.querySelector('#map .leaflet-map-pane').style.transform + document.querySelector('#map .leaflet-proxy').style.transform`]]) {
+    o = await tab(port, { mobile: true, address: ADDRESS[view] + '/' + PERSON });
+    await sleep(900); s = await state(); verified(`phone, ${view}: the profile takes half of the screen`, Math.abs(s.height - 422) < 2, s.height);
+    const framed = await o.js(measured);
+    await o.finger('touchStart', 120, 437); await sleep(60); d = await state(); for (let i = 1; i <= 10; i++) { await o.finger('touchMove', 120, 437 - i * 35); await sleep(16); } await o.finger('touchEnd'); await sleep(500);
+    s = await state(); verified(`phone, ${view}: bar held at once, profile enlarged`, d.held && s.big && !s.held, [d.held, s.big]);
+    // The view moves behind the enlarged profile, then the double tap
+    await o.js(view === 'chart' ? `d3.select('#chart').call(d3.zoom().transform, d3.zoomIdentity)` : '1');
+    const spot = await o.js(`(() => { const b = document.querySelector('#sheet .body').getBoundingClientRect(); for (let y = b.top + 20; y < b.bottom - 10; y += 8) for (const x of [30, 195, 360]) if (!document.elementFromPoint(x, y)?.closest('a, button, summary, label, [data-photo], [data-id]')) return [x, y]; })()`);
+    await o.tap(...spot); verified(`phone, ${view}: a single tap leaves the profile enlarged`, (await state()).big, true);
+    await o.tap(...spot, 2); await sleep(900); s = await state();
+    verified(`phone, ${view}: double tap, back to half, view framed as at the start`, s.open && !s.big && Math.abs(s.height - 422) < 2 && await o.js(measured) === framed, [s.height, framed, await o.js(measured)]);
+    if (process.env.CAPTURE) await o.capture(join(process.env.CAPTURE, `half-${view}.png`));
+  }
   // Site updated while the page was in the background: it loads again when it comes back
   await o.js(`{ const real = fetch; let n = 0; window.fetch = (u, ...a) => String(u).includes('/access/version') ? Promise.resolve(new Response(JSON.stringify({ id: 'v' + n++ }))) : real(u, ...a); } window.old = true;
     const m = await import(new URL('fresh.js', document.querySelector('script[src*="site.js"]').src)); m.keepFresh(); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));`.replace(/^/, '(async () => {') + '})()').catch(() => {});

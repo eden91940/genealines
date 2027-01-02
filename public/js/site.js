@@ -925,10 +925,12 @@ function personProfile(p, evs, c) {
     ${pan('story', pStory)}${pan('facts', pFacts)}${pan('family', pFamily)}${pan('sources', pSources)}`;
   return { headEl: `<div class="ident-profile" style="--k:${c}">${headEl}</div>`, body, nb };
 }
+// Phone: what the profile hides of the view at its default height, even while it is enlarged (nothing shows behind it then)
+const sheetRoom = () => Math.min(sheet.offsetHeight, innerHeight * 0.5);
 // Centres a point of the chart in the room left by the profile (right on a large screen, bottom on a phone)
 function aim(x, y, k) {
   const large = innerWidth > 760, profile = sheet.classList.contains('open');
-  const W = innerWidth - (large && profile ? 360 : 0), H = (!large && profile ? innerHeight - sheet.offsetHeight : innerHeight) - LOW();
+  const W = innerWidth - (large && profile ? 360 : 0), H = (!large && profile ? innerHeight - sheetRoom() : innerHeight) - LOW();
   zoomTo(d3.zoomIdentity.translate(W / 2 - k * x, HEIGHT() + (H - HEIGHT()) / 2 + (large ? 0 : 10) - k * y).scale(k), 550);
 }
 // Phone: always the same moderate zoom when selecting a person or a couple on the chart (or coming back to it
@@ -1056,7 +1058,7 @@ function wireProfile(kindOf) {
 // By its handle straight away, or from anywhere after a long press: a finger that moves at once still scrolls the text.
 const isPhone = () => innerWidth <= 760;
 const pull = { y0: null, topY0: 0, lastOne: [],
-  start(y, t) { this.y0 = y; this.topY0 = sheet.getBoundingClientRect().height; this.lastOne = [[t, y]]; sheet.classList.add('draws'); },
+  start(y, t) { this.y0 = y; this.topY0 = sheet.getBoundingClientRect().height; this.lastOne = [[t, y]]; sheet.classList.add('draws', 'held'); },
   move(y, t) {
     if (this.y0 === null) return;
     const max = innerHeight - HEIGHT() - 8, topY = Math.min(max, this.topY0 - (y - this.y0));
@@ -1074,11 +1076,24 @@ const pull = { y0: null, topY0: 0, lastOne: [],
     this.cancel();
     if (Math.abs(dy) < 6) return;   // plain tap
     const big = sheet.classList.contains('big');
-    if (lives > 0.6) { if (big) sheet.classList.remove('big'); else closeSheet(); return; }
+    if (lives > 0.6) { if (big) shrinkSheet(); else closeSheet(); return; }
     if (lives < -0.6) { sheet.classList.add('big'); return; }
     if (topY < innerHeight * 0.3) closeSheet();
-    else sheet.classList.toggle('big', topY > innerHeight * 0.7);
+    else if (topY > innerHeight * 0.7) sheet.classList.add('big');
+    else if (big) shrinkSheet();
   } };
+// Enlarged profile back to its default height: the view reappears above it, framed again in the room it has
+function shrinkSheet() {
+  sheet.classList.remove('big'); if (LI.active) return;
+  if (viewMode === 'chart') recentreChart(); else if (viewMode === 'couples') refitC?.(); else if (sheetId) frameJourney(); else renderMap();
+}
+// Double tap on the profile, outside its buttons and links: same thing
+let lastTap = null;
+function tapped(e, x, y) {
+  const d = lastTap; lastTap = null;
+  if (!sheet.classList.contains('big') || e.target.closest('a, button, summary, label, input, textarea, select, [data-photo], [data-id]')) return;
+  if (d && e.timeStamp - d.t < 350 && Math.hypot(x - d.x, y - d.y) < 40) { if (e.cancelable) e.preventDefault(); shrinkSheet(); } else lastTap = { t: e.timeStamp, x, y };
+}
 function wireHandle() {
   const h = sheet.querySelector('.handle');
   h.addEventListener('pointerdown', e => {
@@ -1086,12 +1101,14 @@ function wireHandle() {
     pull.start(e.clientY, e.timeStamp); h.setPointerCapture(e.pointerId);
   });
   h.addEventListener('pointermove', e => pull.move(e.clientY, e.timeStamp));
-  h.addEventListener('pointerup', e => pull.end(e.clientY, e.timeStamp)); h.addEventListener('pointercancel', () => pull.cancel());
+  h.addEventListener('pointerup', e => {
+    const still = pull.y0 !== null && Math.abs(e.clientY - pull.y0) < 6; pull.end(e.clientY, e.timeStamp); if (still) tapped(e, e.clientX, e.clientY);
+  }); h.addEventListener('pointercancel', () => pull.cancel());
 }
 // Long press. Shorter than that of the phones (400 to 500 ms), which would open a menu or select text first.
 {
   // A thumb rolls a little as it presses: a slow drift is still a press, and the text must not take it for a scroll
-  const HOLD_MS = 300, STILL_PX = 8, DRIFT_PX = 20, DRIFT_SPEED = .06; // px, px, px/ms
+  const HOLD_MS = 250, STILL_PX = 8, DRIFT_PX = 20, DRIFT_SPEED = .06; // px, px, px/ms
   let wait = 0, from = null, held = false, moved = false;
   const giveUp = () => { clearTimeout(wait); from = null; };
   sheet.addEventListener('touchstart', e => {
@@ -1099,7 +1116,7 @@ function wireHandle() {
     if (held) pull.cancel(); held = moved = false;
     if (!isPhone() || e.touches.length > 1 || sheet.classList.contains('tracked') || document.documentElement.classList.contains('page-magnified') || e.target.closest('.handle, input, textarea, select')) return;
     const t = e.touches[0]; from = { x: t.clientX, y: t.clientY, lastY: t.clientY, at: e.timeStamp };
-    wait = setTimeout(() => { held = true; pull.start(from.lastY, performance.now()); sheet.classList.add('held'); navigator.vibrate?.(12); }, HOLD_MS);
+    wait = setTimeout(() => { held = true; pull.start(from.lastY, performance.now()); navigator.vibrate?.(12); }, HOLD_MS);
   }, { passive: true });
   // Not passive: once the sheet is held, the text must not scroll under the finger
   sheet.addEventListener('touchmove', e => {
@@ -1111,9 +1128,10 @@ function wireHandle() {
     }
   }, { passive: false });
   sheet.addEventListener('touchend', e => {
-    giveUp(); if (!held || e.touches.length) return;
+    const t = e.changedTouches[0], tap = from && !held; giveUp(); if (tap) tapped(e, t.clientX, t.clientY);
+    if (!held || e.touches.length) return;
     held = false; if (moved && e.cancelable) e.preventDefault(); // pulled from a button or a link: it is not a click. Not pulled: a slow tap still is one
-    pull.end(e.changedTouches[0].clientY, e.timeStamp);
+    pull.end(t.clientY, e.timeStamp);
   });
   sheet.addEventListener('touchcancel', () => { giveUp(); if (held) { held = false; pull.cancel(); } });
   // The text is scrolling, even on its own momentum: the finger is there to stop it
@@ -1950,7 +1968,7 @@ function meState(toolbar, startTitle) {
 // A click selects (profile + highlighted lineage); a double-click or "Centre the tree here" changes the centre.
 // On the left, each row carries its generation (Baby boomers, X, Y, Z…): a click brings the tree there.
 // Under the node of a couple: date, place, flag, which open the marriage like the node.
-let renderCouples, openC, selectionC, selectionUC, siblingsC, afterPanelC, refreshMeC, stateC, restoreViewC, startC;
+let renderCouples, openC, selectionC, selectionUC, siblingsC, afterPanelC, refreshMeC, stateC, restoreViewC, startC, refitC;
 {
 const zoneC = document.getElementById('couples');
 zoneC.innerHTML = `<div class="vc-view"><div class="vc-world"><svg class="vc-links" aria-hidden="true"></svg><div class="vc-tiles"></div></div><div class="vc-folk" role="group" aria-label="${tr('Generations')}"></div></div>
@@ -2070,8 +2088,7 @@ function refreshThumbs(far) {
 // --- Visible area: without the generation band, the zoom bar and, on a phone, the profile ---
 function zone() {
   const r = zoneC.getBoundingClientRect(), band = folk.offsetWidth;
-  // final height of the profile (not its position while it rises)
-  const profile = phone() && sheet.classList.contains('open') ? sheet.offsetHeight : 0;
+  const profile = phone() && sheet.classList.contains('open') ? sheetRoom() : 0;
   const bottom = ctl.offsetHeight + 24;
   return { x: band + 14, y: 14, w: Math.max(60, r.width - band - 28), h: Math.max(60, r.height - 14 - bottom - profile) };
 }
@@ -2470,6 +2487,7 @@ function reframeC() {
   const x = b.w * k > z.w + 1 ? Math.min(b.x + b.w - half, Math.max(b.x + half, middleX(l))) : b.x + b.w / 2;
   goTo(zoomC.transform, d3.zoomIdentity.translate(z.x + z.w / 2 - k * x, z.y + z.h / 2 - k * (b.y + b.h / 2)).scale(k));
 }
+refitC = () => { if (LC) reframeC(); };
 // Double-click on a tile: recognised by time and spot, not by element. The first click opens the profile,
 // the tree slides and its tiles are recreated: the second click often lands on another tile, or in an empty area.
 // Likewise in an empty area (d.empty): the first click closes the profile and the tree is reframed.
