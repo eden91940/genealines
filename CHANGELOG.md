@@ -2,6 +2,11 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.7.1 (2027-01-02)
+
+- Couples view, "All siblings": the other partners of a parent or an ancestor now appear beside them too, as soon as one of the two is living. Centred on a child, the tree therefore shows their parent's new partner.
+- Nothing to change in your trees.
+
 ## 2.7.0 (2027-01-02)
 
 - Couples view, **"All siblings"**: the partners of the brothers and sisters now appear beside them as soon as one of the two is living, even when the couple has no children or its branch stays folded.

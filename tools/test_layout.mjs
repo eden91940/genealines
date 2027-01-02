@@ -73,6 +73,9 @@ for (const [a, A] of picked) for (const p of JSON.parse(readFileSync(`public/tre
   // The partners of each brother or sister are there too, as soon as one of the two is living
   for (const l of L.links) if (l.by[0].g < 0) for (const k of l.kids) if (!L.links.some(x => x.by.includes(k) && x.kids.length)) for (const u of A.unionsOf.get(k.id) || []) for (const x of u.partners)
     if (x !== k.id && living.has(x) && (living.get(x) || living.get(k.id))) { assert(ids.has(x), `${whereAt}: ${x}, partner of ${k.id}, missing`); count.partners++; }
+  // So are the other partners of an ancestor, unless two of the siblings are ancestors (relatives married)
+  for (const l of L.links) if (l.by[0].g < 0 && l.kids.length) for (const k of l.by) if (!L.parentLink.get(k.k) || L.parentLink.get(k.k).kids.filter(e => L.links.some(x => x.by.includes(e) && x.kids.length)).length < 2)
+    for (const u of A.unionsOf.get(k.id) || []) for (const x of u.partners) if (living.has(x) && (living.get(x) || living.get(k.id))) assert(ids.has(x), `${whereAt}: ${x}, other partner of ${k.id}, missing`);
   const col = L.nodes.filter(n => n.g <= 0 && n.moreD && L.parentLink.get(n.k) && !L.links.some(l => l.by.includes(n) && l.kids.length)).map(n => n.id);
   const step = Math.max(1, Math.floor(col.length / 3));
   for (let i = 0; i < col.length; i += step) for (const keys of [[col[i]], [col[(i + 1) % col.length], col[i]]]) {
@@ -118,9 +121,9 @@ console.log(`siblingGroups : ${JSON.stringify(count)}`);
 checkFamilies({ layoutOf, link });
 
 // Invented cases: "child: father mother" per line
-function tree(txt) {
+function tree(txt, living = false) {
   const unions = new Map(), pers = new Map();
-  const pers1 = (id, sex) => { if (!pers.has(id)) pers.set(id, { id, sex }); else if (sex) pers.get(id).sex = sex; };
+  const pers1 = (id, sex) => { if (!pers.has(id)) pers.set(id, { id, sex, living }); else if (sex) pers.get(id).sex = sex; };
   for (const x of txt.trim().split('\n')) { const [e, ps] = x.trim().split(': '), [a, b] = ps.split(' '), k = `${a}-${b}`;
     pers1(a, 'M'); pers1(b, 'F'); pers1(e); if (!unions.has(k)) unions.set(k, { id: k, partners: [a, b], children: [] }); unions.get(k).children.push(e); }
   return createLayout({ people: [...pers.values()], unions: [...unions.values()] }, () => 0);
@@ -150,5 +153,13 @@ for (const [name, [txt, att]] of Object.entries(scenario)) {
     if (att.crossRef && direction === 'asc') assert(L.nodes.some(x => x.crossRef), `${name}: no cross-reference`);
     console.log(`${name}, ${direction}: ${L.nodes.length} tiles, ${L.nodes.filter(x => x.crossRef).length} cross-reference(s), duplicates: ${duplicates(L).join(' ') || 'nobody'}`);
   }
+}
+// Parents each with another partner: beside them, on the outer side, before their brothers and sisters; only with the siblings, and if someone is living
+for (const living of [true, false]) {
+  const A = tree('e: p m\nh: p x\ni: y m\np: a b\nq: a b\nm: c d\nn: c d', living);
+  assert(!A.layOut('e').nodes.some(n => 'xy'.includes(n.id)), 'other partners without the siblings');
+  const L = A.layOut('e', { siblingGroups: true }), at = new Map(L.nodes.map(n => [n.id, n.s])); verify(L, 'parents with other partners');
+  assert.deepEqual(duplicates(L), []); assert.equal(at.has('x') && at.has('y'), living);
+  if (living) assert.deepEqual(['q', 'x', 'p', 'm', 'y', 'n'].sort((a, b) => at.get(a) - at.get(b)).join(''), 'qxpmyn');
 }
 console.log(`=> ${n} layouts of the trees and ${Object.keys(scenario).length} invented cases: good.`);

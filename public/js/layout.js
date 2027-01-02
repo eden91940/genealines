@@ -19,6 +19,7 @@
 // - The branch of one of them opens ("d:id") on the edge of the tree, the only place where it crosses nothing: the couples leading to it
 //   turn towards that edge. There are only two edges: the branch opened last wins, the others are returned in refused.
 // - While their branch is closed, their partners are beside them if one of the two is living (mates): the first on the left, the next ones on the right.
+// - So are the other partners of an ancestor (a parent's new partner), on the side away from the one the tree descends from.
 // - branches() chooses those that "All siblings" opens by itself (the cousins, nephews and nieces of recent generations).
 
 const GAP = 1.25, SIBLING_GAP = 1.5, EDGE_GAP = 1.15, DESC_DEPTH = 2, BETWEEN = 4, EPS = 1e-6;
@@ -413,6 +414,9 @@ export function createLayout(D, byAge) {
       const seenF = new Set([...nodes.map(n => n.id), ...fr, ...seen.keys()]), root = bottom || n0, refused = [], path = { '-1': [], 1: [] };
       for (const l of ls) { l.brothers = []; l.ids = [];
         if ((siblingGroups || junction?.has(l.u)) && !l.kids.includes(n0)) for (const e of unionChildren(l.u).sort(byAge)) if (!seenF.has(e) && !outside.has(e)) { seenF.add(e); l.ids.push(e); } }
+      // Not between two joined siblings, nor where the line leaves towards another partner
+      for (const l of ls) for (const p of l.by) { if (p.topY?.kids.length > 1 || (exitLine >= 0 && p.id === V.ids[exitLine])) continue;
+        const ms = mates(p.id, x => !seenF.has(x)); ms.forEach(m => seenF.add(m.id)); if (ms.length) p.mates = ms; }
       const matesOf = new Map(ls.flatMap(l => l.ids).map(id => { const ms = mates(id, x => !seenF.has(x)); ms.forEach(m => seenF.add(m.id)); return [id, ms]; }));
       // Siblings one after another, a little more room around those who have their partners beside them: { id, x, ms }, x from 0 to width
       const inRow = ids => { let x = -1, room = 0;
@@ -458,9 +462,12 @@ export function createLayout(D, byAge) {
       // Rigid blocks: each has its relative places; they are brought as close as possible, without overlapping on any row
       const alone = (n, x) => { n.s = x; n.block = { ns: [n] }; };
       const unite = (a, b, dx) => { if (a === b) return; for (const n of b.ns) { n.s += dx; n.block = a; a.ns.push(n); } };
+      // The side away from their partner; the other partners of an ancestor take the first places there
+      const outwards = n => order(n.bottom).at(-1) === n ? 1 : -1;
+      const withMates = n => { if (n.mates) { const d = outwards(n); n.mates = n.mates.map((m, i) => ({ ...m, s: d * (i + 1) })); for (const m of n.mates) unite(n.block, mate(n, m).block, 0); } };
       function placeAt(n) {
         if (n.block) return;
-        const l = n.topY; if (!l) return alone(n, 0);
+        const l = n.topY; if (!l) { alone(n, 0); return withMates(n); }
         l.by.forEach(placeAt);
         const [p, q] = l.by;
         if (q && p.block !== q.block) {
@@ -474,10 +481,10 @@ export function createLayout(D, byAge) {
         const m = l.by.reduce((t, x) => t + x.s, 0) / l.by.length;
         // Siblings of an ancestor: on the side away from their partner; between the first two when several branches leave from there
         const { row, width } = inRow(atEdge.has(l.kids[0]) ? [] : l.ids), nf = row.length, large = Math.max(0, width + 2 - SIBLING_GAP), duo = l.kids.length > 1;
-        const x0 = m - ((l.kids.length - 1) * SIBLING_GAP + (duo ? large : 0)) / 2, direction = duo || !nf || order(l.kids[0].bottom).at(-1) === l.kids[0] ? 1 : -1, step = duo ? (SIBLING_GAP + large) / (width + 2) : 1;
-        for (const { id, x, ms } of row) { const n = brother(l, id, p.g + 1, x0 + direction * step * (direction < 0 ? width + 1 - x : x + 1)); n.mates = ms;
+        const x0 = m - ((l.kids.length - 1) * SIBLING_GAP + (duo ? large : 0)) / 2, direction = duo || !nf ? 1 : outwards(l.kids[0]), others = duo || !l.kids[0].mates ? 0 : l.kids[0].mates.length + GAP - 1, step = duo ? (SIBLING_GAP + large) / (width + 2) : 1;
+        for (const { id, x, ms } of row) { const n = brother(l, id, p.g + 1, x0 + direction * (others + step * (direction < 0 ? width + 1 - x : x + 1))); n.mates = ms;
           for (const m of ms) unite(p.block, mate(n, m).block, 0); unite(p.block, n.block, 0); }
-        l.kids.forEach((k, i) => { alone(k, x0 + i * SIBLING_GAP + (i && large)); unite(p.block, k.block, 0);
+        l.kids.forEach((k, i) => { alone(k, x0 + i * SIBLING_GAP + (i && large)); withMates(k); unite(p.block, k.block, 0);
           for (let g = p.g + 1; g < k.g; g++) { const t = { g, s: 0 }; alone(t, k.s); unite(p.block, t.block, 0); strokes.push(t); } });
       }
       placeAt(bottom || n0);
