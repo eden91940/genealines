@@ -123,7 +123,16 @@ const SECTIONS = [async port => {
   [, s] = await swipe(400, 350, 450); verified('phone, long press then down: back to half, text where it was', s.open && !s.big && s.scroll === scrolled, s);
   const at = await o.js(`(() => { const r = document.querySelector('#sheet .foot button').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`), address = await o.js('location.hash');
   [, s] = await swipe(at[1], -400, 450, at[0]); verified('phone, long press from a button: pulls without clicking', s.big && await o.js('location.hash') === address, s);
-  await swipe(400, 350, 450); [, s] = await swipe(600, 230, 450); verified('phone, long press then down from half: closed', !s.open, s);
+  // A thumb that rolls 14 px while it presses, then pulls down
+  await o.finger('touchStart', 195, 400); for (let i = 1; i <= 7; i++) { await sleep(40); await o.finger('touchMove', 195, 400 + i * 2); }
+  await sleep(200); d = await state(); for (let i = 1; i <= 15; i++) { await o.finger('touchMove', 195, 414 + i * 23); await sleep(16); }
+  await sleep(250); await o.finger('touchEnd'); await sleep(700); s = await state();
+  verified('phone, long press with a thumb that drifts: held, then pulled', d.held && d.scroll === scrolled && s.open && !s.big, [d, s]);
+  [, s] = await swipe(600, 230, 450); verified('phone, long press then down from half: closed', !s.open, s);
+  // Site updated while the page was in the background: it loads again when it comes back
+  await o.js(`{ const real = fetch; let n = 0; window.fetch = (u, ...a) => String(u).includes('/access/version') ? Promise.resolve(new Response(JSON.stringify({ id: 'v' + n++ }))) : real(u, ...a); } window.old = true;
+    const m = await import(new URL('fresh.js', document.querySelector('script[src*="site.js"]').src)); m.keepFresh(); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));`.replace(/^/, '(async () => {') + '})()').catch(() => {});
+  await sleep(1500); verified('page shown again after an update: loaded again', !await o.js('window.old'), await o.js('!!window.old'));
 }];
 // PART=0, 1 or 2: a single part (photo on a computer, views on a computer, phone)
 await Promise.all(SECTIONS.filter((_, i) => !process.env.PART || +process.env.PART === i).map(async part => { const c = await launch(); try { await part(c.port); } catch (e) { ko++; console.log('ERROR', e.message); } finally { await c.end(); } }));

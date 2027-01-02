@@ -24,6 +24,8 @@ import { createTour } from './tour.js';
 import { upperFirst } from './trades.js';
 import { ALL } from './trades-view.js';
 import { HOME, createStatsView } from './stats-view.js';
+import { keepFresh } from './fresh.js';
+keepFresh();
 const D = await loadTree();
 const CORR = createInterchange(D);
 document.title = D.meta?.title || document.title;
@@ -1088,21 +1090,25 @@ function wireHandle() {
 }
 // Long press. Shorter than that of the phones (400 to 500 ms), which would open a menu or select text first.
 {
-  const HOLD_MS = 300, STILL_PX = 8;
+  // A thumb rolls a little as it presses: a slow drift is still a press, and the text must not take it for a scroll
+  const HOLD_MS = 300, STILL_PX = 8, DRIFT_PX = 20, DRIFT_SPEED = .06; // px, px, px/ms
   let wait = 0, from = null, held = false, moved = false;
   const giveUp = () => { clearTimeout(wait); from = null; };
   sheet.addEventListener('touchstart', e => {
     giveUp(); if (held && e.touches.length > 1) return;
     if (held) pull.cancel(); held = moved = false;
     if (!isPhone() || e.touches.length > 1 || sheet.classList.contains('tracked') || document.documentElement.classList.contains('page-magnified') || e.target.closest('.handle, input, textarea, select')) return;
-    const t = e.touches[0]; from = { x: t.clientX, y: t.clientY, lastY: t.clientY };
+    const t = e.touches[0]; from = { x: t.clientX, y: t.clientY, lastY: t.clientY, at: e.timeStamp };
     wait = setTimeout(() => { held = true; pull.start(from.lastY, performance.now()); sheet.classList.add('held'); navigator.vibrate?.(12); }, HOLD_MS);
   }, { passive: true });
   // Not passive: once the sheet is held, the text must not scroll under the finger
   sheet.addEventListener('touchmove', e => {
     const t = e.touches[0];
     if (held) { if (e.cancelable) e.preventDefault(); moved ||= Math.abs(t.clientY - pull.y0) >= 6; pull.move(t.clientY, e.timeStamp); }
-    else if (from) { from.lastY = t.clientY; if (Math.hypot(t.clientX - from.x, t.clientY - from.y) > STILL_PX) giveUp(); }
+    else if (from) {
+      from.lastY = t.clientY; const px = Math.hypot(t.clientX - from.x, t.clientY - from.y);
+      if (px > Math.min(DRIFT_PX, STILL_PX + DRIFT_SPEED * (e.timeStamp - from.at))) giveUp(); else if (px > STILL_PX && e.cancelable) e.preventDefault();
+    }
   }, { passive: false });
   sheet.addEventListener('touchend', e => {
     giveUp(); if (!held || e.touches.length) return;

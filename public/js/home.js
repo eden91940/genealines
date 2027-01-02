@@ -12,6 +12,8 @@ import { closeGenerations } from './nearest.js';
 import { counting, familiesTitle } from './families.js';
 import { find } from './search.js';
 import { wireContact, recipient, contactLink } from './contact.js';
+import { keepFresh } from './fresh.js';
+keepFresh();
 const D = await readJson();
 const P = new Map(D.people.map(p => [p.id, p])), KINSHIP = createKinship(D), YEARS = estimateYears(D);
 const $ = s => document.querySelector(s);

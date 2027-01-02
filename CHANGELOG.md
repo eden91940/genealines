@@ -2,6 +2,12 @@
 
 Versions follow [semantic versioning](https://semver.org): the first number changes when you have something to do by hand, which is then explained here.
 
+## 2.9.1 (2027-01-02)
+
+- After an update of the site, a page shown again without being loaded (Back button from the help page, tab left open) kept running the old code. The tree and the home page now load again when they come back, if the site has changed since.
+- Profile on a phone: the long press of 2.8.0 accepts a thumb that slides slowly while pressing; the text started scrolling instead.
+- Nothing to change in your trees.
+
 ## 2.9.0 (2027-01-02)
 
 - Help page: the foot can say **who made the site**, "Created by …", with an envelope. It opens the same message menu as the envelope of a profile, to the contact of the tree (`meta.contact`).
